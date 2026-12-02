@@ -1,6 +1,7 @@
 {
   "title": "터널 뒤에 뒀으니 안전하다고 생각했는데, 점검해 보니 열려 있는 것이 있었다",
   "category": "개발 노트",
+  "tistory_category": "개발 노트/운영·인프라",
   "tags": [
     "ci",
     "docker",

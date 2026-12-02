@@ -1,6 +1,7 @@
 {
   "title": "로컬 LLM 에이전트 하네스 비교: 모델보다 작업 루프가 먼저다",
   "category": "리서치",
+  "tistory_category": "AI 리서치/AI 도구",
   "tags": [
     "agent-harness",
     "claude-code",

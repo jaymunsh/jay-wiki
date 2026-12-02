@@ -1,6 +1,7 @@
 {
   "title": "mding: 네이티브 앱 대신 PWA로 만든 로컬 우선 Markdown 작업공간",
   "category": "개인 프로젝트",
+  "tistory_category": "프로젝트/개인",
   "tags": [
     "indexeddb",
     "local-first",

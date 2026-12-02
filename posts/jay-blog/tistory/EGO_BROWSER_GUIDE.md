@@ -21,18 +21,19 @@
 - [ ] **카카오 로그인은 사람이 직접 한다.** ego lite에서 jaymunsh.tistory.com 관리 화면에 로그인해 둔다. 에이전트에게 비밀번호를 주지 않는다
 - [ ] 스킨이 적용됐는지 본다(README 1번). 블로그 홈이 jay-blog 모양이면 된다
 - [ ] 관리 → 블로그 → 주소 설정에서 글 주소를 **숫자**로 둔다
-- [ ] 카테고리를 먼저 만든다. 관리 → 콘텐츠 → 카테고리에서 이름을 아래와 똑같이 적는다
+- [ ] 카테고리가 새 구조로 만들어져 있는지 본다(2026-12-02 적용됨). 글마다 들어갈 곳은 `meta.json`의 `tistory_category`이고, 규칙은 `category-map.json`에 있다
 
-  | 카테고리 | 글 수 |
-  |---|---|
-  | 리서치 | 43 |
-  | 개인 프로젝트 | 21 |
-  | 개발 노트 | 20 |
-  | 시나리오 | 18 |
-  | 기술 실험 | 17 |
-  | 도구·워크플로 | 4 |
-  | 팀 프로젝트 | 3 |
-  | 개념 정리 | 2 |
+  | 상위 | 하위 | 옮길 글 수 |
+  |---|---|---|
+  | AI 리서치 | LLM · AI 도구 · 실험 · 개념 정리 | 35 · 7 · 16 · 2 |
+  | 프로젝트 | 개인 · 팀 | 21 · 3 |
+  | 개발 노트 | 운영·인프라 · Java·Spring · 웹·앱 · DB·네트워크 | 12 · 0 · 5 · 4 |
+  | 도구·환경 | Mac · Windows · 개발 도구 · NAS | 0 · 0 · 5 · 0 |
+  | 시나리오 | — | 18 |
+  | 공부 기록 | 알고리즘 · CS·자격증 | 0 · 0 |
+  | 리뷰·일상 | — | 0 |
+
+  `tistory_category`는 `상위/하위` 형식이다(예: `AI 리서치/LLM`). 하위가 없는 카테고리는 `시나리오`처럼 이름만 있다.
 
 - [ ] 글 폴더를 만든다. 그림 사본은 커밋하지 않았으므로 한 번 돌려야 한다
 
@@ -74,7 +75,8 @@ export/posts/051-github-actions-2000-minutes-retrospective/
 1. queue 의 dir 폴더에서 meta.json 과 body.html 을 읽는다.
 2. https://jaymunsh.tistory.com/manage/newpost 를 연다.
 3. 에디터 오른쪽 위 모드 메뉴를 「HTML」로 바꾼다.
-4. 제목 = meta.title. 카테고리 = meta.category(목록에서 같은 이름을 고른다).
+4. 제목 = meta.title. 카테고리 = meta.tistory_category. "AI 리서치/LLM"이면 카테고리 목록에서 상위 「AI 리서치」 아래의 「LLM」을 고른다.
+   meta.category(옛 블로그 이름)는 쓰지 않는다.
 5. 본문 칸에 body.html 전체를 붙여 넣는다.
 6. 그림: meta.images 의 n 을 1부터 차례로 처리한다.
    본문에서 data-tistory-image="n" 문단을 찾아 그 문단을 지우고, 커서를 그 자리에 둔 채
@@ -110,10 +112,19 @@ export/posts/051-github-actions-2000-minutes-retrospective/
 - [ ] 목차가 본문 위에 보이고, 항목을 누르면 그 제목으로 간다
 - [ ] 요약 문단이 제목 아래로 옮겨져 있다
 - [ ] 본문의 링크가 `https://blog.leneu.cloud/…`로 열린다(301을 걸기 전까지는 옛 블로그로 간다)
-- [ ] 카테고리와 태그가 `meta.json`과 같다
+- [ ] 카테고리가 `meta.json`의 `tistory_category`와 같고, 태그가 `tags`와 같다
 - [ ] 발행일: 티스토리 날짜는 올린 날이다. 원래 날짜는 `meta.published_at`에 있다. 본문 맨 아래에 「원래 발행 YYYY-MM-DD」 한 줄을 넣을지는 첫 편을 보고 정한다
 
-## 5. 끝난 뒤
+## 5. 페이지 두 개 (글 옮기기와 따로)
+
+| 페이지 | 파일 | 할 일 |
+|---|---|---|
+| 작업물 | `export/pages/works.html` | 글을 옮긴 뒤 `node posts/jay-blog/tistory/pages.mjs`를 다시 돌리면 소개 글 링크가 티스토리 주소로 바뀐다. 그 뒤에 붙인다 |
+| 개인정보 처리방침 | `export/pages/privacy.html` | `[문의 이메일]`을 실제 주소로 바꾸고 붙인다. 애드센스 신청 전에 올라가 있어야 한다 |
+
+둘 다 HTML 모드로 붙이고, 제목은 파일 맨 위 주석에 적힌 대로 쓴다.
+
+## 6. 끝난 뒤
 
 - [ ] `queue.json`에 `pending`, `in_progress`, `failed`가 남지 않았다
 - [ ] `node posts/jay-blog/tistory/convert.mjs`를 다시 돌리면 `posts.csv`의 `tistory_url`이 queue에서 채워진다

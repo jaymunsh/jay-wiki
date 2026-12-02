@@ -1,6 +1,7 @@
 {
   "title": "요청하지 않은 Security 실패 메일: 정기 검사에서 취약점을 발견하고 고친 기록",
   "category": "개발 노트",
+  "tistory_category": "개발 노트/운영·인프라",
   "tags": [
     "anyio",
     "bouncycastle",

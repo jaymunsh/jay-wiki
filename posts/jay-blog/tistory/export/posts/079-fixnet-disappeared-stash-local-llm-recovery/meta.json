@@ -1,6 +1,7 @@
 {
   "title": "잘 쓰던 fixnet이 갑자기 사라졌다: Git stash와 로컬 LLM 복구 기록",
   "category": "개발 노트",
+  "tistory_category": "개발 노트/DB·네트워크",
   "tags": [
     "fixnet",
     "git",

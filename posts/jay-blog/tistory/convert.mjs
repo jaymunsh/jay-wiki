@@ -178,6 +178,14 @@ const assetMap = await resolveWikiAssets(wikiIds);
 
 const queueOld = existsSync(QUEUE) ? Object.fromEntries(JSON.parse(readFileSync(QUEUE, 'utf8')).map((q) => [q.old_id, q])) : {};
 const pad = (id) => String(id).padStart(3, '0');
+// 티스토리 카테고리. 규칙은 category-map.json (글별 예외가 규칙을 이긴다)
+const CATS = JSON.parse(readFileSync(join(HERE, 'category-map.json'), 'utf8'));
+function tistoryCategory(post) {
+  const label = CATS.overrides[post.id]?.label ?? CATS.default[post.categoryName];
+  if (!CATS.labels.includes(label)) throw new Error(`티스토리 카테고리를 못 정했다: ${post.id} ${post.categoryName} -> ${label}`);
+  return label;
+}
+
 const rows = posts.map((post) => ({
   ...post,
   ...toHtml(post, assetMap),
@@ -185,6 +193,7 @@ const rows = posts.map((post) => ({
   oldUrl: `${OLD_ORIGIN}/${post.id}/${post.slug}`,
   publishedAt: kst(post.publishedAt),
   tistoryUrl: queueOld[post.id]?.tistory_url ?? '',
+  tistoryCategory: tistoryCategory(post),
 }));
 mkdirSync(OUT, { recursive: true });
 
@@ -203,7 +212,7 @@ if (PER_POST) {
     writeFileSync(
       join(dir, 'meta.json'),
       `${JSON.stringify({
-        title: r.title, category: r.categoryName, tags: r.tags, summary: r.summary ?? '',
+        title: r.title, category: r.categoryName, tistory_category: r.tistoryCategory, tags: r.tags, summary: r.summary ?? '',
         old_id: r.id, slug: r.slug, old_url: r.oldUrl, published_at: r.publishedAt,
         images: r.images.map((i) => ({ n: i.n, file: `images/${readdirSync(join(dir, 'images')).find((f) => f.startsWith(`${i.n}.`)) ?? ''}`, source: i.file ?? i.downloaded ?? i.src, alt: i.alt })),
         cover, old_links: r.links, source: `${API}/posts/${r.id}`,
@@ -214,17 +223,17 @@ if (PER_POST) {
     QUEUE,
     `${JSON.stringify(rows.map((r, i) => ({
       order: i + 1, old_id: r.id, title: r.title, dir: `export/${r.dir}`, published_at: r.publishedAt,
-      status: queueOld[r.id]?.status ?? 'pending', tistory_url: queueOld[r.id]?.tistory_url ?? '', note: queueOld[r.id]?.note ?? '',
+      tistory_category: r.tistoryCategory, status: queueOld[r.id]?.status ?? 'pending', tistory_url: queueOld[r.id]?.tistory_url ?? '', note: queueOld[r.id]?.note ?? '',
     })), null, 2)}\n`
   );
 }
 
 // ---- 짝 표 ----
-const header = ['old_id', 'slug', 'old_url', 'published_at', 'title', 'category', 'tags', 'summary', 'images', 'old_links', 'tistory_url'];
+const header = ['old_id', 'slug', 'old_url', 'published_at', 'title', 'category', 'tistory_category', 'tags', 'summary', 'images', 'old_links', 'tistory_url'];
 writeFileSync(
   join(OUT, 'posts.csv'),
   `${[header.join(','), ...rows.map((r) => [
-    r.id, r.slug, r.oldUrl, r.publishedAt, r.title, r.categoryName, r.tags.join(','), r.summary,
+    r.id, r.slug, r.oldUrl, r.publishedAt, r.title, r.categoryName, r.tistoryCategory, r.tags.join(','), r.summary,
     r.images.map((i) => i.file ?? i.src).join(' '), r.links.join(' '), r.tistoryUrl,
   ].map(csv).join(','))].join('\n')}\n`
 );
@@ -235,7 +244,7 @@ const card = (r, i) => `
   <h2><span class="no">${i + 1}</span> ${esc(r.title)} <small>옛 id ${r.id} · ${r.publishedAt.slice(0, 10)}</small></h2>
   <dl>
     <dt>제목</dt><dd><button data-copy="t${r.id}">복사</button> <span id="t${r.id}">${esc(r.title)}</span></dd>
-    <dt>카테고리</dt><dd>${esc(r.categoryName)}</dd>
+    <dt>카테고리</dt><dd><b>${esc(r.tistoryCategory)}</b> <small>(옛 블로그: ${esc(r.categoryName)})</small></dd>
     <dt>태그</dt><dd><button data-copy="g${r.id}">복사</button> <span id="g${r.id}">${esc(r.tags.join(','))}</span></dd>
     <dt>요약</dt><dd>${esc(r.summary ?? '')}</dd>
     <dt>옛 주소</dt><dd><a href="${esc(r.oldUrl)}">${esc(r.oldUrl)}</a></dd>

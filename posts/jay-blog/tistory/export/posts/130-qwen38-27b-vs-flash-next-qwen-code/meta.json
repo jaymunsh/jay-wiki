@@ -1,6 +1,7 @@
 {
   "title": "Qwen3.8 27B와 Flash-Next 2.6bpw를 같은 Qwen Code로 5가지 과제에 붙여 봤다",
   "category": "기술 실험",
+  "tistory_category": "AI 리서치/실험",
   "tags": [
     "aider-polyglot",
     "benchmark",

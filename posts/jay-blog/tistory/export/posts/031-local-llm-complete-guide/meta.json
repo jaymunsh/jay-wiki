@@ -1,6 +1,7 @@
 {
   "title": "로컬 LLM 완전 정복 가이드: 모델 크기부터 양자화·KV Cache까지",
   "category": "개발 노트",
+  "tistory_category": "AI 리서치/LLM",
   "tags": [
     "beginner",
     "hardware",

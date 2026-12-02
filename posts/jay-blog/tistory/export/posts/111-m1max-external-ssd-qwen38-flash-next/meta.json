@@ -1,6 +1,7 @@
 {
   "title": "M1 Max 64GB에서 외장 SSD로 Qwen3.8 Flash-Next를 30 tok/s에 실행했다",
   "category": "기술 실험",
+  "tistory_category": "AI 리서치/실험",
   "tags": [
     "external-ssd",
     "local-llm",

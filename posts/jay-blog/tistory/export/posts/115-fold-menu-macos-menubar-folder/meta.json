@@ -1,6 +1,7 @@
 {
   "title": "Fold Menu: 노치에 가려진 메뉴바 아이콘을 폴더 하나로 접는 macOS 앱",
   "category": "개인 프로젝트",
+  "tistory_category": "프로젝트/개인",
   "tags": [
     "accessibility",
     "appkit",

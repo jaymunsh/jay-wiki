@@ -1,6 +1,7 @@
 {
   "title": "로컬에서 쓴 글이 운영에 닿기까지: 경로 세 개와 그 경계를 다시 그었다",
   "category": "개발 노트",
+  "tistory_category": "개발 노트/운영·인프라",
   "tags": [
     "ci-cd",
     "content-pipeline",

@@ -5,6 +5,7 @@
     "title": "공시톡톡: 4인 팀 RAG 챗봇 MVP에서 통합과 검증을 배운 과정",
     "dir": "export/posts/003-gongsitoktok-team-rag-mvp-retrospective",
     "published_at": "2026-07-20T00:00:00+09:00",
+    "tistory_category": "프로젝트/팀",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -15,6 +16,7 @@
     "title": "donts3p: 화면은 쉬게 하고 작업은 계속 돌리는 macOS 앱",
     "dir": "export/posts/004-donts3p-macos-sleep-assertion-app",
     "published_at": "2026-07-20T00:00:00+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -25,6 +27,7 @@
     "title": "mding: 네이티브 앱 대신 PWA로 만든 로컬 우선 Markdown 작업공간",
     "dir": "export/posts/008-mding-local-first-markdown-pwa",
     "published_at": "2026-07-20T00:00:00+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -35,6 +38,7 @@
     "title": "Jaycron: 일정·칸반·메모를 한 화면에 모은 로컬 우선 PWA",
     "dir": "export/posts/001-jaycron-local-first-calendar-dashboard",
     "published_at": "2026-07-21T00:00:00+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -45,6 +49,7 @@
     "title": "cmux: 터미널 15개를 정리해 준 워크스페이스, 그리고 Ghostty로 돌아간 이유",
     "dir": "export/posts/005-cmux-workspace-freeze-session-restore-retrospective",
     "published_at": "2026-07-21T00:00:00+09:00",
+    "tistory_category": "도구·환경/개발 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -55,6 +60,7 @@
     "title": "Orca ADE로 밖에서도 코딩 에이전트를 이어간 방법",
     "dir": "export/posts/006-orca-mobile-agent-workflow-retrospective",
     "published_at": "2026-07-21T00:00:00+09:00",
+    "tistory_category": "도구·환경/개발 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -65,6 +71,7 @@
     "title": "M1 Max Qwen3.6: Ollama와 oMLX 속도 비교",
     "dir": "export/posts/007-local-llm-qwen36-ollama-omlx-benchmark",
     "published_at": "2026-07-21T00:00:00+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -75,6 +82,7 @@
     "title": "Quantinue: AI 판단과 규칙 기반 통제로 운영한 모의 자동매매 시스템",
     "dir": "export/posts/002-quantinue-ai-mock-trading-team-project-retrospective",
     "published_at": "2026-08-03T09:47:21+09:00",
+    "tistory_category": "프로젝트/팀",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -85,6 +93,7 @@
     "title": "ai-trend-bot: 흩어진 AI 소식을 골라 하루 세 번 보내는 개인 브리핑 봇",
     "dir": "export/posts/009-ai-trend-bot-personal-briefing-bot",
     "published_at": "2026-08-04T17:10:06+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -95,6 +104,7 @@
     "title": "jay-blog: 위키에서 이 사이트 밖의 이야기를 떼어내 만든 블로그",
     "dir": "export/posts/010-jayblog-split-from-wiki",
     "published_at": "2026-08-04T17:10:06+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -105,6 +115,7 @@
     "title": "jay-wiki: 배운 것을 눌러서 돌려 볼 수 있게 모은 기술 위키",
     "dir": "export/posts/011-jaywiki-runnable-portfolio",
     "published_at": "2026-08-04T17:10:07+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -115,6 +126,7 @@
     "title": "비전공자를 위한 AI 지식: 전자책을 한 권 내보려고 썼다",
     "dir": "export/posts/012-nondev-ai-book",
     "published_at": "2026-08-06T09:52:38+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -125,6 +137,7 @@
     "title": "ai-trend-bot: 브리핑이 점심에 오길래 실행을 GitHub에서 내 미니PC로 옮겼다",
     "dir": "export/posts/013-ai-trend-bot-move-to-minipc",
     "published_at": "2026-08-08T09:38:50+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -135,6 +148,7 @@
     "title": "jay-session: 세션이 끊겨도 작업 맥락이 이어지게 만든 Claude Code 플러그인",
     "dir": "export/posts/014-jay-session-claude-code-plugin",
     "published_at": "2026-08-08T09:38:53+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -145,6 +159,7 @@
     "title": "SPELLCROWN: 옆에 앉지 않고도 같이 두는 보드게임을 만들었다",
     "dir": "export/posts/015-spellcrown-web-boardgame",
     "published_at": "2026-08-08T09:38:56+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -155,6 +170,7 @@
     "title": "사진을 갈았는데 안 바뀐다 — Cloudflare 캐시 퍼지를 뒤져 봤다",
     "dir": "export/posts/016-cloudflare-cache-purge",
     "published_at": "2026-08-09T23:12:43+09:00",
+    "tistory_category": "개발 노트/웹·앱",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -165,6 +181,7 @@
     "title": "와이파이를 옮길 때마다 맥북 인터넷이 작동 안하던 이유",
     "dir": "export/posts/017-macbook-wifi-issue-when-moved",
     "published_at": "2026-08-11T16:45:00+09:00",
+    "tistory_category": "개발 노트/DB·네트워크",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -175,6 +192,7 @@
     "title": "jay-blog: 글 한 편이 발행되기까지의 하네스",
     "dir": "export/posts/018-jay-blog-writing-harness",
     "published_at": "2026-08-16T00:09:10+09:00",
+    "tistory_category": "도구·환경/개발 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -185,6 +203,7 @@
     "title": "Qwen3.8-27B, 어디까지 확인된 이야기인가",
     "dir": "export/posts/020-qwen3-8-27b-and-the-missing-35b-a3b",
     "published_at": "2026-08-17T00:59:13+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -195,6 +214,7 @@
     "title": "Mac 로컬 LLM 도구, 무엇을 고를 것인가",
     "dir": "export/posts/019-apple-silicon-llm-runtimes-mlx",
     "published_at": "2026-08-17T01:39:22+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -205,6 +225,7 @@
     "title": "Ox Alpha 성능은 어느 정도인가? 공개 벤치마크와 한계 정리",
     "dir": "export/posts/022-ox-alpha-openrouter-opencode",
     "published_at": "2026-08-23T13:25:51+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -215,6 +236,7 @@
     "title": "공개 벤치마크만으로 고르기 어려워 만든 나만의 로컬 LLM 실험실",
     "dir": "export/posts/021-local-llm-fit-tester",
     "published_at": "2026-08-23T19:12:40+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -225,6 +247,7 @@
     "title": "Git Worktree는 왜 에이전트 개발 도구의 기본값이 되었나",
     "dir": "export/posts/024-git-worktree-ade-agents",
     "published_at": "2026-08-24T03:10:16+09:00",
+    "tistory_category": "AI 리서치/AI 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -235,6 +258,7 @@
     "title": "PR은 왜 항상 쌓여 있을까 - 작성자와 리뷰어 양쪽에서 보는 실무 Pull Request",
     "dir": "export/posts/023-git-pull-request-practice",
     "published_at": "2026-08-24T03:56:44+09:00",
+    "tistory_category": "도구·환경/개발 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -245,6 +269,7 @@
     "title": "에이전트에게 코드를 맡긴다면 테스트는 선택이 아니다",
     "dir": "export/posts/028-test-code-for-agent-era",
     "published_at": "2026-08-24T04:20:53+09:00",
+    "tistory_category": "AI 리서치/AI 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -255,6 +280,7 @@
     "title": "SenseNova-U1.5-8B-MoT, 이름부터 다시 읽어보기",
     "dir": "export/posts/027-sensenova-u15-8b-mot-research",
     "published_at": "2026-08-24T11:32:30+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -265,6 +291,7 @@
     "title": "Lost in the Neon Wave: 로컬 AI로 시티팝 한 곡을 만들며 배운 것들",
     "dir": "export/posts/025-lost-in-the-neon-wave-local-ai-music",
     "published_at": "2026-08-25T11:26:30+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -275,6 +302,7 @@
     "title": "M1 Max에서 Qwen3.8-27B를 빠르게 만드는 DFlash2의 조건",
     "dir": "export/posts/026-qwen38-27b-dflash2-local-experiment",
     "published_at": "2026-08-25T14:33:24+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -285,6 +313,7 @@
     "title": "Taalas는 왜 AI 모델을 실리콘에 새기려 하는가",
     "dir": "export/posts/029-taalas-hardwired-inference-chip-research",
     "published_at": "2026-08-26T11:31:36+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -295,6 +324,7 @@
     "title": "로컬 LLM의 숨은 병목, 프리필 — 맥에서 첫 토큰이 늦는 이유",
     "dir": "export/posts/033-local-llm-prefill-on-mac",
     "published_at": "2026-08-26T13:01:46+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -305,6 +335,7 @@
     "title": "VRAM이 부족해도 RAM으로 초대형 MoE를 돌린다: FreeToken 해부",
     "dir": "export/posts/030-freetoken-research",
     "published_at": "2026-08-26T22:20:11+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -315,6 +346,7 @@
     "title": "로컬 LLM 완전 정복 가이드: 모델 크기부터 양자화·KV Cache까지",
     "dir": "export/posts/031-local-llm-complete-guide",
     "published_at": "2026-08-26T22:20:12+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -325,6 +357,7 @@
     "title": "내 M1 Max에서 비교해 본 로컬 LLM: LocalLLM 리포트 읽기",
     "dir": "export/posts/032-local-llm-fit-tester-report",
     "published_at": "2026-08-26T22:20:12+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -335,6 +368,7 @@
     "title": "Quantinue-Wiki: 형식도 내용도 제각각인 팀 문서를 AI 하네스로 자동 정리했다",
     "dir": "export/posts/034-quantinue-wiki-ai-doc-distillation",
     "published_at": "2026-08-26T22:20:13+09:00",
+    "tistory_category": "프로젝트/팀",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -345,6 +379,7 @@
     "title": "4비트 모델이 원본보다 좋아질 수 있을까? Quantization-Aware Healing 해부",
     "dir": "export/posts/035-quantization-aware-healing",
     "published_at": "2026-08-26T22:20:13+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -355,6 +390,7 @@
     "title": "Qwen3.8-Flash-Next, 125B를 6B처럼 돌린다는 구조 읽기",
     "dir": "export/posts/039-qwen38-flash-next-research",
     "published_at": "2026-08-29T14:02:35+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -365,6 +401,7 @@
     "title": "페이징으로 빨라지지 않는다는 걸 재고도, 지금 옮기기로 했다",
     "dir": "export/posts/036-blog-list-paging-measured",
     "published_at": "2026-08-29T15:14:16+09:00",
+    "tistory_category": "개발 노트/웹·앱",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -375,6 +412,7 @@
     "title": "Ox Alpha에서 GLM-5.3-Flash까지: 정체 공개와 무료 프리뷰 종료",
     "dir": "export/posts/037-ox-alpha-glm-5-3-flash",
     "published_at": "2026-08-29T19:19:22+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -385,6 +423,7 @@
     "title": "M1 Max에서 Qwen3.8-27B + DFlash2, 가장 빠를까?",
     "dir": "export/posts/038-qwen38-27b-dflash2-local-experiment-update",
     "published_at": "2026-08-29T19:19:23+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -395,6 +434,7 @@
     "title": "Memonowz: 내가 외울 것만 넣는 로컬 암기 PWA",
     "dir": "export/posts/040-memonowz-local-first-flashcard-pwa",
     "published_at": "2026-08-29T20:32:51+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -405,6 +445,7 @@
     "title": "멀티 에이전트 오케스트레이션으로 만든 Memonowz: 설계는 Claude, 구현은 Codex 워커 셋",
     "dir": "export/posts/041-memonowz-multi-agent-orchestration",
     "published_at": "2026-08-29T22:38:10+09:00",
+    "tistory_category": "도구·환경/개발 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -415,6 +456,7 @@
     "title": "35B MoE 모델 비교: Qwen3.5부터 Ornith-1.5까지",
     "dir": "export/posts/042-35b-moe-model-comparison-2026",
     "published_at": "2026-08-30T02:04:30+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -425,6 +467,7 @@
     "title": "DeepSeek Harness 완벽 입문: CLI와 데스크톱 앱의 차이부터 플러그인 아키텍처까지",
     "dir": "export/posts/043-deepseek-harness-guide",
     "published_at": "2026-08-30T17:11:08+09:00",
+    "tistory_category": "AI 리서치/AI 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -435,6 +478,7 @@
     "title": "oMLX 0.6.4 업데이트 정리: Apple Silicon 로컬 LLM 추론이 빨라진 이유",
     "dir": "export/posts/047-omlx-064-performance-guide",
     "published_at": "2026-08-31T00:53:06+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -445,6 +489,7 @@
     "title": "로컬 LLM 에이전트 하네스 비교: 모델보다 작업 루프가 먼저다",
     "dir": "export/posts/045-local-llm-agent-harness-comparison",
     "published_at": "2026-08-31T13:54:23+09:00",
+    "tistory_category": "AI 리서치/AI 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -455,6 +500,7 @@
     "title": "REAP 정리: MoE 전문가 가지치기로 로컬 모델을 줄이는 방법",
     "dir": "export/posts/049-reap-moe-expert-pruning-guide",
     "published_at": "2026-08-31T14:03:19+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -465,6 +511,7 @@
     "title": "로컬 LLM 양자화 심화: Q6·FP16·GS128은 실제로 무엇을 바꾸나",
     "dir": "export/posts/046-local-llm-quantization-deep-dive",
     "published_at": "2026-08-31T15:46:04+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -475,6 +522,7 @@
     "title": "M1 Max 64GB에서 Ornith oQ6 MTP를 검증한 기록",
     "dir": "export/posts/048-ornith-15-35b-mtp-m1max-benchmark",
     "published_at": "2026-08-31T18:36:53+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -485,6 +533,7 @@
     "title": "DeepSeek-V4-Flash-Vision-Exp 해부: 프론티어 모델과 비교한 시각 에이전트와 로컬 구동의 현실",
     "dir": "export/posts/044-deepseek-v4-flash-vision-guide",
     "published_at": "2026-08-31T20:31:18+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -495,6 +544,7 @@
     "title": "k8s에서 ConfigMap 1MB 한도에 걸려 배포가 멈춘 이유",
     "dir": "export/posts/050-configmap-1mb-blog-publish",
     "published_at": "2026-08-31T23:55:45+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -505,6 +555,7 @@
     "title": "GitHub Actions 2,000분을 다 쓴 날: 열심히와 효율 사이에서",
     "dir": "export/posts/051-github-actions-2000-minutes-retrospective",
     "published_at": "2026-09-01T03:46:43+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -515,6 +566,7 @@
     "title": "로컬에서 쓴 글이 운영에 닿기까지: 경로 세 개와 그 경계를 다시 그었다",
     "dir": "export/posts/052-blog-publish-without-deploy",
     "published_at": "2026-09-02T03:08:43+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -525,6 +577,7 @@
     "title": "Claude Fable 5.1 출시: Terminal-Bench-Science 52.6%와 캐시 읽기 75% 인하",
     "dir": "export/posts/053-claude-fable-5-1-performance-guide",
     "published_at": "2026-09-02T17:33:17+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -535,6 +588,7 @@
     "title": "Gemini Agentic Video Understanding: 1fps 고정 샘플링을 넘어서는 능동적 영상 탐색",
     "dir": "export/posts/055-gemini-agentic-video-understanding-guide",
     "published_at": "2026-09-02T20:35:13+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -545,6 +599,7 @@
     "title": "M1 Max에서 Qwen3.8-27B가 27 tok/s에 닿지 못하는 이유를 좁혀 간 기록",
     "dir": "export/posts/056-qwen38-27b-m1max-dflash-bottleneck",
     "published_at": "2026-09-02T21:01:32+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -555,6 +610,7 @@
     "title": "Gemini 3.8 Flash 전격 공개: $0.75 가성비 워크호스의 진화",
     "dir": "export/posts/054-gemini-3-8-flash-benchmark-guide",
     "published_at": "2026-09-03T01:57:53+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -565,6 +621,7 @@
     "title": "Ornith 1.5 35B 오목 개발 Day 1: 72개 테스트를 통과하고도 화면은 비어 있었다",
     "dir": "export/posts/059-ornith-gomoku-qwen-code-experiment",
     "published_at": "2026-09-03T16:25:27+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -575,6 +632,7 @@
     "title": "fixnet으로 여섯 번 복구한 인터넷, Tailscale을 의심하다 유니콘 터널을 찾았다",
     "dir": "export/posts/057-fixnet-macos-routing-blackhole",
     "published_at": "2026-09-03T19:17:36+09:00",
+    "tistory_category": "개발 노트/DB·네트워크",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -585,6 +643,7 @@
     "title": "OpenAI GPT-6 Astra 공개: 코드·브라우저·문서를 이어서 다루는 새 플래그십",
     "dir": "export/posts/058-openai-gpt-6-astra-benchmark-review",
     "published_at": "2026-09-04T08:26:08+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -595,6 +654,7 @@
     "title": "Ornith 1.5 35B 오목 개발 Day 2: 계획을 구현으로 옮긴 2시간 27분",
     "dir": "export/posts/060-ornith-gomoku-qwen-code-day2",
     "published_at": "2026-09-04T15:36:42+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -605,6 +665,7 @@
     "title": "발행일 하나 때문에 사고가 네 번 났다: 정본이 어디인지 모를 때 생기는 일",
     "dir": "export/posts/061-published-at-four-incidents",
     "published_at": "2026-09-04T18:20:00+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -615,6 +676,7 @@
     "title": "Muse Spark 1.3 정리: Free·Contributor 구분부터 프론티어급 벤치마크까지",
     "dir": "export/posts/062-muse-spark-1-3-benchmark-guide",
     "published_at": "2026-09-05T00:21:00+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -625,6 +687,7 @@
     "title": "K2 Horizon 정리: 가중치를 넘어 학습 과정까지 공개한다는 것의 의미",
     "dir": "export/posts/063-k2-horizon-fully-open-guide",
     "published_at": "2026-09-05T01:50:26+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -635,6 +698,7 @@
     "title": "Ornith 1.5 35B 오목 개발 Day 3: 테스트 16개 통과 뒤에도 남은 미완성",
     "dir": "export/posts/066-ornith-gomoku-qwen-code-day3",
     "published_at": "2026-09-05T11:12:05+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -645,6 +709,7 @@
     "title": "누가 가입했지, 하고 열어 봤다가 운영 DB 보는 길을 새로 깔았다",
     "dir": "export/posts/064-prod-db-access-path-tailscale",
     "published_at": "2026-09-06T21:21:04+09:00",
+    "tistory_category": "개발 노트/DB·네트워크",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -655,6 +720,7 @@
     "title": "터널 뒤에 뒀으니 안전하다고 생각했는데, 점검해 보니 열려 있는 것이 있었다",
     "dir": "export/posts/065-jaywiki-security-audit-2026-09",
     "published_at": "2026-09-07T06:07:38+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -665,6 +731,7 @@
     "title": "Ornith 1.5 35B 오목 개발 Day 4: 4시간 26분 동안 240px 보드를 복구했다",
     "dir": "export/posts/074-ornith-gomoku-qwen-code-day4",
     "published_at": "2026-09-07T23:06:19+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -675,6 +742,7 @@
     "title": "Tiel Coder 35B-A3B 정리: Opus 4.6급이라는 말의 실체와 35B MoE 고르는 법",
     "dir": "export/posts/073-tiel-coder-35b-guide",
     "published_at": "2026-09-08T02:43:11+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -685,6 +753,7 @@
     "title": "천만원부터 10억원까지, 기업용 로컬 LLM 예산별 구매·활용 가이드",
     "dir": "export/posts/072-sme-local-llm-budget-30tps",
     "published_at": "2026-09-09T21:08:20+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -695,6 +764,7 @@
     "title": "보안 점검 후속, 유지보수에서 운영 전환과 복구 검증까지",
     "dir": "export/posts/067-jaywiki-security-followup-maintenance-2026-09",
     "published_at": "2026-09-09T23:25:04+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -705,6 +775,7 @@
     "title": "기업용 로컬 LLM 도입 검토 실무: 요구사항부터 PoC·견적·발주까지",
     "dir": "export/posts/071-enterprise-local-llm-procurement-playbook",
     "published_at": "2026-09-10T15:48:42+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -715,6 +786,7 @@
     "title": "기업용 RAG 도입 가이드: 업무 활용부터 PostgreSQL 구성·비용까지",
     "dir": "export/posts/070-enterprise-rag-postgresql-pgvector-cost",
     "published_at": "2026-09-10T16:16:09+09:00",
+    "tistory_category": "AI 리서치/AI 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -725,6 +797,7 @@
     "title": "사진 촬영 입문 가이드: 읽고, 직접 찍으며 배우기",
     "dir": "export/posts/069-camera-simulator-guide",
     "published_at": "2026-09-10T17:37:37+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -735,6 +808,7 @@
     "title": "같은 미니PC인데 배포 경로를 두 개로 나눈 이유",
     "dir": "export/posts/068-minipc-k3s-and-systemd-deployment-paths",
     "published_at": "2026-09-10T18:40:30+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -745,6 +819,7 @@
     "title": "블로그 통계를 다시 만들었다: 수집 기준부터 유입 분석까지",
     "dir": "export/posts/075-blog-analytics-browser-events-rebuild",
     "published_at": "2026-09-11T00:01:40+09:00",
+    "tistory_category": "개발 노트/웹·앱",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -755,6 +830,7 @@
     "title": "Ornith 1.5 35B 오목 개발 Day 5: 온라인 연결과 후속 검증에 13시간 58분이 들었다",
     "dir": "export/posts/077-ornith-gomoku-qwen-code-day5",
     "published_at": "2026-09-11T03:04:46+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -765,6 +841,7 @@
     "title": "DeepSeek V4.1 Flash 정리: Pro급을 Flash 가격에 넣은 새 아키텍처의 실체",
     "dir": "export/posts/076-deepseek-v4-1-flash-guide",
     "published_at": "2026-09-11T10:37:57+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -775,6 +852,7 @@
     "title": "공개 위키 안에 있던 관리자 화면을 별도 도메인으로 옮겼다",
     "dir": "export/posts/081-jaywiki-admin-subdomain-separation",
     "published_at": "2026-09-12T13:33:29+09:00",
+    "tistory_category": "개발 노트/웹·앱",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -785,6 +863,7 @@
     "title": "시나리오: 이커머스 01 — 회사의 업무와 시스템을 한눈에 읽는다",
     "dir": "export/posts/085-scenario-ecommerce-harness-engineering",
     "published_at": "2026-09-12T13:50:30+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -795,6 +874,7 @@
     "title": "시나리오: 이커머스 02 — 제품·디자인팀의 조사, 로드맵과 출시 운영",
     "dir": "export/posts/087-scenario-modeline-02-product-planning",
     "published_at": "2026-09-12T14:31:59+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -805,6 +885,7 @@
     "title": "시나리오: 이커머스 03 — 개발·QA팀의 계획, 검증과 릴리스 운영",
     "dir": "export/posts/088-scenario-modeline-03-development-harness",
     "published_at": "2026-09-12T14:32:00+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -815,6 +896,7 @@
     "title": "시나리오: 이커머스 04 — 데이터팀의 분석, 검색·추천과 실험 운영",
     "dir": "export/posts/089-scenario-modeline-04-search-recommendation",
     "published_at": "2026-09-12T14:32:00+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -825,6 +907,7 @@
     "title": "시나리오: 이커머스 05 — 커머스팀의 주문·결제·취소·환불 운영",
     "dir": "export/posts/090-scenario-modeline-05-orders-payments",
     "published_at": "2026-09-12T14:32:01+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -835,6 +918,7 @@
     "title": "시나리오: 이커머스 06 — 플랫폼팀의 신뢰성, 보안과 복구 운영",
     "dir": "export/posts/091-scenario-modeline-06-platform-operations",
     "published_at": "2026-09-12T14:32:01+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -845,6 +929,7 @@
     "title": "시나리오: 이커머스 07 — MD의 시즌 계획이 발주와 재고가 된다",
     "dir": "export/posts/092-scenario-modeline-07-merchandising-procurement",
     "published_at": "2026-09-12T14:32:02+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -855,6 +940,7 @@
     "title": "시나리오: 이커머스 08 — 스튜디오와 운영팀이 판매할 상품을 완성한다",
     "dir": "export/posts/093-scenario-modeline-08-content-launch",
     "published_at": "2026-09-12T14:32:02+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -865,6 +951,7 @@
     "title": "시나리오: 이커머스 09 — 마케팅팀의 시장 조사·캠페인·성과 분석",
     "dir": "export/posts/094-scenario-modeline-09-growth-marketing",
     "published_at": "2026-09-12T14:32:02+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -875,6 +962,7 @@
     "title": "시나리오: 이커머스 10 — CRM이 회원·구매·재구매 여정을 관리한다",
     "dir": "export/posts/095-scenario-modeline-10-crm-lifecycle",
     "published_at": "2026-09-12T14:32:03+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -885,6 +973,7 @@
     "title": "시나리오: 이커머스 11 — 물류팀이 주문을 실물 배송으로 바꾼다",
     "dir": "export/posts/096-scenario-modeline-11-fulfillment-logistics",
     "published_at": "2026-09-12T14:32:03+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -895,6 +984,7 @@
     "title": "시나리오: 이커머스 12 — CX·CS가 구매 전 문의부터 교환·환불·반복 문제까지 책임진다",
     "dir": "export/posts/097-scenario-modeline-12-customer-support-returns",
     "published_at": "2026-09-12T14:32:04+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -905,6 +995,7 @@
     "title": "시나리오: 이커머스 13 — 재무·회계가 거래와 비용을 기록하고 결산한다",
     "dir": "export/posts/098-scenario-modeline-13-financial-close",
     "published_at": "2026-09-12T14:32:04+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -915,6 +1006,7 @@
     "title": "시나리오: 이커머스 14 — 재무가 예산·현금·구매·계약을 함께 운영한다",
     "dir": "export/posts/099-scenario-modeline-14-budget-cash",
     "published_at": "2026-09-12T14:32:04+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -925,6 +1017,7 @@
     "title": "시나리오: 이커머스 15 — 피플·총무가 채용부터 급여 자료·퇴사·시설까지 운영한다",
     "dir": "export/posts/100-scenario-modeline-15-people-administration",
     "published_at": "2026-09-12T14:32:05+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -935,6 +1028,7 @@
     "title": "시나리오: 이커머스 16 — 경영이 연간 전략·예산·조직과 실행을 연결한다",
     "dir": "export/posts/101-scenario-modeline-16-management-decisions",
     "published_at": "2026-09-12T14:32:05+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -945,6 +1039,7 @@
     "title": "시나리오: 이커머스 종합편 — 회사 전체의 업무·데이터·의사결정을 연결하다",
     "dir": "export/posts/102-scenario-modeline-17-company-overview",
     "published_at": "2026-09-12T14:32:06+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -955,6 +1050,7 @@
     "title": "Cognition SWE-2는 어떤 모델인가: 비용을 낮춘 Devin용 코딩 에이전트",
     "dir": "export/posts/078-cognition-swe-2-guide",
     "published_at": "2026-09-12T20:17:00+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -965,6 +1061,7 @@
     "title": "내 작업에 맞는 AI를 고르기 위해 벤치마크를 만들었다",
     "dir": "export/posts/082-leneu-benchmark-01-criteria",
     "published_at": "2026-09-14T02:10:11+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -975,6 +1072,7 @@
     "title": "시나리오: 이커머스 기술 01 — 업무를 연결하는 아키텍처와 AI 실행 기반",
     "dir": "export/posts/086-scenario-ecommerce-tech-01-architecture-ai-runtime",
     "published_at": "2026-09-15T19:01:59+09:00",
+    "tistory_category": "시나리오",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -985,6 +1083,7 @@
     "title": "GitHub Actions 사용량을 줄이면서 운영 배포 권한을 분리한 방법",
     "dir": "export/posts/084-public-source-private-deployment-boundary",
     "published_at": "2026-09-15T20:24:35+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -995,6 +1094,7 @@
     "title": "잘 쓰던 fixnet이 갑자기 사라졌다: Git stash와 로컬 LLM 복구 기록",
     "dir": "export/posts/079-fixnet-disappeared-stash-local-llm-recovery",
     "published_at": "2026-09-16T02:28:17+09:00",
+    "tistory_category": "개발 노트/DB·네트워크",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1005,6 +1105,7 @@
     "title": "Spring: @Transactional이란?",
     "dir": "export/posts/106-spring-transactional-attributes",
     "published_at": "2026-09-17T15:43:29+09:00",
+    "tistory_category": "AI 리서치/개념 정리",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1015,6 +1116,7 @@
     "title": "Ornith 1.5 35B 오목 개발 Day 6: 같은 생각을 반복하다 약 15분을 썼다",
     "dir": "export/posts/083-ornith-gomoku-qwen-code-day6",
     "published_at": "2026-09-17T15:54:01+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1025,6 +1127,7 @@
     "title": "MSA: SAGA 패턴이란?",
     "dir": "export/posts/105-msa-saga-pattern-spring",
     "published_at": "2026-09-17T20:30:48+09:00",
+    "tistory_category": "AI 리서치/개념 정리",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1035,6 +1138,7 @@
     "title": "TypeSafe Jev 리포트, 문자열을 버리고 결정을 반환하는 System One 모델을 읽는다",
     "dir": "export/posts/104-typesafe-jev-system-one-model-report",
     "published_at": "2026-09-17T23:57:58+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1045,6 +1149,7 @@
     "title": "M1 Max 64GB에서 외장 SSD로 Qwen3.8 Flash-Next를 30 tok/s에 실행했다",
     "dir": "export/posts/111-m1max-external-ssd-qwen38-flash-next",
     "published_at": "2026-09-20T11:43:51+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1055,6 +1160,7 @@
     "title": "HoldImg: 스크린샷을 화면에 붙여두는 macOS 앱을 만들었다",
     "dir": "export/posts/108-hold-img-floating-screenshot",
     "published_at": "2026-09-21T01:14:20+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1065,6 +1171,7 @@
     "title": "YuE2 MLX 8bit은 Apple Silicon에서 쓸 만한가: Suno·ACE-Step과 비교",
     "dir": "export/posts/110-yue2-mlx-8bit-apple-silicon-research",
     "published_at": "2026-09-21T02:58:03+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1075,6 +1182,7 @@
     "title": "요청하지 않은 Security 실패 메일: 정기 검사에서 취약점을 발견하고 고친 기록",
     "dir": "export/posts/107-scheduled-security-scan-remediation",
     "published_at": "2026-09-21T10:12:43+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1085,6 +1193,7 @@
     "title": "WinCal: 바탕화면에 달력을 박아넣는 Windows 위젯을 만들었다",
     "dir": "export/posts/109-win-cal-desktop-calendar",
     "published_at": "2026-09-22T14:59:26+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1095,6 +1204,7 @@
     "title": "NTFS Manager: macOS에서 NTFS를 읽기/쓰기로 — kext 없이 만든 마운트 유틸리티",
     "dir": "export/posts/112-ntfs-manager-macos-ntfs-rw",
     "published_at": "2026-09-23T12:42:55+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1105,6 +1215,7 @@
     "title": "ai-trend-bot: 갑자기 알림이 오지 않았다",
     "dir": "export/posts/116-ai-trend-bot-silent-failure-alert",
     "published_at": "2026-09-24T13:55:13+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1115,6 +1226,7 @@
     "title": "Open Camera: 유료 필터 앱에 지쳐서 직접 만든 iOS 카메라 PWA",
     "dir": "export/posts/113-open-camera-iphone-filter-pwa",
     "published_at": "2026-09-27T18:26:06+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1125,6 +1237,7 @@
     "title": "우연히 발견한 Qwen 3.8 27B의 Splash 엔진 — M1 Max에서 17 tok/s를 넘길 수 있을까",
     "dir": "export/posts/114-splash-m1-qwen38-27b-omlx-mtplx",
     "published_at": "2026-09-28T07:34:58+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1135,6 +1248,7 @@
     "title": "Fold Menu: 노치에 가려진 메뉴바 아이콘을 폴더 하나로 접는 macOS 앱",
     "dir": "export/posts/115-fold-menu-macos-menubar-folder",
     "published_at": "2026-09-28T19:15:00+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1145,6 +1259,7 @@
     "title": "PortManager: 개발 서버 포트와 외장 SSD를 한곳에서 관리하기",
     "dir": "export/posts/117-port-manager-macos-network-and-storage",
     "published_at": "2026-10-01T18:32:17+09:00",
+    "tistory_category": "프로젝트/개인",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1155,6 +1270,7 @@
     "title": "Next.js 보안 공지를 우리 서비스에 대입해 봤다 — 15.5.25에서 15.5.27로",
     "dir": "export/posts/118-nextjs-september-2026-security-patch-review",
     "published_at": "2026-10-05T17:46:34+09:00",
+    "tistory_category": "개발 노트/웹·앱",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1165,6 +1281,7 @@
     "title": "Claude Haiku 5.5 정리: 입력 $0.10, 1M 컨텍스트, 그리고 100K에서 갈리는 가격표",
     "dir": "export/posts/119-claude-haiku-5-5-guide",
     "published_at": "2026-10-08T10:00:00+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1175,6 +1292,7 @@
     "title": "Gemini 4 Argon 정리: 공식 표 19개 중 13개 1위, 그러나 '1M 출력'은 공유 창이었다",
     "dir": "export/posts/120-gemini-4-argon-guide",
     "published_at": "2026-10-13T12:00:00+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1185,6 +1303,7 @@
     "title": "Meta Muse Wonder 정리: 첫 프런티어급 모델, 그러나 표의 1위는 구독 전용 Full의 몫이다",
     "dir": "export/posts/121-meta-muse-wonder-guide",
     "published_at": "2026-10-13T14:00:00+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1195,6 +1314,7 @@
     "title": "Anthropic이 Git을 Scion으로 바꾼 이유: 에이전트 규모에서 다시 쓴 버전 제어",
     "dir": "export/posts/122-anthropic-scion-source-control",
     "published_at": "2026-10-14T12:00:00+09:00",
+    "tistory_category": "AI 리서치/AI 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1205,6 +1325,7 @@
     "title": "FLUX 3 Image Klein 정리: 가중치는 열렸지만 Apache는 아니다, 라이선스 조항으로 읽는 상업적 사용 범위",
     "dir": "export/posts/123-flux-3-image-klein-license-guide",
     "published_at": "2026-10-15T15:00:00+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1215,6 +1336,7 @@
     "title": "DeepSeek V4.1 Flash-1017 정리: 구조는 그대로, 11개 지표 모두 올랐지만 가장 큰 상승은 하네스를 바꾼 결과였다",
     "dir": "export/posts/126-deepseek-v4-1-flash-1017-update",
     "published_at": "2026-10-19T12:00:00+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1225,6 +1347,7 @@
     "title": "Tencent Hy Memory 2.0 정리: 기억을 쓰는 일만 맡긴 3B 활성 모델이 Opus 5와 같은 줄에 섰다",
     "dir": "export/posts/124-tencent-hy-memory-2-0-guide",
     "published_at": "2026-10-20T12:00:00+09:00",
+    "tistory_category": "AI 리서치/LLM",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1235,6 +1358,7 @@
     "title": "Google Research Harness² 정리: 모델은 그대로 두고 하네스 파일 8개만 고쳐 약한 모델이 강한 모델을 넘었다",
     "dir": "export/posts/127-google-harness2-recursive-agent-harness",
     "published_at": "2026-10-20T15:00:00+09:00",
+    "tistory_category": "AI 리서치/AI 도구",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1245,6 +1369,7 @@
     "title": "매일 돈다고 믿은 백업이 41일 동안 한 번도 돌지 않았다",
     "dir": "export/posts/128-jaywiki-backup-silent-41-days",
     "published_at": "2026-10-21T19:23:57+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1255,6 +1380,7 @@
     "title": "코드를 안 고친 PR이 보안 검사에 막혔다: 새 취약점과 만료된 예외가 같은 날 겹쳤다",
     "dir": "export/posts/125-jaywiki-security-exceptions-expired",
     "published_at": "2026-10-22T05:24:42+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1265,6 +1391,7 @@
     "title": "배포 한 번에 29분, 손이 여섯 번 갔다: 공개 저장소와 비공개 배포로 나눈 구조를 다시 본다",
     "dir": "export/posts/129-jaywiki-delivery-structure-review",
     "published_at": "2026-10-22T17:30:00+09:00",
+    "tistory_category": "개발 노트/운영·인프라",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1275,6 +1402,7 @@
     "title": "Qwen3.8 27B와 Flash-Next 2.6bpw를 같은 Qwen Code로 5가지 과제에 붙여 봤다",
     "dir": "export/posts/130-qwen38-27b-vs-flash-next-qwen-code",
     "published_at": "2026-10-26T05:42:23+09:00",
+    "tistory_category": "AI 리서치/실험",
     "status": "pending",
     "tistory_url": "",
     "note": ""

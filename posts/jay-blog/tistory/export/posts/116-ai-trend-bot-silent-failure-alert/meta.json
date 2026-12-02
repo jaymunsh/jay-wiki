@@ -1,6 +1,7 @@
 {
   "title": "ai-trend-bot: 갑자기 알림이 오지 않았다",
   "category": "개발 노트",
+  "tistory_category": "개발 노트/운영·인프라",
   "tags": [
     "cron",
     "monitoring",

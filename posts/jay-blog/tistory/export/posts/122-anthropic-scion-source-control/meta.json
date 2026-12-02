@@ -1,6 +1,7 @@
 {
   "title": "Anthropic이 Git을 Scion으로 바꾼 이유: 에이전트 규모에서 다시 쓴 버전 제어",
   "category": "리서치",
+  "tistory_category": "AI 리서치/AI 도구",
   "tags": [
     "agent-scale",
     "anthropic",

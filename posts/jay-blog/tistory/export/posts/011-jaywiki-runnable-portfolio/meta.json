@@ -1,6 +1,7 @@
 {
   "title": "jay-wiki: 배운 것을 눌러서 돌려 볼 수 있게 모은 기술 위키",
   "category": "개인 프로젝트",
+  "tistory_category": "프로젝트/개인",
   "tags": [
     "homelab",
     "k3s",

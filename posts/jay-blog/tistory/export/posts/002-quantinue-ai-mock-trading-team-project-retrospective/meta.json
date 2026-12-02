@@ -1,6 +1,7 @@
 {
   "title": "Quantinue: AI 판단과 규칙 기반 통제로 운영한 모의 자동매매 시스템",
   "category": "팀 프로젝트",
+  "tistory_category": "프로젝트/팀",
   "tags": [
     "automation",
     "fastapi",

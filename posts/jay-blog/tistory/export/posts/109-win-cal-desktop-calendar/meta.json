@@ -1,6 +1,7 @@
 {
   "title": "WinCal: 바탕화면에 달력을 박아넣는 Windows 위젯을 만들었다",
   "category": "개인 프로젝트",
+  "tistory_category": "프로젝트/개인",
   "tags": [
     "csharp",
     "desktop-widget",

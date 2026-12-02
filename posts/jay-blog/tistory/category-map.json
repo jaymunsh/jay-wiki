@@ -1,0 +1,52 @@
+{
+  "_doc": "jay-blog 카테고리 → 티스토리 카테고리 label. convert.mjs 가 읽어 meta.json·queue.json·posts.csv 의 tistory_category 를 채운다. overrides 가 default 를 이긴다. ambiguous: true 는 사람이 한 번 더 볼 글이다.",
+  "labels": [
+    "AI 리서치/LLM", "AI 리서치/AI 도구", "AI 리서치/실험", "AI 리서치/개념 정리",
+    "프로젝트/개인", "프로젝트/팀",
+    "개발 노트/운영·인프라", "개발 노트/Java·Spring", "개발 노트/웹·앱", "개발 노트/DB·네트워크",
+    "도구·환경/Mac", "도구·환경/Windows", "도구·환경/개발 도구", "도구·환경/NAS",
+    "시나리오",
+    "공부 기록/알고리즘", "공부 기록/CS·자격증",
+    "리뷰·일상"
+  ],
+  "default": {
+    "리서치": "AI 리서치/LLM",
+    "기술 실험": "AI 리서치/실험",
+    "개념 정리": "AI 리서치/개념 정리",
+    "개인 프로젝트": "프로젝트/개인",
+    "팀 프로젝트": "프로젝트/팀",
+    "개발 노트": "개발 노트/운영·인프라",
+    "도구·워크플로": "도구·환경/개발 도구",
+    "시나리오": "시나리오"
+  },
+  "overrides": {
+    "24": { "label": "AI 리서치/AI 도구", "why": "Git Worktree 와 에이전트 개발 도구(ADE)" },
+    "28": { "label": "AI 리서치/AI 도구", "why": "코딩 에이전트에 맡길 때의 테스트 실무" },
+    "43": { "label": "AI 리서치/AI 도구", "why": "DeepSeek Harness CLI·데스크톱 앱" },
+    "45": { "label": "AI 리서치/AI 도구", "why": "로컬 LLM 에이전트 하네스 비교" },
+    "70": { "label": "AI 리서치/AI 도구", "why": "기업용 RAG 구성(pgvector)" },
+    "122": { "label": "AI 리서치/AI 도구", "why": "에이전트 규모의 버전 제어 Scion" },
+    "127": { "label": "AI 리서치/AI 도구", "why": "Harness² 하네스 자동 개선" },
+
+    "16": { "label": "개발 노트/웹·앱", "why": "Cloudflare 캐시 퍼지. AI 글이 아니라 리서치에서 뺐다", "ambiguous": true },
+    "23": { "label": "도구·환경/개발 도구", "why": "Pull Request 실무. AI 글이 아니라 리서치에서 뺐다", "ambiguous": true },
+    "118": { "label": "개발 노트/웹·앱", "why": "Next.js 보안 공지 대입. AI 글이 아니라 리서치에서 뺐다", "ambiguous": true },
+    "27": { "label": "AI 리서치/LLM", "why": "이미지 생성·편집 모델(SenseNova-U). 언어 모델은 아니다", "ambiguous": true },
+    "110": { "label": "AI 리서치/LLM", "why": "음악 생성 모델(YuE2). 언어 모델은 아니다", "ambiguous": true },
+    "123": { "label": "AI 리서치/LLM", "why": "이미지 모델 FLUX 3 라이선스. 언어 모델은 아니다", "ambiguous": true },
+
+    "31": { "label": "AI 리서치/LLM", "why": "로컬 LLM 입문 가이드. 운영 블로그에서는 개발 노트", "ambiguous": true },
+    "46": { "label": "AI 리서치/LLM", "why": "로컬 LLM 양자화 심화. 운영 블로그에서는 개발 노트", "ambiguous": true },
+    "17": { "label": "개발 노트/DB·네트워크", "why": "맥북 와이파이·라우팅. 도구·환경/Mac 도 맞다", "ambiguous": true },
+    "57": { "label": "개발 노트/DB·네트워크", "why": "macOS 라우팅 블랙홀(fixnet)" },
+    "79": { "label": "개발 노트/DB·네트워크", "why": "fixnet 복구. Git stash·로컬 LLM 이야기가 섞였다", "ambiguous": true },
+    "64": { "label": "개발 노트/DB·네트워크", "why": "운영 DB 접속 경로(터널). 운영·인프라도 맞다", "ambiguous": true },
+    "75": { "label": "개발 노트/웹·앱", "why": "블로그 통계 재구성(Next.js·Spring)" },
+    "81": { "label": "개발 노트/웹·앱", "why": "관리자 화면 도메인 분리. 운영·인프라도 맞다", "ambiguous": true },
+
+    "105": { "label": "AI 리서치/개념 정리", "why": "규칙대로 뒀으나 MSA SAGA 는 AI 글이 아니다. 개발 노트/Java·Spring 이 맞을 수 있다", "ambiguous": true },
+    "106": { "label": "AI 리서치/개념 정리", "why": "규칙대로 뒀으나 Spring @Transactional 은 AI 글이 아니다. 개발 노트/Java·Spring 이 맞을 수 있다", "ambiguous": true },
+    "36": { "label": "개발 노트/웹·앱", "why": "블로그 목록 페이징 측정. AI 실험이 아니라 기술 실험에서 뺐다", "ambiguous": true },
+    "68": { "label": "프로젝트/개인", "why": "미니PC 배포 경로 두 갈래. 개발 노트/운영·인프라도 맞다", "ambiguous": true }
+  }
+}

@@ -14,6 +14,8 @@ blog.leneu.cloud 의 글 128편과 화면을 티스토리(https://jaymunsh.tisto
 | `export/posts.csv` | 옛 주소 ↔ 새 글 짝 표. `tistory_url` 은 `queue.json` 에서 채워진다 (나중에 301 에 쓴다) |
 | `export/queue.json` | 올릴 순서(원래 발행일 순)와 `status`(pending/in_progress/published/failed)·`tistory_url`. 다시 만들어도 이 두 칸은 지켜진다 |
 | `export/posts/NNN-slug/` | 글 한 편: `meta.json`·`body.html`·`body.md`·`images/N.*`. `images/` 는 커밋하지 않는다(`--per-post` 로 다시 만든다) |
+| `category-map.json` | 옛 카테고리 → 티스토리 카테고리 규칙과 글별 예외(`ambiguous` 는 사람이 한 번 더 볼 글) |
+| `export/pages/` | 티스토리 페이지 초안: `works.html`(작업물, `pages.mjs` 로 다시 만든다), `privacy.html`(개인정보 처리방침) |
 | `wiki-assets.json` | 운영 그림 id ↔ 저장소 파일. `convert.mjs` 가 sha256 으로 짝지은 결과 |
 | `preview/*.png` | 스킨을 샘플 글로 채운 미리보기 스크린샷 |
 
@@ -31,8 +33,8 @@ cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xm
 1. **스킨 등록.** 관리 → 꾸미기 → 스킨 변경 → 스킨 등록에 `jay-blog-tistory-skin.zip` 을 올리고 저장 → 적용.
    관리 → 꾸미기 → 메뉴/사이드바는 기본값으로 둔다. 홈 화면은 「글 목록」으로 둔다.
    예전 글(dev_leneu 시절)은 그대로 남는다. 스킨을 바꿔도 글은 안 바뀐다.
-2. **카테고리 8개.** 관리 → 콘텐츠 → 카테고리: 리서치(43) · 개인 프로젝트(21) · 개발 노트(20) · 시나리오(18) ·
-   기술 실험(17) · 도구·워크플로(4) · 팀 프로젝트(3) · 개념 정리(2).
+2. **카테고리는 새 구조(2026-12-02 적용).** AI 리서치 / 프로젝트 / 개발 노트 / 도구·환경 / 시나리오 / 공부 기록 / 리뷰·일상.
+   글마다 들어갈 곳은 `category-map.json` 이 정하고 `meta.json`·`queue.json`·`posts.csv` 의 `tistory_category` 에 적힌다.
 3. **글 주소 형식은 「숫자」로 둔다.** 관리 → 블로그 → 주소 설정. 짝 표가 옛 id → 새 번호로 단순해진다.
 4. **글 붙여 넣기.** `export/index.html` 을 열고 위에서부터(원래 발행 순서, 오래된 글 먼저) 한 편씩:
    1. 글쓰기 → 오른쪽 위 「기본모드」를 **HTML** 로 바꾼다
@@ -49,7 +51,7 @@ cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xm
 6. **애드센스 신청 전 준비.**
    - 「소개」 글과 「개인정보처리방침」 글을 공지로 올린다. blog.leneu.cloud 의 처리방침은 자체 서버 기준
      (IP 해시·jw_src 쿠키)이라 그대로 쓰면 틀린다. 티스토리(카카오)가 처리하는 정보와 애드센스(구글)
-     광고 쿠키를 적은 새 문서가 필요하다.
+     광고 쿠키를 적은 새 판을 `export/pages/privacy.html` 에 만들어 두었다(`[문의 이메일]` 만 채운다).
    - 글이 충분히 올라간 뒤 관리 → 수익 → 애드센스 연동으로 신청한다.
    - 광고 자리: 홈·목록 위아래는 `[##_revenue_list_upper_##]`/`[##_revenue_list_lower_##]` 가 받는다.
      글 본문 광고는 티스토리가 `[##_article_rep_desc_##]` 안(`<!-- System - START/END -->` 자리)에 직접 넣는다.

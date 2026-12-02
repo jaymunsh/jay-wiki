@@ -1,6 +1,7 @@
 {
   "title": "ai-trend-bot: 흩어진 AI 소식을 골라 하루 세 번 보내는 개인 브리핑 봇",
   "category": "개인 프로젝트",
+  "tistory_category": "프로젝트/개인",
   "tags": [
     "gemini",
     "github-actions",

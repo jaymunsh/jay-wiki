@@ -1,6 +1,7 @@
 {
   "title": "k8s에서 ConfigMap 1MB 한도에 걸려 배포가 멈춘 이유",
   "category": "개발 노트",
+  "tistory_category": "개발 노트/운영·인프라",
   "tags": [
     "ci-cd",
     "configmap",

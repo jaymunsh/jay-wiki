@@ -1,6 +1,7 @@
 {
   "title": "시나리오: 이커머스 05 — 커머스팀의 주문·결제·취소·환불 운영",
   "category": "시나리오",
+  "tistory_category": "시나리오",
   "tags": [
     "ecommerce",
     "idempotency",

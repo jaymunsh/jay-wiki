@@ -1,6 +1,7 @@
 {
   "title": "HoldImg: 스크린샷을 화면에 붙여두는 macOS 앱을 만들었다",
   "category": "개인 프로젝트",
+  "tistory_category": "프로젝트/개인",
   "tags": [
     "appkit",
     "macos",

@@ -1,6 +1,7 @@
 {
   "title": "시나리오: 이커머스 03 — 개발·QA팀의 계획, 검증과 릴리스 운영",
   "category": "시나리오",
+  "tistory_category": "시나리오",
   "tags": [
     "ci-cd",
     "harness-engineering",

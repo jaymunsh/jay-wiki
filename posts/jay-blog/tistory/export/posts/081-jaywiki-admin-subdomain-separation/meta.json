@@ -1,6 +1,7 @@
 {
   "title": "공개 위키 안에 있던 관리자 화면을 별도 도메인으로 옮겼다",
   "category": "개발 노트",
+  "tistory_category": "개발 노트/웹·앱",
   "tags": [
     "admin",
     "cloudflare",

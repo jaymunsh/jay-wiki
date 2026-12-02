@@ -1,6 +1,7 @@
 {
   "title": "oMLX 0.6.4 업데이트 정리: Apple Silicon 로컬 LLM 추론이 빨라진 이유",
   "category": "리서치",
+  "tistory_category": "AI 리서치/LLM",
   "tags": [
     "apple-silicon",
     "benchmarks",

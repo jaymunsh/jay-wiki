@@ -1,6 +1,7 @@
 {
   "title": "배포 한 번에 29분, 손이 여섯 번 갔다: 공개 저장소와 비공개 배포로 나눈 구조를 다시 본다",
   "category": "개발 노트",
+  "tistory_category": "개발 노트/운영·인프라",
   "tags": [
     "content-sync",
     "deployment",

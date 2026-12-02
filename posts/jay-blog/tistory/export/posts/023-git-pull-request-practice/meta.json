@@ -1,6 +1,7 @@
 {
   "title": "PR은 왜 항상 쌓여 있을까 - 작성자와 리뷰어 양쪽에서 보는 실무 Pull Request",
   "category": "리서치",
+  "tistory_category": "도구·환경/개발 도구",
   "tags": [
     "ci",
     "code-review",
