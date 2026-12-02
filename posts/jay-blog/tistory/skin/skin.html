@@ -29,16 +29,19 @@
   </div>
 
   <aside class="blog-rail blog-hush">
-    <!-- 블로그 머리: 프로필 사진 · 블로그 제목 · 블로그 설명(관리 → 블로그 → 블로그 설명, 비어 있으면 숨김) · 다크 모드 -->
+    <!-- 블로그 머리: 프로필 사진 · 블로그 제목 · 짧은 소개(스킨 옵션 tagline, 기본 「개발 블로그」) · 다크 모드 · 방문자 수 -->
     <div class="blog-rail-brand">
       <div class="row">
         <a class="brand-home" href="[##_blog_link_##]">
           <img class="blog-avatar" src="[##_image_##]" alt="">
-          <b>[##_title_##]</b>
+          <span class="brand-text">
+            <b>[##_title_##]</b>
+            <span class="brand-sub">[##_var_tagline_##]</span>
+          </span>
         </a>
         <button type="button" class="icon-btn" data-theme-toggle aria-label="테마 바꾸기"></button>
       </div>
-      <p class="blog-prof-bio">[##_desc_##]</p>
+      <p class="blog-visits">오늘 <b>[##_count_today_##]</b><span aria-hidden="true">·</span>누적 <b>[##_count_total_##]</b></p>
     </div>
 
     <div class="blog-rail-body">

@@ -1106,11 +1106,19 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
 /* 방명록: 티스토리 기본 방명록(React)이 안을 그린다. 바깥 여백만 맞춘다 */
 .blog-guest { margin-top: 18px; }
 
-/* ---- 사이드바 머리: 사진 · 제목 · 설명 (2026-12-02 오너 피드백) ---- */
-.blog-rail-brand a.brand-home b {
-  font-size: var(--fs-lg); font-weight: 700; letter-spacing: -.01em;
+/* ---- 사이드바 머리: 사진 · 제목 · 한 줄 소개 · 방문자 수 (2026-12-02 오너 피드백) ---- */
+.brand-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.blog-rail-brand .brand-text b {
+  display: block; font-size: var(--fs-lg); font-weight: 700; letter-spacing: -.01em; line-height: 1.25;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.brand-sub { font-size: var(--fs-xs); color: var(--text-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub:empty { display: none; }
+.blog-visits {
+  margin: 10px 0 0; font-size: var(--fs-2xs); color: var(--text-mute);
+  display: flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums;
+}
+.blog-rail-brand .blog-visits b { display: inline; font-family: var(--mono); font-size: var(--fs-xs); font-weight: 600; color: var(--text-dim); letter-spacing: 0; }
 
 /* ---- 바로가기: [##_blog_menu_##] (관리 → 꾸미기 → 메뉴) ---- */
 .blog-menu ul { list-style: none; margin: 0; padding: 0 0 10px; display: flex; flex-direction: column; gap: 1px; }

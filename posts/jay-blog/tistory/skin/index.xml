@@ -2,7 +2,7 @@
 <skin>
   <information>
     <name>jay-blog</name>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
     <description>
       <![CDATA[blog.leneu.cloud(jay-blog)의 화면을 옮긴 스킨. 좌측 레일 + 본문, 라이트/다크, 목차·mermaid 를 스크립트로 그린다.]]>
     </description>
@@ -51,4 +51,15 @@
     </tree>
     <contentWidth>736</contentWidth>
   </default>
+  <variables>
+    <variablegroup name="사이드바">
+      <variable>
+        <name>tagline</name>
+        <label>제목 아래 한 줄 소개</label>
+        <description>사이드바 블로그 제목 아래에 작게 나오는 문구.</description>
+        <type>STRING</type>
+        <default>개발 블로그</default>
+      </variable>
+    </variablegroup>
+  </variables>
 </skin>

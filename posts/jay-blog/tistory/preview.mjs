@@ -64,8 +64,8 @@ const AD = '<div style="border:2px dashed #94a3b8;border-radius:8px;padding:18px
 const common = (bodyId, active) => ({
   s_t3: true, s_sidebar: true, s_sidebar_element: true, s_search: true,
   title: 'dev_leneu', blog_link: 'home.html', image: asset('web/public/icon-master-transparent.png'), // 실제로는 티스토리 프로필 사진(로컬 파일에서는 CDN 이 막혀 대신 쓴다)
-  // 블로그 설명은 지금 비어 있다(비면 숨는다). 미리보기는 자리를 보이려고 예시 문장을 넣는다
-  blogger: 'leneu', desc: '만든 것과 그때의 판단을 남깁니다.', count_today: '9', count_total: '45,253',
+  // var_tagline = 스킨 옵션 「제목 아래 한 줄 소개」의 기본값
+  blogger: 'leneu', desc: '', var_tagline: '개발 블로그', count_today: '9', count_total: '45,253',
   // [##_blog_menu_##]: 관리 → 꾸미기 → 메뉴 에 「작업물」(/pages/works) 하나를 둔 경우의 모양
   blog_menu: '<ul><li class="t_menu_page first last"><a href="works.html">작업물</a></li></ul>',
   body_id: bodyId, category_list: categoryList(active), search_name: 'search', taglog_link: '#', rss_url: '#',
