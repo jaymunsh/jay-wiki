@@ -130,9 +130,14 @@ kubectl apply -f infra/k8s/backup/postgres-backup.yaml
     목록 `sudo rclone --config /etc/leneu-backup/rclone.conf lsl backup:jaywiki`
   - 복원: `rclone copy backup:jaywiki/daily/jaywiki-YYYYMMDD.tar.gz <빈 폴더>` → `tar -xzf`.
     덤프는 `pg_restore`, MinIO 는 **운영과 같은 MinIO 이미지**로 그 폴더를 띄운다(원본 형식이라 버전에 묶인다)
-  - rclone 기본 클라이언트 ID 는 전 세계 공용이라 붐비면 `403 rateLimitExceeded`로 막힌다(2026-10-20 실측,
-    재시도 22분 뒤 30분 제한에 걸림). 다음 날 다시 돌고 ping 이 빠지므로 알림으로 드러난다.
-    자주 나면 Google Cloud 에 자기 OAuth 클라이언트를 만들어 토큰을 다시 받는다(동의 화면은 프로덕션으로)
+  - rclone 기본 클라이언트 ID 는 전 세계 공용이라 05:00 KST 무렵 자주 `403 rateLimitExceeded`로 막힌다.
+    rclone 은 한 번 시도에 27분쯤 물러서다 포기하고, 다음 시도는 대개 1~2분 안에 올라간다. 예전 30분 제한이
+    그 두 번째 시도를 끊어서 10/21~12/02 43일 중 10일이 실패했다. 지금은 제한이 2시간이라 rclone 의 3회 시도가
+    다 돌고, 그래도 실패하면 30분 뒤 스크립트를 처음부터 다시 돌린다(`Restart=on-failure`, 하루 3번까지).
+    세 번 다 실패하면 ping 이 빠지므로 알림으로 드러난다
+  - 손으로 `systemctl start` 한 실행도 실패하면 30분 뒤 다시 돈다. 그만두려면 `systemctl stop`.
+    시작은 12시간에 3번까지라(성공한 실행도 센다) 네 번째는 거부된다 — `sudo systemctl reset-failed jaywiki-drive-backup.service`
+  - 그래도 자주 실패하면 Google Cloud 에 자기 OAuth 클라이언트를 만들어 토큰을 다시 받는다(동의 화면은 프로덕션으로)
   - `scripts/run-offsite-backup.sh`는 Mac 에서 손으로 한 벌 받을 때만 쓴다. 터널 로그인이 풀렸으면
     `REMOTE_HOST=jaymunsh@192.168.0.82`(LAN)로 돈다
 - 복원은 `scripts/rehearse-postgres-restore.sh`로 리허설한다. 원본 DB는 읽기만 하고,
