@@ -15,7 +15,7 @@ blog.leneu.cloud 의 글 128편과 화면을 티스토리(https://jaymunsh.tisto
 | `export/queue.json` | 올릴 순서(원래 발행일 순)와 `status`(pending/in_progress/published/failed)·`tistory_url`. 다시 만들어도 이 두 칸은 지켜진다 |
 | `export/posts/NNN-slug/` | 글 한 편: `meta.json`·`body.html`·`body.md`·`images/N.*`. `images/` 는 커밋하지 않는다(`--per-post` 로 다시 만든다) |
 | `category-map.json`, `fable-category-assign.tsv` | 티스토리 카테고리 8칸과 글별 배정표(2026-12-02 오너 확정). 표의 옛 이름은 `rename` 으로 고친다 |
-| `export/pages/` | 티스토리 페이지 초안: `works.html`(작업물, `pages.mjs` 로 다시 만든다), `privacy.html`(개인정보 처리방침) |
+| `export/pages/` | 티스토리 페이지 초안: `works.html`(작업물 표, 스킨이 카드로 그린다. `pages.mjs` 로 다시 만든다), `privacy.html`(개인정보 처리방침) |
 | `wiki-assets.json` | 운영 그림 id ↔ 저장소 파일. `convert.mjs` 가 sha256 으로 짝지은 결과 |
 | `preview/*.png` | 스킨을 샘플 글로 채운 미리보기 스크린샷 |
 
@@ -24,6 +24,7 @@ blog.leneu.cloud 의 글 128편과 화면을 티스토리(https://jaymunsh.tisto
 ```bash
 (cd web && npm ci)                                   # 본문은 블로그와 같은 렌더러로 만든다
 node posts/jay-blog/tistory/convert.mjs --per-post   # export/ 갱신 + 글 폴더·그림 사본·queue
+node posts/jay-blog/tistory/pages.mjs --thumbs       # 작업물 표 + 썸네일 20개(skin/images/work-*.png)
 node posts/jay-blog/tistory/preview.mjs --shot       # preview/ 갱신 (mermaid 를 CDN 에서 받는다)
 cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xml skin.html style.css preview*.* images
 ```
@@ -57,6 +58,23 @@ cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xm
      글 본문 광고는 티스토리가 `[##_article_rep_desc_##]` 안(`<!-- System - START/END -->` 자리)에 직접 넣는다.
      2026-12-02 실제 화면에서는 애드센스 연동 전이라 두 치환자 모두 비어 있었다 — 연동 승인 뒤에 보인다.
      본문 위·아래의 빈 `div.ad-slot--top`/`--bottom` 은 수동 광고 코드를 넣을 때만 쓴다.
+
+## 작업물 페이지와 바로가기 (2026-12-02 손질)
+
+티스토리 에디터는 붙여 넣은 HTML 에서 `div`·`class`·외부 그림을 지우고 **표와 링크만 남긴다**(실제 페이지로 확인).
+그래서 작업물 페이지의 본문은 표이고, 스킨의 `script.js` 가 그 표를 카드 그리드로 바꾼다.
+
+- 표의 첫 줄은 `그림 | 이름 | 분류 | 설명 | 작업물 | 소개 글` 이어야 한다. 머리글(`<th>`·`<thead>`)로 바꾸면 에디터가 그 줄을 지운다
+- 오너가 작업물을 고치거나 더할 때는 페이지 수정 화면에서 표의 행만 고친다. 스킨을 다시 올릴 필요가 없다
+- 그림 칸: 스킨 `images/` 의 파일 이름(`work-<slug>.png`, 20개 포함) 또는 그 칸에 에디터로 올린 그림
+- 바로가기는 티스토리 메뉴(`[##_blog_menu_##]`)가 그린다. 개인정보 처리방침·방명록·태그·RSS 는 사이드바 바닥에 고정 링크로 둔다
+
+올릴 때:
+
+1. 스킨 등록에 새 `jay-blog-tistory-skin.zip` 을 올리고 적용한다(썸네일 20개 포함 1.2MB)
+2. 관리 → 꾸미기 → 메뉴에 페이지 「작업물」(`/pages/works`)을 넣는다. 기본 메뉴의 방명록·태그는 바닥 링크와 겹치므로 지워도 된다
+3. 작업물 페이지 수정 → HTML 모드 → 본문을 `export/pages/works.html` 로 통째로 바꾸고 저장한다
+4. (선택) 관리 → 블로그 → 블로그 설명에 한 줄 소개를 적는다. 사이드바 제목 아래에 나온다. 비어 있으면 숨는다
 
 ## 티스토리에서 확인하지 못한 점
 

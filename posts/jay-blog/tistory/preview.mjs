@@ -50,9 +50,10 @@ function render(tpl, scope) {
   return (out + rest).replace(/\[##_([a-z0-9_]+)_##\]/g, (_, k) => scope[k] ?? '');
 }
 
-const counts = posts.reduce((m, p) => m.set(p.category, (m.get(p.category) ?? 0) + 1), new Map());
-// 티스토리가 실제로 그리는 모양(전체 글 + 상위·하위 두 단). 하위 카테고리는 모양을 보려고 넣은 예시다
-const SUBS = { 리서치: [['LLM', 30], ['도구', 13]] };
+// 사이드바 카테고리는 티스토리의 8칸(tistory_category)으로 보인다
+const counts = posts.reduce((m, p) => m.set(p.tistory_category, (m.get(p.tistory_category) ?? 0) + 1), new Map());
+// 티스토리가 실제로 그리는 모양(전체 글 + 카테고리 목록)
+const SUBS = {}; // 2026-12-02 확정 구조는 하위 칸이 없다
 const categoryList = (active) => `<ul class="tt_category"><li class=""><a href="home.html" class="link_tit"> 전체 글 <span class="c_cnt">(${posts.length})</span> </a>
   <ul class="category_list">${[...counts].map(([c, n]) => `<li class="${c === active ? 'selected' : ''}"><a href="category.html" class="link_item"> ${c} <span class="c_cnt">(${n})</span> </a>${
     SUBS[c] ? `\n  <ul class="sub_category_list">${SUBS[c].map(([s, k]) => `<li class=""><a href="category.html" class="link_sub_item"> ${s} <span class="c_cnt">(${k})</span> </a></li>`).join('\n')}</ul>` : ''
@@ -62,8 +63,11 @@ const AD = '<div style="border:2px dashed #94a3b8;border-radius:8px;padding:18px
 
 const common = (bodyId, active) => ({
   s_t3: true, s_sidebar: true, s_sidebar_element: true, s_search: true,
-  title: 'dev_leneu', blog_link: 'home.html', image: 'https://tistory1.daumcdn.net/tistory/2904664/attach/88de6e58587645638b3ce3f69fe0f19f',
-  blogger: 'leneu', desc: '', count_today: '9', count_total: '45,253',
+  title: 'dev_leneu', blog_link: 'home.html', image: asset('web/public/icon-master-transparent.png'), // 실제로는 티스토리 프로필 사진(로컬 파일에서는 CDN 이 막혀 대신 쓴다)
+  // 블로그 설명은 지금 비어 있다(비면 숨는다). 미리보기는 자리를 보이려고 예시 문장을 넣는다
+  blogger: 'leneu', desc: '만든 것과 그때의 판단을 남깁니다.', count_today: '9', count_total: '45,253',
+  // [##_blog_menu_##]: 관리 → 꾸미기 → 메뉴 에 「작업물」(/pages/works) 하나를 둔 경우의 모양
+  blog_menu: '<ul><li class="t_menu_page first last"><a href="works.html">작업물</a></li></ul>',
   body_id: bodyId, category_list: categoryList(active), search_name: 'search', taglog_link: '#', rss_url: '#',
   revenue_list_upper: AD, revenue_list_lower: '',
   s_rctps_popular_rep: posts.slice(3, 8).map((p) => ({
@@ -76,13 +80,13 @@ const common = (bodyId, active) => ({
 });
 
 const listItems = (list) => list.map((p) => ({
-  list_rep_link: 'post.html', list_rep_title_text: p.title, list_rep_category: p.category,
+  list_rep_link: 'post.html', list_rep_title_text: p.title, list_rep_category: p.tistory_category,
   list_rep_regdate: date(p).replace(/\. ?/g, '.').replace(/\.$/, ''), list_rep_summary: p.summary,
   s_list_rep_thumbnail: thumb(p) ? { list_rep_thumbnail: asset(thumb(p)) } : false,
 }));
 const indexItem = (p) => ({
   s_index_article_rep: true,
-  article_rep_link: 'post.html', article_rep_title: p.title, article_rep_category: p.category,
+  article_rep_link: 'post.html', article_rep_title: p.title, article_rep_category: p.tistory_category,
   article_rep_simple_date: date(p), article_rep_summary: p.summary,
   s_article_rep_thumbnail: thumb(p) ? { article_rep_thumbnail_url: asset(thumb(p)) } : false,
 });
@@ -93,7 +97,7 @@ const post = posts.find((p) => p.old_id === POST_ID);
 const files = post.images.split(' ').filter(Boolean);
 const desc = bodyOf(POST_ID).replace(/<p data-tistory-image="(\d+)"[^>]*>[\s\S]*?<\/p>/g, (_, n) =>
   `<figure class="imageblock alignCenter"><span><img src="${asset(files[n - 1])}" alt=""></span></figure>`);
-const others = posts.filter((p) => p.category === post.category && p !== post).slice(0, 5);
+const others = posts.filter((p) => p.tistory_category === post.tistory_category && p !== post).slice(0, 5);
 
 const pages = {
   // 티스토리 홈은 s_list 로 그린다(목록 제목 = '전체 글')
@@ -102,14 +106,26 @@ const pages = {
     ...common('tt-body-category', '리서치'),
     page_title: '리서치',
     s_list: { list_conform: '리서치', list_count: String(counts.get('리서치')) },
-    s_list_rep: listItems(posts.filter((p) => p.category === '리서치').slice(0, 10)),
+    s_list_rep: listItems(posts.filter((p) => p.tistory_category === '리서치').slice(0, 10)),
+  },
+  // 작업물 페이지: export/pages/works.html 을 에디터가 지우는 것(주석·class)을 지운 뒤 글 본문으로 넣는다
+  works: {
+    ...common('tt-body-page'),
+    page_title: '작업물', s_paging: false, revenue_list_upper: '',
+    s_article_rep: [{
+      s_permalink_article_rep: true,
+      article_rep_title: '작업물', article_rep_category: '', article_rep_date: '2026. 12. 2. 22:00',
+      article_rep_desc: `<div class="tt_article_useless_p_margin contents_style">${
+        readFileSync(join(HERE, 'export/pages/works.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/ class="[^"]*"/g, '')
+      }</div>`,
+    }],
   },
   post: {
-    ...common('tt-body-page', post.category),
+    ...common('tt-body-page', post.tistory_category),
     page_title: post.title, s_paging: false, revenue_list_upper: '',
     s_article_rep: [{
       s_permalink_article_rep: true,
-      article_rep_title: post.title, article_rep_category: post.category, article_rep_category_link: 'category.html',
+      article_rep_title: post.title, article_rep_category: post.tistory_category, article_rep_category_link: 'category.html',
       article_rep_date: `${date(post)} 09:00`,
       // 티스토리가 본문 뒤에 붙이는 것: 빈 문단, 공감·공유 단추, 「카테고리의 다른 글」 표(스킨이 숨긴다)
       article_rep_desc: `<div class="tt_article_useless_p_margin contents_style">${desc}<p data-ke-size="size16">&nbsp;</p></div>`
@@ -135,7 +151,7 @@ const skin = readFileSync(join(HERE, 'skin/skin.html'), 'utf8')
   // 티스토리가 댓글 앞에 넣는 블로그 이름표
   .replace('<section class="blog-cmt">', '<div data-tistory-react-app="Namecard"><div class="tt_box_namecard"><div class="tt_cont"><a class="tt_tit_cont" href="#">dev_leneu</a><br><a class="tt_desc" href="#">leneu 님의 블로그입니다.</a><br><button class="tt_btn_subscribe" type="button">구독하기 +</button></div></div></div><section class="blog-cmt">');
 for (const [name, scope] of Object.entries(pages)) writeFileSync(join(OUT, `${name}.html`), render(skin, scope));
-console.log(`→ ${relative(ROOT, OUT)}/{home,post,category}.html (글: ${post.old_id} ${post.title})`);
+console.log(`→ ${relative(ROOT, OUT)}/{home,post,category,works}.html (글: ${post.old_id} ${post.title})`);
 
 if (process.argv.includes('--shot')) {
   const { chromium } = await import(pathToFileURL(join(ROOT, 'web/node_modules/playwright/index.mjs')).href);
@@ -147,6 +163,9 @@ if (process.argv.includes('--shot')) {
     ['category', 'desktop', { width: 1280, height: 900 }, 'light'],
     ['home', 'mobile', { width: 390, height: 844 }, 'light'],
     ['post', 'mobile', { width: 390, height: 844 }, 'light'],
+    ['works', 'desktop', { width: 1280, height: 900 }, 'light'],
+    ['works', 'desktop-dark', { width: 1280, height: 900 }, 'dark'],
+    ['works', 'mobile', { width: 390, height: 844 }, 'light'],
   ];
   for (const [page, label, viewport, theme] of shots) {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1 });

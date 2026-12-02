@@ -26,8 +26,6 @@
   });
   paintToggles();
 
-  var host = $('[data-host]');
-  if (host && location.host) host.textContent = ' · ' + location.host;
 
   /* ---- 모바일 드로어 ---- */
   var shell = $('#blog-shell');
@@ -108,6 +106,63 @@
       else window.prompt('주소를 복사하세요', location.href);
     });
   }
+
+  /* ---- 작업물 페이지: 첫 줄이 「그림·이름·분류·설명·작업물·소개 글」인 표를 카드 그리드로 바꾼다 ----
+     티스토리 에디터는 div·class·외부 그림을 지우고 표와 링크만 남긴다. 그래서 데이터는 표로 두고 모양은 스킨이 그린다.
+     그림 칸에는 스킨 images/ 의 파일 이름(work-*.png)을 적거나, 에디터로 그림을 올린다. */
+  var WORK_HEAD = '그림|이름|분류|설명|작업물|소개 글';
+  var skinImages = (function () {
+    var me = document.querySelector('script[src*="script.js"]');
+    return me ? me.src.replace(/script\.js.*$/, '') : './images/';
+  })();
+  $$('table', body || document).forEach(function (table) {
+    var rows = $$('tr', table);
+    var cells = function (tr) { return $$('td, th', tr); };
+    if (!rows.length || cells(rows[0]).map(function (c) { return c.textContent.trim(); }).join('|') !== WORK_HEAD) return;
+    var grid = document.createElement('div');
+    grid.className = 'work-grid';
+    rows.slice(1).forEach(function (tr) {
+      var c = cells(tr);
+      if (c.length < 6) return;
+      var img = $('img', c[0]);
+      var file = c[0].textContent.trim();
+      var src = img ? img.getAttribute('src') : file ? skinImages + file : '';
+      var card = document.createElement('div');
+      card.className = 'work-card';
+      card.innerHTML = '<span class="work-visual"></span><span class="work-body"><span class="work-kind"></span>'
+        + '<span class="work-title"></span><span class="work-desc"></span><span class="work-links"></span></span>';
+      if (src) {
+        var im = document.createElement('img');
+        im.src = src; im.alt = ''; im.loading = 'lazy';
+        $('.work-visual', card).appendChild(im);
+      }
+      $('.work-title', card).textContent = c[1].textContent.trim();
+      $('.work-kind', card).textContent = c[2].textContent.trim();
+      $('.work-desc', card).textContent = c[3].textContent.trim();
+      var links = $('.work-links', card);
+      var post = $('a', c[5]);
+      var app = $('a', c[4]);
+      if (post) { post.className = 'work-post'; post.textContent = '글 보기'; links.appendChild(post); }
+      if (app) {
+        app.className = 'work-app';
+        app.textContent = (app.textContent.trim() || '작업물') + ' →';
+        if (app.host !== location.host) { app.target = '_blank'; app.rel = 'noopener'; }
+        links.appendChild(app);
+      }
+      grid.appendChild(card);
+    });
+    // 표를 감싼 div.table-scroll 이 있으면 그것째 바꾼다
+    var holder = table.parentNode.classList.contains('table-scroll') ? table.parentNode : table;
+    holder.parentNode.replaceChild(grid, holder);
+    // 바로 앞 제목 「유틸리티 (11)」은 카드 묶음 머리로 다듬는다
+    var head = grid.previousElementSibling;
+    if (head && /^H[23]$/.test(head.tagName)) {
+      var m = head.textContent.trim().match(/^(.*?)\s*\((\d+)\)$/);
+      head.className = 'work-sec-head';
+      if (m) head.innerHTML = '';
+      if (m) { head.appendChild(document.createTextNode(m[1] + ' ')); var n = document.createElement('span'); n.textContent = '(' + m[2] + ')'; head.appendChild(n); }
+    }
+  });
 
   /* ---- mermaid: 도표가 있는 글에서만 불러온다 ---- */
   var diagrams = $$('pre.mermaid, div.mermaid, pre > code.language-mermaid');
