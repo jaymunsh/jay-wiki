@@ -1,7 +1,7 @@
 {
   "title": "VRAM이 부족해도 RAM으로 초대형 MoE를 돌린다: FreeToken 해부",
   "category": "리서치",
-  "tistory_category": "리서치/AI 모델",
+  "tistory_category": "리서치",
   "tags": [
     "benchmark",
     "cuda",
