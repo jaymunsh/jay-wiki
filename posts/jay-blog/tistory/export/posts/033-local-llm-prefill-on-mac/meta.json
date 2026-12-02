@@ -1,7 +1,7 @@
 {
   "title": "로컬 LLM의 숨은 병목, 프리필 — 맥에서 첫 토큰이 늦는 이유",
   "category": "리서치",
-  "tistory_category": "AI 리서치/LLM",
+  "tistory_category": "리서치/AI 모델",
   "tags": [
     "apple-silicon",
     "benchmark",

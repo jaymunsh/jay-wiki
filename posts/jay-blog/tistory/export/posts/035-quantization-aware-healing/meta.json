@@ -1,7 +1,7 @@
 {
   "title": "4비트 모델이 원본보다 좋아질 수 있을까? Quantization-Aware Healing 해부",
   "category": "리서치",
-  "tistory_category": "AI 리서치/LLM",
+  "tistory_category": "리서치/AI 모델",
   "tags": [
     "benchmark",
     "distillation",

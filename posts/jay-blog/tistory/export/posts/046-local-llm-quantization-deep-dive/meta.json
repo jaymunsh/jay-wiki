@@ -1,7 +1,7 @@
 {
   "title": "로컬 LLM 양자화 심화: Q6·FP16·GS128은 실제로 무엇을 바꾸나",
   "category": "개발 노트",
-  "tistory_category": "AI 리서치/LLM",
+  "tistory_category": "리서치/AI 모델",
   "tags": [
     "apple-silicon",
     "bf16",

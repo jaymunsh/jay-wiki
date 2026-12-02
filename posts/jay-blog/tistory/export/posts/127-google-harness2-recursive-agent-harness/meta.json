@@ -1,7 +1,7 @@
 {
   "title": "Google Research Harness² 정리: 모델은 그대로 두고 하네스 파일 8개만 고쳐 약한 모델이 강한 모델을 넘었다",
   "category": "리서치",
-  "tistory_category": "AI 리서치/AI 도구",
+  "tistory_category": "리서치/AI 도구",
   "tags": [
     "agent-harness",
     "codex",

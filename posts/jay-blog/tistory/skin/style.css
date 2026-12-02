@@ -1120,3 +1120,6 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
   .blog-rail-brand .row { display: flex; }
   .blog-rail-brand .icon-btn { display: none; } /* 상단 바에 이미 있다 */
 }
+
+/* 방명록: 티스토리 기본 방명록(React)이 안을 그린다. 바깥 여백만 맞춘다 */
+.blog-guest { margin-top: 18px; }

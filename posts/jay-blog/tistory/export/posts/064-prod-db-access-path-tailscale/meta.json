@@ -1,7 +1,7 @@
 {
   "title": "누가 가입했지, 하고 열어 봤다가 운영 DB 보는 길을 새로 깔았다",
   "category": "개발 노트",
-  "tistory_category": "개발 노트/DB·네트워크",
+  "tistory_category": "개발 노트/운영·인프라",
   "tags": [
     "alerting",
     "beekeeper-studio",

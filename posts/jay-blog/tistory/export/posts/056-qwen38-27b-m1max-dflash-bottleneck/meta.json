@@ -1,7 +1,7 @@
 {
   "title": "M1 Max에서 Qwen3.8-27B가 27 tok/s에 닿지 못하는 이유를 좁혀 간 기록",
   "category": "기술 실험",
-  "tistory_category": "AI 리서치/실험",
+  "tistory_category": "AI 실험",
   "tags": [
     "apple-silicon",
     "benchmark",

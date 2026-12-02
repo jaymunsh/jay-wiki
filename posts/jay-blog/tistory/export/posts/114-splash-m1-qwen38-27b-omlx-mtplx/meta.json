@@ -1,7 +1,7 @@
 {
   "title": "우연히 발견한 Qwen 3.8 27B의 Splash 엔진 — M1 Max에서 17 tok/s를 넘길 수 있을까",
   "category": "기술 실험",
-  "tistory_category": "AI 리서치/실험",
+  "tistory_category": "AI 실험",
   "tags": [
     "apple-silicon",
     "benchmark",
