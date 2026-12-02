@@ -2,11 +2,21 @@
 Description=Copy the newest jaywiki backup to Google Drive (encrypted)
 After=network-online.target
 Wants=network-online.target
+# Three runs per day at most: the timer's start plus two restarts. Starts are counted, so a fourth start
+# within 12 hours (by hand too) is refused until `systemctl reset-failed jaywiki-drive-backup.service`.
+StartLimitIntervalSec=12h
+StartLimitBurst=3
 
 [Service]
 Type=oneshot
 ExecStart=/usr/local/sbin/jaywiki-drive-backup
-TimeoutStartSec=1800
+# rclone's shared Drive client ID is rate limited around 05:00 KST on many days. One rclone attempt backs
+# off for about 27 minutes before giving up, and the next attempt usually uploads in a minute or two.
+# The old 30 minute limit killed that second attempt (10 of 43 days up to 2026-12-02). Two hours lets all
+# three rclone attempts finish; if they all fail, the whole script runs again 30 minutes later.
+TimeoutStartSec=2h
+Restart=on-failure
+RestartSec=30min
 UMask=0077
 NoNewPrivileges=true
 ProtectSystem=strict
