@@ -1,0 +1,134 @@
+/* jay-blog 티스토리 스킨: React 화면이 하던 일을 작은 스크립트로 옮겼다.
+   테마 토글, 모바일 드로어, 스크롤 바, 요약·목차, mermaid, 링크 복사. */
+(function () {
+  var root = document.documentElement;
+  var $ = function (sel, el) { return (el || document).querySelector(sel); };
+  var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+
+  /* ---- 테마 ---- */
+  var SUN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  var MOON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  function paintToggles() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    $$('[data-theme-toggle]').forEach(function (b) {
+      b.innerHTML = dark ? SUN : MOON;
+      b.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+    });
+  }
+  $$('[data-theme-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paintToggles();
+      renderMermaid(true);
+    });
+  });
+  paintToggles();
+
+  var host = $('[data-host]');
+  if (host) host.textContent = location.host;
+
+  /* ---- 모바일 드로어 ---- */
+  var shell = $('#blog-shell');
+  var burger = $('[data-burger]');
+  function setOpen(open) {
+    shell.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    $('[data-scrim]').tabIndex = open ? 0 : -1;
+  }
+  burger.addEventListener('click', function () { setOpen(!shell.classList.contains('open')); });
+  $('[data-scrim]').addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  $('.blog-rail').addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+
+  /* ---- 스크롤하면 나타나는 상단 바 ---- */
+  var bar = $('[data-stickybar]');
+  function onScroll() { bar.classList.toggle('on', window.scrollY > 24); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  $('[data-top]').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  /* ---- 글 화면 ---- */
+  var body = $('.blog-art-body');
+  var title = $('[data-art-title]');
+  if (title) {
+    $('[data-sb-title]').textContent = title.textContent.trim();
+    var cat = $('[data-art-cat]');
+    if (cat) $('[data-sb-cat]').textContent = cat.textContent.trim();
+  }
+
+  if (body && title) {
+    // 변환 스크립트가 본문 맨 앞에 둔 요약 문단을 제목 아래로 옮긴다.
+    var lede = $('p.post-summary', body);
+    if (lede) {
+      lede.className = 'sum';
+      title.parentNode.insertBefore(lede, title.nextSibling);
+    }
+
+    // 목차: ## 과 ### 을 모은다. 항목이 둘 이하면 그리지 않는다(jay-blog 와 같은 규칙).
+    var heads = $$('h2, h3', body);
+    var seen = {};
+    heads.forEach(function (h) {
+      if (h.id) return;
+      var base = h.textContent.trim().toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]+/g, '-').replace(/^-+|-+$/g, '') || 'section';
+      seen[base] = (seen[base] || 0) + 1;
+      h.id = seen[base] === 1 ? base : base + '-' + seen[base];
+    });
+    if (heads.length >= 3) {
+      var nav = document.createElement('nav');
+      nav.className = 'blog-toc';
+      nav.setAttribute('aria-label', '목차');
+      nav.innerHTML = '<p class="blog-toc__head">목차<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></p><ul></ul>';
+      var ul = $('ul', nav);
+      heads.forEach(function (h) {
+        var li = document.createElement('li');
+        li.setAttribute('data-depth', h.tagName === 'H3' ? '3' : '2');
+        var a = document.createElement('a');
+        a.href = '#' + encodeURIComponent(h.id);
+        a.innerHTML = '<span></span><i aria-hidden="true">→</i>';
+        a.firstChild.textContent = h.textContent.trim();
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      body.parentNode.insertBefore(nav, $('.ad-slot--top') || body);
+    }
+
+    // 링크 복사. 공유 미리보기(og:title·og:image)는 티스토리가 head 에 넣는다.
+    var share = $('[data-share]');
+    if (share) share.addEventListener('click', function () {
+      var done = function () { share.textContent = '복사됨'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done);
+      else window.prompt('주소를 복사하세요', location.href);
+    });
+  }
+
+  /* ---- mermaid: 도표가 있는 글에서만 불러온다 ---- */
+  var diagrams = $$('pre.mermaid, div.mermaid, pre > code.language-mermaid');
+  var sources = diagrams.map(function (el) { return el.textContent; });
+  function renderMermaid(again) {
+    if (!diagrams.length || !window.mermaid) return;
+    if (again) diagrams.forEach(function (el, i) { el.removeAttribute('data-processed'); el.textContent = sources[i]; });
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: root.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
+      fontFamily: 'Pretendard Variable, Pretendard, sans-serif',
+    });
+    window.mermaid.run({ nodes: diagrams }).catch(function () {});
+  }
+  if (diagrams.length) {
+    diagrams = diagrams.map(function (el) {
+      if (el.tagName !== 'CODE') return el;
+      var pre = el.parentNode;
+      pre.className = 'mermaid';
+      pre.textContent = el.textContent;
+      return pre;
+    });
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js';
+    s.onload = function () { renderMermaid(false); };
+    document.head.appendChild(s);
+  }
+})();

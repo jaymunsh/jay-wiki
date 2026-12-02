@@ -1,0 +1,68 @@
+# jay-blog → 티스토리 이전 1단계
+
+blog.leneu.cloud 의 글 105편과 화면을 티스토리(https://jaymunsh.tistory.com)에 올릴 수 있는 형태로 만들었다.
+**여기까지는 아무것도 올리지 않았다.** 티스토리 Open API 가 종료돼 글은 손으로 붙여 넣는다.
+옛 블로그(blog.leneu.cloud)의 301 연결은 다음 단계다.
+
+| 파일 | 무엇 |
+|---|---|
+| `jay-blog-tistory-skin.zip` | 스킨 등록에 올릴 묶음. `skin/` 의 내용 그대로다 |
+| `skin/` | `skin.html`·`style.css`·`index.xml`·`images/script.js`. 화면 원본은 `web/src/app/styles/{tokens,blog,prose}.css` |
+| `export/index.html` | **붙여 넣기 작업대.** 브라우저로 열면 글마다 제목·카테고리·태그·요약·그림 목록·본문 HTML 과 복사 단추가 있다 |
+| `export/posts.csv` | 옛 주소 ↔ 새 글 짝 표. `tistory_url` 칸은 발행 뒤 채운다 (나중에 301 에 쓴다) |
+| `wiki-assets.json` | 운영 그림 id ↔ 저장소 파일. `convert.mjs` 가 sha256 으로 짝지은 결과 |
+| `preview/*.png` | 스킨을 샘플 글로 채운 미리보기 스크린샷 |
+
+## 다시 만들기
+
+```bash
+(cd web && npm ci)                                   # 본문은 블로그와 같은 렌더러로 만든다
+node posts/jay-blog/tistory/convert.mjs              # export/ 갱신
+node posts/jay-blog/tistory/preview.mjs --shot       # preview/ 갱신 (mermaid 를 CDN 에서 받는다)
+cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xml skin.html style.css preview*.* images
+```
+
+## 오너가 할 순서
+
+1. **스킨 등록.** 관리 → 꾸미기 → 스킨 변경 → 스킨 등록에 `jay-blog-tistory-skin.zip` 을 올리고 저장 → 적용.
+   관리 → 꾸미기 → 메뉴/사이드바는 기본값으로 둔다. 홈 화면은 「글 목록」으로 둔다.
+   예전 글(dev_leneu 시절)은 그대로 남는다. 스킨을 바꿔도 글은 안 바뀐다.
+2. **카테고리 7개.** 관리 → 콘텐츠 → 카테고리: 리서치(38) · 시나리오(18) · 개인 프로젝트(17) · 기술 실험(13) ·
+   개발 노트(12) · 도구·워크플로(4) · 팀 프로젝트(3).
+3. **글 주소 형식은 「숫자」로 둔다.** 관리 → 블로그 → 주소 설정. 짝 표가 옛 id → 새 번호로 단순해진다.
+4. **글 붙여 넣기.** `export/index.html` 을 열고 위에서부터(옛 id 순서, 오래된 글 먼저) 한 편씩:
+   1. 글쓰기 → 오른쪽 위 「기본모드」를 **HTML** 로 바꾼다
+   2. 「본문 복사」 → 붙여 넣기. 제목·태그도 복사 단추로, 카테고리는 고른다
+   3. **주황 점선 문단(📷 여기 그림 N)** 마다 그 문단을 지우고, 커서를 그 자리에 둔 채 첨부 → 사진으로
+      적힌 파일을 올린다. 파일은 저장소의 `posts/jay-blog/assets/…` 또는 `web/public/…` 에 있다
+   4. **HTML 모드인 채로 발행한다.** 기본모드로 되돌리면 에디터가 표·도표 마크업을 고칠 수 있다
+   5. 발행된 주소를 `export/posts.csv` 의 `tistory_url` 칸에 적는다
+   - 본문 첫 문단(요약)은 스킨이 제목 아래로 옮기고, 목차와 mermaid 도표는 스킨이 그린다.
+   - 글 안의 옛 글 링크(97개)는 `https://blog.leneu.cloud/<id>/<slug>` 로 바꿔 두었다. 301 을 걸면 그대로 새 글로 간다.
+5. **검색 등록.** Google Search Console 에 `https://jaymunsh.tistory.com` 을 URL 접두어 속성으로 추가하고,
+   소유 확인용 메타 태그는 관리 → 플러그인의 메타 태그 등록(또는 스킨 편집 → HTML 의 `<head>`)에 넣는다.
+   사이트맵은 `https://jaymunsh.tistory.com/sitemap.xml`, RSS 는 `/rss`. 네이버 서치어드바이저도 같은 방식이다.
+6. **애드센스 신청 전 준비.**
+   - 「소개」 글과 「개인정보처리방침」 글을 공지로 올린다. blog.leneu.cloud 의 처리방침은 자체 서버 기준
+     (IP 해시·jw_src 쿠키)이라 그대로 쓰면 틀린다. 티스토리(카카오)가 처리하는 정보와 애드센스(구글)
+     광고 쿠키를 적은 새 문서가 필요하다.
+   - 글이 충분히 올라간 뒤 관리 → 수익 → 애드센스 연동으로 신청한다.
+   - 광고 자리: 홈·목록 위아래는 `[##_revenue_list_upper_##]`/`[##_revenue_list_lower_##]` 가 받는다.
+     글 본문 위·아래는 비워 둔 `div.ad-slot--top`/`--bottom` 이다. 수익 설정의 본문 광고가 들어오지 않으면
+     스킨 편집 → HTML 에서 그 div 안에 수동 광고 코드를 넣는다.
+
+## 티스토리에서 확인하지 못한 점
+
+로컬 미리보기(`preview.mjs`)는 치환 규칙을 흉내 낸 것이다. 실제 계정에 올려서 봐야 하는 것:
+
+- zip 을 「스킨 등록」이 한 번에 받는지. 안 받으면 파일을 하나씩 올린다 (`images/` 아래 둘은 images 칸에)
+- HTML 모드에 붙인 본문의 `class`·`id`·`data-*` 와 highlight.js 의 `span` 을 에디터가 지우지 않는지.
+  지워져도 목차는 스킨이 제목에서 다시 만들고, 도표는 `pre.mermaid` 가 아니어도 `code.language-mermaid` 를 찾는다.
+  코드 색만 빠진다
+- `[##_category_list_##]`·`[##_tag_label_rep_##]`·페이지 번호가 실제로 그리는 마크업. 스타일은 알려진 클래스
+  (`tt_category`·`link_item`·`c_cnt`·`span.selected`)에 맞췄다
+- 티스토리가 본문에 거는 기본 CSS(`tt_article_useless_p_margin` 의 문단 여백 0)를 스킨이 이기는지
+- 댓글 영역이 스킨의 `<s_rp>` 로 그려지는지, 티스토리 자체 댓글 UI 로 바뀌는지
+- 공유 미리보기: og 태그는 티스토리가 `<head>` 에 넣는다고 보고 스킨에 따로 적지 않았다. 대표 이미지는
+  글의 첫 그림이라, 그림 없는 글(105편 중 76편)은 블로그 대표 이미지로 나간다
+- 발행일: 티스토리는 붙여 넣는 날이 발행일이 된다. 원래 날짜를 유지하는 방법은 확인하지 못했다
