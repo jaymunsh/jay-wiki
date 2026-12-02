@@ -178,11 +178,15 @@ const assetMap = await resolveWikiAssets(wikiIds);
 
 const queueOld = existsSync(QUEUE) ? Object.fromEntries(JSON.parse(readFileSync(QUEUE, 'utf8')).map((q) => [q.old_id, q])) : {};
 const pad = (id) => String(id).padStart(3, '0');
-// 티스토리 카테고리. 규칙은 category-map.json (글별 예외가 규칙을 이긴다)
+// 티스토리 카테고리. 글별 배정은 fable-category-assign.tsv(jayblog 행), 이름 고침과 허용 목록은 category-map.json
 const CATS = JSON.parse(readFileSync(join(HERE, 'category-map.json'), 'utf8'));
+const ASSIGN = Object.fromEntries(
+  readFileSync(join(HERE, CATS.assign), 'utf8').split('\n').map((line) => line.split('\t'))
+    .filter(([source]) => source === 'jayblog').map(([, id, , label]) => [Number(id), CATS.rename[label.trim()] ?? label.trim()])
+);
 function tistoryCategory(post) {
-  const label = CATS.overrides[post.id]?.label ?? CATS.default[post.categoryName];
-  if (!CATS.labels.includes(label)) throw new Error(`티스토리 카테고리를 못 정했다: ${post.id} ${post.categoryName} -> ${label}`);
+  const label = ASSIGN[post.id];
+  if (!CATS.labels.includes(label)) throw new Error(`티스토리 카테고리를 못 정했다: ${post.id} ${post.title} -> ${label}`);
   return label;
 }
 

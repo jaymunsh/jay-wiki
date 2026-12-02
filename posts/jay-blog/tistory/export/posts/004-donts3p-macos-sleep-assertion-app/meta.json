@@ -1,7 +1,7 @@
 {
   "title": "donts3p: 화면은 쉬게 하고 작업은 계속 돌리는 macOS 앱",
   "category": "개인 프로젝트",
-  "tistory_category": "프로젝트/개인",
+  "tistory_category": "프로젝트",
   "tags": [
     "appkit",
     "iokit",

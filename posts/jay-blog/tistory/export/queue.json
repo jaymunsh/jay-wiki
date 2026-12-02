@@ -5,7 +5,7 @@
     "title": "공시톡톡: 4인 팀 RAG 챗봇 MVP에서 통합과 검증을 배운 과정",
     "dir": "export/posts/003-gongsitoktok-team-rag-mvp-retrospective",
     "published_at": "2026-07-20T00:00:00+09:00",
-    "tistory_category": "프로젝트/팀",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -16,7 +16,7 @@
     "title": "donts3p: 화면은 쉬게 하고 작업은 계속 돌리는 macOS 앱",
     "dir": "export/posts/004-donts3p-macos-sleep-assertion-app",
     "published_at": "2026-07-20T00:00:00+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -27,7 +27,7 @@
     "title": "mding: 네이티브 앱 대신 PWA로 만든 로컬 우선 Markdown 작업공간",
     "dir": "export/posts/008-mding-local-first-markdown-pwa",
     "published_at": "2026-07-20T00:00:00+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -38,7 +38,7 @@
     "title": "Jaycron: 일정·칸반·메모를 한 화면에 모은 로컬 우선 PWA",
     "dir": "export/posts/001-jaycron-local-first-calendar-dashboard",
     "published_at": "2026-07-21T00:00:00+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -49,7 +49,7 @@
     "title": "cmux: 터미널 15개를 정리해 준 워크스페이스, 그리고 Ghostty로 돌아간 이유",
     "dir": "export/posts/005-cmux-workspace-freeze-session-restore-retrospective",
     "published_at": "2026-07-21T00:00:00+09:00",
-    "tistory_category": "도구·환경/개발 도구",
+    "tistory_category": "도구·환경",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -60,7 +60,7 @@
     "title": "Orca ADE로 밖에서도 코딩 에이전트를 이어간 방법",
     "dir": "export/posts/006-orca-mobile-agent-workflow-retrospective",
     "published_at": "2026-07-21T00:00:00+09:00",
-    "tistory_category": "도구·환경/개발 도구",
+    "tistory_category": "도구·환경",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -82,7 +82,7 @@
     "title": "Quantinue: AI 판단과 규칙 기반 통제로 운영한 모의 자동매매 시스템",
     "dir": "export/posts/002-quantinue-ai-mock-trading-team-project-retrospective",
     "published_at": "2026-08-03T09:47:21+09:00",
-    "tistory_category": "프로젝트/팀",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -93,7 +93,7 @@
     "title": "ai-trend-bot: 흩어진 AI 소식을 골라 하루 세 번 보내는 개인 브리핑 봇",
     "dir": "export/posts/009-ai-trend-bot-personal-briefing-bot",
     "published_at": "2026-08-04T17:10:06+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -104,7 +104,7 @@
     "title": "jay-blog: 위키에서 이 사이트 밖의 이야기를 떼어내 만든 블로그",
     "dir": "export/posts/010-jayblog-split-from-wiki",
     "published_at": "2026-08-04T17:10:06+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -115,7 +115,7 @@
     "title": "jay-wiki: 배운 것을 눌러서 돌려 볼 수 있게 모은 기술 위키",
     "dir": "export/posts/011-jaywiki-runnable-portfolio",
     "published_at": "2026-08-04T17:10:07+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -126,7 +126,7 @@
     "title": "비전공자를 위한 AI 지식: 전자책을 한 권 내보려고 썼다",
     "dir": "export/posts/012-nondev-ai-book",
     "published_at": "2026-08-06T09:52:38+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -137,7 +137,7 @@
     "title": "ai-trend-bot: 브리핑이 점심에 오길래 실행을 GitHub에서 내 미니PC로 옮겼다",
     "dir": "export/posts/013-ai-trend-bot-move-to-minipc",
     "published_at": "2026-08-08T09:38:50+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -148,7 +148,7 @@
     "title": "jay-session: 세션이 끊겨도 작업 맥락이 이어지게 만든 Claude Code 플러그인",
     "dir": "export/posts/014-jay-session-claude-code-plugin",
     "published_at": "2026-08-08T09:38:53+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -159,7 +159,7 @@
     "title": "SPELLCROWN: 옆에 앉지 않고도 같이 두는 보드게임을 만들었다",
     "dir": "export/posts/015-spellcrown-web-boardgame",
     "published_at": "2026-08-08T09:38:56+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -170,7 +170,7 @@
     "title": "사진을 갈았는데 안 바뀐다 — Cloudflare 캐시 퍼지를 뒤져 봤다",
     "dir": "export/posts/016-cloudflare-cache-purge",
     "published_at": "2026-08-09T23:12:43+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "리서치",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -181,7 +181,7 @@
     "title": "와이파이를 옮길 때마다 맥북 인터넷이 작동 안하던 이유",
     "dir": "export/posts/017-macbook-wifi-issue-when-moved",
     "published_at": "2026-08-11T16:45:00+09:00",
-    "tistory_category": "도구·환경/Mac",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -192,7 +192,7 @@
     "title": "jay-blog: 글 한 편이 발행되기까지의 하네스",
     "dir": "export/posts/018-jay-blog-writing-harness",
     "published_at": "2026-08-16T00:09:10+09:00",
-    "tistory_category": "도구·환경/개발 도구",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -258,7 +258,7 @@
     "title": "PR은 왜 항상 쌓여 있을까 - 작성자와 리뷰어 양쪽에서 보는 실무 Pull Request",
     "dir": "export/posts/023-git-pull-request-practice",
     "published_at": "2026-08-24T03:56:44+09:00",
-    "tistory_category": "도구·환경/개발 도구",
+    "tistory_category": "리서치",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -291,7 +291,7 @@
     "title": "Lost in the Neon Wave: 로컬 AI로 시티팝 한 곡을 만들며 배운 것들",
     "dir": "export/posts/025-lost-in-the-neon-wave-local-ai-music",
     "published_at": "2026-08-25T11:26:30+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -368,7 +368,7 @@
     "title": "Quantinue-Wiki: 형식도 내용도 제각각인 팀 문서를 AI 하네스로 자동 정리했다",
     "dir": "export/posts/034-quantinue-wiki-ai-doc-distillation",
     "published_at": "2026-08-26T22:20:13+09:00",
-    "tistory_category": "프로젝트/팀",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -401,7 +401,7 @@
     "title": "페이징으로 빨라지지 않는다는 걸 재고도, 지금 옮기기로 했다",
     "dir": "export/posts/036-blog-list-paging-measured",
     "published_at": "2026-08-29T15:14:16+09:00",
-    "tistory_category": "개발 노트/웹·앱",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -434,7 +434,7 @@
     "title": "Memonowz: 내가 외울 것만 넣는 로컬 암기 PWA",
     "dir": "export/posts/040-memonowz-local-first-flashcard-pwa",
     "published_at": "2026-08-29T20:32:51+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -445,7 +445,7 @@
     "title": "멀티 에이전트 오케스트레이션으로 만든 Memonowz: 설계는 Claude, 구현은 Codex 워커 셋",
     "dir": "export/posts/041-memonowz-multi-agent-orchestration",
     "published_at": "2026-08-29T22:38:10+09:00",
-    "tistory_category": "도구·환경/개발 도구",
+    "tistory_category": "도구·환경",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -544,7 +544,7 @@
     "title": "k8s에서 ConfigMap 1MB 한도에 걸려 배포가 멈춘 이유",
     "dir": "export/posts/050-configmap-1mb-blog-publish",
     "published_at": "2026-08-31T23:55:45+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -555,7 +555,7 @@
     "title": "GitHub Actions 2,000분을 다 쓴 날: 열심히와 효율 사이에서",
     "dir": "export/posts/051-github-actions-2000-minutes-retrospective",
     "published_at": "2026-09-01T03:46:43+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -566,7 +566,7 @@
     "title": "로컬에서 쓴 글이 운영에 닿기까지: 경로 세 개와 그 경계를 다시 그었다",
     "dir": "export/posts/052-blog-publish-without-deploy",
     "published_at": "2026-09-02T03:08:43+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -632,7 +632,7 @@
     "title": "fixnet으로 여섯 번 복구한 인터넷, Tailscale을 의심하다 유니콘 터널을 찾았다",
     "dir": "export/posts/057-fixnet-macos-routing-blackhole",
     "published_at": "2026-09-03T19:17:36+09:00",
-    "tistory_category": "개발 노트/DB·네트워크",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -665,7 +665,7 @@
     "title": "발행일 하나 때문에 사고가 네 번 났다: 정본이 어디인지 모를 때 생기는 일",
     "dir": "export/posts/061-published-at-four-incidents",
     "published_at": "2026-09-04T18:20:00+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -709,7 +709,7 @@
     "title": "누가 가입했지, 하고 열어 봤다가 운영 DB 보는 길을 새로 깔았다",
     "dir": "export/posts/064-prod-db-access-path-tailscale",
     "published_at": "2026-09-06T21:21:04+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -720,7 +720,7 @@
     "title": "터널 뒤에 뒀으니 안전하다고 생각했는데, 점검해 보니 열려 있는 것이 있었다",
     "dir": "export/posts/065-jaywiki-security-audit-2026-09",
     "published_at": "2026-09-07T06:07:38+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -764,7 +764,7 @@
     "title": "보안 점검 후속, 유지보수에서 운영 전환과 복구 검증까지",
     "dir": "export/posts/067-jaywiki-security-followup-maintenance-2026-09",
     "published_at": "2026-09-09T23:25:04+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -797,7 +797,7 @@
     "title": "사진 촬영 입문 가이드: 읽고, 직접 찍으며 배우기",
     "dir": "export/posts/069-camera-simulator-guide",
     "published_at": "2026-09-10T17:37:37+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -808,7 +808,7 @@
     "title": "같은 미니PC인데 배포 경로를 두 개로 나눈 이유",
     "dir": "export/posts/068-minipc-k3s-and-systemd-deployment-paths",
     "published_at": "2026-09-10T18:40:30+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -819,7 +819,7 @@
     "title": "블로그 통계를 다시 만들었다: 수집 기준부터 유입 분석까지",
     "dir": "export/posts/075-blog-analytics-browser-events-rebuild",
     "published_at": "2026-09-11T00:01:40+09:00",
-    "tistory_category": "개발 노트/웹·앱",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -852,7 +852,7 @@
     "title": "공개 위키 안에 있던 관리자 화면을 별도 도메인으로 옮겼다",
     "dir": "export/posts/081-jaywiki-admin-subdomain-separation",
     "published_at": "2026-09-12T13:33:29+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1061,7 +1061,7 @@
     "title": "내 작업에 맞는 AI를 고르기 위해 벤치마크를 만들었다",
     "dir": "export/posts/082-leneu-benchmark-01-criteria",
     "published_at": "2026-09-14T02:10:11+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1083,7 +1083,7 @@
     "title": "GitHub Actions 사용량을 줄이면서 운영 배포 권한을 분리한 방법",
     "dir": "export/posts/084-public-source-private-deployment-boundary",
     "published_at": "2026-09-15T20:24:35+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1094,7 +1094,7 @@
     "title": "잘 쓰던 fixnet이 갑자기 사라졌다: Git stash와 로컬 LLM 복구 기록",
     "dir": "export/posts/079-fixnet-disappeared-stash-local-llm-recovery",
     "published_at": "2026-09-16T02:28:17+09:00",
-    "tistory_category": "도구·환경/개발 도구",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1105,7 +1105,7 @@
     "title": "Spring: @Transactional이란?",
     "dir": "export/posts/106-spring-transactional-attributes",
     "published_at": "2026-09-17T15:43:29+09:00",
-    "tistory_category": "개발 노트/Java·Spring",
+    "tistory_category": "공부 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1127,7 +1127,7 @@
     "title": "MSA: SAGA 패턴이란?",
     "dir": "export/posts/105-msa-saga-pattern-spring",
     "published_at": "2026-09-17T20:30:48+09:00",
-    "tistory_category": "개발 노트/Java·Spring",
+    "tistory_category": "공부 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1160,7 +1160,7 @@
     "title": "HoldImg: 스크린샷을 화면에 붙여두는 macOS 앱을 만들었다",
     "dir": "export/posts/108-hold-img-floating-screenshot",
     "published_at": "2026-09-21T01:14:20+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1182,7 +1182,7 @@
     "title": "요청하지 않은 Security 실패 메일: 정기 검사에서 취약점을 발견하고 고친 기록",
     "dir": "export/posts/107-scheduled-security-scan-remediation",
     "published_at": "2026-09-21T10:12:43+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1193,7 +1193,7 @@
     "title": "WinCal: 바탕화면에 달력을 박아넣는 Windows 위젯을 만들었다",
     "dir": "export/posts/109-win-cal-desktop-calendar",
     "published_at": "2026-09-22T14:59:26+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1204,7 +1204,7 @@
     "title": "NTFS Manager: macOS에서 NTFS를 읽기/쓰기로 — kext 없이 만든 마운트 유틸리티",
     "dir": "export/posts/112-ntfs-manager-macos-ntfs-rw",
     "published_at": "2026-09-23T12:42:55+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1215,7 +1215,7 @@
     "title": "ai-trend-bot: 갑자기 알림이 오지 않았다",
     "dir": "export/posts/116-ai-trend-bot-silent-failure-alert",
     "published_at": "2026-09-24T13:55:13+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1226,7 +1226,7 @@
     "title": "Open Camera: 유료 필터 앱에 지쳐서 직접 만든 iOS 카메라 PWA",
     "dir": "export/posts/113-open-camera-iphone-filter-pwa",
     "published_at": "2026-09-27T18:26:06+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1248,7 +1248,7 @@
     "title": "Fold Menu: 노치에 가려진 메뉴바 아이콘을 폴더 하나로 접는 macOS 앱",
     "dir": "export/posts/115-fold-menu-macos-menubar-folder",
     "published_at": "2026-09-28T19:15:00+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1259,7 +1259,7 @@
     "title": "PortManager: 개발 서버 포트와 외장 SSD를 한곳에서 관리하기",
     "dir": "export/posts/117-port-manager-macos-network-and-storage",
     "published_at": "2026-10-01T18:32:17+09:00",
-    "tistory_category": "프로젝트/개인",
+    "tistory_category": "프로젝트",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1270,7 +1270,7 @@
     "title": "Next.js 보안 공지를 우리 서비스에 대입해 봤다 — 15.5.25에서 15.5.27로",
     "dir": "export/posts/118-nextjs-september-2026-security-patch-review",
     "published_at": "2026-10-05T17:46:34+09:00",
-    "tistory_category": "개발 노트/웹·앱",
+    "tistory_category": "리서치",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1369,7 +1369,7 @@
     "title": "매일 돈다고 믿은 백업이 41일 동안 한 번도 돌지 않았다",
     "dir": "export/posts/128-jaywiki-backup-silent-41-days",
     "published_at": "2026-10-21T19:23:57+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1380,7 +1380,7 @@
     "title": "코드를 안 고친 PR이 보안 검사에 막혔다: 새 취약점과 만료된 예외가 같은 날 겹쳤다",
     "dir": "export/posts/125-jaywiki-security-exceptions-expired",
     "published_at": "2026-10-22T05:24:42+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""
@@ -1391,7 +1391,7 @@
     "title": "배포 한 번에 29분, 손이 여섯 번 갔다: 공개 저장소와 비공개 배포로 나눈 구조를 다시 본다",
     "dir": "export/posts/129-jaywiki-delivery-structure-review",
     "published_at": "2026-10-22T17:30:00+09:00",
-    "tistory_category": "개발 노트/운영·인프라",
+    "tistory_category": "운영 기록",
     "status": "pending",
     "tistory_url": "",
     "note": ""

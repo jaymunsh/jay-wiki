@@ -1,7 +1,7 @@
 {
   "title": "Memonowz: 내가 외울 것만 넣는 로컬 암기 PWA",
   "category": "개인 프로젝트",
-  "tistory_category": "프로젝트/개인",
+  "tistory_category": "프로젝트",
   "tags": [
     "dexie",
     "indexeddb",

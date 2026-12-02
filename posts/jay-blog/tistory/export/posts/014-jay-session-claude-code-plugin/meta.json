@@ -1,7 +1,7 @@
 {
   "title": "jay-session: 세션이 끊겨도 작업 맥락이 이어지게 만든 Claude Code 플러그인",
   "category": "개인 프로젝트",
-  "tistory_category": "프로젝트/개인",
+  "tistory_category": "프로젝트",
   "tags": [
     "claude-code",
     "developer-tools",

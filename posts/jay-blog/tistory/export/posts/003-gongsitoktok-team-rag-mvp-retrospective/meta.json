@@ -1,7 +1,7 @@
 {
   "title": "공시톡톡: 4인 팀 RAG 챗봇 MVP에서 통합과 검증을 배운 과정",
   "category": "팀 프로젝트",
-  "tistory_category": "프로젝트/팀",
+  "tistory_category": "프로젝트",
   "tags": [
     "dart",
     "fastapi",

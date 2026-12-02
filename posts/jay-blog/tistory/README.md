@@ -14,7 +14,7 @@ blog.leneu.cloud 의 글 128편과 화면을 티스토리(https://jaymunsh.tisto
 | `export/posts.csv` | 옛 주소 ↔ 새 글 짝 표. `tistory_url` 은 `queue.json` 에서 채워진다 (나중에 301 에 쓴다) |
 | `export/queue.json` | 올릴 순서(원래 발행일 순)와 `status`(pending/in_progress/published/failed)·`tistory_url`. 다시 만들어도 이 두 칸은 지켜진다 |
 | `export/posts/NNN-slug/` | 글 한 편: `meta.json`·`body.html`·`body.md`·`images/N.*`. `images/` 는 커밋하지 않는다(`--per-post` 로 다시 만든다) |
-| `category-map.json` | 옛 카테고리 → 티스토리 카테고리 규칙과 글별 예외(2026-12-02 오너 확정) |
+| `category-map.json`, `fable-category-assign.tsv` | 티스토리 카테고리 8칸과 글별 배정표(2026-12-02 오너 확정). 표의 옛 이름은 `rename` 으로 고친다 |
 | `export/pages/` | 티스토리 페이지 초안: `works.html`(작업물, `pages.mjs` 로 다시 만든다), `privacy.html`(개인정보 처리방침) |
 | `wiki-assets.json` | 운영 그림 id ↔ 저장소 파일. `convert.mjs` 가 sha256 으로 짝지은 결과 |
 | `preview/*.png` | 스킨을 샘플 글로 채운 미리보기 스크린샷 |
@@ -33,8 +33,8 @@ cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xm
 1. **스킨 등록.** 관리 → 꾸미기 → 스킨 변경 → 스킨 등록에 `jay-blog-tistory-skin.zip` 을 올리고 저장 → 적용.
    관리 → 꾸미기 → 메뉴/사이드바는 기본값으로 둔다. 홈 화면은 「글 목록」으로 둔다.
    예전 글(dev_leneu 시절)은 그대로 남는다. 스킨을 바꿔도 글은 안 바뀐다.
-2. **카테고리는 새 구조(2026-12-02 적용).** 리서치 / 개발 실험 / 프로젝트 / 개발 노트 / 도구·환경 / 시나리오 / 공부 기록 / 리뷰·일상.
-   글마다 들어갈 곳은 `category-map.json` 이 정하고 `meta.json`·`queue.json`·`posts.csv` 의 `tistory_category` 에 적힌다.
+2. **카테고리는 하위 칸 없는 8칸(2026-12-02 적용).** 리서치 / 개발 실험 / 프로젝트 / 운영 기록 / 시나리오 / 도구·환경 / 공부 기록 / 일상·후기.
+   글마다 들어갈 칸은 `fable-category-assign.tsv` 가 정하고 `meta.json`·`queue.json`·`posts.csv` 의 `tistory_category` 에 적힌다.
 3. **글 주소 형식은 「숫자」로 둔다.** 관리 → 블로그 → 주소 설정. 짝 표가 옛 id → 새 번호로 단순해진다.
 4. **글 붙여 넣기.** `export/index.html` 을 열고 위에서부터(원래 발행 순서, 오래된 글 먼저) 한 편씩:
    1. 글쓰기 → 오른쪽 위 「기본모드」를 **HTML** 로 바꾼다

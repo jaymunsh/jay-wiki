@@ -1,7 +1,7 @@
 {
   "title": "매일 돈다고 믿은 백업이 41일 동안 한 번도 돌지 않았다",
   "category": "개발 노트",
-  "tistory_category": "개발 노트/운영·인프라",
+  "tistory_category": "운영 기록",
   "tags": [
     "backup",
     "dead-mans-switch",

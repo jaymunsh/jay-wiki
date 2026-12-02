@@ -1,7 +1,7 @@
 {
   "title": "코드를 안 고친 PR이 보안 검사에 막혔다: 새 취약점과 만료된 예외가 같은 날 겹쳤다",
   "category": "개발 노트",
-  "tistory_category": "개발 노트/운영·인프라",
+  "tistory_category": "운영 기록",
   "tags": [
     "ci",
     "devlog",

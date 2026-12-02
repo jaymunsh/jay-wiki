@@ -1,7 +1,7 @@
 {
   "title": "NTFS Manager: macOS에서 NTFS를 읽기/쓰기로 — kext 없이 만든 마운트 유틸리티",
   "category": "개인 프로젝트",
-  "tistory_category": "프로젝트/개인",
+  "tistory_category": "프로젝트",
   "tags": [
     "diskarbitration",
     "fuse-t",
