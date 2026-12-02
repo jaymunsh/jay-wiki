@@ -52,8 +52,9 @@ cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xm
      광고 쿠키를 적은 새 문서가 필요하다.
    - 글이 충분히 올라간 뒤 관리 → 수익 → 애드센스 연동으로 신청한다.
    - 광고 자리: 홈·목록 위아래는 `[##_revenue_list_upper_##]`/`[##_revenue_list_lower_##]` 가 받는다.
-     글 본문 위·아래는 비워 둔 `div.ad-slot--top`/`--bottom` 이다. 수익 설정의 본문 광고가 들어오지 않으면
-     스킨 편집 → HTML 에서 그 div 안에 수동 광고 코드를 넣는다.
+     글 본문 광고는 티스토리가 `[##_article_rep_desc_##]` 안(`<!-- System - START/END -->` 자리)에 직접 넣는다.
+     2026-12-02 실제 화면에서는 애드센스 연동 전이라 두 치환자 모두 비어 있었다 — 연동 승인 뒤에 보인다.
+     본문 위·아래의 빈 `div.ad-slot--top`/`--bottom` 은 수동 광고 코드를 넣을 때만 쓴다.
 
 ## 티스토리에서 확인하지 못한 점
 

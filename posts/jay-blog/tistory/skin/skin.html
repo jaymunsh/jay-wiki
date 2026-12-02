@@ -24,35 +24,28 @@
   <!-- 820px 아래에서만 보이는 상단 바 -->
   <div class="blog-mtop">
     <button type="button" class="blog-burger" aria-label="메뉴 열기" aria-expanded="false" data-burger><span></span></button>
-    <a class="blog-mtitle" href="[##_blog_link_##]"><img src="./images/icon.png" alt="" width="18" height="18">[##_title_##]</a>
+    <a class="blog-mtitle" href="[##_blog_link_##]"><img class="blog-avatar" src="[##_image_##]" alt="" width="22" height="22">[##_title_##]</a>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="테마 바꾸기"></button>
   </div>
 
   <aside class="blog-rail blog-hush">
+    <!-- 블로그 한 덩어리: 프로필 사진 · 블로그 제목 · 필명과 주소 · 방문자 수. 값은 전부 티스토리 설정에서 온다 -->
     <div class="blog-rail-brand">
       <div class="row">
-        <div>
-          <a class="brand-home" href="[##_blog_link_##]"><b><img src="./images/icon.png" alt="" width="22" height="22">[##_title_##]</b></a>
-          <span class="host" data-host></span>
-        </div>
+        <a class="brand-home" href="[##_blog_link_##]">
+          <img class="blog-avatar" src="[##_image_##]" alt="">
+          <span class="brand-text">
+            <b>[##_title_##]</b>
+            <span class="brand-sub">[##_blogger_##]<span data-host></span></span>
+          </span>
+        </a>
         <button type="button" class="icon-btn" data-theme-toggle aria-label="테마 바꾸기"></button>
       </div>
-      <a class="back" href="https://portfolio.leneu.cloud">← jay-wiki로 가기</a>
+      <p class="blog-prof-bio">[##_desc_##]</p>
+      <p class="blog-visits">오늘 <b>[##_count_today_##]</b><span aria-hidden="true">·</span>누적 <b>[##_count_total_##]</b></p>
     </div>
 
     <div class="blog-rail-body">
-      <div class="blog-prof">
-        <div class="blog-prof-id">
-          <img class="blog-avatar" src="[##_image_##]" alt="">
-          <div><b>[##_blogger_##]</b></div>
-        </div>
-        <p class="blog-prof-bio">[##_desc_##]</p>
-        <div class="blog-prof-stat">
-          <div><b>[##_count_today_##]</b><span>오늘</span></div>
-          <div><b>[##_count_total_##]</b><span>누적</span></div>
-        </div>
-      </div>
-
       <s_search>
         <form class="blog-search" role="search" onsubmit="[##_search_onclick_submit_##]; return false;">
           <input type="search" name="[##_search_name_##]" value="[##_search_text_##]" placeholder="글 검색" aria-label="글 검색">
@@ -116,9 +109,6 @@
       <!-- 홈/목록 위 광고. 티스토리 수익(애드센스) 설정이 채운다 -->
       <div class="ad-slot ad-slot--list">[##_revenue_list_upper_##]</div>
 
-      <!-- 홈에서만 보이는 머리 (body id 로 가른다) -->
-      <div class="blog-list-head blog-home-head"><h1>전체 글</h1></div>
-
       <!-- 카테고리·태그·검색 목록 -->
       <s_list>
         <div class="blog-list-head">
@@ -162,7 +152,9 @@
               <h1 data-art-title>[##_article_rep_title_##]</h1>
               <!-- 본문 첫 문단의 p.post-summary 를 script.js 가 여기로 옮긴다 -->
               <s_ad_div>
+                <!-- 관리자로 로그인했을 때만 티스토리가 그린다. 방문자에게는 안 보인다 -->
                 <div class="blog-admin">
+                  <span class="lb">관리</span>
                   <a href="[##_s_ad_m_link_##]">수정</a>
                   <a href="#" onclick="[##_s_ad_s2_onclick_##]; return false;">[##_s_ad_s2_label_##]</a>
                   <a href="#" onclick="[##_s_ad_d_onclick_##]; return false;">삭제</a>

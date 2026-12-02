@@ -27,7 +27,7 @@
   paintToggles();
 
   var host = $('[data-host]');
-  if (host) host.textContent = location.host;
+  if (host && location.host) host.textContent = ' · ' + location.host;
 
   /* ---- 모바일 드로어 ---- */
   var shell = $('#blog-shell');
@@ -60,6 +60,11 @@
   }
 
   if (body && title) {
+    // 옛 에디터 글의 빈 문단(<p>&nbsp;</p>, <h1>&nbsp;</h1>)은 줄 간격 대신 쓰던 것이다. 스킨이 문단 여백을 주므로 숨긴다.
+    $$('p, h1', body).forEach(function (el) {
+      if (!el.textContent.trim() && !el.querySelector('img, iframe, figure, video')) el.classList.add('is-empty');
+    });
+
     // 변환 스크립트가 본문 맨 앞에 둔 요약 문단을 제목 아래로 옮긴다.
     var lede = $('p.post-summary', body);
     if (lede) {

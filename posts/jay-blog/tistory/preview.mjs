@@ -51,16 +51,19 @@ function render(tpl, scope) {
 }
 
 const counts = posts.reduce((m, p) => m.set(p.category, (m.get(p.category) ?? 0) + 1), new Map());
-const categoryList = (active) => `<ul class="tt_category"><li><a href="home.html" class="link_tit">분류 전체보기 <span class="c_cnt">(${posts.length})</span></a><ul class="category_list">${
-  [...counts].map(([c, n]) => `<li class="${c === active ? 'selected' : ''}"><a href="category.html" class="link_item">${c} <span class="c_cnt">(${n})</span></a></li>`).join('')
-}</ul></li></ul>`;
+// 티스토리가 실제로 그리는 모양(전체 글 + 상위·하위 두 단). 하위 카테고리는 모양을 보려고 넣은 예시다
+const SUBS = { 리서치: [['LLM', 30], ['도구', 13]] };
+const categoryList = (active) => `<ul class="tt_category"><li class=""><a href="home.html" class="link_tit"> 전체 글 <span class="c_cnt">(${posts.length})</span> </a>
+  <ul class="category_list">${[...counts].map(([c, n]) => `<li class="${c === active ? 'selected' : ''}"><a href="category.html" class="link_item"> ${c} <span class="c_cnt">(${n})</span> </a>${
+    SUBS[c] ? `\n  <ul class="sub_category_list">${SUBS[c].map(([s, k]) => `<li class=""><a href="category.html" class="link_sub_item"> ${s} <span class="c_cnt">(${k})</span> </a></li>`).join('\n')}</ul>` : ''
+  }</li>`).join('\n')}</ul></li></ul>`;
 const tagCounts = posts.flatMap((p) => p.tags.split(',')).reduce((m, t) => m.set(t, (m.get(t) ?? 0) + 1), new Map());
 const AD = '<div style="border:2px dashed #94a3b8;border-radius:8px;padding:18px;text-align:center;color:#64748b;font-size:13px">애드센스 자리</div>';
 
 const common = (bodyId, active) => ({
   s_t3: true, s_sidebar: true, s_sidebar_element: true, s_search: true,
-  title: 'jay-blog', blog_link: 'home.html', image: asset('posts/jay-blog/tistory/skin/images/icon.png'),
-  blogger: 'dev_leneu', desc: '만든 것과 그때의 판단을 남깁니다.', count_today: '0', count_total: '162',
+  title: 'dev_leneu', blog_link: 'home.html', image: 'https://tistory1.daumcdn.net/tistory/2904664/attach/88de6e58587645638b3ce3f69fe0f19f',
+  blogger: 'leneu', desc: '', count_today: '9', count_total: '45,253',
   body_id: bodyId, category_list: categoryList(active), search_name: 'search', taglog_link: '#', rss_url: '#',
   revenue_list_upper: AD, revenue_list_lower: '',
   s_rctps_popular_rep: posts.slice(3, 8).map((p) => ({
@@ -72,6 +75,11 @@ const common = (bodyId, active) => ({
   s_paging_rep: [1, 2, 3, 4, 5].map((n) => ({ paging_rep_link: 'href="#"', paging_rep_link_num: n === 1 ? '<span class="selected">1</span>' : String(n) })),
 });
 
+const listItems = (list) => list.map((p) => ({
+  list_rep_link: 'post.html', list_rep_title_text: p.title, list_rep_category: p.category,
+  list_rep_regdate: date(p).replace(/\. ?/g, '.').replace(/\.$/, ''), list_rep_summary: p.summary,
+  s_list_rep_thumbnail: thumb(p) ? { list_rep_thumbnail: asset(thumb(p)) } : false,
+}));
 const indexItem = (p) => ({
   s_index_article_rep: true,
   article_rep_link: 'post.html', article_rep_title: p.title, article_rep_category: p.category,
@@ -88,16 +96,13 @@ const desc = bodyOf(POST_ID).replace(/<p data-tistory-image="(\d+)"[^>]*>[\s\S]*
 const others = posts.filter((p) => p.category === post.category && p !== post).slice(0, 5);
 
 const pages = {
-  home: { ...common('tt-body-index'), page_title: 'jay-blog', s_article_rep: posts.slice(0, 10).map(indexItem) },
+  // 티스토리 홈은 s_list 로 그린다(목록 제목 = '전체 글')
+  home: { ...common('tt-body-index'), page_title: 'dev_leneu', s_list: { list_conform: '전체 글', list_count: String(posts.length) }, s_list_rep: listItems(posts.slice(0, 10)) },
   category: {
     ...common('tt-body-category', '리서치'),
     page_title: '리서치',
     s_list: { list_conform: '리서치', list_count: String(counts.get('리서치')) },
-    s_list_rep: posts.filter((p) => p.category === '리서치').slice(0, 10).map((p) => ({
-      list_rep_link: 'post.html', list_rep_title_text: p.title, list_rep_category: p.category,
-      list_rep_regdate: date(p).replace(/\. ?/g, '.').replace(/\.$/, ''), list_rep_summary: p.summary,
-      s_list_rep_thumbnail: thumb(p) ? { list_rep_thumbnail: asset(thumb(p)) } : false,
-    })),
+    s_list_rep: listItems(posts.filter((p) => p.category === '리서치').slice(0, 10)),
   },
   post: {
     ...common('tt-body-page', post.category),
@@ -106,7 +111,10 @@ const pages = {
       s_permalink_article_rep: true,
       article_rep_title: post.title, article_rep_category: post.category, article_rep_category_link: 'category.html',
       article_rep_date: `${date(post)} 09:00`,
-      article_rep_desc: `<div class="tt_article_useless_p_margin contents_style">${desc}</div>`,
+      // 티스토리가 본문 뒤에 붙이는 것: 빈 문단, 공감·공유 단추, 「카테고리의 다른 글」 표(스킨이 숨긴다)
+      article_rep_desc: `<div class="tt_article_useless_p_margin contents_style">${desc}<p data-ke-size="size16">&nbsp;</p></div>`
+        + '<div class="container_postbtn"><div class="postbtn_like"><button class="btn_post">♡ 공감</button> <button class="btn_post">공유</button></div></div>'
+        + '<div class="another_category"><h4>카테고리의 다른 글</h4><table><tr><th>숨겨져야 한다</th></tr></table></div>',
       s_tag_label: true,
       tag_label_rep: post.tags.split(',').map((t) => `<a href="#" rel="tag">${t}</a>`).join(', '),
       s_article_prev: { article_prev_link: '#', article_prev_title: posts[1].title },
@@ -123,7 +131,9 @@ const skin = readFileSync(join(HERE, 'skin/skin.html'), 'utf8')
   .replaceAll('./style.css', '../skin/style.css')
   .replaceAll('./images/', '../skin/images/')
   // 본문 위·아래 광고 자리는 치환자가 아니라 빈 div 다. 미리보기에서만 자리를 보인다
-  .replace(/(<div class="ad-slot ad-slot--(?:top|bottom)">)/g, `$1${AD}`);
+  .replace(/(<div class="ad-slot ad-slot--(?:top|bottom)">)/g, `$1${AD}`)
+  // 티스토리가 댓글 앞에 넣는 블로그 이름표
+  .replace('<section class="blog-cmt">', '<div data-tistory-react-app="Namecard"><div class="tt_box_namecard"><div class="tt_cont"><a class="tt_tit_cont" href="#">dev_leneu</a><br><a class="tt_desc" href="#">leneu 님의 블로그입니다.</a><br><button class="tt_btn_subscribe" type="button">구독하기 +</button></div></div></div><section class="blog-cmt">');
 for (const [name, scope] of Object.entries(pages)) writeFileSync(join(OUT, `${name}.html`), render(skin, scope));
 console.log(`→ ${relative(ROOT, OUT)}/{home,post,category}.html (글: ${post.old_id} ${post.title})`);
 

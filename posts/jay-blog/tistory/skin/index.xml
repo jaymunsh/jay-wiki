@@ -2,7 +2,7 @@
 <skin>
   <information>
     <name>jay-blog</name>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <description>
       <![CDATA[blog.leneu.cloud(jay-blog)의 화면을 옮긴 스킨. 좌측 레일 + 본문, 라이트/다크, 목차·mermaid 를 스크립트로 그린다.]]>
     </description>
