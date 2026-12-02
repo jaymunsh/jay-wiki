@@ -1,0 +1,23 @@
+{
+  "title": "시나리오: 이커머스 13 — 재무·회계가 거래와 비용을 기록하고 결산한다",
+  "category": "시나리오",
+  "tags": [
+    "accounting",
+    "finance",
+    "harness-engineering",
+    "modeline",
+    "reconciliation"
+  ],
+  "summary": "재무·회계 4명이 매출·매입, 채권·채무, 비용 증빙과 PG·은행 대사를 관리한다. 일일 수금 확인부터 월말·연간 결산, 부서 인계와 지표까지 따라간다.",
+  "old_id": 98,
+  "slug": "scenario-modeline-13-financial-close",
+  "old_url": "https://blog.leneu.cloud/98/scenario-modeline-13-financial-close",
+  "published_at": "2026-09-12T14:32:04+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    102,
+    96
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/98"
+}

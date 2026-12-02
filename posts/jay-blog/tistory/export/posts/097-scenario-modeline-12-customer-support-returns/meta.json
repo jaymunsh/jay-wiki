@@ -1,0 +1,23 @@
+{
+  "title": "시나리오: 이커머스 12 — CX·CS가 구매 전 문의부터 교환·환불·반복 문제까지 책임진다",
+  "category": "시나리오",
+  "tags": [
+    "customer-support",
+    "harness-engineering",
+    "modeline",
+    "refunds",
+    "returns"
+  ],
+  "summary": "구매 전 상담·주문 변경·배송·교환·반품·환불과 불만·분쟁 연계를 설명한다. 일간부터 연간 운영, 상담 품질·교육·VOC, 고객 A/B의 후속 기록과 KPI로 CX·CS의 전체 업무를 정리한다.",
+  "old_id": 97,
+  "slug": "scenario-modeline-12-customer-support-returns",
+  "old_url": "https://blog.leneu.cloud/97/scenario-modeline-12-customer-support-returns",
+  "published_at": "2026-09-12T14:32:04+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    102,
+    96
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/97"
+}

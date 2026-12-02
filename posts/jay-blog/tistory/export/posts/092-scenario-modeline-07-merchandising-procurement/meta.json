@@ -1,0 +1,23 @@
+{
+  "title": "시나리오: 이커머스 07 — MD의 시즌 계획이 발주와 재고가 된다",
+  "category": "시나리오",
+  "tags": [
+    "harness-engineering",
+    "inventory",
+    "merchandising",
+    "modeline",
+    "procurement"
+  ],
+  "summary": "시즌 구색과 가격대, 수요 예측, 공급사·발주·입고 차이, 재주문과 장기재고를 하나의 운영 흐름으로 설명한다. MD의 일간부터 연간 업무, 결정 자료, 인계와 KPI를 정리한다.",
+  "old_id": 92,
+  "slug": "scenario-modeline-07-merchandising-procurement",
+  "old_url": "https://blog.leneu.cloud/92/scenario-modeline-07-merchandising-procurement",
+  "published_at": "2026-09-12T14:32:02+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    102,
+    96
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/92"
+}

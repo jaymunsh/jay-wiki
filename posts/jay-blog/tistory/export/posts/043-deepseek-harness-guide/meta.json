@@ -1,0 +1,23 @@
+{
+  "title": "DeepSeek Harness 완벽 입문: CLI와 데스크톱 앱의 차이부터 플러그인 아키텍처까지",
+  "category": "리서치",
+  "tags": [
+    "agent",
+    "cli",
+    "cordis",
+    "deepseek",
+    "deepseek-harness",
+    "desktop",
+    "dsh",
+    "tools-workflow"
+  ],
+  "summary": "DeepSeek가 공개한 에이전트 런타임 DeepSeek Harness(dsh)의 핵심 구조, CLI와 커뮤니티 데스크톱 앱의 실체 비교, Cordis 플러그인 아키텍처와 로컬 실행법을 정리한 실전 가이드.",
+  "old_id": 43,
+  "slug": "deepseek-harness-guide",
+  "old_url": "https://blog.leneu.cloud/43/deepseek-harness-guide",
+  "published_at": "2026-08-30T17:11:08+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/43"
+}

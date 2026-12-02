@@ -1,0 +1,42 @@
+{
+  "title": "WinCal: 바탕화면에 달력을 박아넣는 Windows 위젯을 만들었다",
+  "category": "개인 프로젝트",
+  "tags": [
+    "csharp",
+    "desktop-widget",
+    "dotnet",
+    "google-calendar",
+    "personal-project",
+    "win32",
+    "windows",
+    "wpf"
+  ],
+  "summary": "바탕화면 위·아이콘 아래에 달력을 끼워 넣는 Windows 데스크톱 위젯 개발기. WorkerW와 XAML island 두 데스크톱 구조, 클릭 통과 창에서 클릭을 받는 저수준 훅, 사라진 더블클릭 메시지, 그리고 코드 서명을 포기한 이유까지.",
+  "old_id": 109,
+  "slug": "win-cal-desktop-calendar",
+  "old_url": "https://blog.leneu.cloud/109/win-cal-desktop-calendar",
+  "published_at": "2026-09-22T14:59:26+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/win-cal-desktop-calendar/wincal-icon.png",
+      "alt": "WinCal 앱 아이콘"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/win-cal-desktop-calendar/widget.png",
+      "alt": "바탕화면에 임베드된 WinCal. 종일 일정은 캘린더 색 칩, 시간 일정은 색 점으로 표시되고 우측에 메모 패널이 붙어 있다"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/win-cal-desktop-calendar/settings.png",
+      "alt": "설정 창. ICS 비밀 주소를 한 줄에 하나씩 넣고 테마·언어·모니터·불투명도·시작 프로그램을 고른다"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/win-cal-desktop-calendar/wincal-icon.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/109"
+}

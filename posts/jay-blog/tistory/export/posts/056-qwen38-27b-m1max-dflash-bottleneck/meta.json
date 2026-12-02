@@ -1,0 +1,24 @@
+{
+  "title": "M1 Max에서 Qwen3.8-27B가 27 tok/s에 닿지 못하는 이유를 좁혀 간 기록",
+  "category": "기술 실험",
+  "tags": [
+    "apple-silicon",
+    "benchmark",
+    "dflash",
+    "local-llm",
+    "mlx",
+    "omlx",
+    "qwen",
+    "speculative-decoding",
+    "tech-lab"
+  ],
+  "summary": "oMLX에서 16.5 tok/s에 멈춘 Qwen3.8-27B + DFlash2를 두고 oMLX 계층을 의심했다가, 번들 CLI 재현과 마이크로벤치로 병목 후보를 이 기계의 4-bit 행렬곱 커널 효율로 좁힌 기록. Ornith와의 실제 실험값을 함께 놓고, 두 모델을 실무에서 어떻게 나눠 쓸지까지 정리했다.",
+  "old_id": 56,
+  "slug": "qwen38-27b-m1max-dflash-bottleneck",
+  "old_url": "https://blog.leneu.cloud/56/qwen38-27b-m1max-dflash-bottleneck",
+  "published_at": "2026-09-02T21:01:32+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/56"
+}

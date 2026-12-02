@@ -1,0 +1,28 @@
+{
+  "title": "jay-blog: 위키에서 이 사이트 밖의 이야기를 떼어내 만든 블로그",
+  "category": "개인 프로젝트",
+  "tags": [
+    "blog",
+    "middleware",
+    "nextjs",
+    "personal-project",
+    "postgresql",
+    "privacy"
+  ],
+  "summary": "jay-wiki 안에 섞여 있던 개인 프로젝트 글을 떼어내 만든 블로그. 같은 Next.js 앱을 host로 갈랐고, 콘텐츠 수명주기와 개인정보 설계는 위키와 정반대로 잡았다.",
+  "old_id": 10,
+  "slug": "jayblog-split-from-wiki",
+  "old_url": "https://blog.leneu.cloud/10/jayblog-split-from-wiki",
+  "published_at": "2026-08-04T17:10:06+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/projects/jayblog/jayblog-reading-view.webp",
+      "alt": "jay-blog 글 화면. 왼쪽 레일에 카테고리·인기 글·태그가 있고 오른쪽이 본문이다"
+    }
+  ],
+  "cover": "web/public/assets/projects/jayblog/jayblog-reading-view.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/10"
+}

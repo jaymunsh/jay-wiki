@@ -1,0 +1,25 @@
+{
+  "title": "DeepSeek-V4-Flash-Vision-Exp 해부: 프론티어 모델과 비교한 시각 에이전트와 로컬 구동의 현실",
+  "category": "리서치",
+  "tags": [
+    "deepseek",
+    "deepseek-v4",
+    "local-llm",
+    "mlx",
+    "moe",
+    "multimodal",
+    "opus-48",
+    "research",
+    "vision-language",
+    "vllm"
+  ],
+  "summary": "DeepSeek-V4-Flash-Vision-Exp의 공식 아키텍처·벤치마크·API 사양을 팩트체크하고, Claude Opus 5·GPT-5.6 Sol·Gemini 3.7 Flash 같은 프론티어 모델과의 위치를 구분해 살펴본다. 168GB급 체크포인트를 로컬에서 돌리기 위한 메모리·하드웨어·비용도 현실적으로 계산했다.",
+  "old_id": 44,
+  "slug": "deepseek-v4-flash-vision-guide",
+  "old_url": "https://blog.leneu.cloud/44/deepseek-v4-flash-vision-guide",
+  "published_at": "2026-08-31T20:31:18+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/44"
+}

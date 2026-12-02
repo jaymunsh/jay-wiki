@@ -1,0 +1,60 @@
+{
+  "title": "Memonowz: 내가 외울 것만 넣는 로컬 암기 PWA",
+  "category": "개인 프로젝트",
+  "tags": [
+    "dexie",
+    "indexeddb",
+    "local-first",
+    "pwa",
+    "react",
+    "typescript",
+    "vite",
+    "zod"
+  ],
+  "summary": "내가 외울 단어·객관식·면접 질문을 브라우저에 저장하는 암기 PWA를 만들었다. 실제 학습 흐름, 복사해 쓸 수 있는 JSON 예시, 덱 가져오기와 통계를 보존하는 전체 백업의 차이를 정리했다.",
+  "old_id": 40,
+  "slug": "memonowz-local-first-flashcard-pwa",
+  "old_url": "https://blog.leneu.cloud/40/memonowz-local-first-flashcard-pwa",
+  "published_at": "2026-08-29T20:32:51+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/memonowz-local-first-flashcard-pwa/2026-10-home.png",
+      "alt": "Memonowz 홈 화면. 단어장과 플래시카드 덱을 모아 보고 설정과 덱 만들기로 들어간다"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/memonowz-local-first-flashcard-pwa/2026-10-deck.png",
+      "alt": "덱 화면. 정답이 숨겨진 카드 목록과 검색·필터, 공부하기와 시험보기 버튼을 함께 둔다"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/memonowz-local-first-flashcard-pwa/2026-10-paste.png",
+      "alt": "붙여넣기 화면. 두 열 작성 예시와 구분자 선택, 저장 전 카드 미리보기를 제공한다"
+    },
+    {
+      "n": 4,
+      "file": "images/4.png",
+      "source": "posts/jay-blog/assets/memonowz-local-first-flashcard-pwa/2026-10-history.png",
+      "alt": "학습 기록 화면. 날짜별 정답률과 자주 틀린 카드를 덱별로 확인한다"
+    },
+    {
+      "n": 5,
+      "file": "images/5.png",
+      "source": "posts/jay-blog/assets/memonowz-local-first-flashcard-pwa/2026-10-settings.png",
+      "alt": "설정 화면. 글자 크기를 바꾸면 문제·답·입력창과 보조 문구가 함께 커진다"
+    },
+    {
+      "n": 6,
+      "file": "images/6.png",
+      "source": "posts/jay-blog/assets/memonowz-local-first-flashcard-pwa/2026-10-study.png",
+      "alt": "플래시카드 시험 화면. 답을 뒤집어 스스로 채점하고 개념 설명을 확인한다"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/memonowz-local-first-flashcard-pwa/2026-10-home.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/40"
+}

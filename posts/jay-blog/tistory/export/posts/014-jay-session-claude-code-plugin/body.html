@@ -1,0 +1,310 @@
+<p class="post-summary">Claude Code에서 컨텍스트가 꽉 차면 자동 압축이 돌면서 방금 정한 것까지 흐려진다. 요약에 맡기는 대신 지우기 전에 문서로 남기고 다음 세션이 이어받게 하는 플러그인을 만들었다. 훅 3종에 파이썬 293줄이다.</p>
+<p>컨텍스트가 차오르면 결과가 나빠진다는 건 이제 새삼스러운 얘기가 아니다. 문제는 그다음에 뭘 하느냐다.</p>
+<p>한동안은 <code>/compact</code>를 썼다. 대화를 요약해 자리를 만들어 주니 흐름이 안 끊긴다. 그런데 <strong>압축한 뒤에 이어서 작업하면 아쉬운 결과가 자주 나왔다.</strong> 요약은 결국 정보를 버리는 일이고, 하필 버릴 게 가장 많이 쌓인 시점에 돈다.</p>
+<p>그래서 <code>/clear</code>로 바꿨다. 적어도 내 환경에서는 이쪽 결과물이 눈에 띄게 나았다. 애매하게 압축된 맥락을 안고 가는 것보다, 깨끗한 세션에 필요한 것만 다시 얹는 편이 나았다.</p>
+<p>대신 <code>/clear</code>는 말 그대로 세션을 초기화한다. <strong>그래서 인수인계 문서가 중요해졌다.</strong> 지우기 전에 "지금까지 한 것, 다음에 할 것, 밟은 함정"을 정리해 달라고 요청하고, 새 세션에 붙여 넣을 프롬프트까지 받아 두는 식이었다.</p>
+<p>이걸 매번 손으로 했다. 세션마다 같은 요청을 다시 쓰고, 받은 문서를 어딘가 두고, <code>/clear</code> 후에 그 경로를 다시 알려 줬다. <strong>그 반복을 일부라도 자동화하려고 만든 것이 <code>jay-session</code>이다.</strong> 추적 파일 12개에 파이썬 293줄짜리 작은 플러그인이고, 저장소는 <a href="https://github.com/jaymunsh/jay-claude">github.com/jaymunsh/jay-claude</a>에 MIT로 공개해 뒀다.</p>
+<h2 id="요약에-맡기는-대신-지우기-전에-적기로-했다">요약에 맡기는 대신 지우기 전에 적기로 했다</h2>
+<p>동작은 단순하다.</p>
+<pre class="mermaid">flowchart TB
+  work["작업 중"] --&gt;|"/jay-new"| doc["인계 문서를 쓴다&lt;br/&gt;목표 · 한 것 · 다음 할 일 · 함정"]
+  doc --&gt;|"/clear"| empty["빈 세션"]
+  empty --&gt;|"SessionStart 훅"| inject["문서 경로를 자동으로 물려준다"]
+  inject --&gt; resume["읽고 브리핑한 뒤 이어서 작업"]</pre><p><code>/jay-new</code>를 치면 지금까지의 작업을 문서로 남긴다. 그다음 <code>/clear</code>를 치면 훅이 새 세션에 그 문서의 경로를 자동으로 넘긴다. 압축을 기다리다 당하는 게 아니라, 내가 고른 시점에 내가 고른 내용을 넘긴다.</p>
+<p>전에 손으로 하던 것과 비교하면 이렇다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>전</th>
+<th>후</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>정리 요청</td>
+<td>세션마다 같은 요청을 다시 씀</td>
+<td><code>/jay-new</code></td>
+</tr>
+<tr>
+<td>문서 보관</td>
+<td>어딘가에 두고 기억</td>
+<td><code>.claude/session/</code>에 규칙대로</td>
+</tr>
+<tr>
+<td>clear 후 이어받기</td>
+<td>경로를 다시 알려 줌</td>
+<td>훅이 자동으로 넘김</td>
+</tr>
+</tbody></table></div>
+<p><strong>없앤 건 판단이 아니라 반복이다.</strong> 무엇을 남길지는 여전히 매번 다르고 그건 자동화 대상이 아니다. 매번 똑같이 치던 요청과 매번 똑같이 알려 주던 경로만 걷어냈다.</p>
+<p>기능은 셋이다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>명령</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/jay-new</code></td>
+<td>인계 문서 작성. 다음 세션이 이걸 받는다</td>
+</tr>
+<tr>
+<td><code>/jay-init</code></td>
+<td>개발일지 기록 켜기. 매 턴의 요청·결과·변경 파일을 쌓는다</td>
+</tr>
+<tr>
+<td><code>/jay-brief</code></td>
+<td>프로젝트 브리프 작성. 저장소를 처음 보는 쪽에 설명한다</td>
+</tr>
+</tbody></table></div>
+<p>개발일지는 인계와 별개로 겸사겸사 붙였다. 인계 문서가 "다음 세션이 이어받을 것"만 담는 데 반해, 이쪽은 <strong>모든 요청을 그냥 다 쌓는다.</strong> 나중에 회고하거나 "지난달에 그거 어떻게 고쳤더라"를 찾을 때 쓰려는 것이다. 성격이 달라서 기본은 꺼져 있고 <code>/jay-init</code>을 쳐야 켜진다.</p>
+<h2 id="스킬로-만들었다가-플러그인으로-다시-만들었다">스킬로 만들었다가 플러그인으로 다시 만들었다</h2>
+<p>처음엔 <code>~/.claude/skills/</code>에 스킬로 넣었다. 잘 돌았는데 남에게 주려니 막혔다.</p>
+<p><strong>스킬은 훅을 실을 수 없다.</strong> 자동 주입을 하려면 받는 사람이 자기 <code>settings.json</code>을 직접 손봐야 했다. 도구 하나 쓰자고 설정 파일을 편집하게 만드는 건 설치라고 부르기 어렵다.</p>
+<p>플러그인으로 재구성하면서 훅을 플러그인 안에 넣었다. 지금은 설치해도 사용자의 <code>settings.json</code>을 건드리지 않는다.</p>
+<pre><code class="hljs language-bash">claude plugin marketplace add jaymunsh/jay-claude
+claude plugin install jay-session@jay-claude
+</code></pre><h2 id="스킬과-훅을-잊힐-수-있는가-로-나눴다">스킬과 훅을 "잊힐 수 있는가"로 나눴다</h2>
+<p>플러그인 안에서도 어떤 걸 훅에 두고 어떤 걸 스킬에 둘지 정해야 했다. 기준을 이렇게 잡았다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>어디에</th>
+<th>왜</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>판단이 필요한 일</td>
+<td>스킬</td>
+<td>인계 문서에 뭘 담을지, 검색 결과를 어떻게 요약할지</td>
+</tr>
+<tr>
+<td>기계적인 일</td>
+<td>훅</td>
+<td>매 턴 기록, 문서 경로 주입</td>
+</tr>
+</tbody></table></div>
+<p>기준의 핵심은 <strong>잊힐 수 있는가</strong>다. "매 턴 기록해야지" 같은 지시는 세션이 길어지면 조용히 안 지켜진다. 지시가 아니라 훅으로 박아야 하는 대표적인 종류다.</p>
+<p>반대로 "이 인계 문서에 무엇을 남길 가치가 있는가"는 기계가 못 정한다. 그건 스킬로 두고 판단에 맡겼다.</p>
+<h2 id="훅을-늘리지-않는-걸-기준으로-삼았다">훅을 늘리지 않는 걸 기준으로 삼았다</h2>
+<p>이 도구는 매 세션, 매 턴 돈다. 그래서 처음부터 기준을 하나 잡았다. <strong>가장 적은 것으로 가장 많이 얻는다.</strong> 훅은 사용자가 부른 적 없는데 실행되는 코드이고, 늘어날수록 느려지는 것도 이상해지는 것도 사용자 탓이 아닌 자리에서 생긴다.</p>
+<p>훅은 셋으로 끝냈다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>훅</th>
+<th>언제</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SessionStart</code></td>
+<td>세션 시작</td>
+<td>인계 문서 <strong>경로</strong>를 넘긴다</td>
+</tr>
+<tr>
+<td><code>Stop</code></td>
+<td>매 턴 종료</td>
+<td>개발일지에 한 줄 쌓는다 (켠 경우만)</td>
+</tr>
+<tr>
+<td><code>PreCompact</code></td>
+<td>압축 직전</td>
+<td>대화 파일 <strong>경로</strong>를 남긴다</td>
+</tr>
+</tbody></table></div>
+<p>셋 다 하는 일이 짧다. 그리고 셋 중 둘은 결과물이 경로 한 줄이다.</p>
+<p>넣을 수 있었지만 뺀 것들이 더 많다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>뺀 것</th>
+<th>대신</th>
+<th>왜</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>문서 본문 주입</td>
+<td>경로만</td>
+<td>안 읽을 문서를 매번 들이마시고 버린다</td>
+</tr>
+<tr>
+<td>압축 전 대화 사본</td>
+<td>원본 경로</td>
+<td>대화 파일은 디스크에 그대로 남는다</td>
+</tr>
+<tr>
+<td>시간 컷오프</td>
+<td>문서 나이 라벨</td>
+<td>임의 상수는 조용한 실패를 만든다</td>
+</tr>
+<tr>
+<td>날짜별 개발일지 분리</td>
+<td>월별</td>
+<td>파일이 커지는 것만 막으면 된다</td>
+</tr>
+<tr>
+<td><code>CHANGELOG.md</code></td>
+<td><code>git log</code></td>
+<td>손으로 옮겨 적으면 둘이 어긋난다</td>
+</tr>
+<tr>
+<td>테스트 프레임워크</td>
+<td><code>--selftest</code> 하나</td>
+<td>293줄에 붙일 만한 무게가 아니다</td>
+</tr>
+<tr>
+<td>빌드 단계</td>
+<td>없음</td>
+<td><code>python3</code>만 있으면 돈다</td>
+</tr>
+</tbody></table></div>
+<p>외부 의존성은 하나도 없고, 설치해도 사용자의 <code>settings.json</code>을 건드리지 않는다. 개발일지도 기본은 꺼져 있다.</p>
+<p><strong>기본값이 "아무것도 안 함"이 되도록 맞춘 것이다.</strong> <code>/jay-init</code>을 쳐야 기록이 쌓이고 <code>/jay-new</code>를 쳐야 문서가 생긴다. 그래서 이 플러그인을 깔아만 두고 아무것도 안 치면, 세션에서 체감되는 변화가 없어야 한다. 뒤에 나오는 대로 그 기본 경로에서 실제로 몇 군데가 깨져 있었다.</p>
+<h2 id="훅이-문서-본문-대신-경로만-넘긴다">훅이 문서 본문 대신 경로만 넘긴다</h2>
+<p>처음엔 <code>SessionStart</code> 훅이 인계 문서 전문을 새 세션에 밀어 넣었다. 바로 읽히니 확실해 보였다.</p>
+<p>문제는 이 훅이 <strong>이어서 할 때만 터지는 게 아니라는 것</strong>이다. 전혀 무관한 작업을 하려고 <code>/clear</code>를 쳐도 똑같이 터진다. 그럴 때마다 안 읽을 문서를 수천 토큰어치 들이마신 뒤 버리게 된다.</p>
+<p>경로만 넘기게 바꿨다. 실측으로 4,354자가 297자가 됐다.</p>
+<p>이어서 할 거면 그 경로를 읽으면 되고, 아니면 무시하면 된다. <strong>읽을지 말지를 판단하는 데 필요한 정보는 본문이 아니라 제목과 나이면 충분하다.</strong></p>
+<h2 id="시간-컷오프를-없앴다">시간 컷오프를 없앴다</h2>
+<p>한동안은 인계 문서가 30분보다 오래됐으면 주입하지 않았다. 오래된 문서로 엉뚱한 작업을 이어가는 걸 막으려는 것이었다.</p>
+<p>써 보니 최악의 동작이었다. 30분을 넘기는 순간 <strong>아무 말 없이 아무것도 안 한다.</strong> 사용자 입장에서는 정책이 아니라 고장이다. 훅이 죽었는지, 플러그인이 안 붙었는지, 의도된 건지 구분할 방법이 없다.</p>
+<p>지금은 컷오프 없이 문서의 나이를 라벨로 붙인다.</p>
+<pre><code>이전 세션의 인계 문서가 있습니다: .claude/session/handoff-20260807-1027.md (방금 작성)
+</code></pre><p>"방금", "5시간 전", "31일 전"이 붙는다. 31일 전 문서라면 정말 이어서 하려는 게 맞는지 먼저 확인하라고 지시가 같이 나간다. <strong>임의의 상수로 자르는 대신 판단 재료를 주는 쪽으로 바꾼 것이다.</strong></p>
+<h2 id="clear와-compact의-문구를-갈랐다">clear와 compact의 문구를 갈랐다</h2>
+<p>같은 <code>SessionStart</code> 훅이 <code>/clear</code> 뒤에도 터지고 <code>/compact</code> 뒤에도 터진다. 처음엔 같은 문구를 썼는데 상황이 다르다.</p>
+<ul>
+<li><code>clear</code> 뒤에는 아무것도 없다. 읽고 브리핑하고 시작해야 한다</li>
+<li><code>compact</code> 뒤에는 압축 요약이 이미 있고 <strong>작업이 진행 중이다.</strong> 거기서 처음부터 브리핑하면 하던 일을 끊는다</li>
+</ul>
+<p>그래서 <code>compact</code> 쪽에는 브리핑하지 말라는 지시가 들어간다.</p>
+<p>이 갈래에서 테스트가 틀린 적이 있다. compact 문구에 "브리핑하지 마세요"가 들어가는데 검증을 <code>assert "브리핑" not in ...</code>으로 짰다. 실패하길래 봤더니 코드가 아니라 테스트가 틀렸다.</p>
+<h2 id="precompact는-사본이-아니라-경로만-남긴다">PreCompact는 사본이 아니라 경로만 남긴다</h2>
+<p>자동 압축이 임박했을 때 대화를 통째로 복사해 둘까 했는데 필요 없었다.</p>
+<p><strong>압축은 모델의 컨텍스트만 지운다. 대화 파일은 디스크에 그대로 남는다.</strong> 사후에 필요한 건 복사본이 아니라 원본을 가리키는 주소다. 그래서 <code>PreCompact</code> 훅은 경로 한 줄만 남긴다.</p>
+<h2 id="개발일지를-날짜별이-아니라-월별로-쌓는다">개발일지를 날짜별이 아니라 월별로 쌓는다</h2>
+<p><code>/jay-init</code>으로 켜면 매 턴의 요청·결과·변경 파일이 파일 하나에 쌓인다. "지난달에 그거 어떻게 고쳤더라"에 쓴다.</p>
+<p>날짜별로 쪼갤 수도 있었는데 월별로 했다. 검색은 <code>devlog*.md</code>로 전체를 훑으니 몇 조각이든 상관없고, <strong>한 파일이 무한정 커지는 것만 막으면 된다.</strong> 월이 바뀔 때만 갈라지고 합쳐지는 일은 없다.</p>
+<p><code>Stop</code> 훅이 매 턴 실행되므로 어디까지 기록했는지 커서를 따로 둔다. 이게 없으면 매 턴 전체가 중복 기록된다.</p>
+<h2 id="버전을-안-올리면-고친-게-반영되지-않는다">버전을 안 올리면 고친 게 반영되지 않는다</h2>
+<p>이 프로젝트에서 가장 비싸게 배운 것이다. <strong>두 세션을 여기에 썼다.</strong></p>
+<p>코드를 고치고 push한 다음 이렇게 했다.</p>
+<pre><code class="hljs language-bash">claude plugin marketplace update jay-claude
+claude plugin update jay-session@jay-claude
+</code></pre><p>그런데 고친 게 반영되지 않았다. <code>marketplace update</code>로 clone은 최신이 되는데, 설치본은 <code>cache/&lt;이름&gt;/&lt;버전&gt;/</code> 아래에 버전별로 들어간다. <strong>매니페스트의 버전이 그대로면 새로 받을 게 없다고 판단한다.</strong></p>
+<p>빠진 줄은 이거였다.</p>
+<pre><code class="hljs language-bash"><span class="hljs-comment"># jay-session/.claude-plugin/plugin.json 의 version 을 올린다</span>
+</code></pre><p>이게 빠지면 앞뒤 절차가 전부 무의미하다. 증상이 조용해서 더 나빴다. 에러가 없으니 "왜 안 고쳐지지"만 반복하게 된다.</p>
+<p>비슷한 함정이 하나 더 있었다. <strong><code>/clear</code>는 플러그인을 다시 로드하지 않는다.</strong> <code>plugin list</code>에는 enabled로 나오는데 스킬·명령·훅이 전부 미로드일 수 있다. 구분법은 세션의 스킬 목록에 <code>jay-session:*</code>이 있는지 보는 것이고, 해결은 <code>/reload-plugins</code>다. 한동안 재시작이 필요한 줄 알았다.</p>
+<h2 id="없는-게-정상인-경로에서-셸이-죽었다">없는 게 정상인 경로에서 셸이 죽었다</h2>
+<p>문서에 적어둔 셸 명령들이 파일이 없을 때 죽는 문제가 있었다.</p>
+<p><strong>zsh는 매치되지 않는 글롭에서 명령 자체를 실패시킨다.</strong> <code>grep ... .claude/session/devlog*.md</code>는 파일이 없으면 <code>no matches found</code>로 죽고, <code>2&gt;/dev/null</code>로도 안 막힌다. 글롭 확장이 명령 실행보다 먼저라서다.</p>
+<p>글롭을 셸이 아니라 명령에 넘기는 걸로 바꿨다.</p>
+<pre><code class="hljs language-bash">grep -r --include=<span class="hljs-string">'devlog*.md'</span> ...
+</code></pre><p>그런데 이걸로도 안 끝났다. <strong><code>grep -r --include=</code>도 대상 디렉터리 자체가 없으면 경고를 내고 exit 2다.</strong> 글롭 문제만 피하고 이걸 놓쳐서, 빈 프로젝트에서 명령이 에러를 하나 뱉고 시작했다. 두 문제는 별개고 둘 다 처리해야 한다.</p>
+<p><code>find</code>에서도 하나 밟았다. 숨김 항목을 빼려고 <code>-name '.*' -prune</code>을 썼는데, 이게 현재 디렉터리 <code>.</code>을 매치해서 전부 잘라낸다. 결과가 조용히 통째로 빈다. <code>-name '.?*'</code>이 맞다.</p>
+<h2 id="저장소-밖에서-한-사이클을-돌리고-나서야-기본-경로가-깨진-걸-알았다">저장소 밖에서 한 사이클을 돌리고 나서야 기본 경로가 깨진 걸 알았다</h2>
+<p>마지막 세 커밋은 성격이 앞의 것들과 다르다. 기능 추가가 아니라 <strong>이 저장소 밖에서 실제로 한 번 써 보고</strong> 나온 수정이다.</p>
+<p>그때까지의 검증은 전부 <code>.claude/session/</code>이 이미 있는 git 저장소 안에서만 했다. 개발하던 저장소가 그랬으니까. 그런데 이 플러그인의 기본값은 정반대다.</p>
+<p><strong>개발일지는 <code>/jay-init</code>을 쳐야 쌓이고 인계 문서는 <code>/jay-new</code>를 쳐야 생긴다.</strong> 즉 <code>.claude/session/</code>이 통째로 없는 프로젝트, git 저장소도 아닌 폴더가 처음 설치한 사람이 보는 화면이다. 그 경로를 아무도 안 밟아본 것이다.</p>
+<p>훅 자체는 처음부터 그렇게 짜여 있었다. 깨진 건 문서에 적힌 셸 명령들이었다. 위의 zsh 글롭과 <code>find</code> 문제가 전부 여기서 나왔고, <code>.gitignore</code>를 묻는 절차가 git 저장소인지 확인도 없이 물어서 git이 아닌 폴더에 아무것도 읽지 않을 <code>.gitignore</code>를 만들 뻔한 것도 여기서 나왔다.</p>
+<p><strong><code>--selftest</code>로는 안 잡히는 종류였다.</strong> 훅이 아니라 문서에 적힌 절차라서 실제로 빈 폴더에서 밟아봐야 나온다.</p>
+<p>여기서 하나 더 배웠다. <strong>문서가 "이렇게 하라"고 적어둔 셸 명령이 실제로 그렇게 동작하지 않을 수 있다.</strong> 비-git 폴더의 구조를 뽑는 데 <code>ls -R</code>을 쓰면서 괄호에 "숨김·의존성 폴더 제외"라고 적어 뒀는데, <code>ls -R</code>에는 제외 기능 자체가 없다. 실측에서 <code>node_modules</code>를 통째로 뱉었다. 지금은 <code>find ... -prune</code>이다.</p>
+<h2 id="만들면서-규칙-몇-개를-정했다">만들면서 규칙 몇 개를 정했다</h2>
+<p>기능과 직접 상관은 없지만 반복해서 도움이 된 것들이다.</p>
+<p><strong>같은 내용을 두 곳에 쓰지 않는다.</strong> <code>/jay-brief</code>의 전체 절차는 명령 파일에만 두고 스킬에는 결과물의 질을 좌우하는 규칙 몇 개만 뒀다. 복제하면 둘이 어긋날 자리가 생기고, 어긋나는 순간 어느 쪽이 맞는지 아무도 모른다. 같은 이유로 <code>CHANGELOG.md</code>도 두지 않는다. <code>git log</code>가 이미 그 역할을 하고, 손으로 옮겨 적는 순간 둘이 벌어지기 시작한다.</p>
+<p><strong>날짜와 시각은 짐작하지 말고 <code>date</code>를 실행한다.</strong> 01시 06분에 쓴 인계 문서에 <code>2115</code>가 박힌 적이 있다. 정렬이 파일명이 아니라 수정 시각 기준이라 훅은 멀쩡히 돌았고, 그래서 오래 안 잡혔다. 형식만 정해두고 값의 출처를 안 정하면 이렇게 된다.</p>
+<p><strong>기능이 있는 것과 발견 가능한 것은 별개다.</strong> <code>/jay-new</code>가 인자를 받는데 힌트를 안 달아서 아무도 몰랐다. 명령에 인자를 받으면 힌트를 반드시 같이 단다.</p>
+<p><strong>한글이 섞인 줄에 ASCII 박스의 오른쪽 테두리를 두지 않는다.</strong> 한글 폭이 ASCII의 정확히 2배가 아닌 폰트가 있어서 어떤 패딩으로도 안 맞는다. 왼쪽 테두리만 쓴다.</p>
+<h2 id="남은-한계">남은 한계</h2>
+<p><strong>판단의 이유는 자동으로 안 남는다.</strong> 개발일지 자동 기록은 대화에서 요청·결과·파일만 기계적으로 뽑는 수준이다. "왜 그렇게 정했는가"는 사용자가 남겨 달라고 해야 들어간다. 결정 이력을 남기고 싶으면 의식적으로 해야 하고, 이건 이 도구가 없애려던 "잊힐 수 있는 일"에 그대로 해당한다. 아직 못 푼 부분이다.</p>
+<p><strong><code>/clear</code>는 자동화할 수 없다.</strong> 슬래시 명령은 사용자 입력으로만 실행되고 훅도 세션을 지우지 못한다. 자동인 건 clear 이후의 주입뿐이라, 인계 문서를 쓰고 지우는 건 여전히 사람이 두 번 쳐야 한다.</p>
+<p><strong>스킬은 슬래시 목록에서 숨길 수 없다.</strong> 명령 셋과 나란히 스킬 항목이 보인다. 스킬 설정에 노출을 끄는 항목이 없어서 그렇다. 외울 건 명령 셋뿐이고 <code>/jay-</code>까지 치면 그 셋만 걸리니 실사용에 지장은 없지만, 목록이 깔끔하지는 않다.</p>
+<p><strong>검증 수단이 <code>--selftest</code> 하나다.</strong> 파이썬 293줄에 테스트 프레임워크를 붙이는 건 과하다고 봤는데, 위에서 적은 것처럼 정작 문제는 코드가 아니라 문서에 적힌 절차에서 나왔다. 그쪽은 지금도 사람이 빈 폴더에서 직접 밟아보는 것 말고는 방법이 없다.</p>
+<h2 id="만들고-나서">만들고 나서</h2>
+<p>지금 이 글을 쓰는 세션도 인계 문서를 물려받아 시작했다. 아침에 다른 작업을 마치고 남긴 문서를 새 세션이 받아서, 그게 이미 끝난 일이라는 걸 확인하고 새 주제로 넘어갔다. 의도한 대로 동작한 것이다.</p>
+<p>만들면서 가장 많이 고친 건 기능이 아니라 <strong>조용히 실패하는 자리</strong>였다. 30분 컷오프, 버전을 안 올렸을 때의 no-op, 매치 없는 글롭, 짐작으로 박은 타임스탬프. 넷 다 에러를 안 내고 그냥 아무 일도 안 일어난다는 공통점이 있다.</p>
+<p>혼자 쓰는 도구였다면 넷 다 그냥 안고 갔을 것이다. 남에게 줄 수 있는 형태로 만들려니 "안 되는데 왜 안 되는지 알 수 없는" 상태가 제일 큰 비용이었다.</p>
+<h2 id="덧-공식-문서는-compact와-clear를-이렇게-나눈다">덧: 공식 문서는 compact와 clear를 이렇게 나눈다</h2>
+<p>내 경험만으로 쓰기엔 근거가 약해서, 만들고 나서 공식 문서를 찾아봤다. 정리해 둔다.</p>
+<h3 id="전제부터가-컨텍스트는-채우면-나빠진다-이다">전제부터가 "컨텍스트는 채우면 나빠진다"이다</h3>
+<p>Claude Code 모범 사례 문서는 대부분의 권장 사항이 <strong>제약 하나</strong>에서 나온다고 적어 두었다. 컨텍스트 창은 빨리 차고, 차오를수록 성능이 떨어진다는 것이다. 창이 꽉 차 가면 앞서 준 지시를 잊거나 실수가 늘어난다고 명시한다.</p>
+<p>즉 "컨텍스트가 차면 결과가 나빠진다"는 체감이 아니라 문서에 적힌 전제다.</p>
+<h3 id="둘은-원래-다른-상황을-위한-도구다">둘은 원래 다른 상황을 위한 도구다</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>/compact</code></th>
+<th><code>/clear</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>언제</td>
+<td>같은 작업을 <strong>이어서</strong> 할 때</td>
+<td><strong>다른 작업</strong>을 시작할 때</td>
+</tr>
+<tr>
+<td>누가 정리하나</td>
+<td>모델이 요약한다</td>
+<td>사람이 적는다</td>
+</tr>
+<tr>
+<td>성격</td>
+<td>손실이 있지만 내가 쓸 게 없다</td>
+<td>손이 가지만 남는 게 내가 고른 것이다</td>
+</tr>
+<tr>
+<td>되돌리기</td>
+<td>요약이 남는다</td>
+<td><strong>되돌릴 수 없다</strong></td>
+</tr>
+</tbody></table></div>
+<p><code>/compact</code>는 지시를 붙여 방향을 줄 수 있다. <code>/compact Focus on the API changes</code> 처럼 쓰면 무엇을 남길지 직접 정할 수 있다.</p>
+<h3 id="자동-압축의-약점도-문서에-적혀-있다">자동 압축의 약점도 문서에 적혀 있다</h3>
+<p>가장 인상적이었던 것은 자동 압축이 <strong>모델이 가장 덜 똑똑한 시점에 일어난다</strong>는 지적이다. 컨텍스트가 한계까지 찬 상태에서 요약을 시키기 때문이다.</p>
+<p>또 하나는 <strong>모델이 작업의 진행 방향을 예측할 수 없다</strong>는 것이다. 문서의 예시가 정확하다. 긴 디버깅 세션 끝에 자동 압축이 돌아 조사 과정을 요약했는데, 다음 요청이 "아까 본 다른 경고를 고쳐 줘"라면, 세션이 디버깅에 쏠려 있었으므로 그 경고는 요약에서 빠져 있을 수 있다.</p>
+<p>내가 <code>/compact</code> 뒤에 아쉬운 결과를 자주 만난 게 이 두 가지와 맞물린다.</p>
+<h3 id="공식-권장도-생각보다-clear-쪽으로-기운다">공식 권장도 생각보다 <code>/clear</code> 쪽으로 기운다</h3>
+<p>문서는 무관한 작업 사이에 <code>/clear</code>를 <strong>자주</strong> 쓰라고 권한다. 그리고 흔한 실패 패턴 두 개를 이렇게 정리한다.</p>
+<ul>
+<li><strong>한 세션에 이것저것 섞기</strong> — 다른 걸 물었다가 원래 작업으로 돌아오면 컨텍스트가 무관한 정보로 찬다</li>
+<li><strong>같은 걸 계속 고치기</strong> — 실패한 접근으로 컨텍스트가 오염된다</li>
+</ul>
+<p>두 번째의 처방이 특히 분명하다. <strong>두 번 고쳐도 안 되면 <code>/clear</code> 하고, 배운 것을 담아 더 나은 프롬프트로 새로 시작하라</strong>는 것이다. 깨끗한 세션에 좋은 프롬프트가, 수정이 쌓인 긴 세션보다 거의 항상 낫다고 적혀 있다.</p>
+<h3 id="내가-하는-건-문서의-두-갈래-사이에-있다">내가 하는 건 문서의 두 갈래 사이에 있다</h3>
+<p>문서의 구분대로면 <code>/clear</code>는 <strong>다른</strong> 작업을 시작할 때 쓰는 것이다. 그런데 나는 <strong>같은</strong> 작업을 이어서 할 때도 <code>/clear</code>를 친다. 모델의 요약을 받는 대신 내가 적은 문서를 넘긴다.</p>
+<p><strong>즉 <code>/compact</code>가 하는 일을 사람이 대신하는 셈이다.</strong> 문서가 <code>/clear</code> 쪽에 붙여 둔 "사람이 적는다"를 이어서 하는 작업에까지 끌어온 것이고, <code>jay-session</code>은 그중 반복되는 부분만 걷어낸 것이다.</p>
+<p>이게 모두에게 맞는 방식이라고는 생각하지 않는다. 매번 문서를 쓰는 비용이 있고, 문서에 안 적은 건 진짜로 사라진다. 다만 내 작업에서는 그 비용이 애매하게 압축된 맥락을 안고 가는 것보다 쌌다.</p>
+<h3 id="안-써-본-선택지도-있다">안 써 본 선택지도 있다</h3>
+<p>이번에 찾아보며 알게 된 것들이다. 순서대로 더 가벼운 방법이다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>방법</th>
+<th>무엇</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/compact &lt;지시&gt;</code></td>
+<td>무엇을 남길지 지정해서 압축</td>
+</tr>
+<tr>
+<td>CLAUDE.md에 압축 지침</td>
+<td>"압축할 때 수정한 파일 목록과 테스트 명령은 반드시 남겨라" 같은 규칙을 고정</td>
+</tr>
+<tr>
+<td><code>/rewind</code>의 부분 요약</td>
+<td>특정 지점부터 또는 지점까지만 골라서 요약</td>
+</tr>
+<tr>
+<td>서브에이전트</td>
+<td>조사를 별도 컨텍스트에서 시켜 본 세션을 안 더럽힌다</td>
+</tr>
+</tbody></table></div>
+<p>특히 CLAUDE.md에 압축 지침을 박는 건 <code>/compact</code>의 손실을 줄이는 방향이라 내 방식과 목적이 겹친다. 진작 알았으면 이 플러그인을 만들기 전에 먼저 시도해 봤을 것 같다.</p>
+<p>출처: <a href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a href="https://claude.com/blog/using-claude-code-session-management-and-1m-context">Using Claude Code: session management and 1M context</a></p>
+

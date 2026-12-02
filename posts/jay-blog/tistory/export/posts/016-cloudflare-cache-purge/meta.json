@@ -1,0 +1,21 @@
+{
+  "title": "사진을 갈았는데 안 바뀐다 — Cloudflare 캐시 퍼지를 뒤져 봤다",
+  "category": "리서치",
+  "tags": [
+    "cache",
+    "cdn",
+    "cloudflare",
+    "http-cache",
+    "purge",
+    "운영"
+  ],
+  "summary": "블로그 글의 캡처를 새로 찍어 배포했는데 화면이 그대로였다. 원인을 찾다 보니 캐시가 세 겹이었고, 정작 내 경우엔 퍼지가 답이 아니었다. 찾아본 것을 정리한다.",
+  "old_id": 16,
+  "slug": "cloudflare-cache-purge",
+  "old_url": "https://blog.leneu.cloud/16/cloudflare-cache-purge",
+  "published_at": "2026-08-09T23:12:43+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/16"
+}

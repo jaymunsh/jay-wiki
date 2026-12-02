@@ -1,0 +1,23 @@
+{
+  "title": "Anthropic이 Git을 Scion으로 바꾼 이유: 에이전트 규모에서 다시 쓴 버전 제어",
+  "category": "리서치",
+  "tags": [
+    "agent-scale",
+    "anthropic",
+    "git",
+    "monorepo",
+    "research",
+    "scion",
+    "source-control",
+    "version-control"
+  ],
+  "summary": "Anthropic 엔지니어링 블로그 원문을 토대로 하루 머지 3만 건을 넘기며 Git을 떠난 배경, Scion의 데이터 모델과 계층 캐시, 성과 수치를 정리하고 일반 팀에 남는 교훈을 짚는다.",
+  "old_id": 122,
+  "slug": "anthropic-scion-source-control",
+  "old_url": "https://blog.leneu.cloud/122/anthropic-scion-source-control",
+  "published_at": "2026-10-14T12:00:00+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/122"
+}

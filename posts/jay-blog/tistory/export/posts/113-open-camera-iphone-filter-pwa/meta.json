@@ -1,0 +1,67 @@
+{
+  "title": "Open Camera: 유료 필터 앱에 지쳐서 직접 만든 iOS 카메라 PWA",
+  "category": "개인 프로젝트",
+  "tags": [
+    "camera",
+    "ios",
+    "lut",
+    "mediapipe",
+    "personal-project",
+    "pwa",
+    "react",
+    "typescript",
+    "webgl2"
+  ],
+  "summary": "구독형 필터 앱에 지쳐 직접 만든 iOS 카메라 PWA 개발기. 초기 WebGL2·LUT 파이프라인과 iOS 시행착오를 남기고, 즉석사진·네 컷·필름 질감·색감 비교·카메라 레시피의 날짜별 업데이트를 덧붙였다.",
+  "old_id": 113,
+  "slug": "open-camera-iphone-filter-pwa",
+  "old_url": "https://blog.leneu.cloud/113/open-camera-iphone-filter-pwa",
+  "published_at": "2026-09-27T18:26:06+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "web/public/assets/works/utilities/open-camera-icon.png",
+      "alt": "Open Camera 앱 아이콘"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/open-camera-iphone-filter-pwa/app-screenshot.png",
+      "alt": "앱의 카메라 화면 — 하단 필터 스트립에 프리셋 썸네일이 나란히 놓이고, 좌하단에 필터/보정/조절 탭이 있다. 1:1 비율로 레터박스된 상태"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/open-camera-iphone-filter-pwa/sample-look.png",
+      "alt": "필름 계열 프리셋을 적용한 출력 예시"
+    },
+    {
+      "n": 4,
+      "file": "images/4.png",
+      "source": "posts/jay-blog/assets/open-camera-iphone-filter-pwa/2026-10-05-instant-studio.png",
+      "alt": "즉석사진의 크림 여백과 하단 문구를 선택한 스튜디오 화면"
+    },
+    {
+      "n": 5,
+      "file": "images/5.png",
+      "source": "posts/jay-blog/assets/open-camera-iphone-filter-pwa/2026-10-05-color-comparison.png",
+      "alt": "같은 카페 원본에 FUJI 160C와 SUPERIA 400을 적용한 A/B 색감 비교"
+    },
+    {
+      "n": 6,
+      "file": "images/6.png",
+      "source": "posts/jay-blog/assets/open-camera-iphone-filter-pwa/2026-10-05-film-texture.png",
+      "alt": "새 필름 처리의 입자 크기·강도와 광원 번짐을 조절하는 화면"
+    },
+    {
+      "n": 7,
+      "file": "images/7.png",
+      "source": "posts/jay-blog/assets/open-camera-iphone-filter-pwa/2026-10-05-recipe.png",
+      "alt": "필터와 고운 입자 설정을 카메라 레시피로 저장한 화면"
+    }
+  ],
+  "cover": "web/public/assets/works/utilities/open-camera-icon.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/113"
+}

@@ -1,0 +1,34 @@
+{
+  "title": "내 작업에 맞는 AI를 고르기 위해 벤치마크를 만들었다",
+  "category": "개인 프로젝트",
+  "tags": [
+    "agent",
+    "ai-benchmark",
+    "harness",
+    "leneu-benchmark",
+    "research",
+    "writing"
+  ],
+  "summary": "내가 실제로 맡기는 일을 기준으로 AI를 비교하는 Leneu Benchmark의 문제 구성과 채점 원칙, 실행 기록을 공개 탐색기로 분리한 이유를 정리한다.",
+  "old_id": 82,
+  "slug": "leneu-benchmark-01-criteria",
+  "old_url": "https://blog.leneu.cloud/82/leneu-benchmark-01-criteria",
+  "published_at": "2026-09-14T02:10:11+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "posts/jay-blog/assets/leneu-benchmark-01-criteria/benchmark-overview.webp",
+      "alt": "Leneu Benchmark 현황 화면. 실행별 과제 상태와 영역별 점수를 한 화면에 보여준다."
+    },
+    {
+      "n": 2,
+      "file": "images/2.webp",
+      "source": "posts/jay-blog/assets/leneu-benchmark-01-criteria/artifact-inspector.webp",
+      "alt": "결과 탐색기의 인스펙터에서 모델이 만든 WEB-01 HTML 산출물을 직접 확인하는 화면."
+    }
+  ],
+  "cover": "posts/jay-blog/assets/leneu-benchmark-01-criteria/benchmark-overview.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/82"
+}

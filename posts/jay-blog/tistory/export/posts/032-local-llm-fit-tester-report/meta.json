@@ -1,0 +1,25 @@
+{
+  "title": "내 M1 Max에서 비교해 본 로컬 LLM: LocalLLM 리포트 읽기",
+  "category": "기술 실험",
+  "tags": [
+    "agent",
+    "apple-silicon",
+    "benchmark",
+    "context",
+    "local-llm",
+    "measurement",
+    "mlx",
+    "omlx"
+  ],
+  "summary": "나만의 로컬 LLM 실험실을 만든 뒤 실제로 26개 조합, 254회 실행을 돌려 봤다. Qwen3.6·Ornith·Qwen3.8·Gemma를 속도·품질·메모리·긴 컨텍스트·에이전트 실패 관점에서 비교하고, 정적 HTML 리포트와 생성 결과도 함께 공개한다.",
+  "old_id": 32,
+  "slug": "local-llm-fit-tester-report",
+  "old_url": "https://blog.leneu.cloud/32/local-llm-fit-tester-report",
+  "published_at": "2026-08-26T22:20:12+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    21
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/32"
+}

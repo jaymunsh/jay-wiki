@@ -1,0 +1,25 @@
+{
+  "title": "Ox Alpha 성능은 어느 정도인가? 공개 벤치마크와 한계 정리",
+  "category": "리서치",
+  "tags": [
+    "ai-agent",
+    "coding-agent",
+    "long-context",
+    "opencode",
+    "openrouter",
+    "ox-alpha",
+    "reasoning",
+    "research"
+  ],
+  "summary": "제작자가 공개되지 않은 Ox Alpha의 공개 성능 수치와 실제 한계를 중심으로 살펴보고, OpenRouter·OpenCode에서 무료로 시험하는 최소 경로만 정리한다.",
+  "old_id": 22,
+  "slug": "ox-alpha-openrouter-opencode",
+  "old_url": "https://blog.leneu.cloud/22/ox-alpha-openrouter-opencode",
+  "published_at": "2026-08-23T13:25:51+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    37
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/22"
+}

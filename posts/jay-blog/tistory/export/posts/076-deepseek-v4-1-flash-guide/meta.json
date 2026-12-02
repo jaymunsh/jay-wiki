@@ -1,0 +1,33 @@
+{
+  "title": "DeepSeek V4.1 Flash 정리: Pro급을 Flash 가격에 넣은 새 아키텍처의 실체",
+  "category": "리서치",
+  "tags": [
+    "agentic-coding",
+    "api-pricing",
+    "benchmark",
+    "ced",
+    "deepseek",
+    "moe",
+    "open-weights",
+    "research",
+    "terminal-bench",
+    "v4-1-flash",
+    "vals"
+  ],
+  "summary": "2026년 9월 10일 공개된 DeepSeek V4.1 Flash의 CED 비대칭 구조와 552B 스펙, 공식 벤치마크와 Vals 독립 평가, KV 캐시 효율과 API 가격·라우팅 변경을 한 편으로 정리한 리서치.",
+  "old_id": 76,
+  "slug": "deepseek-v4-1-flash-guide",
+  "old_url": "https://blog.leneu.cloud/76/deepseek-v4-1-flash-guide",
+  "published_at": "2026-09-11T10:37:57+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/deepseek-v4-1-flash-guide/deepseek-v4-1-flash-official-benchmarks.png",
+      "alt": "DeepSeek V4.1 Flash와 V4 Pro, V4 Flash, GLM, Kimi, GPT, Claude의 공식 벤치마크 종합 비교표"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/deepseek-v4-1-flash-guide/deepseek-v4-1-flash-official-benchmarks.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/76"
+}

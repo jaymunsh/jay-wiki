@@ -1,0 +1,28 @@
+{
+  "title": "로컬 LLM의 숨은 병목, 프리필 — 맥에서 첫 토큰이 늦는 이유",
+  "category": "리서치",
+  "tags": [
+    "apple-silicon",
+    "benchmark",
+    "gpu",
+    "kv-cache",
+    "llama-cpp",
+    "local-llm",
+    "mlx",
+    "nvidia",
+    "prefill",
+    "research",
+    "ttft"
+  ],
+  "summary": "로컬 LLM의 체감 속도를 생성 tok/s 하나로 판단하면 놓치기 쉬운 프리필과 TTFT를 설명하고, Apple Silicon·NVIDIA GPU·DGX Spark의 하드웨어와 런타임 차이, KV 캐시와 MTP 같은 완화 전략을 정리한다.",
+  "old_id": 33,
+  "slug": "local-llm-prefill-on-mac",
+  "old_url": "https://blog.leneu.cloud/33/local-llm-prefill-on-mac",
+  "published_at": "2026-08-26T13:01:46+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    32
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/33"
+}

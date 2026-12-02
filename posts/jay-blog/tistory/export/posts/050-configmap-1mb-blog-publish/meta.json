@@ -1,0 +1,23 @@
+{
+  "title": "k8s에서 ConfigMap 1MB 한도에 걸려 배포가 멈춘 이유",
+  "category": "개발 노트",
+  "tags": [
+    "ci-cd",
+    "configmap",
+    "etcd",
+    "github-actions",
+    "gzip",
+    "k8s",
+    "kubernetes",
+    "trouble-shooting"
+  ],
+  "summary": "블로그 초안 여덟 편을 한 번에 올렸더니 배포가 31분을 돌다가 스무 번째 단계에서 멈추고 롤백됐다. 초안 전부가 ConfigMap 한 장에 담겨 클러스터로 가는 구조였고 1MB 한도에 걸린 것이다. 압축으로 그릇을 키우고 검사를 앞으로 당긴 과정, 그리고 같은 벽이 더 가까이 와 있던 위키 경로까지 같은 모양으로 맞춘 과정을 적었다.",
+  "old_id": 50,
+  "slug": "configmap-1mb-blog-publish",
+  "old_url": "https://blog.leneu.cloud/50/configmap-1mb-blog-publish",
+  "published_at": "2026-08-31T23:55:45+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/50"
+}

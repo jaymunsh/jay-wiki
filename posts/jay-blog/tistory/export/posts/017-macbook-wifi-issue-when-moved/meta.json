@@ -1,0 +1,23 @@
+{
+  "title": "와이파이를 옮길 때마다 맥북 인터넷이 작동 안하던 이유",
+  "category": "개발 노트",
+  "tags": [
+    "accept-routes",
+    "macOS",
+    "network",
+    "routing",
+    "tailscale",
+    "trouble-shooting",
+    "vpn",
+    "wi-fi"
+  ],
+  "summary": "와이파이를 옮기면 인터넷이 죽던 맥의 원인을 Tailscale accept-routes 로 짚고 껐는데, 3일 뒤 재발했다. 처음 쓴 결론을 지우지 않고 어디까지가 맞았는지 표시한 기록",
+  "old_id": 17,
+  "slug": "macbook-wifi-issue-when-moved",
+  "old_url": "https://blog.leneu.cloud/17/macbook-wifi-issue-when-moved",
+  "published_at": "2026-08-11T16:45:00+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/17"
+}

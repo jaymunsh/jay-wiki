@@ -1,0 +1,26 @@
+{
+  "title": "fixnet으로 여섯 번 복구한 인터넷, Tailscale을 의심하다 유니콘 터널을 찾았다",
+  "category": "개발 노트",
+  "tags": [
+    "fixnet",
+    "macOS",
+    "network",
+    "routing",
+    "tailscale",
+    "trouble-shooting",
+    "unicorn-pro",
+    "utun",
+    "wi-fi"
+  ],
+  "summary": "네 개의 경로를 지우면 인터넷이 돌아왔지만, 그 경로가 Tailscale 것이라는 추정은 맞지 않았다. 9월 8일 macOS와 유니콘 Pro 로그에서 터널 우회·재설치를 확인하고, 복구된 이유와 아직 모르는 고장 원인을 나눠 적었다.",
+  "old_id": 57,
+  "slug": "fixnet-macos-routing-blackhole",
+  "old_url": "https://blog.leneu.cloud/57/fixnet-macos-routing-blackhole",
+  "published_at": "2026-09-03T19:17:36+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    17
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/57"
+}

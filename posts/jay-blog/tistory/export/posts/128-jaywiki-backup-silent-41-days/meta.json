@@ -1,0 +1,27 @@
+{
+  "title": "매일 돈다고 믿은 백업이 41일 동안 한 번도 돌지 않았다",
+  "category": "개발 노트",
+  "tags": [
+    "backup",
+    "dead-mans-switch",
+    "devlog",
+    "google-drive",
+    "healthchecks",
+    "launchd",
+    "macos",
+    "operations",
+    "rclone",
+    "tcc"
+  ],
+  "summary": "9월에 맥북에 등록한 매일 백업이 macOS 권한에 막혀 41번 연속 시작도 못 했고, 실패 알림도 그 스크립트 안에 있어 함께 죽어 있었다. 백업을 miniPC가 직접 Google Drive로 보내고 성공 신호를 바깥에서 세는 구조로 옮긴 과정과, 같은 일을 막으려고 바꾼 습관을 정리한다.",
+  "old_id": 128,
+  "slug": "jaywiki-backup-silent-41-days",
+  "old_url": "https://blog.leneu.cloud/128/jaywiki-backup-silent-41-days",
+  "published_at": "2026-10-21T19:23:57+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    67
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/128"
+}

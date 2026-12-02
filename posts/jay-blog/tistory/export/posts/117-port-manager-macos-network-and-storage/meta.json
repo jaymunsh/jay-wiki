@@ -1,0 +1,47 @@
+{
+  "title": "PortManager: 개발 서버 포트와 외장 SSD를 한곳에서 관리하기",
+  "category": "개인 프로젝트",
+  "tags": [
+    "developer-tools",
+    "external-storage",
+    "macos",
+    "orca",
+    "ports",
+    "swift",
+    "swiftui"
+  ],
+  "summary": "Orca에서 여러 개발 세션을 다루며 만든 macOS 유틸리티. 포트를 점유한 프로세스, 네트워크 상태, USB·Thunderbolt와 외장 볼륨을 한곳에서 확인하고 종료와 eject의 실패 과정을 정리했다.",
+  "old_id": 117,
+  "slug": "port-manager-macos-network-and-storage",
+  "old_url": "https://blog.leneu.cloud/117/port-manager-macos-network-and-storage",
+  "published_at": "2026-10-01T18:32:17+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/port-manager-macos-network-and-storage/icon.png",
+      "alt": "파란 그라데이션 위에 네트워크 연결 기호를 넣은 PortManager 앱 아이콘"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/port-manager-macos-network-and-storage/ports.png",
+      "alt": "PortManager의 실제 Ports 화면. 개발 서버와 Docker 컨테이너의 포트, PID와 사용량을 함께 표시한다"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/port-manager-macos-network-and-storage/devices.png",
+      "alt": "PortManager의 Devices 화면. 외장 볼륨 정보와 USB·Thunderbolt 장치를 함께 표시한다"
+    },
+    {
+      "n": 4,
+      "file": "images/4.png",
+      "source": "posts/jay-blog/assets/port-manager-macos-network-and-storage/network.png",
+      "alt": "PortManager의 Network 화면. Wi-Fi와 VPN 인터페이스, IPv6 DNS와 송수신 속도를 표시한다"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/port-manager-macos-network-and-storage/icon.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/117"
+}

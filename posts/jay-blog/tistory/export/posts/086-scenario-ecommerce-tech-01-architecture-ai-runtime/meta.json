@@ -1,0 +1,24 @@
+{
+  "title": "시나리오: 이커머스 기술 01 — 업무를 연결하는 아키텍처와 AI 실행 기반",
+  "category": "시나리오",
+  "tags": [
+    "ai",
+    "architecture",
+    "ecommerce",
+    "harness-engineering",
+    "platform-engineering"
+  ],
+  "summary": "회사 업무 지도에서 분리한 기술 설계편. 고객 웹·커머스 코어·데이터 워커에서 시작해 상품·추천·거래의 경계, AI 작업 계약·검사·복구·비용을 연결한다.",
+  "old_id": 86,
+  "slug": "scenario-ecommerce-tech-01-architecture-ai-runtime",
+  "old_url": "https://blog.leneu.cloud/86/scenario-ecommerce-tech-01-architecture-ai-runtime",
+  "published_at": "2026-09-15T19:01:59+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    102,
+    85,
+    102
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/86"
+}

@@ -1,0 +1,28 @@
+{
+  "title": "시나리오: 이커머스 01 — 회사의 업무와 시스템을 한눈에 읽는다",
+  "category": "시나리오",
+  "tags": [
+    "ai-agent",
+    "architecture",
+    "ecommerce",
+    "engineering-management",
+    "harness-engineering",
+    "platform-engineering",
+    "recommendation"
+  ],
+  "summary": "온라인 의류몰에 처음 입사한 직원의 눈높이로 조직과 업무를 읽는다. 기획·개발·판매·물류·재무가 주고받는 자료, 기다리는 이유와 완료 조건을 연결하고 이를 지원하는 시스템과 AI를 설명한다.",
+  "old_id": 85,
+  "slug": "scenario-ecommerce-harness-engineering",
+  "old_url": "https://blog.leneu.cloud/85/scenario-ecommerce-harness-engineering",
+  "published_at": "2026-09-12T13:50:30+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    102,
+    86,
+    102,
+    86,
+    87
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/85"
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Ornith 1.5 35B 오목 개발 Day 3: 테스트 16개 통과 뒤에도 남은 미완성",
+  "category": "기술 실험",
+  "tags": [
+    "agent",
+    "benchmark",
+    "debugging",
+    "gomoku",
+    "local-llm",
+    "omlx",
+    "ornith",
+    "qwen-code",
+    "renju",
+    "tech-lab",
+    "testing",
+    "ui"
+  ],
+  "summary": "밤에 맡긴 오목 웹앱 개발은 브라우저 테스트 16개 통과로 끝났지만, 화면 품질과 계획서의 완료 조건은 남았다. Day 3의 구현 범위, 검증에서 빠진 조건, 긴 세션의 지연과 시간 기록을 돌아본다.",
+  "old_id": 66,
+  "slug": "ornith-gomoku-qwen-code-day3",
+  "old_url": "https://blog.leneu.cloud/66/ornith-gomoku-qwen-code-day3",
+  "published_at": "2026-09-05T11:12:05+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day3/06-home-result.png",
+      "alt": "Day 3 홈 화면. 공통 헤더와 본문 타이틀이 함께 보이고 주변에 빈 공간이 크게 남아 있다"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day3/07-game-result.png",
+      "alt": "Day 3 게임 화면. 좌측 컨테이너에 비해 오목판이 작고 위쪽에 치우쳐 있다"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day3/05-final-qa.png",
+      "alt": "최종 응답에서 Phase 2·Phase 3·smoke를 합친 Playwright 16개 통과를 보고한 화면"
+    },
+    {
+      "n": 4,
+      "file": "images/4.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day3/01-loop-detected.png",
+      "alt": "Qwen Code가 잠재적인 반복을 감지하고 loop detection 선택지를 보여 준 화면"
+    },
+    {
+      "n": 5,
+      "file": "images/5.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day3/03-goal-paused-context.png",
+      "alt": "Goal이 paused로 남은 상태에서 컨텍스트 압축 뒤 계획서와 파일을 다시 읽는 화면"
+    },
+    {
+      "n": 6,
+      "file": "images/6.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day3/04-ask-user-error.png",
+      "alt": "도구 파라미터 오류 뒤 사용자가 규칙 표기를 정해 준 화면"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day3/06-home-result.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/66"
+}

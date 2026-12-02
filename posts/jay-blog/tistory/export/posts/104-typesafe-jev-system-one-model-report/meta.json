@@ -1,0 +1,23 @@
+{
+  "title": "TypeSafe Jev 리포트, 문자열을 버리고 결정을 반환하는 System One 모델을 읽는다",
+  "category": "리서치",
+  "tags": [
+    "automation",
+    "jev",
+    "llm",
+    "research",
+    "rlcd",
+    "system-one-model",
+    "typesafe",
+    "vercel-ai-gateway"
+  ],
+  "summary": "2026년 9월 15일 공개된 TypeSafe AI의 Jev를 공식 문서와 evals, 외신과 커뮤니티 반응으로 대조했다. typed 결정과 RLCD, 실제 호출법 5가지와 신뢰도 기반 설계, 커뮤니티 활용사례와 한계를 정리한다.",
+  "old_id": 104,
+  "slug": "typesafe-jev-system-one-model-report",
+  "old_url": "https://blog.leneu.cloud/104/typesafe-jev-system-one-model-report",
+  "published_at": "2026-09-17T23:57:58+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/104"
+}

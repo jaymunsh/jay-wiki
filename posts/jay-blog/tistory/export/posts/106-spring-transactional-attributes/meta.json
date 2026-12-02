@@ -1,0 +1,21 @@
+{
+  "title": "Spring: @Transactional이란?",
+  "category": "개념 정리",
+  "tags": [
+    "backend",
+    "java",
+    "jpa",
+    "spring",
+    "transaction",
+    "transactional"
+  ],
+  "summary": "@Transactional이 무엇을 하는지부터 속성 일곱 가지까지 정리한다. propagation·isolation·readOnly·timeout·rollbackFor·transactionManager·label이 각각 무엇을 바꾸는지, 어떤 실무 상황에서 쓰는지, 프록시 구조에서 오는 함정까지 담았다.",
+  "old_id": 106,
+  "slug": "spring-transactional-attributes",
+  "old_url": "https://blog.leneu.cloud/106/spring-transactional-attributes",
+  "published_at": "2026-09-17T15:43:29+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/106"
+}

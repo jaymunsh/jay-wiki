@@ -1,0 +1,33 @@
+{
+  "title": "우연히 발견한 Qwen 3.8 27B의 Splash 엔진 — M1 Max에서 17 tok/s를 넘길 수 있을까",
+  "category": "기술 실험",
+  "tags": [
+    "apple-silicon",
+    "benchmark",
+    "dflash2",
+    "local-llm",
+    "mtp",
+    "mtplx",
+    "omlx",
+    "qwen3.8",
+    "splash"
+  ],
+  "summary": "DFlash 2를 붙여도 17 tok/s 언저리였던 M1 Max의 Qwen3.8-27B를, Reddit에서 발견한 Splash M1 포트로 직접 재측정했다. 27.2 tok/s라는 나의 수치와 oMLX·MTPLX와의 비교, 테트리스 생성 실패와 긴 세션의 Metal 중단 사례까지.",
+  "old_id": 114,
+  "slug": "splash-m1-qwen38-27b-omlx-mtplx",
+  "old_url": "https://blog.leneu.cloud/114/splash-m1-qwen38-27b-omlx-mtplx",
+  "published_at": "2026-09-28T07:34:58+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/splash-m1-qwen38-27b-omlx-mtplx/tetris-hold-ui.png",
+      "alt": "OpenCode가 만든 테트리스 — 홀드·다음 조각·점수 판은 갖췄지만 회전과 충돌 결함으로 미완성"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/splash-m1-qwen38-27b-omlx-mtplx/tetris-hold-ui.png",
+  "old_links": [
+    111
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/114"
+}

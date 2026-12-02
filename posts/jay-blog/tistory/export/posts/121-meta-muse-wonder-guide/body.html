@@ -1,0 +1,306 @@
+<p class="post-summary">10월 12일 공개된 Meta의 Muse Wonder와 Muse Wonder Full의 차이, API 가격과 Muse Code 요금제, Claude Opus 5.5·GPT-6 Astra와의 공식 벤치마크 비교, Active Memory·Active Focus의 의미와 출시 직후 커뮤니티 반응을 정리한 리서치.</p>
+<blockquote>
+<p><strong>이 글의 대상</strong>: Muse Spark를 쓰던 개발자나, 프런티어급 모델 후보를 비교하는 사람. 특히 발표 표의 높은 점수를 API로 그대로 쓸 수 있는지 확인하려는 사람.</p>
+</blockquote>
+<blockquote>
+<p><strong>출처 및 기준일</strong>: 1차 출처는 <a href="https://about.fb.com/news/2026/10/introducing-muse-wonder-models/">Meta의 Muse Wonder 발표</a>와 <a href="https://developer.meta.com/ai">Meta 개발자 페이지</a>다. 요금제·가격·벤치마크 표와 커뮤니티 반응은 <a href="https://www.eesel.ai/es/blog/meta-muse-wonder">eesel.ai의 정리</a>, 출시 맥락은 <a href="https://letsdatascience.com/news/meta-launches-muse-wonder-and-muse-wonder-full-for-agentic-t-41113cca">Let's Data Science</a>와 <a href="https://aimagazine.com/news/muse-wonder-how-is-meta-competing-at-the-frontier">AI Magazine</a>을 참고했다. 공개일은 미국 시간 10월 12일이고, 판정 기준일은 10월 13일이다.</p>
+</blockquote>
+<h2 id="1-muse-시리즈가-반년-만에-프런티어-경쟁에-들어왔다">1. Muse 시리즈가 반년 만에 프런티어 경쟁에 들어왔다</h2>
+<p><a href="https://blog.leneu.cloud/62/muse-spark-1-3-benchmark-guide">Muse Spark 1.3 글</a>을 쓸 때만 해도 Meta의 Muse는 "싸고 쓸 만한 모델"이었다. 4월에 Muse Spark를 내놓은 지 반년 만에, Meta는 Wonder를 "지금까지 만든 가장 유능한 모델"로 소개했다. 일본 언론은 "OpenAI와 Anthropic의 최첨단 모델을 넘어섰다"고 보도했다.</p>
+<p>Wonder가 겨냥하는 일은 개인 비서보다 업무 에이전트에 가깝다. 문서 작업과 코딩, 금융·법률·의료 같은 전문 영역의 다단계 작업이다.</p>
+<h2 id="2-wonder와-wonder-full은-쓰는-길이-다르다">2. Wonder와 Wonder Full은 쓰는 길이 다르다</h2>
+<p>이 글에서 가장 중요한 구분이다. 이름은 비슷하지만 접근 경로가 다르다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>Muse Wonder</th>
+<th>Muse Wonder Full</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>모델 ID</td>
+<td><code>muse-wonder-1.0</code></td>
+<td>공개 ID 없음</td>
+</tr>
+<tr>
+<td>쓰는 곳</td>
+<td>Meta Model API, OpenRouter, Muse Code 전 요금제</td>
+<td>Muse Code Power·Maximum 구독에서만</td>
+</tr>
+<tr>
+<td>토큰 단가</td>
+<td>입력 $4, 출력 $20</td>
+<td>없음 (구독제)</td>
+</tr>
+<tr>
+<td>상태</td>
+<td>Preview</td>
+<td>구독 기능</td>
+</tr>
+</tbody></table></div>
+<p>Meta 문서에 따르면 Wonder의 reasoning effort를 <code>max</code>로 올려도 Full이 되지 않는다. <strong>API로 호출할 수 있는 것은 Wonder뿐이다.</strong> 그런데 발표 페이지에 크게 걸린 점수는 대부분 Full의 것이다.</p>
+<h2 id="3-api-가격은-opus-5-5와-같다">3. API 가격은 Opus 5.5와 같다</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>100만 토큰당</th>
+<th>입력</th>
+<th>출력</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Muse Spark 1.3</td>
+<td>$1.25</td>
+<td>$4.25</td>
+</tr>
+<tr>
+<td>GPT-6.1 Sol</td>
+<td>$2.00</td>
+<td>$10.00</td>
+</tr>
+<tr>
+<td><strong>Muse Wonder</strong></td>
+<td><strong>$4.00</strong></td>
+<td><strong>$20.00</strong></td>
+</tr>
+<tr>
+<td>Claude Opus 5.5</td>
+<td>$4.00</td>
+<td>$20.00</td>
+</tr>
+<tr>
+<td>Claude Fable 5.1</td>
+<td>$10.00</td>
+<td>$50.00</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>캐시 입력은 $0.20이다.</li>
+<li>컨텍스트는 1,048,576 토큰이고 긴 컨텍스트 할증이 없다.</li>
+<li>웹 검색 도구는 1,000회당 $2.50이다.</li>
+<li>처리 한도는 분당 3,000 요청, 분당 400만 토큰이다.</li>
+<li>Muse Spark에 있던 Contributor 등급, 즉 트래픽을 학습에 내주고 할인받는 구간이 없다.</li>
+</ul>
+<p>Spark 1.3과 비교하면 입력은 3.2배, 출력은 4.7배다. 지금까지 싼 가격이 Meta 모델의 장점이었던 만큼, 이번에는 가격으로 고르는 모델이 아니다.</p>
+<h2 id="4-muse-code-요금제가-full로-가는-유일한-길이다">4. Muse Code 요금제가 Full로 가는 유일한 길이다</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>요금제</th>
+<th>월</th>
+<th>사용량</th>
+<th>모델</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Everyday</td>
+<td>$5</td>
+<td>5시간마다 10~50 프롬프트</td>
+<td>Spark, Wonder, Image</td>
+</tr>
+<tr>
+<td>High</td>
+<td>$15</td>
+<td>Everyday의 5배</td>
+<td>위와 같음 + 멀티모달 입력</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>$50</td>
+<td>Everyday의 20배</td>
+<td><strong>Wonder Full</strong> 추가, 조기 기능</td>
+</tr>
+<tr>
+<td>Maximum</td>
+<td>$200</td>
+<td>Everyday의 80배</td>
+<td>Power의 모든 것</td>
+</tr>
+</tbody></table></div>
+<p>구독에는 조건이 붙는다. 기본값이 Contributor 모드라서 끄지 않으면 내 트래픽이 학습에 쓰인다. 18세 이상만 가입할 수 있고, 지역 제한이 있으며, 환불이 없다. 출시 시점에는 북미에서만 구독할 수 있었다는 댓글도 있었다.</p>
+<h2 id="5-공식-표는-full과-opus-5-5가-6대-6으로-나눠-가졌다">5. 공식 표는 Full과 Opus 5.5가 6대 6으로 나눠 가졌다</h2>
+<p>Meta가 공개한 표는 14개 행이다. 행별 1위는 Wonder Full 6개, Opus 5.5 6개, GPT-6 Astra 1개, Wonder API 1개였다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>벤치마크</th>
+<th>Wonder Full</th>
+<th>Wonder (API)</th>
+<th>Claude Opus 5.5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Artificial Analysis Index</td>
+<td>56</td>
+<td>52</td>
+<td><strong>58</strong></td>
+</tr>
+<tr>
+<td>DeepSWE 1.1</td>
+<td><strong>79.0</strong></td>
+<td>78.8</td>
+<td>74.2</td>
+</tr>
+<tr>
+<td>SWE-Marathon</td>
+<td><strong>57.5</strong></td>
+<td>53.1</td>
+<td>46.3</td>
+</tr>
+<tr>
+<td>MemoryBench</td>
+<td>85.5</td>
+<td><strong>85.6</strong></td>
+<td>81.5</td>
+</tr>
+<tr>
+<td>Vals Finance Agent V2</td>
+<td><strong>59.1</strong></td>
+<td>56.6</td>
+<td>58.6</td>
+</tr>
+<tr>
+<td>Terminal-Bench 4.0-AA</td>
+<td>57.1</td>
+<td>52.0</td>
+<td><strong>59.6</strong></td>
+</tr>
+<tr>
+<td>OSWorld V2.1 (부분)</td>
+<td>78.4</td>
+<td>72.6</td>
+<td><strong>81.8</strong></td>
+</tr>
+</tbody></table></div>
+<p>같은 지수에서 Claude Fable 5.1과 GPT-6 Astra는 53점이다.</p>
+<p>세 가지가 읽힌다.</p>
+<ul>
+<li><strong>긴 코딩 작업에서는 Full이 앞선다.</strong> SWE-Marathon에서 Opus 5.5보다 11점 높다. 긴 호흡의 작업을 끝까지 끌고 가는 Active Focus의 효과라고 Meta는 설명한다.</li>
+<li><strong>API 모델은 표의 윗줄이 아니다.</strong> 종합 지수에서 Wonder API는 52점으로 Fable 5.1·Astra(53)보다 1점 낮다. Opus 5.5와는 6점 차이다.</li>
+<li><strong>컴퓨터 사용과 시각 작업은 Meta 자신의 표에서도 Opus 5.5가 앞선다.</strong></li>
+</ul>
+<h2 id="6-active-memory와-active-focus는-모델보다-제품-기능에-가깝다">6. Active Memory와 Active Focus는 모델보다 제품 기능에 가깝다</h2>
+<p>Meta가 내세운 두 기능은 이렇다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>기능</th>
+<th>Meta의 설명</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Active Memory</td>
+<td>대화가 바뀌어도 중요한 맥락을 이어 가고, 지금 작업에 맞는 세부를 다시 꺼낸다</td>
+</tr>
+<tr>
+<td>Active Focus</td>
+<td>작업이 어려워져도 다른 접근을 시도하고, 오류에서 회복하고, 중요한 행동 전에는 확인을 구한다</td>
+</tr>
+</tbody></table></div>
+<p>API Wonder가 MemoryBench에서 표의 유일한 1위를 가져간 것을 보면 기억 기능은 모델 자체에도 일부 들어 있다. 다만 "대화를 넘나드는 기억"은 Muse 앱과 Muse Code 같은 제품 위에서 동작하는 기능이다. API로 붙일 때 같은 경험이 나오는지는 별개로 확인해야 한다.</p>
+<h2 id="7-출시-직후-커뮤니티-반응은-가격과-표의-이름에-몰렸다">7. 출시 직후 커뮤니티 반응은 가격과 표의 이름에 몰렸다</h2>
+<p>Hacker News에서 나온 반응을 추렸다. 개인의 짧은 사용 경험이므로 참고로만 읽는다.</p>
+<ul>
+<li><strong>가격</strong>: "다른 Meta 모델과 달리 가격이 꽤 크게 뛰었다"는 반응이 먼저 나왔다.</li>
+<li><strong>표의 이름</strong>: 마케팅 페이지의 최상위 점수가 API 모델이 아니라 Wonder Full의 것이라는 지적이 있었다.</li>
+<li><strong>시각 작업</strong>: 이미지를 HTML로 옮기는 테스트를 해 본 사용자는 "Opus 5.5보다 훨씬 못하다"고 평가했다.</li>
+<li><strong>도구와 사용량</strong>: 한 달을 결제했지만 Muse Code 샌드박스가 Mac과 Linux 모두에서 동작하지 않았다는 사용자가 있었다. $5 요금제에서 요청 몇 번에 주간 사용량의 14~17%가 소진됐다(보도마다 수치가 다르다)는 보고도 있었다.</li>
+<li><strong>순위 변동</strong>: Artificial Analysis 순위가 출시 몇 시간 만에 2위에서 5위로 내려갔다는 댓글도 있었다.</li>
+</ul>
+<h2 id="8-정리-구독으로-full을-쓸-사람과-api로-wonder를-쓸-사람의-판단이-다르다">8. 정리: 구독으로 Full을 쓸 사람과 API로 Wonder를 쓸 사람의 판단이 다르다</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>이런 경우라면</th>
+<th>판단</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>긴 코딩 작업을 Muse Code 안에서 돌린다</td>
+<td>Power 이상에서 Full을 써 볼 가치가 있다. 학습 동의 설정부터 끈다</td>
+</tr>
+<tr>
+<td>API로 프런티어급 모델을 붙인다</td>
+<td>같은 가격의 Opus 5.5보다 종합 지수가 낮다. 아직 Preview이기도 하다</td>
+</tr>
+<tr>
+<td>싼 Meta 모델이 필요하다</td>
+<td>여전히 Spark 1.3이 맞다</td>
+</tr>
+<tr>
+<td>시각·컴퓨터 사용 에이전트</td>
+<td>Meta 자신의 표에서도 Opus 5.5가 앞선다</td>
+</tr>
+</tbody></table></div>
+<p>Meta가 반년 만에 최상위 경쟁에 들어온 것은 분명하다. 하지만 가장 좋은 숫자는 구독 안에 있고, API로 꺼낼 수 있는 모델은 한 단계 아래다. 안전성 평가 보고서도 "곧 공개"로 남아 있다.</p>
+<h2 id="10월-22일-수정-경쟁-모델과의-독립-비교와-실사용-시연">10월 22일 수정: 경쟁 모델과의 독립 비교와 실사용 시연</h2>
+<p>발표 뒤에 나온 독립 지표와 실사용 시연을 덧붙인다.</p>
+<h3 id="artificial-analysis-종합-지수">Artificial Analysis 종합 지수</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>모델</th>
+<th>Intelligence Index</th>
+<th>API 가격 (입력/출력, 100만 토큰당)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claude Opus 5.5</td>
+<td><strong>58</strong></td>
+<td>$4 / $20</td>
+</tr>
+<tr>
+<td>Muse Wonder Full</td>
+<td>56</td>
+<td>API 없음 (Muse Code 구독)</td>
+</tr>
+<tr>
+<td>GPT-6 Astra</td>
+<td>53</td>
+<td>$10 / $50</td>
+</tr>
+<tr>
+<td>Gemini 4 Argon</td>
+<td>53</td>
+<td>$2 / $10 (11월 30일까지)</td>
+</tr>
+<tr>
+<td>Muse Wonder (API)</td>
+<td>52</td>
+<td>$4 / $20</td>
+</tr>
+</tbody></table></div>
+<p>API로 살 수 있는 Wonder는 같은 가격의 Opus 5.5보다 6점 낮고, 절반 가격인 Argon보다도 1점 낮다. 가격만 보면 API로 Wonder를 고를 이유가 약하다. Full은 GPT-6 Astra와 Meta의 14개 항목 중 11개에서 앞섰다. 다만 직접 맞붙인 실사용 비교는 찾지 못했다. 출처는 <a href="https://www.eesel.ai/blog/meta-muse-wonder-review">eesel.ai 리뷰</a>다.</p>
+<h3 id="실사용-시연은-엇갈렸다">실사용 시연은 엇갈렸다</h3>
+<p>Matthew Berman이 Wonder Full로 시연한 결과를 <a href="https://www.stork.ai/blog/metas-new-ai-model-is-brilliantand-already-breaking">Stork.ai</a>가 정리했다.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>시연</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>루빅스 큐브</td>
+<td>섞는 동안 상태를 유지했고 약 4분 만에 풀었다. 가장 좋은 결과였다</td>
+</tr>
+<tr>
+<td>Fall Guys 풍 게임</td>
+<td>깜빡임과 겹침이 보였다. 부드러움은 Opus 5.5보다 못했다</td>
+</tr>
+<tr>
+<td>Three.js 바다 위 배</td>
+<td>물 반사는 좋았지만 그림자가 약하고 선체에 흰 잔상이 남았다</td>
+</tr>
+<tr>
+<td>수박 물리 시뮬레이션</td>
+<td>총알이 맞는 순간 화면이 흐려지고 파괴 효과가 없었다</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>사용량 제한에 바로 걸렸다.</strong> 요금제를 $15에서 $50, $200으로 올렸지만, 매번 몇 분 만에 HTTP 429와 할당량 오류가 났다. Meta 쪽은 알려진 문제라고 밝혔다고 한다.</li>
+<li><strong>같은 날 <a href="https://www.mindstudio.ai/blog/gemini-4-argon-vs-opus-5-5">MindStudio</a>의 야구 게임 시험</strong>에서도 동작은 맞았지만 그림은 Argon이나 Opus 5.5보다 확연히 약했다.</li>
+</ul>
+<p>벤치마크 표에서는 Opus 5.5와 비등했지만, 시각 결과물을 만드는 작업에서는 아직 한 단계 아래라는 평가가 모인다. 업무형 에이전트 작업에서는 좋은 평가도 있어서, 작업 종류에 따라 갈린다고 보는 편이 맞다.</p>
+

@@ -1,0 +1,23 @@
+{
+  "title": "35B MoE 모델 비교: Qwen3.5부터 Ornith-1.5까지",
+  "category": "리서치",
+  "tags": [
+    "agent",
+    "benchmark",
+    "llm",
+    "local-llm",
+    "model-comparison",
+    "moe",
+    "qwen",
+    "research"
+  ],
+  "summary": "2026년에 공개된 35B급 MoE 모델을 한데 모아 구조·용도·벤치마크·장점을 비교한다. Qwen3.5·Qwen3.6·AgentWorld·Agents-A1·Ornith·Mach-Mind·0GM을 같은 순위표가 아니라 서로 다른 강점을 가진 선택지로 읽는다.",
+  "old_id": 42,
+  "slug": "35b-moe-model-comparison-2026",
+  "old_url": "https://blog.leneu.cloud/42/35b-moe-model-comparison-2026",
+  "published_at": "2026-08-30T02:04:30+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/42"
+}

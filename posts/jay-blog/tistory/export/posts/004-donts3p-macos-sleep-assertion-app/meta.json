@@ -1,0 +1,28 @@
+{
+  "title": "donts3p: 화면은 쉬게 하고 작업은 계속 돌리는 macOS 앱",
+  "category": "개인 프로젝트",
+  "tags": [
+    "appkit",
+    "iokit",
+    "launchagent",
+    "macos",
+    "power-management",
+    "swift"
+  ],
+  "summary": "IOKit assertion, 관찰 상태, LaunchAgent 복구와 이벤트 기반 UI로 만든 Apple Silicon 메뉴 막대 앱 개발기.",
+  "old_id": 4,
+  "slug": "donts3p-macos-sleep-assertion-app",
+  "old_url": "https://blog.leneu.cloud/4/donts3p-macos-sleep-assertion-app",
+  "published_at": "2026-07-20T00:00:00+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/projects/donts3p-icon.webp",
+      "alt": "검은 배경에 흰색 Z³를 그린 donts3p 앱 아이콘"
+    }
+  ],
+  "cover": "web/public/assets/projects/donts3p-icon.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/4"
+}

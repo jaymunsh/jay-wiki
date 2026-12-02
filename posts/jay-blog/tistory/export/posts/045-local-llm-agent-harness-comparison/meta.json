@@ -1,0 +1,24 @@
+{
+  "title": "로컬 LLM 에이전트 하네스 비교: 모델보다 작업 루프가 먼저다",
+  "category": "리서치",
+  "tags": [
+    "agent-harness",
+    "claude-code",
+    "deepseek-harness",
+    "local-llm",
+    "opencode",
+    "pi-coding-agent",
+    "qwen-code",
+    "research",
+    "terminal-bench"
+  ],
+  "summary": "Pi, OpenCode, DeepSeek Harness, Claude Code, Qwen Code를 로컬 모델 연결성·도구 루프·상태 관리·확장성 관점에서 비교하고, 검증 가능한 하네스 비교 실험 설계를 제안한다.",
+  "old_id": 45,
+  "slug": "local-llm-agent-harness-comparison",
+  "old_url": "https://blog.leneu.cloud/45/local-llm-agent-harness-comparison",
+  "published_at": "2026-08-31T13:54:23+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/45"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "터널 뒤에 뒀으니 안전하다고 생각했는데, 점검해 보니 열려 있는 것이 있었다",
+  "category": "개발 노트",
+  "tags": [
+    "ci",
+    "docker",
+    "kubernetes",
+    "networkpolicy",
+    "rbac",
+    "security",
+    "trivy"
+  ],
+  "summary": "터널 뒤에 둔 서비스의 접근 정책·호스트 권한·컨테이너 이미지를 실제 상태와 대조했다. 잘못된 판단을 정정하고, 필요한 연결은 살리면서 열린 경계를 좁힌 첫 보안 점검 기록이다.",
+  "old_id": 65,
+  "slug": "jaywiki-security-audit-2026-09",
+  "old_url": "https://blog.leneu.cloud/65/jaywiki-security-audit-2026-09",
+  "published_at": "2026-09-07T06:07:38+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    67,
+    67
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/65"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "시나리오: 이커머스 09 — 마케팅팀의 시장 조사·캠페인·성과 분석",
+  "category": "시나리오",
+  "tags": [
+    "analytics",
+    "experimentation",
+    "growth-marketing",
+    "harness-engineering",
+    "modeline"
+  ],
+  "summary": "시장·고객·브랜드 전략, 유료·자연 유입, 연간 예산, 캠페인 제작·집행·종료·실험을 운영 매뉴얼로 설명한다. 검증된 합성 보고서와 SQL로 ROAS·CAC·반품·분석 기여를 구분하고 부서의 다음 행동으로 연결한다.",
+  "old_id": 94,
+  "slug": "scenario-modeline-09-growth-marketing",
+  "old_url": "https://blog.leneu.cloud/94/scenario-modeline-09-growth-marketing",
+  "published_at": "2026-09-12T14:32:02+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    102,
+    96
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/94"
+}

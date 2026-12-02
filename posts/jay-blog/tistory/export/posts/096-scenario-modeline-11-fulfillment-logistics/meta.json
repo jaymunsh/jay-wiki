@@ -1,0 +1,23 @@
+{
+  "title": "시나리오: 이커머스 11 — 물류팀이 주문을 실물 배송으로 바꾼다",
+  "category": "시나리오",
+  "tags": [
+    "fulfillment",
+    "inventory",
+    "logistics",
+    "modeline",
+    "wms"
+  ],
+  "summary": "입고·보관·재고 정확도부터 피킹·포장·집하·배송, 반품 실물과 취소 경합까지 운영한다. 3PL 협업, 일간부터 연간 용량·실사·복구 계획, 출고 배치와 물류 KPI를 설명한다.",
+  "old_id": 96,
+  "slug": "scenario-modeline-11-fulfillment-logistics",
+  "old_url": "https://blog.leneu.cloud/96/scenario-modeline-11-fulfillment-logistics",
+  "published_at": "2026-09-12T14:32:03+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    102,
+    96
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/96"
+}

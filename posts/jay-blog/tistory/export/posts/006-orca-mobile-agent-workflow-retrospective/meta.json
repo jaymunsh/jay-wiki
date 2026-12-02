@@ -1,0 +1,63 @@
+{
+  "title": "Orca ADE로 밖에서도 코딩 에이전트를 이어간 방법",
+  "category": "도구·워크플로",
+  "tags": [
+    "ade",
+    "claude-code",
+    "codex",
+    "donts3p",
+    "git-worktree",
+    "mobile-workflow",
+    "multi-agent",
+    "orca",
+    "tailscale"
+  ],
+  "summary": "Orca, donts3p와 Tailscale을 연결해 Mac의 작업을 모바일에서 확인·재개한 경험과, worktree·멀티 에이전트 활용에 남은 과제.",
+  "old_id": 6,
+  "slug": "orca-mobile-agent-workflow-retrospective",
+  "old_url": "https://blog.leneu.cloud/6/orca-mobile-agent-workflow-retrospective",
+  "published_at": "2026-07-21T00:00:00+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/tools/orca/icon.webp",
+      "alt": "검은 배경의 흰색 범고래 모양 Orca 아이콘"
+    },
+    {
+      "n": 2,
+      "file": "images/2.webp",
+      "source": "web/public/assets/tools/orca/readme-hero.webp",
+      "alt": "데스크톱에서 여러 worktree와 에이전트, 터미널을 배치한 Orca 공식 화면"
+    },
+    {
+      "n": 3,
+      "file": "images/3.webp",
+      "source": "web/public/assets/tools/orca/terminal-splits.webp",
+      "alt": "여러 에이전트 터미널을 탭과 분할 pane으로 구성한 Orca 공식 화면"
+    },
+    {
+      "n": 4,
+      "file": "images/4.webp",
+      "source": "web/public/assets/tools/orca/design-mode.webp",
+      "alt": "브라우저의 UI 요소를 선택해 agent에게 화면 문맥을 전달하는 Orca Design Mode"
+    },
+    {
+      "n": 5,
+      "file": "images/5.webp",
+      "source": "web/public/assets/tools/orca/annotate-diff.webp",
+      "alt": "AI가 변경한 diff 라인에 주석을 달고 수정 요청을 묶어 보내는 Orca 공식 화면"
+    },
+    {
+      "n": 6,
+      "file": "images/6.webp",
+      "source": "web/public/assets/tools/orca/mobile-companion.webp",
+      "alt": "Orca Desktop에 연결된 모바일 컴패니언에서 에이전트 상태를 확인하는 공식 화면"
+    }
+  ],
+  "cover": "web/public/assets/tools/orca/icon.webp",
+  "old_links": [
+    4
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/6"
+}

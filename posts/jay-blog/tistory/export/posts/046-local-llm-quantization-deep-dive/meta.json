@@ -1,0 +1,27 @@
+{
+  "title": "로컬 LLM 양자화 심화: Q6·FP16·GS128은 실제로 무엇을 바꾸나",
+  "category": "개발 노트",
+  "tags": [
+    "apple-silicon",
+    "bf16",
+    "bpw",
+    "fp16",
+    "group-size",
+    "local-llm",
+    "mlx",
+    "moe",
+    "mtp",
+    "quantization"
+  ],
+  "summary": "같은 6비트 모델인데도 용량과 속도, 품질이 다른 이유를 텐서·BPW·그룹 크기·혼합 정밀도·KV 캐시·MTP 관점에서 해부하고, 내 장비에 맞는 파일 선택과 재현 가능한 측정법까지 정리한다.",
+  "old_id": 46,
+  "slug": "local-llm-quantization-deep-dive",
+  "old_url": "https://blog.leneu.cloud/46/local-llm-quantization-deep-dive",
+  "published_at": "2026-08-31T15:46:04+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    31
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/46"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "로컬에서 쓴 글이 운영에 닿기까지: 경로 세 개와 그 경계를 다시 그었다",
+  "category": "개발 노트",
+  "tags": [
+    "ci-cd",
+    "content-pipeline",
+    "developer-experience",
+    "github-actions",
+    "kubernetes",
+    "minio",
+    "object-storage",
+    "workflow"
+  ],
+  "summary": "이 블로그는 글을 맥북에서 쓰고 miniPC 의 쿠버네티스로 보낸다. 그 사이에 저장소와 GitHub Actions 가 있고, 무엇을 고쳤느냐에 따라 경로가 셋으로 갈린다. 각 경로가 무엇을 나르고 무엇을 요구하는지, 왜 그림 한 장이 가장 무거운 경로를 강제하는지, 그리고 경계를 어디로 다시 그을지를 정리한다.",
+  "old_id": 52,
+  "slug": "blog-publish-without-deploy",
+  "old_url": "https://blog.leneu.cloud/52/blog-publish-without-deploy",
+  "published_at": "2026-09-02T03:08:43+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/52"
+}

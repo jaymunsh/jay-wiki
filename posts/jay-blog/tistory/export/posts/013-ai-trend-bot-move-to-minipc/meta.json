@@ -1,0 +1,22 @@
+{
+  "title": "ai-trend-bot: 브리핑이 점심에 오길래 실행을 GitHub에서 내 미니PC로 옮겼다",
+  "category": "개인 프로젝트",
+  "tags": [
+    "cron",
+    "github-actions",
+    "ops",
+    "personal-project",
+    "python",
+    "self-hosting",
+    "telegram-bot"
+  ],
+  "summary": "GitHub Actions 예약이 매 회차를 1~3시간씩 밀어서, ai-trend-bot의 수집·요약·발송을 미니PC의 cron으로 옮겼다. 26회 중 3분 안에 온 적이 한 번도 없던 것이 첫 무인 회차에서 71초로 끝났다. 트리거만 옮기는 안을 먼저 검토했다가 측정이 불가능해서 접었고, 발송 기록을 저장소 밖으로 빼면서 토큰이 통째로 사라졌다.",
+  "old_id": 13,
+  "slug": "ai-trend-bot-move-to-minipc",
+  "old_url": "https://blog.leneu.cloud/13/ai-trend-bot-move-to-minipc",
+  "published_at": "2026-08-08T09:38:50+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/13"
+}

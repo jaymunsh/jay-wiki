@@ -1,0 +1,34 @@
+{
+  "title": "SPELLCROWN: 옆에 앉지 않고도 같이 두는 보드게임을 만들었다",
+  "category": "개인 프로젝트",
+  "tags": [
+    "bun",
+    "cloudflare-tunnel",
+    "react",
+    "websocket",
+    "게임개발",
+    "보드게임"
+  ],
+  "summary": "마법학교 카드 게임을 웹으로 만들고 미니PC 한 대에 올렸다. 봇 480판을 돌리고 나서야 끝나지 않는 판을 봤고, 동시 5방이라는 상한 하나가 나머지 설계를 대신했다.",
+  "old_id": 15,
+  "slug": "spellcrown-web-boardgame",
+  "old_url": "https://blog.leneu.cloud/15/spellcrown-web-boardgame",
+  "published_at": "2026-08-08T09:38:56+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/projects/spellcrown-web-boardgame/lobby.webp",
+      "alt": "SPELLCROWN 시작 화면"
+    },
+    {
+      "n": 2,
+      "file": "images/2.webp",
+      "source": "web/public/assets/projects/spellcrown-web-boardgame/match.webp",
+      "alt": "경기 화면. 공개 주문 결투장과 우측 시연 과제·턴 해설"
+    }
+  ],
+  "cover": "web/public/assets/projects/spellcrown-web-boardgame/lobby.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/15"
+}

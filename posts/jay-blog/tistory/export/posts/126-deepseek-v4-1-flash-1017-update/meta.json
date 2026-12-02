@@ -1,0 +1,26 @@
+{
+  "title": "DeepSeek V4.1 Flash-1017 정리: 구조는 그대로, 11개 지표 모두 올랐지만 가장 큰 상승은 하네스를 바꾼 결과였다",
+  "category": "리서치",
+  "tags": [
+    "agentic-coding",
+    "api-pricing",
+    "benchmark",
+    "deepseek",
+    "llm",
+    "open-weights",
+    "research",
+    "v4-1-flash",
+    "v4-1-flash-1017"
+  ],
+  "summary": "10월 17일 나온 DeepSeek V4.1 Flash-1017은 9월 V4.1 Flash의 사후 학습 갱신판이다. 11개 공식 지표 변화와 Opus 5 비교, Terminal-Bench 상승에 섞인 하네스 차이, 그대로인 가격과 바뀐 API 라우팅, MIT 가중치 자체 배포 시 주의점을 정리한 리서치.",
+  "old_id": 126,
+  "slug": "deepseek-v4-1-flash-1017-update",
+  "old_url": "https://blog.leneu.cloud/126/deepseek-v4-1-flash-1017-update",
+  "published_at": "2026-10-19T12:00:00+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    76
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/126"
+}

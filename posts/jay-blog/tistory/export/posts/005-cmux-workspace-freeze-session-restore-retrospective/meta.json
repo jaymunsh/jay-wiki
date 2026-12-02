@@ -1,0 +1,49 @@
+{
+  "title": "cmux: 터미널 15개를 정리해 준 워크스페이스, 그리고 Ghostty로 돌아간 이유",
+  "category": "도구·워크플로",
+  "tags": [
+    "cmux",
+    "coding-agent",
+    "ghostty",
+    "macos",
+    "notifications",
+    "session-restore",
+    "terminal",
+    "tmux",
+    "workspace"
+  ],
+  "summary": "cmux의 워크스페이스와 알림은 만족스러웠지만 반복된 프리징과 복원 경험 때문에 Ghostty로 돌아간 실제 사용 기록.",
+  "old_id": 5,
+  "slug": "cmux-workspace-freeze-session-restore-retrospective",
+  "old_url": "https://blog.leneu.cloud/5/cmux-workspace-freeze-session-restore-retrospective",
+  "published_at": "2026-07-21T00:00:00+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/tools/cmux/icon.webp",
+      "alt": "검은 바탕에 흰색 명령 프롬프트 모양의 cmux 앱 아이콘"
+    },
+    {
+      "n": 2,
+      "file": "images/2.webp",
+      "source": "web/public/assets/tools/cmux/workspaces.webp",
+      "alt": "세로 워크스페이스와 여러 터미널 및 브라우저 pane을 함께 배치한 cmux 공식 화면"
+    },
+    {
+      "n": 3,
+      "file": "images/3.webp",
+      "source": "web/public/assets/tools/cmux/tabs-and-splits.webp",
+      "alt": "여러 터미널을 세로 탭과 가로 및 세로 분할로 구성한 cmux 공식 화면"
+    },
+    {
+      "n": 4,
+      "file": "images/4.webp",
+      "source": "web/public/assets/tools/cmux/notification-rings.webp",
+      "alt": "응답이 필요한 pane의 테두리와 workspace에 표시되는 cmux 공식 알림 화면"
+    }
+  ],
+  "cover": "web/public/assets/tools/cmux/icon.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/5"
+}

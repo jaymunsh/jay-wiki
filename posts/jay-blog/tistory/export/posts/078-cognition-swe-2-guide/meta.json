@@ -1,0 +1,26 @@
+{
+  "title": "Cognition SWE-2는 어떤 모델인가: 비용을 낮춘 Devin용 코딩 에이전트",
+  "category": "리서치",
+  "tags": [
+    "benchmark",
+    "coding-agent",
+    "cognition",
+    "deepswe",
+    "devin",
+    "frontiercode",
+    "kimi-k3",
+    "research",
+    "rl",
+    "swe-2",
+    "terminal-bench"
+  ],
+  "summary": "2026년 9월 10일 공개된 Cognition SWE-2의 Kimi K3 기반 비용 페널티 RL 구조와 네 개 벤치마크 전수 비교, Terminal-Bench 4 낙차와 64% 비용 주장, 한 달 무료 이벤트와 Devin 사용법을 정리한 리서치.",
+  "old_id": 78,
+  "slug": "cognition-swe-2-guide",
+  "old_url": "https://blog.leneu.cloud/78/cognition-swe-2-guide",
+  "published_at": "2026-09-12T20:17:00+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/78"
+}

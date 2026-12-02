@@ -1,0 +1,24 @@
+{
+  "title": "oMLX 0.6.4 업데이트 정리: Apple Silicon 로컬 LLM 추론이 빨라진 이유",
+  "category": "리서치",
+  "tags": [
+    "apple-silicon",
+    "benchmarks",
+    "kv-cache",
+    "local-llm",
+    "mlx",
+    "mtp",
+    "omlx",
+    "qsa",
+    "tech-lab"
+  ],
+  "summary": "Apple Silicon 전용 LLM 추론 서버 oMLX 0.6.4의 QSA·Lightning MTP·티어드 KV 캐시 개선과 공식 벤치마크, 설치 방법을 정리한다.",
+  "old_id": 47,
+  "slug": "omlx-064-performance-guide",
+  "old_url": "https://blog.leneu.cloud/47/omlx-064-performance-guide",
+  "published_at": "2026-08-31T00:53:06+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/47"
+}

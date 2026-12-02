@@ -1,7 +1,9 @@
 # jay-blog → 티스토리 이전 1단계
 
-blog.leneu.cloud 의 글 105편과 화면을 티스토리(https://jaymunsh.tistory.com)에 올릴 수 있는 형태로 만들었다.
-**여기까지는 아무것도 올리지 않았다.** 티스토리 Open API 가 종료돼 글은 손으로 붙여 넣는다.
+blog.leneu.cloud 의 글 128편과 화면을 티스토리(https://jaymunsh.tistory.com)에 올릴 수 있는 형태로 만들었다.
+**여기까지는 아무것도 올리지 않았다.** 티스토리 Open API 가 종료돼 글은 손으로, 또는 브라우저 에이전트로 붙여 넣는다
+([EGO_BROWSER_GUIDE.md](EGO_BROWSER_GUIDE.md)).
+글은 운영 공개 API 에서 읽는다(GET 만). 저장소의 `posts/jay-blog/posts` 사본은 24편이 없고 11편이 운영과 달랐다.
 옛 블로그(blog.leneu.cloud)의 301 연결은 다음 단계다.
 
 | 파일 | 무엇 |
@@ -9,7 +11,9 @@ blog.leneu.cloud 의 글 105편과 화면을 티스토리(https://jaymunsh.tisto
 | `jay-blog-tistory-skin.zip` | 스킨 등록에 올릴 묶음. `skin/` 의 내용 그대로다 |
 | `skin/` | `skin.html`·`style.css`·`index.xml`·`images/script.js`. 화면 원본은 `web/src/app/styles/{tokens,blog,prose}.css` |
 | `export/index.html` | **붙여 넣기 작업대.** 브라우저로 열면 글마다 제목·카테고리·태그·요약·그림 목록·본문 HTML 과 복사 단추가 있다 |
-| `export/posts.csv` | 옛 주소 ↔ 새 글 짝 표. `tistory_url` 칸은 발행 뒤 채운다 (나중에 301 에 쓴다) |
+| `export/posts.csv` | 옛 주소 ↔ 새 글 짝 표. `tistory_url` 은 `queue.json` 에서 채워진다 (나중에 301 에 쓴다) |
+| `export/queue.json` | 올릴 순서(원래 발행일 순)와 `status`(pending/in_progress/published/failed)·`tistory_url`. 다시 만들어도 이 두 칸은 지켜진다 |
+| `export/posts/NNN-slug/` | 글 한 편: `meta.json`·`body.html`·`body.md`·`images/N.*`. `images/` 는 커밋하지 않는다(`--per-post` 로 다시 만든다) |
 | `wiki-assets.json` | 운영 그림 id ↔ 저장소 파일. `convert.mjs` 가 sha256 으로 짝지은 결과 |
 | `preview/*.png` | 스킨을 샘플 글로 채운 미리보기 스크린샷 |
 
@@ -17,7 +21,7 @@ blog.leneu.cloud 의 글 105편과 화면을 티스토리(https://jaymunsh.tisto
 
 ```bash
 (cd web && npm ci)                                   # 본문은 블로그와 같은 렌더러로 만든다
-node posts/jay-blog/tistory/convert.mjs              # export/ 갱신
+node posts/jay-blog/tistory/convert.mjs --per-post   # export/ 갱신 + 글 폴더·그림 사본·queue
 node posts/jay-blog/tistory/preview.mjs --shot       # preview/ 갱신 (mermaid 를 CDN 에서 받는다)
 cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xml skin.html style.css preview*.* images
 ```
@@ -27,16 +31,16 @@ cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xm
 1. **스킨 등록.** 관리 → 꾸미기 → 스킨 변경 → 스킨 등록에 `jay-blog-tistory-skin.zip` 을 올리고 저장 → 적용.
    관리 → 꾸미기 → 메뉴/사이드바는 기본값으로 둔다. 홈 화면은 「글 목록」으로 둔다.
    예전 글(dev_leneu 시절)은 그대로 남는다. 스킨을 바꿔도 글은 안 바뀐다.
-2. **카테고리 7개.** 관리 → 콘텐츠 → 카테고리: 리서치(38) · 시나리오(18) · 개인 프로젝트(17) · 기술 실험(13) ·
-   개발 노트(12) · 도구·워크플로(4) · 팀 프로젝트(3).
+2. **카테고리 8개.** 관리 → 콘텐츠 → 카테고리: 리서치(43) · 개인 프로젝트(21) · 개발 노트(20) · 시나리오(18) ·
+   기술 실험(17) · 도구·워크플로(4) · 팀 프로젝트(3) · 개념 정리(2).
 3. **글 주소 형식은 「숫자」로 둔다.** 관리 → 블로그 → 주소 설정. 짝 표가 옛 id → 새 번호로 단순해진다.
-4. **글 붙여 넣기.** `export/index.html` 을 열고 위에서부터(옛 id 순서, 오래된 글 먼저) 한 편씩:
+4. **글 붙여 넣기.** `export/index.html` 을 열고 위에서부터(원래 발행 순서, 오래된 글 먼저) 한 편씩:
    1. 글쓰기 → 오른쪽 위 「기본모드」를 **HTML** 로 바꾼다
    2. 「본문 복사」 → 붙여 넣기. 제목·태그도 복사 단추로, 카테고리는 고른다
    3. **주황 점선 문단(📷 여기 그림 N)** 마다 그 문단을 지우고, 커서를 그 자리에 둔 채 첨부 → 사진으로
-      적힌 파일을 올린다. 파일은 저장소의 `posts/jay-blog/assets/…` 또는 `web/public/…` 에 있다
+      N번째 그림을 올린다. `--per-post` 로 만든 `export/posts/<글>/images/N.*` 이 그 파일이다
    4. **HTML 모드인 채로 발행한다.** 기본모드로 되돌리면 에디터가 표·도표 마크업을 고칠 수 있다
-   5. 발행된 주소를 `export/posts.csv` 의 `tistory_url` 칸에 적는다
+   5. 발행된 주소를 `export/queue.json` 의 `tistory_url` 에 적고 `status` 를 `published` 로 바꾼다
    - 본문 첫 문단(요약)은 스킨이 제목 아래로 옮기고, 목차와 mermaid 도표는 스킨이 그린다.
    - 글 안의 옛 글 링크(97개)는 `https://blog.leneu.cloud/<id>/<slug>` 로 바꿔 두었다. 301 을 걸면 그대로 새 글로 간다.
 5. **검색 등록.** Google Search Console 에 `https://jaymunsh.tistory.com` 을 URL 접두어 속성으로 추가하고,
@@ -64,5 +68,5 @@ cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xm
 - 티스토리가 본문에 거는 기본 CSS(`tt_article_useless_p_margin` 의 문단 여백 0)를 스킨이 이기는지
 - 댓글 영역이 스킨의 `<s_rp>` 로 그려지는지, 티스토리 자체 댓글 UI 로 바뀌는지
 - 공유 미리보기: og 태그는 티스토리가 `<head>` 에 넣는다고 보고 스킨에 따로 적지 않았다. 대표 이미지는
-  글의 첫 그림이라, 그림 없는 글(105편 중 76편)은 블로그 대표 이미지로 나간다
+  글의 첫 그림이라, 그림 없는 글(128편 중 87편)은 블로그 대표 이미지로 나간다
 - 발행일: 티스토리는 붙여 넣는 날이 발행일이 된다. 원래 날짜를 유지하는 방법은 확인하지 못했다

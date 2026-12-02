@@ -1,0 +1,42 @@
+{
+  "title": "Jaycron: 일정·칸반·메모를 한 화면에 모은 로컬 우선 PWA",
+  "category": "개인 프로젝트",
+  "tags": [
+    "google-calendar",
+    "google-drive",
+    "kanban",
+    "local-first",
+    "markdown",
+    "pwa",
+    "react",
+    "typescript"
+  ],
+  "summary": "일정·칸반·메모·루틴을 한 화면에 모으고, localStorage와 선택적 Google Calendar·Drive 연동의 경계를 설계한 개인 작업 대시보드.",
+  "old_id": 1,
+  "slug": "jaycron-local-first-calendar-dashboard",
+  "old_url": "https://blog.leneu.cloud/1/jaycron-local-first-calendar-dashboard",
+  "published_at": "2026-07-21T00:00:00+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/projects/jaycron/icon-512.webp",
+      "alt": "초록색 배경에 J와 시계를 결합한 Jaycron 앱 아이콘"
+    },
+    {
+      "n": 2,
+      "file": "images/2.webp",
+      "source": "web/public/assets/projects/jaycron/jaycron-desktop.webp",
+      "alt": "Jaycron 데스크톱 작업공간"
+    },
+    {
+      "n": 3,
+      "file": "images/3.webp",
+      "source": "web/public/assets/projects/jaycron/jaycron-mobile.webp",
+      "alt": "Jaycron 모바일 작업공간"
+    }
+  ],
+  "cover": "web/public/assets/projects/jaycron/icon-512.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/1"
+}

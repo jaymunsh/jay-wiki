@@ -1,0 +1,26 @@
+{
+  "title": "Mac 로컬 LLM 도구, 무엇을 고를 것인가",
+  "category": "리서치",
+  "tags": [
+    "apple-silicon",
+    "llama-cpp",
+    "lm-studio",
+    "local-llm",
+    "mlx",
+    "mtp",
+    "ollama",
+    "quantization",
+    "research"
+  ],
+  "summary": "비교 자료마다 순위가 다르다. 측정 여덟 건을 겹쳐 보니 뒤집히는 이유는 셋뿐이었다. 백엔드, 양자화, 버전이다. 그걸 알고 나면 도구는 속도가 아니라 다른 기준으로 고르게 된다.",
+  "old_id": 19,
+  "slug": "apple-silicon-llm-runtimes-mlx",
+  "old_url": "https://blog.leneu.cloud/19/apple-silicon-llm-runtimes-mlx",
+  "published_at": "2026-08-17T01:39:22+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    7
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/19"
+}

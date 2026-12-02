@@ -1,28 +1,35 @@
 #!/usr/bin/env node
-// posts/jay-blog/posts/**.md 를 티스토리 에디터(HTML 모드) 붙여 넣기용으로 바꾼다.
+// 운영 jay-blog 의 글 전부를 티스토리 에디터 붙여 넣기용으로 바꾼다.
 //
-//   node posts/jay-blog/tistory/convert.mjs
+//   node posts/jay-blog/tistory/convert.mjs              # export/index.html, posts.csv
+//   node posts/jay-blog/tistory/convert.mjs --per-post   # + export/posts/<id>-<slug>/, queue.json, 그림 사본
+//
+// 원본은 운영 공개 API(GET 만)다. 정본이 운영 DB 이고(posts/jay-blog/README.md), 저장소의
+// posts/jay-blog/posts 사본은 2026-12-02 기준 24편이 없고 11편은 본문이 운영과 다르다.
+// 이 API 는 조회수를 올리지 않는다(BlogController.post 가 recordView 를 부르지 않는다).
 //
 // 결과:
-//   export/index.html  글마다 제목·카테고리·태그·본문 HTML 을 복사 단추와 함께 한 쪽에 모은다
-//   export/posts.csv   옛 주소 ↔ 새 글 짝 표. tistory_url 칸은 발행 뒤 사람이 채운다(301 용)
-//   wiki-assets.json   /api/wiki-assets/<id> 그림이 저장소의 어느 파일인지. 첫 실행 때 운영에서
-//                      그림을 받아 sha256 으로 짝을 짓고, 다음부터는 이 파일만 읽는다
+//   export/index.html   글마다 제목·카테고리·태그·본문 HTML 을 복사 단추와 함께 한 쪽에 모은다
+//   export/posts.csv    옛 주소 ↔ 새 글 짝 표. tistory_url 은 queue.json 에서 가져온다(301 용)
+//   export/queue.json   올릴 순서(오래된 글 먼저)와 상태. 다시 돌려도 status·tistory_url 은 지킨다
+//   export/posts/NNN-slug/{meta.json, body.html, body.md, images/N.ext}  (images 는 커밋하지 않는다)
+//   wiki-assets.json    /api/wiki-assets/<id> 그림이 저장소의 어느 파일인지(sha256 대조 결과 캐시)
 //
-// 본문은 블로그 화면과 같은 렌더러(web/src/lib/markdown.ts)로 만든다. 제목 앵커·mermaid·표가
-// 지금 화면과 같은 모양으로 나온다. 그래서 web/ 에 npm ci 가 돼 있어야 한다.
+// 본문 HTML 은 블로그 화면과 같은 렌더러(web/src/lib/markdown.ts)로 만든다. web/ 에 npm ci 가 필요하다.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
-import { dirname, join, relative } from 'node:path';
+import { dirname, extname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '../../..');
-const POSTS = join(ROOT, 'posts/jay-blog/posts');
 const OUT = join(HERE, 'export');
 const ASSET_MAP = join(HERE, 'wiki-assets.json');
+const QUEUE = join(OUT, 'queue.json');
+const API = 'https://portfolio.leneu.cloud/api/bff/blog';
 const OLD_ORIGIN = 'https://blog.leneu.cloud';
+const PER_POST = process.argv.includes('--per-post');
 
 // markdown.ts 는 './toc' 처럼 확장자 없이 부른다. 타입 제거는 node 가 하고, 확장자만 채운다.
 registerHooks({
@@ -42,26 +49,15 @@ const walk = (dir) =>
     const p = join(dir, name);
     return statSync(p).isDirectory() ? walk(p) : [p];
   });
-
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const csv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+const kst = (iso) => `${new Date(iso).toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).replace(' ', 'T')}+09:00`;
+const absolute = (path) => `${OLD_ORIGIN}/${path.replace(/^blog\//, '')}`;
 
-function parse(file) {
-  const raw = readFileSync(file, 'utf8');
-  const m = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(raw);
-  if (!m) throw new Error(`머리말이 없다: ${file}`);
-  const meta = Object.fromEntries(
-    m[1].split('\n').map((line) => {
-      const i = line.indexOf(':');
-      const value = line.slice(i + 1).trim();
-      // 콜론이 든 제목은 YAML 따옴표로 감싸여 있다. 큰따옴표는 JSON 과 같은 규칙이다.
-      const unquoted = /^".*"$/.test(value) ? JSON.parse(value) : /^'.*'$/.test(value) ? value.slice(1, -1).replace(/''/g, "'") : value;
-      return [line.slice(0, i).trim(), unquoted];
-    })
-  );
-  const id = Number(/\/posts\/(\d+)/.exec(meta.source ?? '')?.[1]);
-  if (!id) throw new Error(`source 에서 글 id 를 못 읽었다: ${file}`);
-  return { ...meta, id, tags: meta.tags ? meta.tags.split(',').map((t) => t.trim()).filter(Boolean) : [], body: m[2], file };
+async function getJson(path) {
+  const res = await fetch(`${API}${path}`);
+  if (!res.ok) throw new Error(`${path} -> HTTP ${res.status}`);
+  return res.json();
 }
 
 /** /api/wiki-assets/<id> → 저장소 파일. 운영 사본의 sha256 을 저장소 그림과 대조한다. */
@@ -77,7 +73,7 @@ async function resolveWikiAssets(ids) {
   }
   for (const id of missing) {
     const res = await fetch(`${OLD_ORIGIN}/api/wiki-assets/${id}`);
-    // 저장소에 원본이 없는 그림은 null 로 남긴다. 사람이 운영에서 받아야 한다.
+    // 저장소에 원본이 없는 그림은 null 로 남긴다. --per-post 가 운영에서 받는다.
     map[id] = res.ok ? (local.get(sha(Buffer.from(await res.arrayBuffer()))) ?? null) : null;
     console.log(`  그림 ${id} → ${map[id] ?? `저장소에 없음 (HTTP ${res.status})`}`);
   }
@@ -96,20 +92,21 @@ function imageFile(src, assetMap) {
   return null;
 }
 
-/** 블로그 화면용 HTML → 티스토리 붙여 넣기용 HTML. */
-function toTistory(post, assetMap) {
+// 그림 자리 표시. 사람도 보고 자동화도 data-tistory-image 로 찾는다.
+// 에디터가 클래스를 지워도 보이도록 인라인 스타일로 칠한다.
+const marker = (n) =>
+  `<p data-tistory-image="${n}" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 ${n}</p>`;
+
+/** 블로그 화면용 HTML → 티스토리 HTML 모드용. */
+function toHtml(post, assetMap) {
   const images = [];
   const links = [];
   let html = renderMarkdownPreview(post.body);
 
-  // 그림은 티스토리에 직접 올려야 한다. 그 자리에 눈에 띄는 표시를 남긴다.
-  // 에디터가 클래스를 지워도 보이도록 인라인 스타일로 칠한다.
-  html = html.replace(/(<p>)?<img src="([^"]*)" alt="([^"]*)"[^>]*>(<\/p>)?/g, (_, _open, src, alt) => {
-    const n = images.length + 1;
-    const file = imageFile(src.replace(/&amp;/g, '&'), assetMap);
-    images.push({ n, file, src, alt });
-    const where = file ?? `저장소에 없음 — ${src.startsWith('/') ? OLD_ORIGIN + src : src} 에서 받는다`;
-    return `<p data-tistory-image="${n}" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 ${n}: <code>${esc(where)}</code> — 이 문단을 지우고 그 자리에 올린다. 대체 텍스트: ${alt}</p>`;
+  html = html.replace(/(<p>)?<img src="([^"]*)" alt="([^"]*)"[^>]*>(<\/p>)?/g, (_, _open, rawSrc, alt) => {
+    const src = rawSrc.replace(/&amp;/g, '&');
+    images.push({ n: images.length + 1, file: imageFile(src, assetMap), src, alt: alt.replace(/&quot;/g, '"').replace(/&amp;/g, '&') });
+    return marker(images.length);
   });
 
   // mermaid 는 div 가 아니라 pre 로 둔다. 에디터가 div 안의 줄바꿈을 접으면 도표 문법이 깨진다.
@@ -117,10 +114,9 @@ function toTistory(post, assetMap) {
 
   // 상대 주소는 옛 블로그를 가리킨다. 나중에 301 이 걸리면 그대로 새 글로 넘어간다.
   html = html.replace(/href="\/(?!\/)([^"]*)"/g, (_, path) => {
-    const clean = path.replace(/^blog\//, '');
-    const post = /^(\d+)\/([^/?#]+)/.exec(clean);
-    if (post) links.push({ id: Number(post[1]), slug: decodeURIComponent(post[2]) });
-    return `href="${OLD_ORIGIN}/${clean}"`;
+    const old = /^(?:blog\/)?(\d+)\/([^/?#]+)/.exec(path);
+    if (old) links.push(Number(old[1]));
+    return `href="${absolute(path)}"`;
   });
 
   // 요약을 본문 첫 문단으로 둔다. 티스토리는 요약 칸이 없어 목록 요약과 검색 설명을 본문 앞에서 뽑는다.
@@ -128,37 +124,123 @@ function toTistory(post, assetMap) {
   return { html: lede + html, images, links };
 }
 
-const posts = walk(POSTS)
-  .filter((f) => f.endsWith('.md'))
-  .map(parse)
-  .sort((a, b) => a.id - b.id);
+/** 마크다운 모드용. 코드 펜스 밖의 그림만 표시로 바꾼다 — HTML 쪽 번호와 같은 순서다. */
+function toMarkdown(post) {
+  let n = 0;
+  let fence;
+  const lines = post.body.replace(/^\s*#[ \t]+[^\n]*(\n|$)/, '').split('\n').map((line) => {
+    const f = /^\s*(```|~~~)/.exec(line)?.[1];
+    if (f) fence = fence ? (fence === f ? undefined : fence) : f;
+    if (fence || f) return line;
+    return line
+      .replace(/!\[[^\]]*\]\([^)\s]+(?:\s+"[^"]*")?\)/g, () => marker(++n))
+      .replace(/\]\(\/(?!\/)([^)\s]*)/g, (_, path) => `](${absolute(path)}`);
+  });
+  const lede = post.summary ? `<p class="post-summary">${esc(post.summary)}</p>\n\n` : '';
+  return { md: `${lede}${lines.join('\n').trim()}\n`, count: n };
+}
 
-const wikiIds = [...new Set(posts.flatMap((p) => [...p.body.matchAll(/\/api\/wiki-assets\/([0-9a-f-]{36})/g)].map((m) => m[1])))];
+async function copyImages(dir, images) {
+  const failed = [];
+  rmSync(join(dir, 'images'), { recursive: true, force: true });
+  mkdirSync(join(dir, 'images'), { recursive: true });
+  for (const img of images) {
+    if (img.file) {
+      copyFileSync(join(ROOT, img.file), join(dir, 'images', `${img.n}${extname(img.file).toLowerCase()}`));
+      continue;
+    }
+    // 저장소에 없는 그림은 운영에서 받는다(GET 만)
+    const url = img.src.startsWith('/') ? OLD_ORIGIN + img.src : img.src;
+    const res = await fetch(url).catch(() => null);
+    if (!res?.ok) {
+      failed.push(url);
+      continue;
+    }
+    const type = res.headers.get('content-type') ?? '';
+    const ext = { 'image/png': '.png', 'image/jpeg': '.jpg', 'image/webp': '.webp', 'image/gif': '.gif', 'image/svg+xml': '.svg' }[type.split(';')[0]] ?? (extname(new URL(url).pathname) || '.bin');
+    writeFileSync(join(dir, 'images', `${img.n}${ext}`), Buffer.from(await res.arrayBuffer()));
+    img.downloaded = url;
+  }
+  return failed;
+}
+
+// ---- 운영에서 읽기 ----
+const list = await getJson('/posts');
+const posts = [];
+// 올릴 순서 = 원래 발행 순서(오래된 글 먼저). id 순서와 몇 편 어긋난다.
+for (const summary of list.sort((a, b) => a.publishedAt.localeCompare(b.publishedAt) || Number(a.id) - Number(b.id))) {
+  const p = await getJson(`/posts/${summary.id}`);
+  posts.push({ ...p, id: Number(p.id), tags: p.tags ?? [] });
+}
+
+const wikiIds = [...new Set(posts.flatMap((p) => [...`${p.body}\n${p.coverImageUrl ?? ''}`.matchAll(/\/api\/wiki-assets\/([0-9a-f-]{36})/g)].map((m) => m[1])))];
 const assetMap = await resolveWikiAssets(wikiIds);
 
-const rows = posts.map((post) => ({ ...post, ...toTistory(post, assetMap) }));
+const queueOld = existsSync(QUEUE) ? Object.fromEntries(JSON.parse(readFileSync(QUEUE, 'utf8')).map((q) => [q.old_id, q])) : {};
+const pad = (id) => String(id).padStart(3, '0');
+const rows = posts.map((post) => ({
+  ...post,
+  ...toHtml(post, assetMap),
+  dir: `posts/${pad(post.id)}-${post.slug}`,
+  oldUrl: `${OLD_ORIGIN}/${post.id}/${post.slug}`,
+  publishedAt: kst(post.publishedAt),
+  tistoryUrl: queueOld[post.id]?.tistory_url ?? '',
+}));
 mkdirSync(OUT, { recursive: true });
 
-const header = ['old_id', 'slug', 'old_url', 'title', 'category', 'tags', 'summary', 'images', 'old_links', 'source_md', 'tistory_url'];
+// ---- 글마다 폴더 ----
+const failures = [];
+if (PER_POST) {
+  for (const r of rows) {
+    const dir = join(OUT, r.dir);
+    mkdirSync(dir, { recursive: true });
+    const { md, count } = toMarkdown(r);
+    if (count !== r.images.length) failures.push(`${r.dir}: body.md 그림 ${count}개 ≠ body.html ${r.images.length}개`);
+    failures.push(...(await copyImages(dir, r.images)).map((url) => `${r.dir}: 그림을 못 받았다 ${url}`));
+    const cover = r.coverImageUrl ? (imageFile(r.coverImageUrl, assetMap) ?? `${OLD_ORIGIN}${r.coverImageUrl}`) : null;
+    writeFileSync(join(dir, 'body.html'), `${r.html}\n`);
+    writeFileSync(join(dir, 'body.md'), md);
+    writeFileSync(
+      join(dir, 'meta.json'),
+      `${JSON.stringify({
+        title: r.title, category: r.categoryName, tags: r.tags, summary: r.summary ?? '',
+        old_id: r.id, slug: r.slug, old_url: r.oldUrl, published_at: r.publishedAt,
+        images: r.images.map((i) => ({ n: i.n, file: `images/${readdirSync(join(dir, 'images')).find((f) => f.startsWith(`${i.n}.`)) ?? ''}`, source: i.file ?? i.downloaded ?? i.src, alt: i.alt })),
+        cover, old_links: r.links, source: `${API}/posts/${r.id}`,
+      }, null, 2)}\n`
+    );
+  }
+  writeFileSync(
+    QUEUE,
+    `${JSON.stringify(rows.map((r, i) => ({
+      order: i + 1, old_id: r.id, title: r.title, dir: `export/${r.dir}`, published_at: r.publishedAt,
+      status: queueOld[r.id]?.status ?? 'pending', tistory_url: queueOld[r.id]?.tistory_url ?? '', note: queueOld[r.id]?.note ?? '',
+    })), null, 2)}\n`
+  );
+}
+
+// ---- 짝 표 ----
+const header = ['old_id', 'slug', 'old_url', 'published_at', 'title', 'category', 'tags', 'summary', 'images', 'old_links', 'tistory_url'];
 writeFileSync(
   join(OUT, 'posts.csv'),
   `${[header.join(','), ...rows.map((r) => [
-    r.id, r.slug, `${OLD_ORIGIN}/${r.id}/${r.slug}`, r.title, r.category, r.tags.join(','), r.summary,
-    r.images.map((i) => i.file ?? i.src).join(' '), r.links.map((l) => l.id).join(' '), relative(ROOT, r.file), '',
+    r.id, r.slug, r.oldUrl, r.publishedAt, r.title, r.categoryName, r.tags.join(','), r.summary,
+    r.images.map((i) => i.file ?? i.src).join(' '), r.links.join(' '), r.tistoryUrl,
   ].map(csv).join(','))].join('\n')}\n`
 );
 
+// ---- 붙여 넣기 작업대 ----
 const card = (r, i) => `
 <section class="post" id="p${r.id}">
-  <h2><span class="no">${i + 1}</span> ${esc(r.title)} <small>옛 id ${r.id}</small></h2>
+  <h2><span class="no">${i + 1}</span> ${esc(r.title)} <small>옛 id ${r.id} · ${r.publishedAt.slice(0, 10)}</small></h2>
   <dl>
     <dt>제목</dt><dd><button data-copy="t${r.id}">복사</button> <span id="t${r.id}">${esc(r.title)}</span></dd>
-    <dt>카테고리</dt><dd>${esc(r.category)}</dd>
+    <dt>카테고리</dt><dd>${esc(r.categoryName)}</dd>
     <dt>태그</dt><dd><button data-copy="g${r.id}">복사</button> <span id="g${r.id}">${esc(r.tags.join(','))}</span></dd>
     <dt>요약</dt><dd>${esc(r.summary ?? '')}</dd>
-    <dt>옛 주소</dt><dd><a href="${OLD_ORIGIN}/${r.id}/${esc(r.slug)}">${OLD_ORIGIN}/${r.id}/${esc(r.slug)}</a></dd>
-    <dt>그림 ${r.images.length}</dt><dd>${r.images.length ? `<ol>${r.images.map((m) => `<li><code>${esc(m.file ?? `없음: ${m.src}`)}</code></li>`).join('')}</ol>` : '없음'}</dd>
-    ${r.links.length ? `<dt>옛 글 링크</dt><dd>${r.links.map((l) => `<a href="#p${l.id}">${l.id}</a>`).join(' ')} — 티스토리 주소가 생기면 바꿔도 되고, 301 이 걸리면 그대로 둬도 된다</dd>` : ''}
+    <dt>옛 주소</dt><dd><a href="${esc(r.oldUrl)}">${esc(r.oldUrl)}</a></dd>
+    <dt>그림 ${r.images.length}</dt><dd>${r.images.length ? `<ol>${r.images.map((m) => `<li><code>${esc(m.file ?? `운영에서 받는다: ${m.src}`)}</code></li>`).join('')}</ol>` : '없음'}</dd>
+    ${r.links.length ? `<dt>옛 글 링크</dt><dd>${r.links.map((id) => `<a href="#p${id}">${id}</a>`).join(' ')} — 301 이 걸리면 그대로 둬도 된다</dd>` : ''}
     <dt>본문 HTML</dt><dd><button data-copy="b${r.id}">본문 복사</button> <textarea id="b${r.id}" readonly>${esc(r.html)}</textarea></dd>
   </dl>
 </section>`;
@@ -178,7 +260,7 @@ button{font:inherit;font-size:12px;padding:1px 8px;cursor:pointer}button.done{ba
 ol{margin:0;padding-left:20px}
 </style></head><body>
 <h1>티스토리 붙여 넣기 — ${rows.length}편</h1>
-<p>옛 id 순서(오래된 글부터)로 올린다. 에디터를 <b>HTML 모드</b>로 바꾼 뒤 본문을 붙이고, 주황 점선 문단마다 그림을 올린다. 절차는 <code>posts/jay-blog/tistory/README.md</code>.</p>
+<p>원래 발행 순서(오래된 글부터)로 올린다. 에디터를 <b>HTML 모드</b>로 바꾼 뒤 본문을 붙이고, 주황 점선 문단(📷 여기 그림 N)마다 N번째 그림을 올린다. 절차는 <code>posts/jay-blog/tistory/README.md</code>.</p>
 ${rows.map(card).join('\n')}
 <script>
 document.addEventListener('click', async (e) => {
@@ -192,7 +274,6 @@ document.addEventListener('click', async (e) => {
 `
 );
 
-const unresolved = rows.flatMap((r) => r.images.filter((i) => !i.file).map((i) => `${r.slug}: ${i.src}`));
-console.log(`글 ${rows.length}편, 그림 ${rows.reduce((n, r) => n + r.images.length, 0)}개, 옛 글 링크 ${rows.reduce((n, r) => n + r.links.length, 0)}개`);
-console.log(`저장소에서 못 찾은 그림 ${unresolved.length}개${unresolved.length ? `\n  ${unresolved.join('\n  ')}` : ''}`);
-console.log(`→ ${relative(ROOT, OUT)}/index.html, posts.csv`);
+console.log(`글 ${rows.length}편, 그림 ${rows.reduce((n, r) => n + r.images.length, 0)}개 (저장소에 없는 것 ${rows.reduce((n, r) => n + r.images.filter((i) => !i.file).length, 0)}개), 옛 글 링크 ${rows.reduce((n, r) => n + r.links.length, 0)}개`);
+if (PER_POST) console.log(`글 폴더 ${rows.length}개, queue.json (pending ${rows.length - Object.values(queueOld).filter((q) => q.status !== 'pending').length})`);
+console.log(failures.length ? `문제 ${failures.length}건\n  ${failures.join('\n  ')}` : '문제 0건');

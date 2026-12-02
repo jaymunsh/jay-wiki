@@ -1,0 +1,25 @@
+{
+  "title": "천만원부터 10억원까지, 기업용 로컬 LLM 예산별 구매·활용 가이드",
+  "category": "리서치",
+  "tags": [
+    "benchmark",
+    "gpu",
+    "inference",
+    "local-llm",
+    "on-premise",
+    "rag"
+  ],
+  "summary": "예산별 모델·장비 후보, 완제품 견적 항목과 여섯 부서 활용 시나리오를 정리한다. 가중치 적재·30 tok/s·동시성의 차이와 구축비·운영비·지원 범위까지 구매 관점에서 살펴본다.",
+  "old_id": 72,
+  "slug": "sme-local-llm-budget-30tps",
+  "old_url": "https://blog.leneu.cloud/72/sme-local-llm-budget-30tps",
+  "published_at": "2026-09-09T21:08:20+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    70,
+    71,
+    71
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/72"
+}

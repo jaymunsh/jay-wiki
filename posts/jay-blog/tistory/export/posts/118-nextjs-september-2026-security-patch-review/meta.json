@@ -1,0 +1,22 @@
+{
+  "title": "Next.js 보안 공지를 우리 서비스에 대입해 봤다 — 15.5.25에서 15.5.27로",
+  "category": "리서치",
+  "tags": [
+    "cve",
+    "dependency",
+    "github-actions",
+    "k3s",
+    "maintenance",
+    "nextjs",
+    "security"
+  ],
+  "summary": "2026년 9월 Next.js 보안 공지를 운영 중인 jay-wiki와 jay-blog에 대입했다. 취약점의 영향 조건, 실제 운영 버전, 개발용 의존성 경고와 패치 배포를 구분해 정리한다.",
+  "old_id": 118,
+  "slug": "nextjs-september-2026-security-patch-review",
+  "old_url": "https://blog.leneu.cloud/118/nextjs-september-2026-security-patch-review",
+  "published_at": "2026-10-05T17:46:34+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/118"
+}

@@ -1,0 +1,26 @@
+{
+  "title": "VRAM이 부족해도 RAM으로 초대형 MoE를 돌린다: FreeToken 해부",
+  "category": "리서치",
+  "tags": [
+    "benchmark",
+    "cuda",
+    "edge-ai",
+    "freetoken",
+    "gpu",
+    "kv-cache",
+    "llm-inference",
+    "moe",
+    "nvidia",
+    "offloading",
+    "research"
+  ],
+  "summary": "VRAM에 들어가지 않는 초대형 MoE의 expert 가중치를 호스트 RAM에 두고, GPU VRAM은 캐시로 활용하는 FreeToken을 살펴본다. 대역폭 적응형 실행, 에이전트용 캐싱의 구조와 논문 성능 수치, 독립 검증의 한계, 직접 확인할 때의 주의점을 함께 정리한다.",
+  "old_id": 30,
+  "slug": "freetoken-research",
+  "old_url": "https://blog.leneu.cloud/30/freetoken-research",
+  "published_at": "2026-08-26T22:20:11+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/30"
+}

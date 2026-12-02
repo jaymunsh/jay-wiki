@@ -1,0 +1,35 @@
+{
+  "title": "ai-trend-bot: 흩어진 AI 소식을 골라 하루 세 번 보내는 개인 브리핑 봇",
+  "category": "개인 프로젝트",
+  "tags": [
+    "gemini",
+    "github-actions",
+    "llm",
+    "personal-project",
+    "python",
+    "rss",
+    "telegram-bot"
+  ],
+  "summary": "AI 소식을 선별해 하루 세 번 텔레그램으로 보내는 개인 브리핑 봇의 개발 기록. 2026년 10월 업데이트에서는 수집처 30곳, 정시 발송 준비, 짧은 요약과 월별 기록 보관으로 바뀐 구성을 정리했다.",
+  "old_id": 9,
+  "slug": "ai-trend-bot-personal-briefing-bot",
+  "old_url": "https://blog.leneu.cloud/9/ai-trend-bot-personal-briefing-bot",
+  "published_at": "2026-08-04T17:10:06+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/projects/ai-trend-bot/telegram-briefing.webp",
+      "alt": "8월 4일 아침 텔레그램 브리핑. 헤더에 회차와 건수가 있고 항목마다 분류와 핵심·왜 중요한가·관련 대상 세 줄이 붙어 있다"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/ai-trend-bot-personal-briefing-bot/update-20261005-avatar.png",
+      "alt": "AI NEWS 신문을 들고 손을 흔드는 ai-trend-bot의 새 로봇 이미지"
+    }
+  ],
+  "cover": "web/public/assets/projects/ai-trend-bot/telegram-briefing.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/9"
+}
