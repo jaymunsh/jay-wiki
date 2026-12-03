@@ -159,8 +159,7 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 <p>따라서 이번 실행을 “1시간 28분 만에 끝난 작업”이나 “8시간 동안 계속 구현한 작업”으로 기록하기는 어렵다. 다음에는 Goal 상태와 함께 마지막 도구 호출 시각, 남은 프로세스, 실제 변경 파일을 남겨야 작업이 어디까지 진행됐는지 확인하기 쉬울 것이다.</p>
 <h2 id="실행-환경과-상세-집계는-따로-남긴다">실행 환경과 상세 집계는 따로 남긴다</h2>
 <p>아래 값은 Day 3 원고의 근거로 사용한 9월 5일 <code>day3_trace.md</code>와 oMLX 측정 기록 기준이다. 9월 3일 <code>QWEN_CODE_METRICS.md</code>의 179회 요청·Qwen Code 0.22.3 집계와 섞지 않았다.</p>
-<details>
-<summary>모델 연결과 생성 설정</summary>
+<div data-fold="모델 연결과 생성 설정">
 
 <p>Provider 이름은 <code>openai</code>지만 실제 연결 대상은 로컬 oMLX 서버였다.</p>
 <div class="table-scroll"><table>
@@ -218,10 +217,9 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 </tr>
 </tbody></table></div>
 <p>측정 기록에서는 Native Lightning MTP가 활성화됐고 VLM MTP는 비활성화돼 있었다. 설정과 작업 결과를 함께 남기되, 이 실행만으로 MTP가 품질이나 전체 작업 시간에 미친 영향을 분리해 판단하지는 않았다.</p>
-</details>
+</div>
 
-<details>
-<summary>API 사용량과 도구 오류 집계</summary>
+<div data-fold="API 사용량과 도구 오류 집계">
 
 <div class="table-scroll"><table>
 <tbody><tr data-head="1">
@@ -285,10 +283,9 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 </tr>
 </tbody></table></div>
 <p>측정 당시 oMLX 화면에는 캐시되지 않은 프롬프트 처리량 322.3 tok/s, 토큰 생성 35.8 tok/s, 캐시 효율 87.8%가 표시됐다. 별도 warm 웹 생성 벤치마크의 54.47~60.34 tok/s는 짧은 독립 요청에서 나온 값이므로 세션 집계와 구분해 남긴다.</p>
-</details>
+</div>
 
-<details>
-<summary>추가·수정한 주요 모듈</summary>
+<div data-fold="추가·수정한 주요 모듈">
 
 <div class="table-scroll"><table>
 <tbody><tr data-head="1">
@@ -316,7 +313,7 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 <td>화면 전환, 방 이벤트, 기존 게임 상태 연결</td>
 </tr>
 </tbody></table></div>
-</details>
+</div>
 
 <h2 id="day-4에서는-ui와-기존-흐름부터-다시-정리하려-한다">Day 4에서는 UI와 기존 흐름부터 다시 정리하려 한다</h2>
 <p>최종 목표는 로컬 LLM을 활용해 온라인 오목게임을 완전히 구현하는 것이다. 하지만 Day 3의 결과에서 바로 실제 서버, 두 사용자 착수 동기화, 재접속, 외부 공개까지 한 번에 이어가는 것은 범위가 너무 크다. 화면이 흐트러지고 기존 흐름의 완료 여부도 불분명한 상태에서 네트워크까지 추가하면, 다음 오류가 화면·게임 상태·통신 중 어디에서 생겼는지 구분하기 더 어려워진다.</p>

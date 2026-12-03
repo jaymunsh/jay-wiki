@@ -139,6 +139,18 @@ function toHtml(post, assetMap) {
   // mermaid 는 div 가 아니라 pre 로 둔다. 에디터가 div 안의 줄바꿈을 접으면 도표 문법이 깨진다.
   html = html.replace(/<div class="mermaid">([\s\S]*?)<\/div>/g, '<pre class="mermaid">$1</pre>');
 
+  // 접기: 티스토리 에디터는 details·summary 를 지워 내용을 펼친 채로 둔다. div 의 data-* 는 남으므로
+  // <div data-fold="요약">내용</div> 으로 옮기고, 스킨이 화면에서 details 로 되돌린다.
+  // 안쪽부터 바꿔 중첩을 처리한다. 요약 안의 태그는 버리고 글자만 남긴다(속성 값이라 HTML 을 못 담는다).
+  const fold = /<details(\s+open(?:="[^"]*")?)?\s*>\s*<summary>((?:(?!<\/summary>)[\s\S])*)<\/summary>((?:(?!<details[\s>])[\s\S])*?)<\/details>/;
+  while (fold.test(html)) {
+    html = html.replace(fold, (_, open, sum, inner) => {
+      const label = sum.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+      return `<div data-fold="${esc(label)}"${open ? ' data-fold-open="1"' : ''}>${inner}</div>`;
+    });
+  }
+
   // 옛 블로그 글 링크는 이미 옮긴 글이면 티스토리 주소로, 아니면 옛 주소로 두고 경고한다(301 이 걸리면 넘어간다).
   html = html.replace(/href="(?:\/(?!\/)|https:\/\/blog\.leneu\.cloud\/)([^"]*)"/g, (_, path) => {
     const old = /^(?:blog\/)?(\d+)\/([^/?#]+)/.exec(path);

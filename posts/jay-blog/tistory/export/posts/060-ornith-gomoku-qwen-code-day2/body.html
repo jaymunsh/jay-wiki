@@ -6,8 +6,7 @@
 <p>그래서 Day 2는 기능을 더 많이 추가하는 작업이 아니라, 이미 만들어진 싱글플레이 MVP를 <strong>계획서의 항목별로 대조하고, 상태 경계와 브라우저 실행을 검증하는 작업</strong>으로 시작했다. 결론부터 말하면 계획서의 자동 검증 조건은 85개 테스트와 브라우저 검증으로 통과했다. 다만 좌표 라벨 여백처럼 사람이 화면에서 확인해야 하는 요구사항은 부분 반영으로 남았고, WebSocket 멀티플레이와 강한 오목 엔진은 애초에 범위 밖이었다. 즉 자동화된 완료 판정과 실제 사용자가 느끼는 완성도는 여전히 다른 문제였다.</p>
 <h2 id="day-2는-막연한-더-다듬어줘-가-아니라-계획서로-시작했다">Day 2는 막연한 “더 다듬어줘”가 아니라 계획서로 시작했다</h2>
 <p>이번 요청의 기준 문서는 <code>qwen-test/IMPLEMENTATION_PLAN_DAY2.md</code>였다. 계획서에는 “웹소켓 멀티플레이까지 만들어 달라”가 아니라, 그 전에 싱글플레이에서 해결해야 할 상태·UI·타이머·봇·검증 항목이 적혀 있었다.</p>
-<details>
-<summary>IMPLEMENTATION_PLAN_DAY2.md에서 이번 작업의 범위만 펼쳐보기</summary>
+<div data-fold="IMPLEMENTATION_PLAN_DAY2.md에서 이번 작업의 범위만 펼쳐보기">
 
 <div class="table-scroll"><table>
 <tbody><tr data-head="1">
@@ -313,7 +312,7 @@ UI 작업에서는 보드 좌표 라벨의 여백과 우측 패널의 실제 기
 완료를 주장하기 전에 npm test와 npm run check를 실행하고 결과를 확인해.
 마지막에는 계획서의 요구대로 DAY2_QA_REPORT.md를 작성해.
 ```</span>
-</code></pre></details>
+</code></pre></div>
 
 <p>당시 Qwen Code 세션에 실제로 입력한 <code>/goal</code> 프롬프트는 다음과 같다. Qwen Code의 세션 기록에 남아 있는 목표 원문을 그대로 옮겼다.</p>
 <pre data-lang="text"><code>/goal

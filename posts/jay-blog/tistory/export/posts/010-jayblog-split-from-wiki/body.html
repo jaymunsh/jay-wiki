@@ -240,8 +240,7 @@ MinIO에 들어가고 본문은 자산 id만 참조하는데, 로컬 MinIO와 �
 <code>ids.contains(...)</code> 로 걸렀는데, <code>ids</code> 가 List 라 글마다 선형 탐색이 돌아
 글 수 × 태그 글 수만큼 비교했다. 위키 fallback 은 그대로 뒀다 — 위키 slug 가 404 일
 때만 도는 길이라 값이 다르다. 그쪽 조건은 코드 주석에 "수백 편" 으로 적혀 있다.</p>
-<details>
-<summary>어디가 느려지는 자리였나</summary>
+<div data-fold="어디가 느려지는 자리였나">
 
 <p>태그 페이지가 부르는 엔드포인트는 "이 태그가 붙은 발행 글 목록" 하나를 돌려준다.
 전에는 이렇게 처리했다.</p>
@@ -278,7 +277,7 @@ List&lt;BlogPost&gt; <span class="hljs-title">findPublishedByTagName</span><span
 바꾸는 값이 미뤄 두는 값보다 싸서 고쳤다" 가 맞다.</p>
 <p>같은 구조인 위키 fallback 은 그대로 뒀다. 위키 slug 가 404 일 때만 도는 경로라
 호출 빈도 자체가 다르고, 고치려면 slug 조회 API 를 새로 여는 일이 된다.</p>
-</details>
+</div>
 </li>
 <li><p><del><strong><code>slug</code> 에 유니크 제약이 없다.</strong></del></p>
 <p><strong>2026-08-09 해결.</strong> 유니크 인덱스를 넣었다. 화면은 <code>/{id}/{slug}</code> 라 id 로 찾으니

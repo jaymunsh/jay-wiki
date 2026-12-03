@@ -5,7 +5,7 @@
 <p>이번에는 실행이 죽었다. 그리고 죽은 사실을 알게 된 건 다섯 시간 뒤였다.</p>
 <h2 id="로그-마지막-줄-한-줄이-전부였다">로그 마지막 줄 한 줄이 전부였다</h2>
 <p>미니PC는 살아 있었다. <code>up 6 days</code>, crontab도 그대로. 로그를 열었더니 마지막 줄이 이랬다.</p>
-<pre><code>텔레그램 발송 완료: 후보 227건 → 26건
+<pre data-lang="plaintext"><code>텔레그램 발송 완료: 후보 227건 → 26건
 2026-09-23T19:31:52+09:00 done
 외부 API 오류: HTTP 503
 </code></pre><p>어제 저녁 회차는 <code>done</code>까지 찍고 끝났고, 오늘 아침 회차는 오류 한 줄만 남기고 죽었다. 타임스탬프도 없다. <code>set -euo pipefail</code> 아래에서 무언가가 0이 아닌 값으로 끝나 <code>echo done</code>까지 못 간 것이다.</p>
@@ -18,7 +18,7 @@ RETRY_DELAYS: Final = (<span class="hljs-number">5.0</span>, <span class="hljs-n
 </code></pre><p>503이 와도 최대 네 번까지 다시 묻는다. 그걸 전부 소진하고 <code>raise_for_status()</code>가 올라갔다는 건 <strong>구글 쪽 장애가 적어도 수 분은 지속됐다</strong>는 뜻이다. 로그에 다른 줄이 없는 것도 그래서다 — 경고는 회차 말미에 한꺼번에 찍는데, 치명적 실패는 그 전에 회차를 죽인다.</p>
 <h2 id="복구됐는지는-드라이런이-답했다">복구됐는지는 드라이런이 답했다</h2>
 <p>정오쯤 같은 명령을 <code>--dry-run</code>으로 돌렸다. 발송도 기록도 없이 수집부터 요약까지 전체 경로를 태운다.</p>
-<pre><code>드라이런 완료: 후보 227건 → 발송 대상 14건
+<pre data-lang="plaintext"><code>드라이런 완료: 후보 227건 → 발송 대상 14건
 </code></pre><p>정상이었다. Gemini는 이미 살아 있었고 다음 예정 회차는 그대로 두면 됐다. 남은 건 「다음에 또 이러면」이었다.</p>
 <h2 id="실패의-성격이-바뀌었는데-장치는-그대로였다">실패의 성격이 바뀌었는데 장치는 그대로였다</h2>
 <p>미니PC로 옮기면서 실패 구도가 바뀌었다. 트리거는 내 기계의 cron이라 믿을 만해졌고, 대신 <strong>실행 단계의 실패</strong>(외부 API 같은)가 주요 실패 모드가 됐다. 그런데 그 단계를 덮던 장치는 하나도 없었다 — 백업은 이관하면서 빠져 있었고, 감시는 애초에 없었다.</p>
@@ -26,7 +26,7 @@ RETRY_DELAYS: Final = (<span class="hljs-number">5.0</span>, <span class="hljs-n
 <p>감지 쪽도 마찬가지다. GitHub 시절에는 트리거가 GitHub 것이라 내가 감시할 수 있는 지점이 없었다. 지금은 실행 전체가 내 기계라, 실패 순간에 신호를 낼 지점이 생겼다.</p>
 <h2 id="백업-cron은-알림이-아니라-자동-복구다">백업 cron은 알림이 아니라 자동 복구다</h2>
 <p>GitHub Actions 시절에는 예약 폐기에 대비해 48분 뒤 백업 workflow를 뒀다. 이번에 crontab 한 줄로 되살렸다.</p>
-<pre><code>10 8,14,20 * * * ~/bin/run-digest.sh &gt;&gt; ~/logs/ai-trend-bot.log 2&gt;&amp;1
+<pre data-lang="plaintext"><code>10 8,14,20 * * * ~/bin/run-digest.sh &gt;&gt; ~/logs/ai-trend-bot.log 2&gt;&amp;1
 </code></pre><p>중복 발송 걱정은 <code>--min-gap-hours 3</code> 가드가 이미 해결해 둔다. <code>sent.jsonl</code>의 마지막 발송 시각이 3시간 안쪽이면 수집 전에 건너뛴다. 본회차가 성공했으면 백업 회차는 몇 초 만에 조용히 끝나고, 실패했으면 마지막 발송이 어제라 가드를 통과해 브리핑이 40분 늦게 나간다.</p>
 <p>발송 도중 죽는 경우도 안전하다. <code>sent.jsonl</code>에는 텔레그램 메시지 하나가 나갈 때마다 기록이 찍히므로, 재실행 때 이미 보낸 항목은 제외된다. 오늘 같은 503이었다면 08시 10분에 브리핑이 왔을 것이다 — 실패 알림을 받는 것보다 브리핑이 오는 쪽이 낫다.</p>
 <h2 id="실패-알림은-봇이-아니라-trap이-보낸다">실패 알림은 봇이 아니라 trap이 보낸다</h2>
@@ -41,7 +41,7 @@ RETRY_DELAYS: Final = (<span class="hljs-number">5.0</span>, <span class="hljs-n
   sum --&gt; tg["텔레그램 발송 → 뉴스 방"]
   sh -. "어느 단계든 exit ≠ 0" .-&gt; trap["ERR trap → curl sendMessage&lt;br/&gt;알림 총괄 그룹"]</pre><p>이번 사고는 <code>Gemini</code> 호출부에서 죽은 경우다. 선별인지 요약인지는 한 줄짜리 로그로 구분이 안 됐고, 그게 뒤에 나오는 메시지 패치의 계기다. 백업 cron은 <code>run-digest.sh</code> 전체를 다시 태우고, trap은 스크립트 안 어느 줄이 죽든 잡는다.</p>
 <p>알림은 뉴스 브리핑이 가는 방과 분리했다. 이번에 알림 전용 그룹을 하나 팠는데, 앞으로 여러 개인 서비스의 장애 신호를 전부 모을 총괄 방이다. 그래도 새 봇은 필요 없었다 — <code>sendMessage</code>의 <code>chat_id</code>는 호출마다 고르는 파라미터라, 같은 봇을 그룹에 멤버로 넣고 그 <code>chat_id</code>를 쓰면 끝이다. 메시지는 <code>[서비스명]</code> 접두어를 달아 어느 서비스가 죽었는지로 시작한다.</p>
-<pre><code>[ai-trend-bot] 회차 실패
+<pre data-lang="plaintext"><code>[ai-trend-bot] 회차 실패
 시각: 2026-09-24 07:30:47 KST · minipc
 단계: 수집·요약·발송
 원인: 외부 API 오류: Gemini HTTP 503

@@ -56,7 +56,7 @@
 <h2 id="봇-480판을-돌리고-나서야-끝나지-않는-판을-봤다">봇 480판을 돌리고 나서야 끝나지 않는 판을 봤다</h2>
 <p>밸런스를 감으로 맞추기 싫어서 봇끼리 480판을 돌렸다. 그중 4인전 <strong>한 판이 끝나지
 않았다.</strong> 201라운드에서 로그가 이랬다.</p>
-<pre><code>공급처: 불0 물0 바람0 대지0 마나0     기초 덱 0장 (시장 12 → 9장)
+<pre data-lang="plaintext"><code>공급처: 불0 물0 바람0 대지0 마나0     기초 덱 0장 (시장 12 → 9장)
 로그: "마나 획득" 무한 반복
 </code></pre><p>기초 덱이 마르고 모든 기본 원소가 플레이어 손에 잠겼다. 아무도 남은 상급·대마법을
 지불할 수 없고, 아무도 새 원소를 못 가져오니 상태가 영원히 그대로다.</p>
@@ -240,7 +240,7 @@ score += after &gt;= judgement.<span class="hljs-property">target</span> ? <span
     BUN --&gt; DIST[dist/ 정적 파일]
     BUN --&gt; WS["/room WebSocket"]
     WS --&gt; ROOMS[(.rooms.json)]</pre><p>대신 반영 절차를 사람이 들고 있게 됐다. 고친 것을 올리려면 세 단계다.</p>
-<pre><code>git pull --ff-only        # 코드를 받고
+<pre data-lang="plaintext"><code>git pull --ff-only        # 코드를 받고
 bun run build             # dist 를 새로 만들고
 systemctl restart         # 프로세스를 다시 띄운다
 </code></pre><p><strong>셋째 줄이 필요한 때와 아닌 때가 갈린다.</strong> 화면만 고쳤으면 빌드로 끝난다. 정적 파일은

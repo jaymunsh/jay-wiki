@@ -1,7 +1,7 @@
 <p class="post-summary">블로그 글의 캡처를 새로 찍어 배포했는데 화면이 그대로였다. 원인을 찾다 보니 캐시가 세 겹이었고, 정작 내 경우엔 퍼지가 답이 아니었다. 찾아본 것을 정리한다.</p>
 <p>블로그 글에 실린 캡처 두 장을 다시 찍어서 갈아 끼웠다. 커밋하고 배포까지 끝냈는데
 화면은 옛 사진 그대로였다. 배포가 안 됐나 싶어 로그를 봤지만 성공이었다.</p>
-<pre><code>$ curl -sI https://blog.leneu.cloud/assets/.../lobby.png
+<pre data-lang="plaintext"><code>$ curl -sI https://blog.leneu.cloud/assets/.../lobby.png
 content-length: 866375        ← 새 파일이 맞다
 </code></pre><p>서버는 새 파일을 주고 있었다. 그러니까 문제는 서버가 아니라 <strong>그 사이 어딘가</strong>였다.
 캐시를 어디서 어떻게 지우는지 제대로 몰라서, 이참에 찾아봤다.</p>
@@ -36,7 +36,7 @@ content-length: 866375        ← 새 파일이 맞다
 내 경우가 정확히 이거였다 — 엣지는 이미 새 파일을 주고 있었고, 내 브라우저만 옛것을 들고 있었다.</p>
 <h2 id="cf-cache-status-가-어느-겹인지-알려-준다"><code>cf-cache-status</code> 가 어느 겹인지 알려 준다</h2>
 <p>응답 헤더 한 줄이면 엣지가 무엇을 했는지 나온다. 이걸 먼저 보면 헛다리를 안 짚는다.</p>
-<pre><code>$ curl -sI https://blog.leneu.cloud/assets/.../lobby.png | grep -i cf-cache
+<pre data-lang="plaintext"><code>$ curl -sI https://blog.leneu.cloud/assets/.../lobby.png | grep -i cf-cache
 cf-cache-status: REVALIDATED
 </code></pre><p>내가 이번에 실제로 본 값은 셋이었다.</p>
 <div class="table-scroll"><table>
@@ -85,7 +85,7 @@ cf-cache-status: REVALIDATED
 </code></pre><p><strong>캐시는 잘못된 성공 응답을 오래 기억한다.</strong> 실패를 실패로 답하지 않으면 그 대가를 나중에 치른다.</p>
 <h2 id="원본이-max-age-0-을-주는데-브라우저엔-4시간이-온다">원본이 <code>max-age=0</code> 을 주는데 브라우저엔 4시간이 온다</h2>
 <p>이번 사진 건의 진짜 범인은 이거였다. 같은 파일인데 원본과 엣지의 헤더가 다르다.</p>
-<pre><code>원본  Cache-Control: public, max-age=0
+<pre data-lang="plaintext"><code>원본  Cache-Control: public, max-age=0
 운영  cache-control: public, max-age=14400
 </code></pre><p>14400초는 4시간이다. <strong>Cloudflare 의 Browser Cache TTL 기본값이 4시간</strong>이고, 이게 원본
 헤더를 덮어쓴다. 원본은 "매번 확인해라" 라고 말했는데 방문자는 "4시간 동안 묻지 마라" 를 받는다.</p>
@@ -171,7 +171,7 @@ Authorization: Bearer <span class="hljs-variable">$CLOUDFLARE_API_TOKEN</span>
 <h2 id="결론-내-경우엔-퍼지가-답이-아니었다">결론: 내 경우엔 퍼지가 답이 아니었다</h2>
 <p>찾아보고 나서 내린 판단은 좀 허무하다. <strong>퍼지를 붙일 필요가 없었다.</strong></p>
 <p>이유는 파일명에 있다. Vite 도 Next 도 빌드하면 내용 해시를 파일명에 박는다.</p>
-<pre><code>index-moIOHiOK.js     ← 내용이 바뀌면 이름이 바뀐다
+<pre data-lang="plaintext"><code>index-moIOHiOK.js     ← 내용이 바뀌면 이름이 바뀐다
 </code></pre><p>이름이 바뀌면 브라우저에도 엣지에도 그 주소의 사본이 애초에 없다. <strong>캐시를 지울 일이
 생기지 않는다.</strong> 그래서 오늘 배포에서 JS 와 CSS 는 아무 문제가 없었다.</p>
 <p>문제가 난 건 내가 손으로 넣은 파일들이다.</p>

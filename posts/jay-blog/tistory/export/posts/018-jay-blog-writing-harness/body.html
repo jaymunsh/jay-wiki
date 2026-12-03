@@ -71,7 +71,7 @@
 <p>이미지는 <code>web/public/assets/projects/&lt;slug&gt;/</code> 에 두고 본문에서 <code>/assets/projects/&lt;slug&gt;/&lt;파일&gt;.png</code> 로 건다. 정적 파일이라 배포와 함께 나간다. 본문의 HTML 은 전부 글자로 이스케이프된다. 예외는 <code>details</code> 와 <code>summary</code> 하나뿐이다.</p>
 <h2 id="화면-확인은-발행-스크립트를-로컬로-돌려서-한다">화면 확인은 발행 스크립트를 로컬로 돌려서 한다</h2>
 <p>초안이 화면에서 어떻게 보이는지는 발행 스크립트를 대상만 바꿔 로컬로 돌려서 본다. 운영에 올릴 때와 같은 코드 경로라, 머리말 파싱도 카테고리 연결도 목차 켜짐도 실제와 같게 확인된다.</p>
-<pre><code>JAYWIKI_API_BASE=http://localhost:8080/api JAYWIKI_ADMIN_PASSWORD=admin1234 \
+<pre data-lang="plaintext"><code>JAYWIKI_API_BASE=http://localhost:8080/api JAYWIKI_ADMIN_PASSWORD=admin1234 \
   node scripts/publish-blog-drafts.mjs --write posts/jay-blog/drafts/&lt;slug&gt;.md
 </code></pre><p>끝에 주소를 찍어 주고, 화면은 <code>http://blog.localhost:3000/&lt;id&gt;/&lt;slug&gt;</code> 에서 본다.</p>
 <p>이 길은 원래 막혀 있었다. TOTP 를 요구하는 가드가 대상과 무관하게 걸려 있었는데, 로컬 관리자에는 2FA 가 없어서 미리보기 자체가 불가능했다. 주소가 localhost 일 때만 면제하도록 고쳤고, 판정 기준은 이미 <code>pull-blog-post.mjs</code> 가 쓰던 것과 같다. 운영은 그대로 막힌다.</p>

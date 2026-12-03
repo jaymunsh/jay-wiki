@@ -1,6 +1,6 @@
 <p class="post-summary">M1 Max 64GB 한 대에서 Qwen3.8-27B(Splash 4비트)와 Qwen3.8 Flash-Next(Sushi 2.6bpw)를 같은 Qwen Code 0.26.1 설정으로 여행 서비스·디자인·게임·Aider Polyglot 과제에 붙였다. 결과물, 시간, 점수, 메모리, 양자화 자료와 하네스에서 걸린 함정까지 전부 기록한다.</p>
 
-로컬 모델 두 개를 번갈아 쓰다 보니 어느 쪽을 기본으로 둘지 정해야 했다. 하나는 [Splash 엔진으로 돌리는 Qwen3.8-27B](https://blog.leneu.cloud/114/splash-m1-qwen38-27b-omlx-mtplx)이고, 다른 하나는 [외장 SSD로 겨우 올린 Qwen3.8 Flash-Next](https://blog.leneu.cloud/111/m1max-external-ssd-qwen38-flash-next)를 Sushi 엔진의 2.6bpw 팩으로 바꾼 것이다. 짧은 프롬프트로 속도만 재면 둘 다 "쓸 만하다"로 끝난다. 그런데 실제로 내가 맡기는 일은 몇 시간짜리 풀스택 작업, 한 장짜리 디자인, 작은 게임이다. 그 일을 끝까지 해내는지, 얼마나 걸리는지, 결과물이 어떤 모양인지는 짧은 측정으로는 안 보인다.
+로컬 모델 두 개를 번갈아 쓰다 보니 어느 쪽을 기본으로 둘지 정해야 했다. 하나는 [Splash 엔진으로 돌리는 Qwen3.8-27B](https://jaymunsh.tistory.com/81)이고, 다른 하나는 [외장 SSD로 겨우 올린 Qwen3.8 Flash-Next](https://blog.leneu.cloud/111/m1max-external-ssd-qwen38-flash-next)를 Sushi 엔진의 2.6bpw 팩으로 바꾼 것이다. 짧은 프롬프트로 속도만 재면 둘 다 "쓸 만하다"로 끝난다. 그런데 실제로 내가 맡기는 일은 몇 시간짜리 풀스택 작업, 한 장짜리 디자인, 작은 게임이다. 그 일을 끝까지 해내는지, 얼마나 걸리는지, 결과물이 어떤 모양인지는 짧은 측정으로는 안 보인다.
 
 그래서 같은 Mac, 같은 하네스(Qwen Code 0.26.1), 같은 설정 파일로 두 모델에 같은 과제 다섯 개를 줬다. 사람이 중간에 코드를 고치지 않았고, 모델에게는 처음 지시문 외에 아무것도 주지 않았다. 이 글은 그 기록이다. 결과물 캡처와 코드, 프롬프트 원문, 채점 기준, 그리고 하네스 쪽에서 걸린 문제까지 숨기지 않고 남긴다.
 

@@ -38,7 +38,7 @@
 <p>멀티데이 일정이 날짜별 칩으로만 그려지는 건 이 구조의 한계이기도 하다 — 연속 바(span) 렌더링은 로드맵에 있다.</p>
 <h2 id="배포의-절반은-smartscreen과의-협상이었다">배포의 절반은 SmartScreen과의 협상이었다</h2>
 <p>단일 exe로 만드는 건 한 줄이다.</p>
-<pre><code>dotnet publish WinCal -c Release -r win-x64 --self-contained `
+<pre data-lang="plaintext"><code>dotnet publish WinCal -c Release -r win-x64 --self-contained `
   -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true
 </code></pre><p>self-contained라 .NET 런타임이 없는 PC에서도 돌고, 압축 옵션 하나로 160MB가 <strong>약 72MB</strong>로 줄었다.</p>
 <p>문제는 SmartScreen이다. 미서명 exe는 "Windows에서 PC를 보호했습니다" 경고를 띄운다. 서명을 검토했는데 결론이 "안 한다"였다:</p>

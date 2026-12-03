@@ -119,8 +119,7 @@ hr <span class="hljs-string">"8. 최근 네트워크 로그 (최근 3분)"</span
 <td>애플리케이션 계층 또는 캡티브 포털</td>
 </tr>
 </tbody></table></div>
-<details>
-<summary>실제 수집된 진단 로그 전문 (netdiag-0812-0022.log)</summary>
+<div data-fold="실제 수집된 진단 로그 전문 (netdiag-0812-0022.log)">
 
 <pre data-lang="text"><code>===== 0. 기본 정보 =====
 2026년  8월 12일 수요일 00시 22분 45초 KST
@@ -246,7 +245,7 @@ captive-probe http=000 redirect=
 00:23:36.556 Df mDNSResponder [Q39557] GenerateNegativeResponse: Generating negative response
 
 ===== 끝 =====
-</code></pre></details>
+</code></pre></div>
 
 <h2 id="로그를-보고-dns가-아니라-라우팅이라고-판단했다">로그를 보고 DNS가 아니라 라우팅이라고 판단했다</h2>
 <p>처음 의심한 건 DNS였다. Tailscale 은 MagicDNS 를 쓰면 시스템 resolver 를 자기 것으로 바꾸는데, 네트워크가 바뀌었을 때 이걸 갱신하지 못하면 이름 해석만 죽는 사례가 흔하다. 그런데 로그가 다른 곳을 가리켰다.</p>

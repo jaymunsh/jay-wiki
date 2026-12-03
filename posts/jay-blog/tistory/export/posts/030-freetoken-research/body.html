@@ -69,7 +69,7 @@
 <hr />
 <h2 id="3-핵심-설계-0-vram을-ram으로-확장하는-2단계-expert-메모리-계층">3. 핵심 설계 #0: VRAM을 RAM으로 확장하는 2단계 Expert 메모리 계층</h2>
 <p>모든 것의 토대가 되는 구조다.</p>
-<pre><code>┌─────────────────────────────────────────────┐
+<pre data-lang="plaintext"><code>┌─────────────────────────────────────────────┐
 │ GPU VRAM                                     │
 │  ├─ 비(非)expert 가중치 (Attention 등): 상주   │
 │  └─ Elastic Expert Cache                     │
@@ -91,14 +91,14 @@
 <p>FreeToken의 학술적 심장부. 비유하면 <strong>배달 vs 현장 조리</strong>의 선택 문제다: 필요한 expert가 RAM에만 있을 때, "PCIe로 GPU까지 배달해와서 쓸까(GPU 캐시 채우기), 아니면 CPU가 RAM에서 바로 현장 조리할까(CPU 실행)?"를 매 스텝 결정한다.</p>
 <h3 id="4-1-문제의-구조">4-1. 문제의 구조</h3>
 <p>두 방식은 같은 자원(호스트 메모리 대역폭)을 놓고 경쟁한다. DMA 전송과 CPU expert 실행 모두 <strong>같은 호스트 메모리 서브시스템에서 대역폭을 뽀려간다.</strong> PCIe가 전송으로 포화되면 CPU가 쓸 수 잔여 대역폭은:</p>
-<pre><code>B_R = max(B_H − B_P, 0)
+<pre data-lang="plaintext"><code>B_R = max(B_H − B_P, 0)
 </code></pre><ul>
 <li><code>B_P</code>: pinned expert의 PCIe 전송 대역폭 (실측) — pinned란 페이지 아웃되지 않도록 메모리에 고정해 둔 상태를 말한다</li>
 <li><code>B_H</code>: 호스트 측 expert 처리(CPU 실행) 대역폭 (실측)</li>
 </ul>
 <h3 id="4-2-해법-균형점에서-자르기">4-2. 해법: 균형점에서 자르기</h3>
 <p>현재 스텝에서 미스난 expert가 m개일 때, q개를 GPU 캐시에 채우고 (m−q)개를 CPU에서 계산한다. 두 경로의 완료 시간을 맞추면:</p>
-<pre><code>q* ≈ m × B_P / B_H
+<pre data-lang="plaintext"><code>q* ≈ m × B_P / B_H
 </code></pre><ul>
 <li><code>B_P</code>와 <code>B_H</code>가 비슷 → q* ≈ m → 거의 전부 PCIe로 가져옴</li>
 <li><code>B_P</code> &lt;&lt; <code>B_H</code> → CPU가 미스 대부분을 직접 처리</li>

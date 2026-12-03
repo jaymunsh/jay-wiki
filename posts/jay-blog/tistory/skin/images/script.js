@@ -51,6 +51,19 @@
   /* ---- 글 화면 ---- */
   var body = $('.blog-art-body');
   var title = $('[data-art-title]');
+
+  /* ---- 접기 ----
+     티스토리 에디터는 붙여 넣은 details·summary 를 지운다. convert.mjs 가 <div data-fold="요약"> 으로 옮겨 두었으니
+     여기서 details 로 되돌린다. mermaid·표·문법 색보다 먼저 해야 그쪽이 접힌 상태를 안다. */
+  if (body) $$('div[data-fold]', body).forEach(function (div) {
+    var d = document.createElement('details');
+    if (div.getAttribute('data-fold-open')) d.open = true;
+    var s = document.createElement('summary');
+    s.textContent = div.getAttribute('data-fold');
+    d.appendChild(s);
+    while (div.firstChild) d.appendChild(div.firstChild);
+    div.parentNode.replaceChild(d, div);
+  });
   if (title) {
     $('[data-sb-title]').textContent = title.textContent.trim();
     var cat = $('[data-art-cat]');
@@ -175,6 +188,12 @@
     return /\blanguage-mermaid\b/.test(el.className) || MERMAID_HEAD.test(el.textContent);
   });
   var sources = diagrams.map(function (el) { return el.textContent; });
+  // 접힌 details 안의 도표는 크기를 잴 수 없어 그리면 깨진다. 펼칠 때 그린다.
+  var shown = function (el) { return !el.closest('details:not([open])'); };
+  function drawMermaid(nodes) {
+    nodes = nodes.filter(function (el) { return !el.getAttribute('data-processed'); });
+    if (nodes.length) window.mermaid.run({ nodes: nodes }).catch(function () {});
+  }
   function renderMermaid(again) {
     if (!diagrams.length || !window.mermaid) return;
     if (again) diagrams.forEach(function (el, i) { el.removeAttribute('data-processed'); el.textContent = sources[i]; });
@@ -184,8 +203,11 @@
       theme: root.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
       fontFamily: 'Pretendard Variable, sans-serif',
     });
-    window.mermaid.run({ nodes: diagrams }).catch(function () {});
+    drawMermaid(diagrams.filter(shown));
   }
+  if (body) body.addEventListener('toggle', function (e) {
+    if (e.target.open && window.mermaid) drawMermaid(diagrams.filter(function (el) { return e.target.contains(el) && shown(el); }));
+  }, true);
   if (diagrams.length) {
     diagrams = diagrams.map(function (el) {
       if (el.tagName !== 'CODE') return el;

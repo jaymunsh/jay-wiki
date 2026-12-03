@@ -181,8 +181,7 @@ grep -rn <span class="hljs-string">"from '\.\./deck\|from '\.\./study\|from '\.\
 <p>지시가 안 지켜진 것도 하나 있다. 계획서는 학습 세션과 임포트 워커에게 중간 커밋을 남기라고 적었는데 둘 다 한 커밋으로 합쳤다. 결과물은 같지만 지시는 지켜지지 않았고, 강제하려면 권고 문장이 아니라 완료 조건에 커밋 개수를 넣었어야 했다. <strong>워커는 완료 조건에 적힌 것만 통과 기준으로 읽는다.</strong></p>
 <p>관찰 도구도 한 번 흔들렸다. 진행 상황을 남기려고 브라우저 스크린샷을 찍었는데 Orca 창이 포커스를 잃으면 캡처가 타임아웃된다. 그래서 남은 기록에 번호가 빈 자리가 있다. 병렬로 도는 것을 지켜보려면 지켜보는 쪽 도구도 같이 준비해야 한다.</p>
 <p>다시 한다면 셋을 바꾸겠다. 완료 조건에 커밋 단위를 명시하고, 선행 단계도 별도 워크트리로 빼고, 기동 직후 터미널을 읽는 절차를 계획서의 체크 항목으로 넣겠다. 두 번째는 병렬 워커의 base 지정이 한 겹 늘어나지만 인덱스 충돌을 감수하는 것보다 싸 보인다. 세 번째는 이번에 사고를 겪고 나서야 습관이 됐다.</p>
-<details>
-<summary>재현에 필요한 명령과 CLI 함정 둘</summary>
+<div data-fold="재현에 필요한 명령과 CLI 함정 둘">
 
 <pre data-lang="bash"><code>orca orchestration run-create --objective <span class="hljs-string">"..."</span> --json
 orca orchestration task-create --run &lt;run_id&gt; --task-title <span class="hljs-string">"..."</span> --spec <span class="hljs-string">"<span class="hljs-subst">$(cat spec.txt)</span>"</span> --json
@@ -201,7 +200,7 @@ orca orchestration check --run &lt;run_id&gt;
 orca orchestration dispatch-show --dispatch &lt;dispatch_id&gt;
 orca terminal <span class="hljs-built_in">read</span> --terminal &lt;handle&gt;
 </code></pre><p>함정이 둘 있는데 공교롭게 둘 다 끝났다고 착각하게 만드는 종류다. <code>orca terminal wait --for tui-idle</code>은 완료 신호로 쓸 수 없다. Codex가 잠깐 멈출 때마다 만족되어서 작업이 한창인데도 끝난 것처럼 보인다. <code>dispatch-show</code>의 <code>status</code>가 <code>completed</code>가 되는 것을 폴링해야 정확하다. 다른 하나가 앞서 적은 <code>stage: input_accepted</code>다.</p>
-</details>
+</div>
 
 <h2 id="이-방식이-값을-내는-조건은-좁다">이 방식이 값을 내는 조건은 좁다</h2>
 <p>이 방식이 값을 낸 조건은 분명해 보인다. 경계를 미리 그을 수 있는 일이어야 한다. 모듈이 참조 관계로 갈리지 않거나 설계가 구현 도중에 계속 바뀌는 작업이라면 나누기 전에 닫을 것이 없고, 그러면 게이트가 설 자리도 없다. 그때는 워커 하나로 가는 편이 낫다.</p>

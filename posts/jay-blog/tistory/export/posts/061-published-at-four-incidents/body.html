@@ -34,7 +34,7 @@
 <h2 id="사람이-적는-값의-정밀도가-날짜뿐이었다">사람이 적는 값의 정밀도가 날짜뿐이었다</h2>
 <p>첫 사고를 겪은 뒤 규칙이 하나 생겼다. <strong>「발행일은 저장소가 정본이다」</strong> — 초안 머리말에 적어 두면 그 값이 클러스터까지 따라가니, 적어 두라는 것이다.</p>
 <p>그래서 이번에는 적혀 있었다. 두 편 모두.</p>
-<pre><code>publishedAt: 2026-09-04T00:00:00Z
+<pre data-lang="plaintext"><code>publishedAt: 2026-09-04T00:00:00Z
 </code></pre><p><strong>둘 다 자정이다.</strong> 사람이 날짜를 적을 때 시각까지 신경 쓸 이유가 없으니 당연한 결과다. 그리고 목록은 발행일로 정렬한다. 값이 정확히 같으면 정렬이 순서를 정할 수 없다.</p>
 <p>여기까지가 데이터 쪽 문제다. 그런데 그 아래에 코드 문제가 하나 더 있었다.</p>
 <h2 id="목록-질의에만-2차-정렬-기준이-없었다">목록 질의에만 2차 정렬 기준이 없었다</h2>
@@ -70,7 +70,7 @@ order by p.publishedAt desc, p.id desc
 <p><code>BLOG_PUBLISH_AUTO</code> 가 켜지기 전에는 맞는 말이었다. <strong>자동화를 켜면서 그 문장이 참이 아니게 됐는데, 문장은 그대로 남았다.</strong></p>
 <h2 id="동기화-도구가-정본을-반대로-골랐다">동기화 도구가 정본을 반대로 골랐다</h2>
 <p>깨진 것을 고치려고 동기화 명령을 쳤다. 로컬과 운영을 대조해 편마다 방향을 정해 주는 도구다.</p>
-<pre><code>↓ 내린다  ornith-gomoku-qwen-code-day2  — 운영이 더 최신이다
+<pre data-lang="plaintext"><code>↓ 내린다  ornith-gomoku-qwen-code-day2  — 운영이 더 최신이다
 </code></pre><p><strong>반대로 갔다.</strong> 로컬이 맞고 운영이 깨져 있는데, 도구는 운영을 정본으로 골라 깨진 본문을 내려받았다. 그리고 곁들여 내가 고쳐 둔 발행일까지 운영 값(자정)으로 되돌렸다.</p>
 <p>판정 규칙은 이렇다.</p>
 <pre data-lang="js"><code><span class="hljs-keyword">return</span> served &gt; drafted
@@ -97,7 +97,7 @@ order by p.publishedAt desc, p.id desc
 <p>이어서 쓴 글을 잇는 기능이 있는데, 발행 스크립트가 그 필드를 안 보내고 있었다. 관리 화면에서 손으로 지정해야 했다.</p>
 <p>못 보낸 이유가 있다. <strong>연결은 <code>id</code> 로 거는데 <code>id</code> 는 발행 순간에 정해진다.</strong> 아직 발행 안 된 글의 번호를 초안에 미리 적을 방법이 없다.</p>
 <p>그래서 <code>slug</code> 로 적게 했다.</p>
-<pre><code>prevSlug: ornith-gomoku-qwen-code-experiment
+<pre data-lang="plaintext"><code>prevSlug: ornith-gomoku-qwen-code-experiment
 </code></pre><p>발행할 때 대상 서버의 글 목록에서 번호를 찾아 보낸다. 서버가 한쪽만 받아도 상대편의 반대 방향까지 함께 맞추므로, <strong>이어 쓴 글에 한 줄만 적으면 양쪽이 연결된다.</strong> 아직 발행 안 된 글을 가리키면 조용히 건너뛰고 그 사실을 알린다 — 그 글을 올린 뒤 이 글을 다시 올리면 그때 걸린다.</p>
 <h2 id="관통하는-것">관통하는 것</h2>
 <p>네 번의 사고에 공통점이 있다. 전부 <strong>「정본이 어디인가」를 잘못 알아서</strong> 났다.</p>
@@ -147,12 +147,12 @@ order by p.publishedAt desc, p.id desc
 <p>이 도구에는 네트워크를 안 타는 자기검사가 붙어 있어서, 규칙 둘을 거기에 고정했다. 「운영이 갱신된 뒤에 초안 파일을 고쳤으면 올린다」와 「파일을 그 뒤에 안 건드렸으면 여전히 운영을 믿는다」다.</p>
 <h2 id="마크다운이-조용히-새는-것도-검사로-잡았다">마크다운이 조용히 새는 것도 검사로 잡았다</h2>
 <p>이 글을 로컬에 올려 화면으로 보다가 별표 두 개가 글자로 그대로 찍힌 것을 발견했다.</p>
-<pre><code>방향을 시각이 아니라 **「누가 고쳤는가」**로 정하게 하려면
+<pre data-lang="plaintext"><code>방향을 시각이 아니라 **「누가 고쳤는가」**로 정하게 하려면
 </code></pre><p>렌더러 버그가 아니다. CommonMark 에서는 닫는 별표 <strong>앞이 구두점이고 뒤에 글자가 바로 붙으면</strong> 굵게가 닫히지 않는다. 한국어로 쓰면 「」 를 자주 쓰니 자주 걸린다. 괄호를 별표 바깥으로 빼면 된다 — 「<strong>굵게</strong>」 로.</p>
 <p><strong>이 함정은 이미 저장소 가이드에 적혀 있었다.</strong> 적어 두고도 또 걸린 것이다. 문서로 막는 데 실패했으면 검사로 막아야 한다.</p>
 <p>그래서 초안을 <strong>실제 렌더러로 돌려 보고</strong> 마크다운 기호가 새어 나오는지 확인하는 검사를 붙였다. 규칙을 흉내 내면 오탐이 나므로, 화면이 쓰는 <code>marked</code> 를 그대로 부른다. 문단 단위로 돌리고 코드펜스는 건너뛴다 — 코드 안의 별표는 글자로 나오는 게 맞기 때문이다.</p>
 <p>돌려 보니 이미 발행된 글에서도 같은 자리가 나왔다. 예를 들어 이런 것이다.</p>
-<pre><code>**`Qwen3.8-27B-4bit + DFlash2`**다.
+<pre data-lang="plaintext"><code>**`Qwen3.8-27B-4bit + DFlash2`**다.
 </code></pre><p>닫는 별표 앞이 백틱이라 같은 규칙에 걸린다. <strong>화면에서만 보이고 초안에서는 안 보이는 종류</strong>라, 검사가 없으면 계속 쌓인다.</p>
 <h2 id="관통하는-것-2">관통하는 것</h2>
 <p>네 번의 사고에 공통점이 있다. 전부 <strong>「정본이 어디인가」를 잘못 알아서</strong> 났다.</p>

@@ -4,7 +4,7 @@
 <p>속성을 하나도 안 쓰면 전부 기본값으로 도는데, 기본값이 모든 상황에 맞지는 않는다. 이 글은 속성 일곱 가지가 각각 무엇을 바꾸는지, 그리고 어떤 실무 상황에서 쓰는지를 정리한다.</p>
 <h2 id="transactional은-프록시로-동작한다">@Transactional은 프록시로 동작한다</h2>
 <p>속성을 보기 전에 구조를 먼저 잡아 둔다. Spring은 <code>@Transactional</code>이 붙은 빈을 프록시 객체로 감싼다. 밖에서 메서드를 부르면 실제 메서드가 아니라 프록시가 먼저 받고, 프록시가 트랜잭션을 연 뒤에 실제 코드를 실행한다.</p>
-<pre><code>호출자 → 프록시(트랜잭션 시작) → 실제 메서드 → 프록시(commit 또는 rollback)
+<pre data-lang="plaintext"><code>호출자 → 프록시(트랜잭션 시작) → 실제 메서드 → 프록시(commit 또는 rollback)
 </code></pre><p>이 구조 하나가 이 글 후반의 함정 대부분을 설명한다. <strong>프록시를 거치지 않는 호출에는 속성이 아예 적용되지 않는다.</strong></p>
 <h2 id="속성-한눈에-보기">속성 한눈에 보기</h2>
 <div class="table-scroll"><table>

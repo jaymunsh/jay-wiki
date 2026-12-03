@@ -161,8 +161,7 @@
 </code></pre><p><code>deck.name</code>은 새 덱 이름이다. <code>description</code>은 생략할 수 있고, <code>flipOnly</code>를 생략하거나 <code>false</code>로 쓰면 단어장 덱이다. 가져오기 확인 화면에서 덱과 카드 수를 보고 가져오기를 눌러야 실제 저장된다.</p>
 <p><strong>같은 파일이라도 여는 위치에 따라 동작이 다르다.</strong> 덱 화면의 불러오기는 현재 덱에 카드만 추가한다. 파일에 다른 덱 이름이나 <code>flipOnly: true</code>가 있어도 현재 덱의 이름과 유형을 바꾸지 않는다. 플래시카드로 바꾸려면 덱 편집 → 덱 유형에서 바꾼다.</p>
 <p>설정의 가져오기는 파일의 덱 정보로 새 덱을 만든다. 카드 배열만 있는 파일은 이름이 없어 건너뛰므로, 설정에서 넣을 파일에는 <code>deck.name</code>을 포함해야 한다.</p>
-<details>
-<summary>덱 여러 개를 한 파일에 담는 예시</summary>
+<div data-fold="덱 여러 개를 한 파일에 담는 예시">
 
 <p>각 덱을 <code>decks</code> 배열에 넣는다. 아래는 단어장과 플래시카드를 하나씩 만드는 완전한 JSON이다.</p>
 <pre data-lang="json"><code><span class="hljs-punctuation">{</span>
@@ -187,7 +186,7 @@
   <span class="hljs-punctuation">]</span>
 <span class="hljs-punctuation">}</span>
 </code></pre><p>설정에서 가져오면 덱이 각각 생긴다. 덱 화면에서 가져오면 모든 덱의 카드가 현재 덱 하나에 추가된다. 후자는 여러 덱을 복원하는 용도가 아니다.</p>
-</details>
+</div>
 
 <h2 id="카드-생성은-외부-도구에-맡기고-검증은-앱에서-한다">카드 생성은 외부 도구에 맡기고 검증은 앱에서 한다</h2>
 <p>강의 노트나 기술 문서를 카드로 바꾸는 생성기는 앱에 넣지 않았다. 대신 사람이 직접 작성하거나 외부 AI로 만든 JSON을 받아, 같은 카드 스키마로 검증한다. 파일을 받아들이는 형식 검증과 정답의 사실 확인은 별개다. 문법이 맞아도 오답이나 부정확한 설명이 들어갈 수 있다.</p>
