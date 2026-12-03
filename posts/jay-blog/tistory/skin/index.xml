@@ -58,7 +58,7 @@
         <label>제목 아래 한 줄 소개</label>
         <description>사이드바 블로그 제목 아래에 작게 나오는 문구.</description>
         <type>STRING</type>
-        <default>개발 블로그입니다.</default>
+        <default>만들고 운영하며 배운 것들</default>
       </variable>
     </variablegroup>
   </variables>
