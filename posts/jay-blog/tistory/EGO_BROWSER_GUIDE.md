@@ -112,7 +112,7 @@ export/posts/051-github-actions-2000-minutes-retrospective/
 - [ ] 요약 문단이 제목 아래로 옮겨져 있다
 - [ ] 본문의 링크가 `https://blog.leneu.cloud/…`로 열린다(301을 걸기 전까지는 옛 블로그로 간다)
 - [ ] 카테고리가 `meta.json`의 `tistory_category`와 같고, 태그가 `tags`와 같다
-- [ ] 발행일: 티스토리 날짜는 올린 날이다. 원래 날짜는 `meta.published_at`에 있다. 본문 맨 아래에 「원래 발행 YYYY-MM-DD」 한 줄을 넣을지는 첫 편을 보고 정한다
+- [ ] 발행일: 티스토리 날짜는 올린 날이다. `body.html` 맨 아래에 「최초 작성 · 최종 수정 · blog.leneu.cloud에서 옮김」 줄이 이미 들어 있다(`meta.published_at`·`updated_at`). 본문 맨 위에 날짜를 넣지 않는다 — 티스토리가 첫 문장을 검색 설명과 목록 요약으로 쓴다
 
 ## 5. 페이지 두 개 (글 옮기기와 따로)
 
