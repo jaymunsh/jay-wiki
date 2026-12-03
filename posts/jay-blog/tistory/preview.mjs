@@ -68,8 +68,6 @@ const common = (bodyId, active) => ({
   title: 'dev_leneu', blog_link: 'home.html', image: asset('web/public/icon-master-transparent.png'), // 실제로는 티스토리 프로필 사진(로컬 파일에서는 CDN 이 막혀 대신 쓴다)
   // var_tagline = 스킨 옵션 「제목 아래 한 줄 소개」의 기본값
   blogger: 'leneu', desc: '', var_tagline: '개발 블로그입니다.', count_today: '9', count_total: '45,253',
-  // [##_blog_menu_##]: 관리 → 꾸미기 → 메뉴 에 「작업물」(/pages/works) 하나를 둔 경우의 모양
-  blog_menu: '<ul><li class="t_menu_page first last"><a href="works.html">작업물</a></li></ul>',
   body_id: bodyId, category_list: categoryList(active), search_name: 'search', taglog_link: '#', rss_url: '#',
   revenue_list_upper: AD, revenue_list_lower: '',
   s_rctps_popular_rep: posts.slice(3, 8).map((p) => ({
@@ -178,7 +176,10 @@ if (process.argv.includes('--shot')) {
     await tab.goto(pathToFileURL(join(OUT, `${page}.html`)).href, { waitUntil: 'networkidle' });
     await tab.waitForTimeout(1500); // mermaid 를 CDN 에서 받아 그릴 시간
     await tab.screenshot({ path: join(OUT, `${page}-${label}.png`) });
-    if (page === 'home' && label === 'desktop') await tab.locator('.blog-rail-brand').screenshot({ path: join(OUT, 'sidebar-head.png') });
+    if (page === 'home' && label === 'desktop') {
+      await tab.locator('.blog-rail-brand').screenshot({ path: join(OUT, 'sidebar-head.png') });
+      await tab.locator('.blog-rail-foot').screenshot({ path: join(OUT, 'sidebar-foot.png') });
+    }
     await ctx.close();
   }
   await browser.close();

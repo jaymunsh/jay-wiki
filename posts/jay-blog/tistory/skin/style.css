@@ -1120,16 +1120,6 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
 }
 .blog-rail-brand .blog-visits b { display: inline; font-family: var(--mono); font-size: var(--fs-xs); font-weight: 600; color: var(--text-dim); letter-spacing: 0; }
 
-/* ---- 바로가기: [##_blog_menu_##] (관리 → 꾸미기 → 메뉴) ---- */
-.blog-menu ul { list-style: none; margin: 0; padding: 0 0 10px; display: flex; flex-direction: column; gap: 1px; }
-.blog-menu a {
-  display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-radius: var(--r-xs);
-  font-size: var(--fs-sm); font-weight: 600; color: var(--text);
-}
-.blog-menu a::before { content: '→'; font-family: var(--mono); color: var(--accent); font-weight: 400; }
-.blog-menu a:hover { background: var(--hover-strong); color: var(--accent); }
-.blog-menu:not(:has(a)) { display: none; }
-
 /* ---- 사이드바 바닥 고정 링크 ---- */
 .blog-rail-foot { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 
