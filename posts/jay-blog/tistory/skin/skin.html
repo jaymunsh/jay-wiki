@@ -3,7 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[##_page_title_##] :: [##_title_##]</title>
+  <!-- 홈에서는 page_title 이 블로그 이름이라 「이름 :: 이름」이 된다. 홈 여부를 가르는 치환자가 없어서
+       태그는 page_title 만 두고, 홈이 아닐 때만 스크립트로 블로그 이름을 붙인다 -->
+  <title>[##_page_title_##]</title>
+  <script>
+    (function () {
+      var blog = document.createElement('textarea');
+      blog.innerHTML = '[##_title_##]';
+      if (document.title !== blog.value) document.title += ' :: ' + blog.value;
+    })();
+  </script>
   <!-- 테마는 그리기 전에 정한다. 기본은 라이트, 고른 값은 localStorage 의 theme 키 (jay-blog 와 같은 키) -->
   <script>
     (function () {
