@@ -1238,9 +1238,9 @@
     "dir": "export/posts/114-splash-m1-qwen38-27b-omlx-mtplx",
     "published_at": "2026-09-28T07:34:58+09:00",
     "tistory_category": "개발 실험",
-    "status": "pending",
-    "tistory_url": "",
-    "note": ""
+    "status": "published",
+    "tistory_url": "https://jaymunsh.tistory.com/81",
+    "note": "그림 1/1, alt 1/1, 표 4/4 data-head 4, pre data-lang 1/1"
   },
   {
     "order": 114,
@@ -1403,8 +1403,8 @@
     "dir": "export/posts/130-qwen38-27b-vs-flash-next-qwen-code",
     "published_at": "2026-10-26T05:42:23+09:00",
     "tistory_category": "개발 실험",
-    "status": "pending",
-    "tistory_url": "",
-    "note": ""
+    "status": "published",
+    "tistory_url": "https://jaymunsh.tistory.com/82",
+    "note": "그림 27/27, alt 27/27, 표 25/25 data-head 25, pre data-lang 20/20, mermaid svg 2/2(첫 줄 gantt로 옮겨 재발행), 태그 10/11(티스토리 한도로 sushi 빠짐)"
   }
 ]
