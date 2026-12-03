@@ -45,7 +45,7 @@ cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xm
    4. **HTML 모드인 채로 발행한다.** 기본모드로 되돌리면 에디터가 표·도표 마크업을 고칠 수 있다
    5. 발행된 주소를 `export/queue.json` 의 `tistory_url` 에 적고 `status` 를 `published` 로 바꾼다
    - 본문 첫 문단(요약)은 스킨이 제목 아래로 옮기고, 목차와 mermaid 도표는 스킨이 그린다.
-   - 글 안의 옛 글 링크(97개)는 `https://blog.leneu.cloud/<id>/<slug>` 로 바꿔 두었다. 301 을 걸면 그대로 새 글로 간다.
+   - 글 안의 옛 글 링크는 `queue.json` 에 `tistory_url` 이 있으면 그 주소로, 없으면 `https://blog.leneu.cloud/<id>/<slug>` 로 둔다. 후자는 `convert.mjs` 가 목록으로 찍는다. 글을 올린 뒤 다시 돌리면 다음 글부터 새 주소가 들어간다.
 5. **검색 등록.** Google Search Console 에 `https://jaymunsh.tistory.com` 을 URL 접두어 속성으로 추가하고,
    소유 확인용 메타 태그는 관리 → 플러그인의 메타 태그 등록(또는 스킨 편집 → HTML 의 `<head>`)에 넣는다.
    사이트맵은 `https://jaymunsh.tistory.com/sitemap.xml`, RSS 는 `/rss`. 네이버 서치어드바이저도 같은 방식이다.
