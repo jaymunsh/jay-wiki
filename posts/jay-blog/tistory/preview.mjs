@@ -181,6 +181,8 @@ if (process.argv.includes('--shot')) {
       await tab.locator('.blog-rail-brand').screenshot({ path: join(OUT, 'sidebar-head.png') });
       await tab.locator('.blog-rail-foot').screenshot({ path: join(OUT, 'sidebar-foot.png') });
       await tab.locator('.blog-cattree').screenshot({ path: join(OUT, 'sidebar-category.png') });
+      await tab.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+      await tab.locator('.blog-cattree').screenshot({ path: join(OUT, 'sidebar-category-dark.png') });
     }
     await ctx.close();
   }
