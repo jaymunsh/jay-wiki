@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     template: '%s · jay-blog',
   },
   description: '개인 프로젝트, 팀 프로젝트, 기술 실험, 도구와 워크플로에 대한 기록.',
+  // 글을 티스토리로 옮기는 중이라 옛 블로그는 색인하지 않는다. 링크는 따라가게 둔다.
+  // 자식 화면이 robots 를 따로 적지 않으면 이 값을 물려받는다.
+  robots: { index: false, follow: true },
   openGraph: {
     siteName: 'jay-blog',
     title: 'jay-blog — 만든 것과 그때의 판단',
