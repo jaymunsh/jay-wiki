@@ -49,25 +49,29 @@ mark.save(SKIN / 'cloud.png', optimize=True)
 shutil.copyfile(PUB / 'apple-touch-icon.png', SKIN / 'apple-touch-icon.png')
 
 # ---- 홈 og:image (= 티스토리 블로그 이미지) ----
-# 구름·이름·소개를 한 묶음으로 보고 위아래 여백이 같게 가운데에 둔다.
-# 구름은 가로 정중앙이라 구독 피드·댓글 프로필이 가운데 정사각형(630)으로 잘라도 온전하다.
-W, H = 1200, 630
+# 구름·이름·소개를 한 묶음으로 보고 위아래 여백이 같게 가운데에 둔다. 묶음 폭은 가운데 630 정사각형 안.
+# 티스토리는 이 그림을 가로 800px(R800x0)로 줄여 내보내므로 글자를 크고 진하게 둔다.
+# 글자가 뭉개지지 않게 2배(2400x1260)로 그린 뒤 LANCZOS 로 줄인다.
+K = 2
+W, H = 1200 * K, 630 * K
 og = Image.new('RGBA', (W, H), BG['light'])
-cw = 300
+cw = 250 * K
 c = cloud.resize((cw, round(cloud.height * cw / cloud.width)), Image.LANCZOS)
 FONT = '/System/Library/Fonts/AppleSDGothicNeo.ttc'
-bold = ImageFont.truetype(FONT, 52, index=6)   # Bold
-sub = ImageFont.truetype(FONT, 32, index=4)    # SemiBold
+bold = ImageFont.truetype(FONT, 64 * K, index=6)   # Bold
+sub = ImageFont.truetype(FONT, 44 * K, index=6)    # Bold
+NAME, TAG = 'dev_leneu', '만들고 운영하며 배운 것들'
 d = ImageDraw.Draw(og)
-GAP1, GAP2 = 30, 20
-h1 = d.textbbox((0, 0), 'dev_leneu', font=bold, anchor='lt')[3]
-h2 = d.textbbox((0, 0), '만들고 운영하며 배운 것들', font=sub, anchor='lt')[3]
-top = (H - (c.height + GAP1 + h1 + GAP2 + h2)) // 2
+GAP1, GAP2 = 30 * K, 18 * K
+b1 = d.textbbox((0, 0), NAME, font=bold, anchor='lt')
+b2 = d.textbbox((0, 0), TAG, font=sub, anchor='lt')
+assert max(b1[2], b2[2], cw) <= 630 * K, '묶음이 가운데 630 정사각형을 넘는다'
+top = (H - (c.height + GAP1 + b1[3] + GAP2 + b2[3])) // 2
 og.alpha_composite(c, ((W - c.width) // 2, top))
 y = top + c.height + GAP1
-d.text((W // 2, y), 'dev_leneu', font=bold, fill='#171a21', anchor='mt')
-d.text((W // 2, y + h1 + GAP2), '만들고 운영하며 배운 것들', font=sub, fill='#343a48', anchor='mt')
-og.convert('RGB').save(HERE / 'og-1200x630.png', optimize=True)
+d.text((W // 2, y), NAME, font=bold, fill='#14171f', anchor='mt')
+d.text((W // 2, y + b1[3] + GAP2), TAG, font=sub, fill='#2a2f3a', anchor='mt')
+og.convert('RGB').resize((1200, 630), Image.LANCZOS).save(HERE / 'og-1200x630.png', optimize=True)
 
 # ---- 글 끝 블로그 소개 상자(티스토리 Namecard)의 로고 ----
 for k in ('light', 'dark'):
