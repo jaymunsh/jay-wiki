@@ -124,3 +124,28 @@ describe('game host middleware', () => {
     expect(response.headers.get('x-middleware-rewrite')).toBeNull();
   });
 });
+
+describe('blog host noindex', () => {
+  it('marks every blog-host response noindex, rewritten or passed through', () => {
+    for (const path of ['/', '/6/donts3p', '/robots.txt', '/rss.xml', '/blog/category/tech-lab', '/favicon.ico']) {
+      const response = middleware(new NextRequest(`https://blog.leneu.cloud${path}`, {
+        headers: { host: 'blog.leneu.cloud' },
+      }));
+      expect(response.headers.get('x-robots-tag'), path).toBe('noindex');
+    }
+  });
+
+  it('leaves wiki, game and lookalike hosts indexable', () => {
+    for (const [host, path] of [
+      ['portfolio.leneu.cloud', '/'],
+      ['portfolio.leneu.cloud', '/wiki/some-article'],
+      ['localhost:3000', '/blog'],
+      ['game.leneu.cloud', '/forest-jump'],
+      ['blog.leneu.cloud.attacker.test', '/'],
+      ['myblog.leneu.cloud', '/'],
+    ]) {
+      const response = middleware(new NextRequest(`https://${host}${path}`, { headers: { host } }));
+      expect(response.headers.get('x-robots-tag'), `${host}${path}`).toBeNull();
+    }
+  });
+});
