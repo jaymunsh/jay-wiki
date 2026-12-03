@@ -952,6 +952,9 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
 }
 .blog-cattree .link_tit .c_cnt { margin-left: 4px; font-size: var(--fs-xs); font-weight: 500; }
 .blog-cattree .selected > a { color: var(--accent); font-weight: 600; }
+/* 새 글 표시(티스토리가 개수 뒤에 넣는 img alt="N")를 이름 왼쪽으로. 인라인 padding-left:2px 는 !important 로만 지운다 */
+.blog-cattree img[alt="N"] { order: -1; align-self: center; width: 10px; height: auto; padding-left: 0 !important; margin-right: -2px; }
+.blog-cattree .link_tit img[alt="N"] { margin-right: 5px; }
 .blog-rail-sec.blog-cattree { border-top: 0; padding-top: 4px; }
 .blog-rail-sec + .blog-rail-sec, .blog-cattree + .blog-rail-sec { border-top: 1px solid var(--border); }
 

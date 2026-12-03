@@ -54,10 +54,11 @@ function render(tpl, scope) {
 
 // 사이드바 카테고리는 티스토리의 8칸(tistory_category)으로 보인다
 const counts = posts.reduce((m, p) => m.set(p.tistory_category, (m.get(p.tistory_category) ?? 0) + 1), new Map());
-// 티스토리가 실제로 그리는 모양(전체 글 + 카테고리 목록)
+// 티스토리가 실제로 그리는 모양(전체 글 + 카테고리 목록). 새 글이 있는 줄은 개수 뒤에 N 그림이 붙는다(실사이트: 전체 글·프로젝트)
+const NEW_ICON = '<img alt="N" src="https://tistory1.daumcdn.net/tistory_admin/blogs/image/category/new_ico_5.gif" style="vertical-align:middle;padding-left:2px;"/>';
 const SUBS = {}; // 2026-12-02 확정 구조는 하위 칸이 없다
-const categoryList = (active) => `<ul class="tt_category"><li class=""><a href="home.html" class="link_tit"> 전체 글 <span class="c_cnt">(${posts.length})</span> </a>
-  <ul class="category_list">${[...counts].map(([c, n]) => `<li class="${c === active ? 'selected' : ''}"><a href="category.html" class="link_item"> ${c} <span class="c_cnt">(${n})</span> </a>${
+const categoryList = (active) => `<ul class="tt_category"><li class=""><a href="home.html" class="link_tit"> 전체 글 <span class="c_cnt">(${posts.length})</span> ${NEW_ICON}</a>
+  <ul class="category_list">${[...counts].map(([c, n]) => `<li class="${c === active ? 'selected' : ''}"><a href="category.html" class="link_item"> ${c} <span class="c_cnt">(${n})</span> ${c === '프로젝트' ? NEW_ICON : ''}</a>${
     SUBS[c] ? `\n  <ul class="sub_category_list">${SUBS[c].map(([s, k]) => `<li class=""><a href="category.html" class="link_sub_item"> ${s} <span class="c_cnt">(${k})</span> </a></li>`).join('\n')}</ul>` : ''
   }</li>`).join('\n')}</ul></li></ul>`;
 const tagCounts = posts.flatMap((p) => p.tags.split(',')).reduce((m, t) => m.set(t, (m.get(t) ?? 0) + 1), new Map());
@@ -179,6 +180,7 @@ if (process.argv.includes('--shot')) {
     if (page === 'home' && label === 'desktop') {
       await tab.locator('.blog-rail-brand').screenshot({ path: join(OUT, 'sidebar-head.png') });
       await tab.locator('.blog-rail-foot').screenshot({ path: join(OUT, 'sidebar-foot.png') });
+      await tab.locator('.blog-cattree').screenshot({ path: join(OUT, 'sidebar-category.png') });
     }
     await ctx.close();
   }
