@@ -165,7 +165,15 @@
   });
 
   /* ---- mermaid: 도표가 있는 글에서만 불러온다 ---- */
-  var diagrams = $$('pre.mermaid, div.mermaid, pre > code.language-mermaid');
+  // 티스토리 에디터는 붙여 넣은 코드 블록의 class 를 지우고 아무 언어(css·groovy…)나 붙인다.
+  // 그래서 class 대신 첫 줄이 mermaid 문법 키워드인 pre > code 도 도표로 본다.
+  // 첫 줄 전체가 키워드여야 한다(graph·flowchart 는 방향까지). 「graph = ...」 같은 보통 코드는 걸리지 않는다.
+  var MERMAID_HEAD = /^\s*((graph|flowchart)\s+(TB|TD|BT|RL|LR)|sequenceDiagram|classDiagram(-v2)?|stateDiagram(-v2)?|erDiagram|journey|gantt|pie(\s+(showData|title\s.*))?|quadrantChart|requirementDiagram|gitGraph|mindmap|timeline|sankey-beta|xychart-beta|block-beta|packet-beta|architecture-beta|C4Context)\s*;?\s*(\n|$)/;
+  var diagrams = $$('pre.mermaid, div.mermaid, pre > code').filter(function (el) {
+    if (el.tagName !== 'CODE') return true;
+    if (el.parentNode.classList.contains('mermaid')) return false; // pre.mermaid 가 이미 잡았다
+    return /\blanguage-mermaid\b/.test(el.className) || MERMAID_HEAD.test(el.textContent);
+  });
   var sources = diagrams.map(function (el) { return el.textContent; });
   function renderMermaid(again) {
     if (!diagrams.length || !window.mermaid) return;

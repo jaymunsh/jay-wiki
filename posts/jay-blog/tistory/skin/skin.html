@@ -29,7 +29,7 @@
   </div>
 
   <aside class="blog-rail blog-hush">
-    <!-- 블로그 머리: 프로필 사진 · 블로그 제목 · 짧은 소개(스킨 옵션 tagline, 기본 「개발 블로그」) · 다크 모드 · 방문자 수 -->
+    <!-- 블로그 머리: 프로필 사진 · 블로그 제목 · 짧은 소개(스킨 옵션 tagline, 기본 「개발 블로그입니다.」) · 다크 모드 · 방문자 수 -->
     <div class="blog-rail-brand">
       <div class="row">
         <a class="brand-home" href="[##_blog_link_##]">
@@ -135,16 +135,9 @@
       </s_list>
 
       <s_article_rep>
-        <!-- 홈 목록의 한 줄 -->
-        <s_index_article_rep>
-          <a class="blog-post" href="[##_article_rep_link_##]">
-            <s_article_rep_thumbnail><span class="blog-post-thumb"><img src="[##_article_rep_thumbnail_url_##]" alt="" loading="lazy"></span></s_article_rep_thumbnail>
-            <span class="blog-post-cat">[##_article_rep_category_##]</span>
-            <span class="blog-post-title">[##_article_rep_title_##]</span>
-            <span class="blog-post-date blog-dates"><span class="blog-date"><span class="lb">발행</span><time>[##_article_rep_simple_date_##]</time></span></span>
-            <span class="blog-post-sum">[##_article_rep_summary_##]</span>
-          </a>
-        </s_index_article_rep>
+        <!-- 목록 한 줄은 위 s_list 가 그린다. 티스토리는 홈·카테고리·태그·검색에서 s_list 와 이 블록을
+             둘 다 채우므로, 여기까지 그리면 같은 글이 두 번(날짜 형식도 둘) 나온다. 그래서 비워 둔다 -->
+        <s_index_article_rep></s_index_article_rep>
 
         <!-- 글 화면 -->
         <s_permalink_article_rep>

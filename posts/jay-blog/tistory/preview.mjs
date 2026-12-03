@@ -31,6 +31,8 @@ const posts = lines
 const asset = (file) => relative(OUT, join(ROOT, file));
 const thumb = (p) => p.images.split(' ').filter(Boolean)[0];
 const date = (p) => `2026. ${(Number(p.old_id) % 12) + 1}. ${(Number(p.old_id) % 27) + 1}.`;
+// 목록·인기 글의 날짜는 티스토리가 2026.12.02 모양으로 준다
+const listDate = (p) => date(p).split('. ').map((n) => n.replace('.', '').padStart(2, '0')).join('.');
 
 /**
  * 티스토리 치환 흉내. <s_이름>…</s_이름> 은 값이 배열이면 반복, 참이면 한 번, 아니면 지운다.
@@ -65,13 +67,13 @@ const common = (bodyId, active) => ({
   s_t3: true, s_sidebar: true, s_sidebar_element: true, s_search: true,
   title: 'dev_leneu', blog_link: 'home.html', image: asset('web/public/icon-master-transparent.png'), // 실제로는 티스토리 프로필 사진(로컬 파일에서는 CDN 이 막혀 대신 쓴다)
   // var_tagline = 스킨 옵션 「제목 아래 한 줄 소개」의 기본값
-  blogger: 'leneu', desc: '', var_tagline: '개발 블로그', count_today: '9', count_total: '45,253',
+  blogger: 'leneu', desc: '', var_tagline: '개발 블로그입니다.', count_today: '9', count_total: '45,253',
   // [##_blog_menu_##]: 관리 → 꾸미기 → 메뉴 에 「작업물」(/pages/works) 하나를 둔 경우의 모양
   blog_menu: '<ul><li class="t_menu_page first last"><a href="works.html">작업물</a></li></ul>',
   body_id: bodyId, category_list: categoryList(active), search_name: 'search', taglog_link: '#', rss_url: '#',
   revenue_list_upper: AD, revenue_list_lower: '',
   s_rctps_popular_rep: posts.slice(3, 8).map((p) => ({
-    rctps_rep_link: 'post.html', rctps_rep_title: p.title, rctps_rep_simple_date: date(p),
+    rctps_rep_link: 'post.html', rctps_rep_title: p.title, rctps_rep_simple_date: listDate(p),
     s_rctps_rep_thumbnail: thumb(p) ? { rctps_rep_thumbnail: asset(thumb(p)) } : false,
   })),
   s_random_tags: [...tagCounts].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([t]) => ({ tag_link: '#', tag_name: t })),
@@ -81,7 +83,7 @@ const common = (bodyId, active) => ({
 
 const listItems = (list) => list.map((p) => ({
   list_rep_link: 'post.html', list_rep_title_text: p.title, list_rep_category: p.tistory_category,
-  list_rep_regdate: date(p).replace(/\. ?/g, '.').replace(/\.$/, ''), list_rep_summary: p.summary,
+  list_rep_regdate: listDate(p), list_rep_summary: p.summary,
   s_list_rep_thumbnail: thumb(p) ? { list_rep_thumbnail: asset(thumb(p)) } : false,
 }));
 const indexItem = (p) => ({
@@ -95,18 +97,20 @@ const indexItem = (p) => ({
 const POST_ID = process.env.PREVIEW_POST ?? '1';
 const post = posts.find((p) => p.old_id === POST_ID);
 const files = post.images.split(' ').filter(Boolean);
-const desc = bodyOf(POST_ID).replace(/<p data-tistory-image="(\d+)"[^>]*>[\s\S]*?<\/p>/g, (_, n) =>
+// 에디터는 붙여 넣은 pre 의 class 를 지우고 아무 언어나 붙인다(실제 /58 은 pre.css > code). 그 모양으로 바꿔 넣는다
+const desc = bodyOf(POST_ID).replace(/<pre class="mermaid">([\s\S]*?)<\/pre>/g, '<pre class="css"><code>$1</code></pre>').replace(/<p data-tistory-image="(\d+)"[^>]*>[\s\S]*?<\/p>/g, (_, n) =>
   `<figure class="imageblock alignCenter"><span><img src="${asset(files[n - 1])}" alt=""></span></figure>`);
 const others = posts.filter((p) => p.tistory_category === post.tistory_category && p !== post).slice(0, 5);
 
 const pages = {
-  // 티스토리 홈은 s_list 로 그린다(목록 제목 = '전체 글')
-  home: { ...common('tt-body-index'), page_title: 'dev_leneu', s_list: { list_conform: '전체 글', list_count: String(posts.length) }, s_list_rep: listItems(posts.slice(0, 10)) },
+  // 티스토리 홈은 s_list 로 그린다(목록 제목 = '전체 글'). 목록 화면에서는 s_article_rep(s_index_article_rep)도 같은 글로 채운다
+  home: { ...common('tt-body-index'), page_title: 'dev_leneu', s_list: { list_conform: '전체 글', list_count: String(posts.length) }, s_list_rep: listItems(posts.slice(0, 10)), s_article_rep: posts.slice(0, 10).map(indexItem) },
   category: {
     ...common('tt-body-category', '리서치'),
     page_title: '리서치',
     s_list: { list_conform: '리서치', list_count: String(counts.get('리서치')) },
     s_list_rep: listItems(posts.filter((p) => p.tistory_category === '리서치').slice(0, 10)),
+    s_article_rep: posts.filter((p) => p.tistory_category === '리서치').slice(0, 10).map(indexItem),
   },
   // 작업물 페이지: export/pages/works.html 을 에디터가 지우는 것(주석·class)을 지운 뒤 글 본문으로 넣는다
   works: {
@@ -174,6 +178,7 @@ if (process.argv.includes('--shot')) {
     await tab.goto(pathToFileURL(join(OUT, `${page}.html`)).href, { waitUntil: 'networkidle' });
     await tab.waitForTimeout(1500); // mermaid 를 CDN 에서 받아 그릴 시간
     await tab.screenshot({ path: join(OUT, `${page}-${label}.png`) });
+    if (page === 'home' && label === 'desktop') await tab.locator('.blog-rail-brand').screenshot({ path: join(OUT, 'sidebar-head.png') });
     await ctx.close();
   }
   await browser.close();
