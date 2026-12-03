@@ -13,11 +13,11 @@ cloud = src.crop(src.getchannel('A').getbbox())
 BG = {'light': '#f4f5f8', 'dark': '#13141b', 'accent': '#5b3df5'}
 SIZE, SCALE = 512, 0.66  # 구름 폭 = 66%. 원형으로 잘려도 모서리가 안 닿는다(반대각선 약 0.4 < 0.5)
 
-def logo(bg, scale=SCALE):
+def logo(bg, scale=SCALE, dy=8):
     im = Image.new('RGBA', (SIZE, SIZE), bg)
     w = round(SIZE * scale)
     c = cloud.resize((w, round(cloud.height * w / cloud.width)), Image.LANCZOS)
-    im.alpha_composite(c, ((SIZE - c.width) // 2, (SIZE - c.height) // 2 + 8))
+    im.alpha_composite(c, ((SIZE - c.width) // 2, (SIZE - c.height) // 2 + dy))
     return im.convert('RGB')
 
 logos = {k: logo(v) for k, v in BG.items()}
@@ -71,5 +71,5 @@ og.convert('RGB').save(HERE / 'og-1200x630.png', optimize=True)
 
 # ---- 글 끝 블로그 소개 상자(티스토리 Namecard)의 로고 ----
 for k in ('light', 'dark'):
-    # 60px 원 안에서 잘 보이게 구름을 더 크게(폭 78%, 반대각선 약 0.48 < 0.5)
-    logo(BG[k], 0.78).resize((128, 128), Image.LANCZOS).save(SKIN / f'logo-{k}.png', optimize=True)
+    # 36px 원 안에서 구름 외곽 상자가 정가운데에 오게(dy=0) 잘 보이게 구름을 더 크게(폭 78%, 반대각선 약 0.48 < 0.5)
+    logo(BG[k], 0.78, dy=0).resize((128, 128), Image.LANCZOS).save(SKIN / f'logo-{k}.png', optimize=True)

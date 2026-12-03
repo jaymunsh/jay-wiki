@@ -1199,11 +1199,11 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
 #blog-shell .tt_box_namecard .tt_cont { flex: 1; min-width: 0; padding: 0 !important; }
 #blog-shell .tt_box_namecard .tt_wrap_thumb {
   position: static !important; flex: none; margin: 0 !important;
-  width: 44px !important; height: 44px !important;
+  width: 36px !important; height: 36px !important;
   border-radius: 50% !important; overflow: hidden; background: none !important;
 }
 #blog-shell .tt_box_namecard .tt_thumb_g {
-  display: block; width: 44px !important; height: 44px !important; border-radius: 50% !important;
+  display: block; box-sizing: border-box; width: 36px !important; height: 36px !important; border-radius: 50% !important;
   background: url("./images/logo-dark.png") center / cover no-repeat !important;
   border: 1px solid var(--border);
 }
