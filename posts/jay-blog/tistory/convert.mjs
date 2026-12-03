@@ -128,6 +128,8 @@ function toHtml(post, assetMap) {
   // 제멋대로 추정한 언어(routeros·ruby…)를 pre class 에 붙이지만, pre 의 data-* 속성은 붙여 넣기 뒤에도 남는다
   // (2026-12-03 새 글 창에서 시험). 스킨의 highlight.js 가 이 값을 읽는다.
   html = html.replace(/<pre><code class="hljs language-([\w+#.-]+)">/g, '<pre data-lang="$1"><code>');
+  // 언어 표기 없는 블록은 옛 블로그처럼 칠하지 않는다(plaintext). 표시가 없으면 스킨이 자동 감지를 하므로 남겨 둔다
+  html = html.replace(/<pre><code(?: class="hljs")?>/g, '<pre data-lang="plaintext"><code>');
 
   // 표 머리줄: 티스토리 에디터는 th 가 든 줄을 표 밖 문단(「구분MVP 범위」)으로 빼낸다(2026-12-03 시험).
   // tr 의 data-* 속성은 남으므로 머리줄을 일반 td 줄로 바꾸고 data-head 로 표시한다. 스킨이 이 줄을 머리줄로 칠한다.
