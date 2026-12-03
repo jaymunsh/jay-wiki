@@ -1127,23 +1127,15 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
 }
 .blog-rail-brand .blog-visits b { display: inline; font-family: var(--mono); font-size: var(--fs-xs); font-weight: 600; color: var(--text-dim); letter-spacing: 0; }
 
-/* ---- 카테고리 목록 끝의 작업물 카드: 제목·설명 + 썸네일 미니 스택 ---- */
+/* ---- 카테고리 목록 끝의 작업물 카드: 이름은 왼쪽, 카테고리 개수 자리(오른쪽 끝)에 화살표 ---- */
 .blog-works-card {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  margin-top: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-xs);
+  margin-top: 12px; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--r-xs);
   background: var(--accent-soft); color: var(--text);
 }
-.blog-works-card:hover { border-color: var(--accent); }
-.blog-works-card .wc-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.blog-works-card:hover { border-color: var(--accent); color: var(--accent); }
 .blog-works-card b { font-size: var(--fs-sm); font-weight: 700; }
-.blog-works-card:hover b { color: var(--accent); }
-.blog-works-card small { font-size: var(--fs-2xs); color: var(--text-mute); }
-.blog-works-card .wc-stack { display: flex; flex: none; }
-.blog-works-card .wc-stack img {
-  width: 26px; height: 26px; border-radius: 6px; object-fit: cover;
-  border: 2px solid var(--bg-1); background: var(--bg-1); box-shadow: 0 1px 2px rgb(0 0 0 / .15);
-}
-.blog-works-card .wc-stack img + img { margin-left: -10px; }
+.blog-works-card .wc-arrow { font-family: var(--mono); color: var(--accent); }
 
 /* ---- 사이드바 바닥 고정 링크 ---- */
 .blog-rail-foot { display: flex; flex-wrap: wrap; gap: 4px 12px; }
