@@ -7,14 +7,12 @@ llama.cpp가 1등이고 LM Studio가 꼴찌인데, 다른 측정에서는 LM Stu
 아니었다.</strong> 그걸 알고 나면 무엇을 고를지도 같이 정리된다.</p>
 <h2 id="먼저-결론부터">먼저 결론부터</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>상황</th>
-<th>고를 것</th>
-<th>이유</th>
+<tbody><tr data-head="1">
+<td>상황</td>
+<td>고를 것</td>
+<td>이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>처음 시작</td>
 <td>Ollama</td>
 <td>설치와 모델 관리가 가장 단순하고, Apple Silicon이면 어차피 MLX로 돈다</td>
@@ -48,13 +46,11 @@ llama.cpp가 1등이고 LM Studio가 꼴찌인데, 다른 측정에서는 LM Stu
 Ollama 쪽이 아니다. 로컬 LLM 이야기에서 계속 등장하는 이유는 <strong>Apple Silicon의 구조를
 전제로 설계됐기</strong> 때문이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>설계</th>
-<th>무엇이 달라지나</th>
+<tbody><tr data-head="1">
+<td>설계</td>
+<td>무엇이 달라지나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>통합 메모리 위 zero-copy</td>
 <td>CPU와 GPU가 같은 메모리를 본다. 가중치를 복사하지 않는다</td>
 </tr>
@@ -77,15 +73,13 @@ Metal 셰이더로 옮긴 구조라, 애플이 칩에 넣은 회로를 그대로
 백엔드를 MLX로 갈아탔다.</strong></p>
 <p>그래서 지금 지형은 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>도구</th>
-<th>정체</th>
-<th>Apple Silicon 백엔드</th>
-<th>인터페이스</th>
+<tbody><tr data-head="1">
+<td>도구</td>
+<td>정체</td>
+<td>Apple Silicon 백엔드</td>
+<td>인터페이스</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>MLX / mlx-lm</td>
 <td>프레임워크와 그 위 LLM 도구</td>
 <td>자기 자신</td>
@@ -136,13 +130,11 @@ Metal 셰이더로 옮긴 구조라, 애플이 칩에 넣은 회로를 그대로
 <h3 id="둘-도구를-고르면-양자화가-따라온다">둘, 도구를 고르면 양자화가 따라온다</h3>
 <p>"런타임만 바꿔 봤다"는 비교는 대부분 성립하지 않는다. 포맷이 같이 바뀌기 때문이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>포맷</th>
-<th>성격</th>
+<tbody><tr data-head="1">
+<td>포맷</td>
+<td>성격</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>GGUF</td>
 <td>llama.cpp 계열 파일 포맷. Q4_K_M처럼 레이어마다 비트를 섞는다(대부분 4비트, 어텐션 일부 6비트)</td>
 </tr>
@@ -175,14 +167,12 @@ Metal 셰이더로 옮긴 구조라, 애플이 칩에 넣은 회로를 그대로
 <p>내가 M1 Max 64GB에서 Qwen3.6-35B-A3B를 두 조합으로 돌린 값이다
 (<a href="https://blog.leneu.cloud/7/local-llm-qwen36-ollama-omlx-benchmark">측정 과정과 원시 데이터는 따로 적어 뒀다</a>).</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>조건</th>
-<th>Ollama 0.30.10 (NVFP4)</th>
-<th>oMLX 0.5.1 (OptiQ)</th>
+<tbody><tr data-head="1">
+<td>조건</td>
+<td>Ollama 0.30.10 (NVFP4)</td>
+<td>oMLX 0.5.1 (OptiQ)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>생성 속도, thinking on</td>
 <td>50.71 tok/s</td>
 <td>53.78 tok/s</td>
@@ -202,15 +192,13 @@ Metal 셰이더로 옮긴 구조라, 애플이 칩에 넣은 회로를 그대로
 재현이 안 된 초기 세션을 버리고 다시 잰 값이라고 적혀 있다.</p>
 <p><strong>Llama 3.2 3B Instruct 4비트</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>런타임</th>
-<th>짧은 프롬프트 디코드</th>
-<th>긴 프롬프트 프리필</th>
-<th>긴 프롬프트 디코드</th>
+<tbody><tr data-head="1">
+<td>런타임</td>
+<td>짧은 프롬프트 디코드</td>
+<td>긴 프롬프트 프리필</td>
+<td>긴 프롬프트 디코드</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>mlx-lm</td>
 <td>67.63</td>
 <td>423</td>
@@ -231,14 +219,12 @@ Metal 셰이더로 옮긴 구조라, 애플이 칩에 넣은 회로를 그대로
 </tbody></table></div>
 <p><strong>Qwen 2.5 7B Instruct 4비트, 짧은 프롬프트</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>런타임</th>
-<th>프리필</th>
-<th>디코드</th>
+<tbody><tr data-head="1">
+<td>런타임</td>
+<td>프리필</td>
+<td>디코드</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>mlx-lm</td>
 <td>102.15</td>
 <td>31.80</td>
@@ -264,17 +250,15 @@ Metal 셰이더로 옮긴 구조라, 애플이 칩에 넣은 회로를 그대로
 버리고 3회 측정, temperature 0.</p>
 <p><strong>긴 답변 디코드 (tok/s)</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>rapid-mlx</th>
-<th>llama.cpp</th>
-<th>Ollama</th>
-<th>LM Studio (GGUF)</th>
-<th>LM Studio (MLX)</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>rapid-mlx</td>
+<td>llama.cpp</td>
+<td>Ollama</td>
+<td>LM Studio (GGUF)</td>
+<td>LM Studio (MLX)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>gpt-oss-20b</td>
 <td>46.7</td>
 <td>42.6</td>
@@ -302,14 +286,12 @@ Metal 셰이더로 옮긴 구조라, 애플이 칩에 넣은 회로를 그대로
 <p>앞에서 백엔드 이야기를 하며 쓴 그 표다. LM Studio 두 칸이 이 글에서 가장 값진 두 칸이다.</p>
 <h3 id="m4-max-128gb-방법이-적혀-있는-측정">M4 Max 128GB — 방법이 적혀 있는 측정</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>런타임</th>
-<th>양자화</th>
-<th>생성 속도</th>
+<tbody><tr data-head="1">
+<td>런타임</td>
+<td>양자화</td>
+<td>생성 속도</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>MLX (파이썬 API)</td>
 <td>MLX 4비트 group</td>
 <td>131.8 tok/s</td>
@@ -336,14 +318,12 @@ HTTP 서버를 지나는 것이 131.8 대 107.6으로 갈린다.</strong> 서버
 도구를 고를 때 엔진만 보면 놓치는 몫이다.</p>
 <h3 id="mac-studio-m4-max-64gb-모델이-커지면-차이가-사라진다">Mac Studio M4 Max 64GB — 모델이 커지면 차이가 사라진다</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>Ollama</th>
-<th>MLX</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>Ollama</td>
+<td>MLX</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen3.5 0.8B</td>
 <td>97</td>
 <td>371 tok/s</td>
@@ -369,15 +349,13 @@ HTTP 서버를 지나는 것이 131.8 대 107.6으로 갈린다.</strong> 서버
 런타임 선택의 값어치가 그만큼 떨어진다.</p>
 <h3 id="나머지-세-건">나머지 세 건</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>장비·모델</th>
-<th>Ollama</th>
-<th>MLX</th>
-<th>llama.cpp</th>
+<tbody><tr data-head="1">
+<td>장비·모델</td>
+<td>Ollama</td>
+<td>MLX</td>
+<td>llama.cpp</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>M5 Pro 64GB · Llama 3.3 8B Q4</td>
 <td>48</td>
 <td>62</td>
@@ -401,14 +379,12 @@ M5 Max에서 돌렸을 때 <strong>Ollama 102, MLX 102로 같았다.</strong> �
 여기서는 동률이다. 앞의 첫 번째 이유가 그대로 나타난 자리다.</p>
 <p>논문 쪽 측정은 칩만 바꿔 봤다(MLX 4비트).</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>M3 Ultra</th>
-<th>M4 Pro</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>M3 Ultra</td>
+<td>M4 Pro</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>GLM-4.7 30B MoE</td>
 <td>55.0</td>
 <td>53.6</td>
@@ -441,14 +417,12 @@ M5 Max에서 돌렸을 때 <strong>Ollama 102, MLX 102로 같았다.</strong> �
 그 머리로 토큰을 미리 뽑고 검증한다.</p>
 <p>투기적 디코딩과 목적은 같고 방법이 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>초안 모델 방식</th>
-<th>MTP</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>초안 모델 방식</td>
+<td>MTP</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>필요한 것</td>
 <td>작은 초안 모델을 따로 띄운다</td>
 <td>모델 자체의 MTP 헤드</td>
@@ -463,13 +437,11 @@ M5 Max에서 돌렸을 때 <strong>Ollama 102, MLX 102로 같았다.</strong> �
 MTP를 안 쓴 것과 같다. 얻는 것은 속도뿐이다.</p>
 <p>지원 상태는 아직 갈려 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>런타임</th>
-<th>상태</th>
+<tbody><tr data-head="1">
+<td>런타임</td>
+<td>상태</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>LM Studio</td>
 <td>0.4.14부터 지원. 단 GGUF/llama.cpp 경로에 한하고, 모델도 MTP판이어야 한다</td>
 </tr>
@@ -488,13 +460,11 @@ MTP를 안 쓴 것과 같다. 얻는 것은 속도뿐이다.</p>
 <p>속도만큼 중요한 것이 "얼마나 많은 사람이 쓰고 있나"다. 문제가 생겼을 때 검색해서 답이 나오느냐가
 거기서 갈린다. 공개된 지표 중 가장 검증하기 쉬운 것이 저장소 별이라 2026-08-17에 직접 조회했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>저장소</th>
-<th>별</th>
+<tbody><tr data-head="1">
+<td>저장소</td>
+<td>별</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>ollama/ollama</td>
 <td>178,688</td>
 </tr>
@@ -529,14 +499,12 @@ MTP를 안 쓴 것과 같다. 얻는 것은 속도뿐이다.</p>
 사례가 그 차이의 부작용이다.</p>
 <h2 id="다시-무엇을-고를-것인가">다시, 무엇을 고를 것인가</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>상황</th>
-<th>고를 것</th>
-<th>근거가 나온 곳</th>
+<tbody><tr data-head="1">
+<td>상황</td>
+<td>고를 것</td>
+<td>근거가 나온 곳</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>처음 시작</td>
 <td>Ollama</td>
 <td>별 178,688로 자료가 가장 많다. Apple Silicon이면 어차피 MLX로 돈다</td>

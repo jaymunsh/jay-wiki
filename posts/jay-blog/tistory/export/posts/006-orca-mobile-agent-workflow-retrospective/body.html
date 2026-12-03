@@ -26,13 +26,11 @@ CLI 에이전트를 그대로 사용하되 각 작업을 Git worktree, 터미널
 그래서 Orca를 종료해도 실행 중인 Claude Code와 Codex가 종료되지 않고, 다시 앱을 열면 같은 프로세스에 warm reattach한다.</p>
 <p>하지만 Orca의 복원 단위는 터미널 세션보다 넓다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>복원 대상</th>
-<th>실제 의미</th>
+<tbody><tr data-head="1">
+<td>복원 대상</td>
+<td>실제 의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>실행 중인 agent process</td>
 <td>앱 종료·자동 업데이트·앱 crash 후에도 daemon이 살아 있으면 작업 계속</td>
 </tr>
@@ -59,14 +57,12 @@ CLI 에이전트를 그대로 사용하되 각 작업을 Git worktree, 터미널
 <h2 id="orca의-장점은-에이전트-실행-전후를-하나의-루프로-묶는-것이다">Orca의 장점은 에이전트 실행 전후를 하나의 루프로 묶는 것이다</h2>
 <p>Orca를 에이전트 터미널 관리자로만 보면 실제 범위를 놓친다. 공식 문서에서 가장 의미 있어 보인 장점은 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>Orca가 제공하는 것</th>
-<th>장점</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>Orca가 제공하는 것</td>
+<td>장점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>분리</td>
 <td>task별 실제 Git worktree와 branch</td>
 <td>여러 agent가 같은 checkout을 덮어쓰는 경쟁 방지</td>
@@ -123,16 +119,14 @@ CLI 에이전트를 그대로 사용하되 각 작업을 Git worktree, 터미널
 <p>외부에서 모바일로 작업을 이어가려면 Orca 하나만 실행해서는 부족했다. 데스크톱 Mac이 잠들면 연결할 실행 환경 자체가 사라지고, 공개 포트를 열어 외부 접속을 만드는 방식은 원하지
 않았다. 그래서 세 도구의 책임을 분리했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>계층</th>
-<th>도구</th>
-<th>맡긴 책임</th>
+<tbody><tr data-head="1">
+<td>계층</td>
+<td>도구</td>
+<td>맡긴 책임</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>실행 지속</td>
-<td><a href="https://blog.leneu.cloud/4/donts3p-macos-sleep-assertion-app">donts3p</a></td>
+<td><a href="https://jaymunsh.tistory.com/60">donts3p</a></td>
 <td>Mac의 사용자 유휴 잠자기를 막고 에이전트 프로세스가 계속 돌아갈 수 있게 함</td>
 </tr>
 <tr>
@@ -192,13 +186,11 @@ CLI 에이전트를 그대로 사용하되 각 작업을 Git worktree, 터미널
 <h2 id="다음에는-multi-agent-orchestration을-기능이-아니라-실험으로-검증한다">다음에는 multi-agent orchestration을 기능이 아니라 실험으로 검증한다</h2>
 <p>다음 Orca 사용은 에이전트 수를 늘리는 시연으로 끝내지 않을 계획이다. 작은 실제 개발 과제를 정하고 단일 에이전트와 worktree 기반 병렬 작업을 같은 기준으로 비교한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>검증 항목</th>
-<th>확인할 질문</th>
+<tbody><tr data-head="1">
+<td>검증 항목</td>
+<td>확인할 질문</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>작업 분할</td>
 <td>각 에이전트의 소유 파일과 완료 조건이 충돌 없이 나뉘는가</td>
 </tr>

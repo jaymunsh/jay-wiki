@@ -7,14 +7,12 @@
 <h2 id="이름부터-갈라-놓아야-혼동이-없다">이름부터 갈라 놓아야 혼동이 없다</h2>
 <p>Qwen3.8 세대에는 이름이 비슷한 것이 여럿 있다. 이 글을 읽는 동안 아래 넷을 섞지 않는 편이 좋다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>이름</th>
-<th>정체</th>
-<th>가중치 공개</th>
+<tbody><tr data-head="1">
+<td>이름</td>
+<td>정체</td>
+<td>가중치 공개</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>Qwen3.8-Flash-Next</strong></td>
 <td>이 글의 대상. Qwen4 아키텍처의 미리보기</td>
 <td>공개</td>
@@ -39,13 +37,11 @@
 <h2 id="파라미터를-세는-자리가-셋이라-총량이-흐려진다">파라미터를 세는 자리가 셋이라 총량이 흐려진다</h2>
 <p>모델 카드에 적힌 숫자를 그대로 옮기면 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>본체 파라미터</td>
 <td>125B</td>
 </tr>
@@ -88,13 +84,11 @@
 </tbody></table></div>
 <p>"125B"라는 표기가 실제로 저장해야 하는 양과 다르다는 점이 먼저 걸린다. 본체 125B에 N-gram 테이블 51B와 MTP 헤드 4B가 더 붙으므로 <strong>디스크에 놓이는 것은 약 180B급</strong>이다. 반대로 토큰 하나를 만들 때 실제로 계산에 참여하는 것은 6B다. 즉 이 모델에서 파라미터 수는 세 자리에서 각각 다른 의미를 갖는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>세는 자리</th>
-<th>무엇을 결정하나</th>
+<tbody><tr data-head="1">
+<td>세는 자리</td>
+<td>무엇을 결정하나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>저장 총량 약 180B</td>
 <td>디스크 용량, 그리고 메모리에 올릴 수 있는지</td>
 </tr>
@@ -129,17 +123,15 @@
 <h2 id="벤치마크-표는-벤더-자체-측정이라는-전제를-달고-읽는다">벤치마크 표는 벤더 자체 측정이라는 전제를 달고 읽는다</h2>
 <p>아래는 모델 카드에 실린 언어 벤치마크다. 굵은 값이 각 행의 최고점이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>벤치마크</th>
-<th>Flash-Next</th>
-<th>Qwen3.8-27B</th>
-<th>Qwen3.7-Plus</th>
-<th>DeepSeek-V4-Flash</th>
-<th>Claude-Opus-4.6</th>
+<tbody><tr data-head="1">
+<td>벤치마크</td>
+<td>Flash-Next</td>
+<td>Qwen3.8-27B</td>
+<td>Qwen3.7-Plus</td>
+<td>DeepSeek-V4-Flash</td>
+<td>Claude-Opus-4.6</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>총 파라미터</td>
 <td>125B</td>
 <td>27B</td>
@@ -254,16 +246,14 @@
 </tbody></table></div>
 <p>비전 쪽도 같은 표에 실려 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>벤치마크</th>
-<th>Flash-Next</th>
-<th>Qwen3.8-27B</th>
-<th>Qwen3.7-Plus</th>
-<th>Claude-Opus-4.6</th>
+<tbody><tr data-head="1">
+<td>벤치마크</td>
+<td>Flash-Next</td>
+<td>Qwen3.8-27B</td>
+<td>Qwen3.7-Plus</td>
+<td>Claude-Opus-4.6</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>ClawEval-MM (Pass@3)</td>
 <td><strong>64.4</strong></td>
 <td>57.4</td>
@@ -341,14 +331,12 @@
 <h2 id="속도-수치는-대상-하드웨어를-반드시-함께-적어야-한다">속도 수치는 대상 하드웨어를 반드시 함께 적어야 한다</h2>
 <p>이 모델을 두고 도는 속도 숫자는 여러 갈래인데, 재는 자리가 전부 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>수치</th>
-<th>조건</th>
-<th>출처</th>
+<tbody><tr data-head="1">
+<td>수치</td>
+<td>조건</td>
+<td>출처</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>prefill 처리량 8.6배</td>
 <td>1M 컨텍스트, prefix 캐시 적중률 90%, Qwen3.7-Plus 대비</td>
 <td>NVIDIA</td>
@@ -384,14 +372,12 @@
 <h2 id="전부-메모리에-올린다는-전제에서는-64gb로-안-된다">전부 메모리에 올린다는 전제에서는 64GB로 안 된다</h2>
 <p>그렇다면 이 모델을 개인 장비에 올릴 수 있는지가 다음 질문이 된다. Unsloth가 올린 GGUF 판의 크기는 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>양자화</th>
-<th>파일 크기</th>
-<th>Unsloth가 적은 최소 메모리</th>
+<tbody><tr data-head="1">
+<td>양자화</td>
+<td>파일 크기</td>
+<td>Unsloth가 적은 최소 메모리</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>UD-IQ1_S (1bit)</td>
 <td>72.5 GB</td>
 <td>75 GB</td>
@@ -449,16 +435,14 @@
 <p>51B짜리 N-gram 테이블이 하는 일은 조회뿐이다. 행렬 곱에 들어가지 않으니 매 토큰마다 전부 읽을 필요가 없고, 그래서 Qwen 팀도 호스트 메모리 오프로딩과 비동기 프리페치를 처음부터 설계에 넣었다. 커뮤니티는 여기서 한 걸음 더 나가 <strong>테이블을 SSD에 두고 페이징</strong>하는 빌드를 냈다.</p>
 <p><a href="https://huggingface.co/AtomicChat/Qwen3.8-Flash-Next-GGUF">AtomicChat이 올린 GGUF</a>가 그런 형태다. 계산에 쓰이는 백본만 메모리에 두고 39GB짜리 N-gram 테이블은 SSD에 남긴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>빌드</th>
-<th>크기</th>
-<th>bpw</th>
-<th>원본 대비 Top-1 일치</th>
-<th>평균 KLD</th>
+<tbody><tr data-head="1">
+<td>빌드</td>
+<td>크기</td>
+<td>bpw</td>
+<td>원본 대비 Top-1 일치</td>
+<td>평균 KLD</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>AD-3.84bpw-IQ4_XS-M64</td>
 <td>84.9 GB</td>
 <td>3.84</td>
@@ -486,15 +470,13 @@
 <h2 id="소비자-장비-실측은-1560-tok-s-사이에-몰려-있다">소비자 장비 실측은 15~60 tok/s 사이에 몰려 있다</h2>
 <p>Unsloth 저장소의 <a href="https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF/discussions/3">속도 공유 스레드</a>에 사용자 보고가 모여 있다. 조건이 제각각이라 순위표로 읽으면 안 되고, 대역이 어디쯤인지 보는 용도다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>장비</th>
-<th>양자화·컨텍스트</th>
-<th>프롬프트 처리</th>
-<th>생성</th>
+<tbody><tr data-head="1">
+<td>장비</td>
+<td>양자화·컨텍스트</td>
+<td>프롬프트 처리</td>
+<td>생성</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>RTX 6000 PRO 96GB + EPYC</td>
 <td>Q4_K_XL, 262K</td>
 <td>2,559 tok/s</td>
@@ -556,13 +538,11 @@
 <h2 id="dgx-spark는-한-대로-되지만-여유가-없다">DGX Spark는 한 대로 되지만 여유가 없다</h2>
 <p>DGX Spark는 통합 메모리 128GB라 이 모델과 크기가 맞물리는 자리에 있다. <a href="https://github.com/blazux/qwen3.8-Flash-DGX">단일 Spark용 레시피</a>에 측정이 붙어 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>체크포인트</td>
 <td>NVFP4 122 GiB, mmap 이후 가중치 76 GiB</td>
 </tr>
@@ -590,15 +570,13 @@
 <p>여기서 <strong>MTP를 켰을 때와 껐을 때가 17에서 25~28로 갈린다.</strong> 4B짜리 다중 토큰 예측 헤드가 장식이 아니라는 뜻이고, 이 헤드를 지원하지 않는 실행기를 쓰면 같은 하드웨어에서 절반 가까이 손해를 본다.</p>
 <p>Spark 두 대를 200Gb 케이블로 묶어 SGLang TP2로 돌린 <a href="https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Dual-DGX-Sparks">기록</a>도 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>동시 스트림</th>
-<th>첫 토큰까지</th>
-<th>합계 처리량</th>
-<th>스트림당</th>
+<tbody><tr data-head="1">
+<td>동시 스트림</td>
+<td>첫 토큰까지</td>
+<td>합계 처리량</td>
+<td>스트림당</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>1</td>
 <td>117 ms</td>
 <td>64.4 tok/s</td>
@@ -622,13 +600,11 @@
 <h2 id="장비별로-정리하면-경로가-넷이다">장비별로 정리하면 경로가 넷이다</h2>
 <p>여기까지의 보고를 실제 선택지로 접으면 이렇게 된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구성</th>
-<th>판단</th>
+<tbody><tr data-head="1">
+<td>구성</td>
+<td>판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>24GB급 GPU + 시스템 RAM 128GB</td>
 <td>15~19 tok/s. 가장 값싼 실사용 경로</td>
 </tr>
@@ -660,13 +636,11 @@
 <h2 id="지금-시점에서-확인된-것과-아직-아닌-것">지금 시점에서 확인된 것과 아직 아닌 것</h2>
 <p>사흘 지난 모델이라 갈라 놓는 편이 안전하다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>확인된 것</th>
-<th>근거</th>
+<tbody><tr data-head="1">
+<td>확인된 것</td>
+<td>근거</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>125B / 활성 6B / N-gram 51B / MTP 4B</td>
 <td>모델 카드</td>
 </tr>
@@ -700,13 +674,11 @@
 </tr>
 </tbody></table></div>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>아직 확인되지 않은 것</th>
-<th>왜</th>
+<tbody><tr data-head="1">
+<td>아직 확인되지 않은 것</td>
+<td>왜</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>벤치마크 표의 재현성</td>
 <td>전부 벤더 자체 측정이고 제3자 재현 결과가 없다</td>
 </tr>

@@ -21,14 +21,12 @@
     H --&gt; D
     X --&gt; D</pre><p>베이스 스펙은 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>Kimi K3</th>
-<th>비고</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>Kimi K3</td>
+<td>비고</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>전체 파라미터</td>
 <td>2.8T</td>
 <td>SWE-2의 출발점</td>
@@ -76,14 +74,12 @@
 <p>Devin 쪽에는 <a href="https://docs.devin.ai/work-with-devin/computer-use">Computer Use</a>가 있다. Devin이 데스크톱 화면을 캡처하고, 마우스와 키보드로 앱을 조작하고, 변경한 화면을 눈으로 확인하는 기능이다. 이 기능을 합치면 SWE-2를 사용하는 Devin은 이미지 파일을 설명하는 데서 끝나지 않고, 실행 중인 UI를 보고 테스트할 수 있다.</p>
 <p>반대로 Cognition의 <a href="https://cognition.com/blog/swe-2">SWE-2 발표</a>는 이미지 생성 모델이나 생성 이미지 출력을 기능으로 명시하지 않는다. 그래서 SWE-2를 네이티브 이미지 생성기로 소개하면 범위를 넘는다. 이미지를 만들 수 있는지는 별도 이미지 모델이나 외부 도구를 연결했는지로 판단해야 한다. SWE-2가 SVG·HTML·Canvas 코드를 작성해 그림을 만들 수는 있지만, 그것은 코딩 에이전트가 도구로 생성한 결과이지 모델 자체의 이미지 생성 기능과는 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>확인된 기능</th>
-<th>실무에서 할 수 있는 일</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>확인된 기능</td>
+<td>실무에서 할 수 있는 일</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Kimi K3 베이스</td>
 <td>텍스트·이미지 입력, MoonViT-V2 비전 인코더</td>
 <td>스크린샷·차트·UI를 읽고 설명하기</td>
@@ -108,19 +104,17 @@
 <h2 id="4-네-개-벤치를-행으로-뜯어보면-승패가-갈린다">4. 네 개 벤치를 행으로 뜯어보면 승패가 갈린다</h2>
 <p>Cognition이 공개한 비교군은 전임 SWE-1.7, 베이스 Kimi K3, Grok 4.6, GPT-5.6 Sol, Fable 5.1, GPT-6 Astra다. 네 행을 그대로 옮긴다. 전부 Cognition 자체 실측이며 최대 노력 단계 기준이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>벤치마크</th>
-<th>SWE-2</th>
-<th>SWE-1.7</th>
-<th>Kimi K3</th>
-<th>Grok 4.6</th>
-<th>GPT-5.6 Sol</th>
-<th>Fable 5.1</th>
-<th>GPT-6 Astra</th>
+<tbody><tr data-head="1">
+<td>벤치마크</td>
+<td>SWE-2</td>
+<td>SWE-1.7</td>
+<td>Kimi K3</td>
+<td>Grok 4.6</td>
+<td>GPT-5.6 Sol</td>
+<td>Fable 5.1</td>
+<td>GPT-6 Astra</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>FrontierCode 1.1 Main</td>
 <td>50.0%</td>
 <td>42.0%</td>
@@ -170,15 +164,13 @@
 <h2 id="5-92-8-와-27-3-의-낙차가-말하는-것을-확인했다">5. 92.8%와 27.3%의 낙차가 말하는 것을 확인했다</h2>
 <p>같은 터미널 벤치 계열에서 65.5점이 증발했다. SWE-2만의 일이 아니라 전 모델이 새 개정판에서 떨어진다. 다만 떨어지는 폭이 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>Terminal-Bench 2.1</th>
-<th>Terminal-Bench 4</th>
-<th>낙차</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>Terminal-Bench 2.1</td>
+<td>Terminal-Bench 4</td>
+<td>낙차</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>SWE-2</td>
 <td>92.8%</td>
 <td>27.3%</td>
@@ -226,14 +218,12 @@
 <h2 id="6-64-저렴하다는-말의-분모를-확인했다">6. 64% 저렴하다는 말의 분모를 확인했다</h2>
 <p>비용 주장은 상대 비교이며 절대 요금표가 아니다. SWE-2의 토큰당 공개가는 없다. Devin 구독료만 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>주장</th>
-<th>수치</th>
-<th>조건</th>
+<tbody><tr data-head="1">
+<td>주장</td>
+<td>수치</td>
+<td>조건</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Fable 5.1 대비</td>
 <td>64% 저렴, 롤아웃 비용의 36% 수준</td>
 <td>FrontierCode 기준, 경쟁사 목록가와 공개 할인 가정. Cognition 자체 산정</td>
@@ -267,13 +257,11 @@
 <h2 id="8-커뮤니티는-벤치-게이밍을-의심하고-직접-재보고-싶어-했다">8. 커뮤니티는 벤치 게이밍을 의심하고 직접 재보고 싶어 했다</h2>
 <p>Hacker News 스레드는 405점·181개 댓글 규모로 달렸다. 반복된 지적은 다섯 갈래다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지적</th>
-<th>내용</th>
+<tbody><tr data-head="1">
+<td>지적</td>
+<td>내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>벤치 게이밍 의심</td>
 <td>92.8% 대 27.3%의 격차를 구 버전 과적으로 읽는다</td>
 </tr>
@@ -299,14 +287,12 @@
 <h2 id="9-한-달-무료-이벤트-안에-쓰는-법을-정리했다">9. 한 달 무료 이벤트 안에 쓰는 법을 정리했다</h2>
 <p>출시와 함께 요금 이벤트가 붙었다. Cognition 공식 X 발표 문구는 "SWE-2 is available today in Devin across Desktop and CLI. We're making it free for all Pro, Max &amp; Teams subscribers for the next month."다. 9월 10일 출시 기준 다음 한 달, 유료 구독자에게 무료라는 뜻이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>내용</th>
-<th>확인할 점</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>내용</td>
+<td>확인할 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>무료 대상</td>
 <td>Devin Pro·Max·Teams 구독자</td>
 <td>공식 X 발표 기준. 문서의 모델표는 "self-serve plans"라 적어 Free 포함처럼 읽히지만, 발표문은 유료 세 요금제만 못 박았다</td>

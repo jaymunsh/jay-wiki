@@ -10,13 +10,11 @@
 <p>그런데 하네스를 다듬는 일은 지금까지 사람의 몫이었다. 실패한 실행을 읽고, 프롬프트를 고치고, 다시 돌려 본다. Harness²는 이 일을 에이전트에게 맡긴다. <strong>모델 가중치는 건드리지 않고, 모델 주위의 파일만 고친다.</strong> 미세 조정도 강화학습도 아니다.</p>
 <h2 id="2-고치는-대상은-정확히-파일-여덟-개다">2. 고치는 대상은 정확히 파일 여덟 개다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>파일</th>
-<th>역할</th>
+<tbody><tr data-head="1">
+<td>파일</td>
+<td>역할</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>systemprompt.md</code></td>
 <td>시스템 프롬프트</td>
 </tr>
@@ -61,14 +59,12 @@
     R --&gt; P --&gt; Q --&gt; C --&gt; L
     L -.다음 작업이 참고.-&gt; R</pre><p>두 단계의 반복이 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>반복</th>
-<th>범위</th>
-<th>내용</th>
+<tbody><tr data-head="1">
+<td>반복</td>
+<td>범위</td>
+<td>내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>작업 수준</td>
 <td>작업 하나</td>
 <td>위의 Propose·Probe·Compose를 예산 <code>k</code>번까지 돈다</td>
@@ -85,16 +81,14 @@
 <p>실행 모델은 Gemini 3.5 Flash와 GLM-5, 하네스는 OpenCode와 Codex다. 편집 모델은 주 실험에서 Claude Opus 4.8이다.</p>
 <p><strong>WorkBuddy-Bench</strong> (세 번 실행 평균)</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>조합</th>
-<th>기본</th>
-<th>기존 최고 기법</th>
-<th>Harness² 1단계</th>
-<th>Harness² k=5</th>
+<tbody><tr data-head="1">
+<td>조합</td>
+<td>기본</td>
+<td>기존 최고 기법</td>
+<td>Harness² 1단계</td>
+<td>Harness² k=5</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Gemini 3.5 Flash + OpenCode</td>
 <td>72.4</td>
 <td>76.4</td>
@@ -125,14 +119,12 @@
 </tbody></table></div>
 <p><strong>JobBench와 Harvey LAB</strong> (1단계 기준)</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>조합</th>
-<th>JobBench 기본 → 1단계</th>
-<th>LAB 기본 → 1단계</th>
+<tbody><tr data-head="1">
+<td>조합</td>
+<td>JobBench 기본 → 1단계</td>
+<td>LAB 기본 → 1단계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Gemini 3.5 Flash + OpenCode</td>
 <td>31.5 → 36.0</td>
 <td>79.9 → 81.9</td>
@@ -158,14 +150,12 @@
 <h3 id="무엇이-효과를-냈나">무엇이 효과를 냈나</h3>
 <p>Gemini 3.5 Flash + OpenCode, k=1에서 구성 요소를 하나씩 뺀 결과다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>뺀 것</th>
-<th>WorkBuddy</th>
-<th>JobBench</th>
+<tbody><tr data-head="1">
+<td>뺀 것</td>
+<td>WorkBuddy</td>
+<td>JobBench</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>라이브러리</td>
 <td>−3.1</td>
 <td>−1.8</td>
@@ -197,13 +187,11 @@
 <h2 id="7-정리-도구를-쓰지-않아도-가져갈-방법이-있다">7. 정리: 도구를 쓰지 않아도 가져갈 방법이 있다</h2>
 <p>Harness²를 그대로 운영에 붙이기는 이르다. 하지만 방법론에서 가져갈 것은 분명하다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>가져갈 것</th>
-<th>실무에서</th>
+<tbody><tr data-head="1">
+<td>가져갈 것</td>
+<td>실무에서</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>같은 작업으로 전후를 비교한다</td>
 <td>프롬프트나 스킬을 고쳤으면 같은 작업을 고치기 전·후로 돌려 행동을 비교한다. 최종 출력만 보지 않는다</td>
 </tr>

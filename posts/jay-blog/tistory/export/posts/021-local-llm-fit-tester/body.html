@@ -9,13 +9,11 @@
 </blockquote>
 <p>따라서 측정 대상은 모델 단독이 아니다. 다음 네 가지가 합쳐진 한 행을 비교 단위로 삼는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>비교 단위</th>
-<th>기록하는 내용</th>
+<tbody><tr data-head="1">
+<td>비교 단위</td>
+<td>기록하는 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>모델</td>
 <td>실제 서버가 제공하는 모델 ID</td>
 </tr>
@@ -47,14 +45,12 @@
 <h2 id="19개-과제를-실제-사용-장면별로-나눠-봤다">19개 과제를 실제 사용 장면별로 나눠 봤다</h2>
 <p>현재 <code>prompts.yaml</code>에는 19개 항목이 있다. 짧은 합성 문장만 넣으면 모델의 실제 사용성을 놓치기 때문에, 개인 작업에서 나온 문서와 opencode의 실제 요청을 캡처한 fixture를 함께 사용한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>묶음</th>
-<th>과제</th>
-<th>확인하려는 것</th>
+<tbody><tr data-head="1">
+<td>묶음</td>
+<td>과제</td>
+<td>확인하려는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>한국어·장문</td>
 <td>한국어 8K 요약, HTML 노이즈 내성</td>
 <td>한영 코드스위칭, 마크업이 섞인 문서 이해</td>
@@ -95,16 +91,14 @@
 <h2 id="종합점수-하나로-품질과-속도를-상쇄하지-않기로-했다">종합점수 하나로 품질과 속도를 상쇄하지 않기로 했다</h2>
 <p>처음에는 여러 지표를 가중합해 하나의 점수로 만들까 생각했다. 하지만 그러면 메모리 초과나 에이전트 툴콜 실패를 빠른 생성 속도로 덮을 수 있다. 이 도구는 종합점수 대신 용도별 기준선을 둔다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>프로파일</th>
-<th>지표</th>
-<th>실용</th>
-<th>조건부</th>
-<th>탈락</th>
+<tbody><tr data-head="1">
+<td>프로파일</td>
+<td>지표</td>
+<td>실용</td>
+<td>조건부</td>
+<td>탈락</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>대화형</td>
 <td>warm TTFT</td>
 <td>≤ 1.5초</td>
@@ -160,13 +154,11 @@
 <p>초기 구현에서는 <code>--warm</code> 플래그로 cold 또는 warm 중 하나를 골라 재게 했다. 그 결과 과거 107개 행 중 106개가 cold였고, 리포트의 warm 컬럼과 캐시 이득은 비어 있었다. 지금은 과제마다 cold 한 번과 warm 한 번을 연달아 기록한다.</p>
 <p>두 실행은 같은 nonce를 사용한다. nonce를 요청 맨 앞에 넣어 앞선 실험의 prefix cache를 깨고, 바로 다음 warm 요청에서는 같은 prefix를 재사용하게 만든다. 이 방식으로 한 번 확인한 예비 측정은 다음과 같았다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>조건</th>
-<th>선행 처리 시간</th>
+<tbody><tr data-head="1">
+<td>조건</td>
+<td>선행 처리 시간</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>13.5K 토큰 cold</td>
 <td>189.9초</td>
 </tr>
@@ -187,13 +179,11 @@
 <h2 id="apple-silicon에서는-rss-대신-phys-footprint를-읽어야-한다">Apple Silicon에서는 RSS 대신 phys footprint를 읽어야 한다</h2>
 <p>메모리 측정도 그냥 프로세스 RSS를 기록하면 안 됐다. MLX는 모델 가중치를 Metal 통합 메모리에 올리기 때문에 같은 시점에 다음처럼 차이가 났다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>측정 방식</th>
-<th>관측값</th>
+<tbody><tr data-head="1">
+<td>측정 방식</td>
+<td>관측값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>ps</code> RSS</td>
 <td>1.86GB</td>
 </tr>
@@ -212,15 +202,13 @@
 <p>추론 모델은 답변을 출력하기 전에 사고 과정을 스트리밍할 수 있다. 그런데 백엔드마다 이 내용을 <code>reasoning_content</code>로 보내기도 하고 <code>content</code>에 섞기도 한다. Qwen3.6-35B 실험에서는 영어 사고 과정 약 6,000자가 content에 그대로 붙어 나왔다. 그러면 JSON 파싱, 줄 수, 한국어 비율, 글쓰기 분량이 전부 잘못 계산된다.</p>
 <p>그래서 <code>thinking=off</code>일 때는 서버에 <code>chat_template_kwargs: {"enable_thinking": false}</code>를 보내고, 기본 상태는 서버 설정 그대로 둔다. 사고 토큰은 생성 시간에는 포함하되 사용자가 받는 출력 토큰과 섞지 않는다. 실험 중 Qwen3.8-27B에서 <code>reasoning_effort</code>를 낮추자 다음 변화도 관찰했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>설정</th>
-<th>사고 토큰</th>
-<th>최종 content</th>
-<th>시간</th>
+<tbody><tr data-head="1">
+<td>설정</td>
+<td>사고 토큰</td>
+<td>최종 content</td>
+<td>시간</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>thinking on 기본</td>
 <td>664</td>
 <td>319자</td>
@@ -244,14 +232,12 @@
 <h2 id="긴-컨텍스트에서는-모델-구조-차이가-크게-벌어진다">긴 컨텍스트에서는 모델 구조 차이가 크게 벌어진다</h2>
 <p>짧은 입력에서는 모델 구조 차이가 잘 드러나지 않았다. 하지만 43K 토큰 입력의 선행 처리 속도를 예비 기록으로 비교하자 MoE와 dense의 차이가 크게 벌어졌다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>조합</th>
-<th>prompt 처리 속도</th>
-<th>43K 입력 선행 대기</th>
+<tbody><tr data-head="1">
+<td>조합</td>
+<td>prompt 처리 속도</td>
+<td>43K 입력 선행 대기</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen3.6-35B-A3B MoE</td>
 <td>553~747 tok/s</td>
 <td>약 77초</td>
@@ -265,14 +251,12 @@
 <p>파라미터 수만 보고 27B가 35B보다 가볍다고 판단할 수 없는 이유다. 96K 입력에 대한 2.7분과 14.9분이라는 값은 위 속도를 선형 외삽한 하한일 뿐이며, 본 측정 전에 실제 메모리와 스왑을 확인해야 한다. 그래서 컨텍스트 테스트는 96K를 먼저 돌리고, 탈락한 모델만 16K로 내려가게 했다. 4K 단을 미리 만들지 않은 것도 같은 이유다.</p>
 <p>현재 측정 대상으로 설정한 조합은 네 가지다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델 조합</th>
-<th>구조·조건</th>
-<th>현재 상태</th>
+<tbody><tr data-head="1">
+<td>모델 조합</td>
+<td>구조·조건</td>
+<td>현재 상태</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen3.6-35B-A3B-OptiQ-4bit</td>
 <td>MoE 35B</td>
 <td>본 측정 대기</td>

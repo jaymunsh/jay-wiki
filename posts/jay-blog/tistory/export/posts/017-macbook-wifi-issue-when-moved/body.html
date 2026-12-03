@@ -12,14 +12,12 @@
 <p>재부팅으로 고쳐진다는 건 어딘가에 오래된 상태가 남아 있다는 뜻이다. 디스크나 하드웨어 문제였다면 재부팅으로 낫지 않는다. 그렇다면 그 상태가 <strong>어느 계층에 있는지만 특정하면 그 계층만 재시작해서 30초에 끝낼 수 있다</strong>.</p>
 <p>그래서 순서를 이렇게 정했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>순서</th>
-<th>하는 일</th>
-<th>이유</th>
+<tbody><tr data-head="1">
+<td>순서</td>
+<td>하는 일</td>
+<td>이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>1</td>
 <td>고장난 순간에 증거부터 수집</td>
 <td>고치면 증거가 사라진다. 재부팅이 지금까지 증거를 계속 지워왔다</td>
@@ -42,7 +40,7 @@
 </tbody></table></div>
 <h2 id="증상이-난-순간에만-돌릴-진단-스크립트를-먼저-만들었다">증상이 난 순간에만 돌릴 진단 스크립트를 먼저 만들었다</h2>
 <p>인터넷이 잘 될 때 돌리면 아무 의미가 없다. 다른 와이파이로 옮겨서 실제로 막힌 상태에서 한 번에 전 계층을 훑도록 짰다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-meta">#!/bin/bash</span>
+<pre data-lang="bash"><code><span class="hljs-meta">#!/bin/bash</span>
 <span class="hljs-comment"># netdiag.sh - macOS 네트워크 전환 장애 계층별 증거 수집</span>
 <span class="hljs-comment"># 사용법: bash netdiag.sh 2&gt;&amp;1 | tee ~/netdiag-$(date +%Y%m%d-%H%M%S).log</span>
 
@@ -100,14 +98,12 @@ hr <span class="hljs-string">"8. 최근 네트워크 로그 (최근 3분)"</span
 <span class="hljs-built_in">echo</span>; <span class="hljs-built_in">echo</span> <span class="hljs-string">"===== 끝 ====="</span>
 </code></pre><p>핵심은 4번 항목이다. <code>ping 1.1.1.1</code> 과 <code>ping google.com</code> 의 결과 조합만으로 범위가 크게 좁혀진다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th><code>1.1.1.1</code></th>
-<th><code>google.com</code></th>
-<th>좁혀지는 범위</th>
+<tbody><tr data-head="1">
+<td><code>1.1.1.1</code></td>
+<td><code>google.com</code></td>
+<td>좁혀지는 범위</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>성공</td>
 <td>실패</td>
 <td>DNS 계층</td>
@@ -126,7 +122,7 @@ hr <span class="hljs-string">"8. 최근 네트워크 로그 (최근 3분)"</span
 <details>
 <summary>실제 수집된 진단 로그 전문 (netdiag-0812-0022.log)</summary>
 
-<pre><code class="hljs language-text">===== 0. 기본 정보 =====
+<pre data-lang="text"><code>===== 0. 기본 정보 =====
 2026년  8월 12일 수요일 00시 22분 45초 KST
 ProductName: macOS ProductVersion: 26.5.2 BuildVersion: 25F84
 default interface: en0
@@ -255,7 +251,7 @@ captive-probe http=000 redirect=
 <h2 id="로그를-보고-dns가-아니라-라우팅이라고-판단했다">로그를 보고 DNS가 아니라 라우팅이라고 판단했다</h2>
 <p>처음 의심한 건 DNS였다. Tailscale 은 MagicDNS 를 쓰면 시스템 resolver 를 자기 것으로 바꾸는데, 네트워크가 바뀌었을 때 이걸 갱신하지 못하면 이름 해석만 죽는 사례가 흔하다. 그런데 로그가 다른 곳을 가리켰다.</p>
 <p>라우팅 테이블의 이 네 줄이 전부다.</p>
-<pre><code class="hljs language-text">Destination        Gateway            Flags               Netif
+<pre data-lang="text"><code>Destination        Gateway            Flags               Netif
 0/2                utun4              UScg                utun4
 64/2               utun4              USc                 utun4
 128.0/2            utun4              USc                 utun4
@@ -267,13 +263,11 @@ default            192.168.0.1        UGScg                 en0
 </blockquote>
 <p>관측된 모든 현상이 이 하나로 설명된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>관측</th>
-<th>설명</th>
+<tbody><tr data-head="1">
+<td>관측</td>
+<td>설명</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>게이트웨이 <code>192.168.0.1</code> ping 성공 (4ms)</td>
 <td><code>192.168.0/24</code> 는 en0 직결 경로라 <code>/2</code> 보다 구체적이라 살아남는다</td>
 </tr>
@@ -304,8 +298,8 @@ default            192.168.0.1        UGScg                 en0
     D -.-&gt; G[정상적으로 나갔을 경로]</pre><p>Docker 도 함께 의심했지만 로그에서 제외됐다. <code>--networkType gvisor</code> 로 동작하고 있어 호스트 라우팅 테이블을 건드리지 않는다.</p>
 <h2 id="경로-세-개를-지워서-가설을-검증했다">경로 세 개를 지워서 가설을 검증했다</h2>
 <p>가설을 세웠으면 가장 작은 단위로 확인해야 한다. Tailscale 을 껐다 켜거나 재부팅하면 여러 가지가 한꺼번에 바뀌어서 무엇이 들었는지 알 수 없다. 문제로 지목한 경로만 정확히 지웠다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> route -n delete -net 0.0.0.0/2; <span class="hljs-built_in">sudo</span> route -n delete -net 64.0.0.0/2; <span class="hljs-built_in">sudo</span> route -n delete -net 128.0.0.0/2; ping -c3 1.1.1.1
-</code></pre><pre><code class="hljs language-text">delete net 0.0.0.0
+<pre data-lang="bash"><code><span class="hljs-built_in">sudo</span> route -n delete -net 0.0.0.0/2; <span class="hljs-built_in">sudo</span> route -n delete -net 64.0.0.0/2; <span class="hljs-built_in">sudo</span> route -n delete -net 128.0.0.0/2; ping -c3 1.1.1.1
+</code></pre><pre data-lang="text"><code>delete net 0.0.0.0
 delete net 64.0.0.0
 delete net 128.0.0.0
 PING 1.1.1.1 (1.1.1.1): 56 data bytes
@@ -322,15 +316,15 @@ round-trip min/avg/max/stddev = 5.095/5.622/6.269/0.487 ms
 </blockquote>
 <h2 id="범인은-tailscale-이었지만-처음-짚은-이유-때문은-아니었다">범인은 Tailscale 이었지만 처음 짚은 이유 때문은 아니었다</h2>
 <p>utun4 의 주소가 <code>10.1.0.4/16</code> 이라 잠시 Tailscale 을 용의선상에서 뺐었다. Tailscale 은 기본적으로 <code>100.64.0.0/10</code> 대역을 쓰기 때문이다. 확인해보니 틀린 판단이었다. 자체 control server 나 커스텀 IP 대역을 쓰는 tailnet 이면 충분히 나올 수 있는 값이다.</p>
-<pre><code class="hljs language-bash">scutil --nc list; ps aux | egrep -i <span class="hljs-string">'vpn|wireguard|openvpn|anyconnect|globalprotect|forti|cisco|zscaler'</span> | grep -v grep
-</code></pre><pre><code class="hljs language-text">Available network connection services in the current set (*=enabled):
+<pre data-lang="bash"><code>scutil --nc list; ps aux | egrep -i <span class="hljs-string">'vpn|wireguard|openvpn|anyconnect|globalprotect|forti|cisco|zscaler'</span> | grep -v grep
+</code></pre><pre data-lang="text"><code>Available network connection services in the current set (*=enabled):
 * (Connected)   11D4583A-E7CD-4CEC-A36F-F696A0F8E3B6 VPN (io.tailscale.ipn.macsys) "Tailscale"
 [VPN:io.tailscale.ipn.macsys]
 </code></pre><p>VPN 서비스는 Tailscale 하나뿐이었다. 다른 VPN 클라이언트는 아예 설치돼 있지 않았다.</p>
 <h2 id="exit-node-가-아니라-accept-routes-가-원인이었다">exit node 가 아니라 accept-routes 가 원인이었다</h2>
 <p>다음 의심은 exit node 였다. 전체 트래픽을 특정 노드로 보내는 기능이라 증상과 맞아떨어진다. 그런데 설정을 열어보니 예상과 달랐다.</p>
-<pre><code class="hljs language-bash">/Applications/Tailscale.app/Contents/MacOS/Tailscale debug prefs | grep -i -E <span class="hljs-string">'exit|route'</span>
-</code></pre><pre><code class="hljs language-text">"RouteAll": true,
+<pre data-lang="bash"><code>/Applications/Tailscale.app/Contents/MacOS/Tailscale debug prefs | grep -i -E <span class="hljs-string">'exit|route'</span>
+</code></pre><pre data-lang="text"><code>"RouteAll": true,
 "ExitNodeID": "",
 "ExitNodeIP": "",
 "InternalExitNodePrior": "",
@@ -340,14 +334,12 @@ round-trip min/avg/max/stddev = 5.095/5.622/6.269/0.487 ms
 <p>여기서 왜 하필 <code>/2</code> 단위인지가 설명된다. Tailscale 은 <code>0.0.0.0/0</code> 광고를 exit node 전용으로 막아둔다. 그래서 그 제약을 우회해 사실상의 default route 를 밀어넣으려면 <code>/1</code> 이나 <code>/2</code> 로 쪼개서 일반 서브넷 경로인 척 광고해야 한다. 내 맥은 <code>accept-routes</code> 가 켜져 있어서 그 광고를 그대로 받아 라우팅 테이블에 넣었다.</p>
 <p>정리하면 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>연결 종류</th>
-<th>동작 방식</th>
-<th><code>accept-routes</code> 영향</th>
+<tbody><tr data-head="1">
+<td>연결 종류</td>
+<td>동작 방식</td>
+<td><code>accept-routes</code> 영향</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>노드에 직접 접속</td>
 <td>내 맥에서 tailnet 노드(10.1.x.x)로 바로</td>
 <td>받지 않음. 항상 동작한다</td>
@@ -362,14 +354,12 @@ round-trip min/avg/max/stddev = 5.095/5.622/6.269/0.487 ms
 <h2 id="tailscale-을-계속-켜두기-위해-accept-routes-를-껐다">Tailscale 을 계속 켜두기 위해 accept-routes 를 껐다</h2>
 <p>여기서 선택지가 두 개였다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>방법</th>
-<th>효과</th>
-<th>문제</th>
+<tbody><tr data-head="1">
+<td>방법</td>
+<td>효과</td>
+<td>문제</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>이동할 때 Tailscale 을 껐다 켠다</td>
 <td><del>터널이 새로 수립돼 통한다</del></td>
 <td>경로는 다시 깔린다. 이동할 때마다 반복된다</td>
@@ -391,9 +381,9 @@ round-trip min/avg/max/stddev = 5.095/5.622/6.269/0.487 ms
 </blockquote>
 <p>애초에 이동할 때 Tailscale 이 필요 없는데도 껐다 켜기가 귀찮아 켜둔 것이었으므로, 조작을 하나 더 늘리는 방향은 목적에 어긋난다.</p>
 <p>세 번째를 골랐다. 잃는 기능이 실제 사용 패턴에 없었기 때문이다.</p>
-<pre><code class="hljs language-bash">/Applications/Tailscale.app/Contents/MacOS/Tailscale <span class="hljs-built_in">set</span> --accept-routes=<span class="hljs-literal">false</span>
+<pre data-lang="bash"><code>/Applications/Tailscale.app/Contents/MacOS/Tailscale <span class="hljs-built_in">set</span> --accept-routes=<span class="hljs-literal">false</span>
 </code></pre><p>끄기 전에 진짜로 쓰는 경로가 섞여 있지 않은지 확인했다.</p>
-<pre><code class="hljs language-bash">/Applications/Tailscale.app/Contents/MacOS/Tailscale status --json | python3 -c <span class="hljs-string">"import json,sys; d=json.load(sys.stdin); [print(p.get('HostName'), p.get('AllowedIPs')) for p in (d.get('Peer') or {}).values() if p.get('AllowedIPs')]"</span>
+<pre data-lang="bash"><code>/Applications/Tailscale.app/Contents/MacOS/Tailscale status --json | python3 -c <span class="hljs-string">"import json,sys; d=json.load(sys.stdin); [print(p.get('HostName'), p.get('AllowedIPs')) for p in (d.get('Peer') or {}).values() if p.get('AllowedIPs')]"</span>
 </code></pre><p><code>/2</code> 짜리 말고 <code>192.168.x.x/24</code> 나 <code>172.16.x.x/16</code> 같은 실제 사설망 대역이 광고되고 있다면 그건 누군가 쓰라고 세팅해둔 것일 수 있다. 그 경우엔 세 번째 대신 두 번째로 가야 한다. 되돌리는 것도 <code>--accept-routes=true</code> 한 줄이라 부담이 없다.</p>
 <p><del>이제 Tailscale 을 항상 켜둔 채로 네트워크를 옮겨도 인터넷이 끊기지 않는다.</del> tailnet 노드 직접 접속과 MagicDNS 는 그대로 동작한다.</p>
 <blockquote>
@@ -404,7 +394,7 @@ round-trip min/avg/max/stddev = 5.095/5.622/6.269/0.487 ms
 <blockquote>
 <p><strong>2026-08-15</strong>: 그 사이 재발했고, 이 스크립트는 <strong>파일로 존재하지도 않았다.</strong> 글에 코드로만 있었다. 지금은 <code>fixnet</code> 이라는 셸 함수로 실제로 설치돼 있다(마지막 절).</p>
 </blockquote>
-<pre><code class="hljs language-bash"><span class="hljs-meta">#!/bin/bash</span>
+<pre data-lang="bash"><code><span class="hljs-meta">#!/bin/bash</span>
 <span class="hljs-comment"># tsnetfix.sh - Tailscale full-tunnel 경로 블랙홀 자동 복구</span>
 <span class="hljs-comment"># 사용법: sudo bash tsnetfix.sh</span>
 <span class="hljs-comment"># 종료코드: 0=정상 또는 복구됨, 1=복구 실패</span>
@@ -469,13 +459,11 @@ REMOVED=0
 <span class="hljs-built_in">exit</span> 1
 </code></pre><p>이 스크립트에서 신경 쓴 건 <strong>개입하지 않아야 할 때를 판별하는 가드</strong>다. 60초마다 무조건 도는 데몬으로 만들 경우, 가드가 없으면 와이파이가 아예 없는 곳에서도 계속 경로를 지우고 Tailscale 을 재기동한다. 그래서 두 조건을 모두 만족할 때만 동작하게 했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>조건</th>
-<th>판정</th>
+<tbody><tr data-head="1">
+<td>조건</td>
+<td>판정</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>ping 1.1.1.1</code> 성공</td>
 <td>정상이므로 즉시 종료</td>
 </tr>
@@ -502,13 +490,11 @@ REMOVED=0
     N --&gt;|"2. 경유 라우팅&lt;br/&gt;accept-routes 로 제어"| S["노드 뒤 사설망&lt;br/&gt;172.16.0.0/16"]</pre><p>이번 사고는 광고된 대역이 하필 사실상 인터넷 전체(<code>0.0.0.0/2</code> + <code>64.0.0.0/2</code> + <code>128.0.0.0/2</code>)였기 때문에 벌어졌다. 두 번째 기능을 쓰지 않는데도 켜져 있었고, 그래서 "모든 트래픽을 나를 거쳐 보내라" 는 광고를 그대로 수용했다.</p>
 <p>끄고 켤 때의 범위는 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th><code>accept-routes=false</code> 이후</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td><code>accept-routes=false</code> 이후</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>tailnet 노드 직접 접속 (10.1.x.x)</td>
 <td>유지된다</td>
 </tr>
@@ -538,14 +524,12 @@ REMOVED=0
 <p>솔직하게 구분하면, 이번에 한 것은 해결이 아니라 격리다. <code>accept-routes</code> 를 끈 것은 잘못된 광고를 받지 않겠다는 선언일 뿐, 광고 자체는 tailnet 에 그대로 살아 있다. 병원에 비유하면 원인균을 없앤 게 아니라 내 병실 문을 닫은 것이다. 같은 tailnet 에서 <code>accept-routes</code> 를 켜둔 다른 기기는 오늘도 같은 증상을 겪을 수 있다.</p>
 <p>그래서 남은 일의 우선순위가 자연스럽게 정해진다. 문을 닫는 것보다 원인균을 없애는 쪽이 위다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>순위</th>
-<th>할 일</th>
-<th>이유</th>
+<tbody><tr data-head="1">
+<td>순위</td>
+<td>할 일</td>
+<td>이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>1</td>
 <td><code>/2</code> 경로를 광고하는 노드를 찾는다</td>
 <td>원인 제공 지점이 그대로 남아 있다</td>
@@ -572,7 +556,7 @@ REMOVED=0
 </tr>
 </tbody></table></div>
 <p>1번은 이 명령 하나로 시작할 수 있다. 광고 중인 대역과 그 주인이 바로 나온다.</p>
-<pre><code class="hljs language-bash">/Applications/Tailscale.app/Contents/MacOS/Tailscale status --json | python3 -c <span class="hljs-string">"import json,sys; d=json.load(sys.stdin); [print(p.get('HostName'), p.get('AllowedIPs')) for p in (d.get('Peer') or {}).values() if p.get('AllowedIPs')]"</span>
+<pre data-lang="bash"><code>/Applications/Tailscale.app/Contents/MacOS/Tailscale status --json | python3 -c <span class="hljs-string">"import json,sys; d=json.load(sys.stdin); [print(p.get('HostName'), p.get('AllowedIPs')) for p in (d.get('Peer') or {}).values() if p.get('AllowedIPs')]"</span>
 </code></pre><p>2번까지 끝나야 비로소 <code>accept-routes</code> 를 다시 켜도 안전한 상태가 된다. 그때 노드 뒤 사설망 접속이 필요해지면 <code>--accept-routes=true</code> 한 줄로 되돌리면 된다. 닫아둔 문은 원인균이 사라진 뒤에 여는 것이 순서다.</p>
 <h2 id="남은-한계">남은 한계</h2>
 <p>이 글이 다 아는 것처럼 끝나지 않도록, 확인하지 못한 것을 확인한 것과 같은 비중으로 적어둔다.</p>
@@ -589,7 +573,7 @@ REMOVED=0
 <p>돌아온 뒤에 상태를 다시 쟀다. 결론부터 적으면 <strong>글의 조치는 재발을 막지 못했고, 동시에 글의 원인 단정도 근거가 약해졌다.</strong></p>
 <h3 id="설정은-제대로-들어가-있었다">설정은 제대로 들어가 있었다</h3>
 <p>먼저 의심한 건 설정이 풀렸을 가능성이었다. 아니었다.</p>
-<pre><code class="hljs language-text">$ tailscale debug prefs
+<pre data-lang="text"><code>$ tailscale debug prefs
 {
   "RouteAll": false,        ← accept-routes = false. 조치가 적용되어 있음
   "WantRunning": false,     ← Tailscale 은 중지 상태
@@ -600,7 +584,7 @@ REMOVED=0
 $ tailscale status
 Tailscale is stopped.
 </code></pre><h3 id="그런데-문제의-경로-네-줄이-그대로-살아-있었다">그런데 문제의 경로 네 줄이 그대로 살아 있었다</h3>
-<pre><code class="hljs language-text">$ netstat -nr -f inet
+<pre data-lang="text"><code>$ netstat -nr -f inet
 Destination        Gateway            Flags               Netif
 0/2                utun4              UScg                utun4   ← 글에서 지목한 그 경로
 64/2               utun4              USc                 utun4
@@ -617,7 +601,7 @@ $ ifconfig utun4
 utun4: flags=8051&lt;UP,POINTOPOINT,RUNNING,MULTICAST&gt; mtu 1500
         inet 10.1.0.4 --&gt; 10.1.0.4 netmask 0xffff0000   ← 인터페이스도 살아 있음
 </code></pre><p>"예전에 남은 찌꺼기 아니냐" 를 먼저 배제해야 했다. 부팅 시각을 봤다.</p>
-<pre><code class="hljs language-text">$ sysctl -n kern.boottime
+<pre data-lang="text"><code>$ sysctl -n kern.boottime
 { sec = 1786434890 }  →  2026-08-11 (화) 16:54:50 KST
 $ uptime
 up 3 days, 7:28
@@ -625,7 +609,7 @@ up 3 days, 7:28
 <p>이게 이번 검증에서 가장 중요한 발견이다. <code>accept-routes=false</code> 는 <strong>새로 받아들이는 것</strong>을 막는 설정이지, <strong>이미 설치된 경로를 제거하지도, 재설치를 막지도 않는다.</strong> 그 경로를 치워주는 주체가 시스템 어디에도 없다는 게 진짜 구멍이었다.</p>
 <h3 id="disconnect-도-quit-도-경로를-치우지-않는다">Disconnect 도 Quit 도 경로를 치우지 않는다</h3>
 <p>앱을 완전히 종료한 직후에 다시 쟀다.</p>
-<pre><code class="hljs language-text">익스텐션 PID:  3270  →  79815      ← 종료된 게 아니라 재시작됨
+<pre data-lang="text"><code>익스텐션 PID:  3270  →  79815      ← 종료된 게 아니라 재시작됨
 utun4:        여전히 UP, inet 10.1.0.4
 0/2, 64/2, 128.0/2, 192.0.0/2 → utun4   ← 그대로
 
@@ -634,15 +618,13 @@ $ pgrep -fl tailscale
 </code></pre><p>macOS 는 앱을 종료해도 <strong>시스템 익스텐션을 다시 띄운다.</strong> 새로 뜬 익스텐션이 <code>WantRunning=false</code>, <code>RouteAll=false</code> 인데도 같은 경로를 도로 설치했다.</p>
 <p>Tailscale 의 상태 표시와 실제 네트워크 설정은 다른 층위다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>조작</th>
-<th>트래픽</th>
-<th>utun 인터페이스</th>
-<th>라우팅 테이블</th>
+<tbody><tr data-head="1">
+<td>조작</td>
+<td>트래픽</td>
+<td>utun 인터페이스</td>
+<td>라우팅 테이블</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Disconnect (not connected)</td>
 <td>안 보냄</td>
 <td><strong>남음</strong></td>
@@ -664,7 +646,7 @@ $ pgrep -fl tailscale
 <p>앞에서 "이동할 때 Tailscale 을 껐다 켠다" 를 증상 억제라며 물린 건 결과적으로 맞았지만, 이유가 틀렸다. 그건 억제도 못 한다. <strong>끄는 조작 자체가 경로에 아무 영향이 없다.</strong></p>
 <h3 id="경로가-깔려-있는데-인터넷이-되는-반례">경로가 깔려 있는데 인터넷이 되는 반례</h3>
 <p>같은 시점, 경로가 저 상태 그대로인 채로:</p>
-<pre><code class="hljs language-text">$ ping -c2 1.1.1.1
+<pre data-lang="text"><code>$ ping -c2 1.1.1.1
 2 packets transmitted, 2 packets received, 0.0% packet loss
 round-trip min/avg/max = 5.746/6.896/8.045 ms
 
@@ -676,7 +658,7 @@ $ tailscale netcheck
 <p><strong>저 경로가 존재한다는 사실만으로는 블랙홀이 되지 않는다.</strong> 경로 + 무언가가 겹쳐야 터진다. 그 무언가는 네트워크 전환 시점의 터널/익스텐션 상태로 짐작하지만 아직 모른다. 원래 글은 경로를 원인으로 단정했는데, 지금 데이터로는 <strong>필요조건일 뿐 충분조건이 아니다.</strong></p>
 <h3 id="코드가-본문보다-정직했다">코드가 본문보다 정직했다</h3>
 <p>재밌는 건 이걸 3일 전의 내가 이미 알고 있었다는 점이다. 본문 결론은 <code>accept-routes</code> 하나로 단정했는데, 같은 글에 실린 <code>tsnetfix.sh</code> 에는 이 분기가 이미 있다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-comment"># 2. 경로 삭제로 부족하면 Tailscale 재기동</span>
+<pre data-lang="bash"><code><span class="hljs-comment"># 2. 경로 삭제로 부족하면 Tailscale 재기동</span>
 </code></pre><p><strong>경로 삭제만으로 부족할 수 있다는 걸 전제하고 짠 코드다.</strong> 산문과 코드가 서로 다른 확신도를 갖고 있었고, 맞은 쪽은 코드였다. 글은 이야기를 끝내고 싶어 하고 코드는 실패를 처리해야 해서, 아마 앞으로도 코드 쪽이 정직할 것이다.</p>
 <h3 id="복구-스크립트가-거짓-성공을-보고했다">복구 스크립트가 거짓 성공을 보고했다</h3>
 <p><code>fixnet</code> 초판을 실제로 돌렸더니 화면에 "<strong>경로 삭제로 해결</strong>" 이라고 찍혔다. 실제로는 <code>sudo</code> 가 비밀번호를 요구해서 route 삭제가 <strong>전부 실패</strong>했다. 인터넷이 원래 되고 있었으니 확인용 ping 이 그냥 통과한 것이다.</p>
@@ -688,7 +670,7 @@ $ tailscale netcheck
 <p>원본 <code>tsnetfix.sh</code> 에는 그 가드가 있었다. 알리아스로 줄이면서 내가 빠뜨렸다. 축약이 만든 버그다.</p>
 <h3 id="fixnet-을-알리아스이자-실험-장치로-뒀다"><code>fixnet</code> 을 알리아스이자 실험 장치로 뒀다</h3>
 <p>LaunchDaemon 대신 <code>~/.zshrc</code> 함수로 넣었다. 증상이 나면 브라우저가 안 열려서 어차피 즉시 알아채므로, 60초마다 도는 root 데몬을 상시 띄울 이유가 없다.</p>
-<pre><code class="hljs language-text">1. 이미 인터넷 정상?           → "할 일 없음" 하고 즉시 종료 (아무것도 안 건드림)
+<pre data-lang="text"><code>1. 이미 인터넷 정상?           → "할 일 없음" 하고 즉시 종료 (아무것도 안 건드림)
 2. 게이트웨이도 무응답?        → 링크/와이파이 문제. 경로 안 건드리고 종료
 3. 0/2, 64/2, 128.0/2, 192.0.0/2 삭제 → 되면 "경로 삭제로 해결"
 4. 그래도 안 되면 tailscale down/up  → 되면 "재기동으로 해결"
@@ -696,13 +678,11 @@ $ tailscale netcheck
 </code></pre><p><code>sudo</code> 비밀번호를 물으므로 <strong>직접 타이핑해서 실행</strong>해야 한다. 백그라운드에서 부르면 조용히 실패한다 — 그게 위의 거짓 성공이었다.</p>
 <p>중요한 건 모든 실행이 <code>~/fixnet.log</code> 에 남는다는 점이다. <strong>어느 단계에서 풀렸는지가 그대로 원인 규명 데이터가 된다.</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>로그에 쌓이는 결과</th>
-<th>뜻하는 것</th>
+<tbody><tr data-head="1">
+<td>로그에 쌓이는 결과</td>
+<td>뜻하는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>"경로 삭제로 해결" 이 여러 번</td>
 <td>이 글의 원인 진단이 맞다고 확정할 수 있다</td>
 </tr>
@@ -723,7 +703,7 @@ $ tailscale netcheck
 <li><strong>두 번째 <code>default</code>(UGScIg / IFSCOPE)가 언제 생기고 무슨 역할을 하는가.</strong> 와이파이 재연결 흔적으로 보이는데, 이게 "껐다 켜면 풀린다" 의 실제 메커니즘일 가능성이 있다.</li>
 </ol>
 <p>그래서 다음에 증상이 나면 순서가 정해져 있다.</p>
-<pre><code class="hljs language-bash">bash ~/Desktop/mac-net/netdiag.sh 2&gt;&amp;1 | <span class="hljs-built_in">tee</span> ~/netdiag-$(<span class="hljs-built_in">date</span> +%m%d-%H%M).<span class="hljs-built_in">log</span>   <span class="hljs-comment"># 1. 증거 먼저</span>
+<pre data-lang="bash"><code>bash ~/Desktop/mac-net/netdiag.sh 2&gt;&amp;1 | <span class="hljs-built_in">tee</span> ~/netdiag-$(<span class="hljs-built_in">date</span> +%m%d-%H%M).<span class="hljs-built_in">log</span>   <span class="hljs-comment"># 1. 증거 먼저</span>
 fixnet                                                                          <span class="hljs-comment"># 2. 그 다음 복구</span>
 </code></pre><p><strong>고치면 증거가 사라진다</strong> — 이 글의 1번 원칙이다. 그걸 써놓고도 재발한 날 또 잊었다. "와이파이 껐다 켜니 됐다" 만 남고 그 순간의 상태는 못 건졌다. 제목은 "…작동 안하던 이유" 인데, 정직하게 적으면 지금 상태는 <strong>이유의 절반</strong>이다. 나머지 절반은 로그가 쌓인 뒤에 쓴다.</p>
 

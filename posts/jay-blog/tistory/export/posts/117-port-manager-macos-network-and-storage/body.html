@@ -24,13 +24,11 @@
 <h2 id="확인한-뒤-할-일을-같은-앱-안에-두었다">확인한 뒤 할 일을 같은 앱 안에 두었다</h2>
 <p>상태를 보여 주는 데서 끝나면 다시 터미널을 열어야 한다. PortManager에는 자주 이어지는 행동을 함께 넣었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>확인하려는 것</th>
-<th>이어지는 행동</th>
+<tbody><tr data-head="1">
+<td>확인하려는 것</td>
+<td>이어지는 행동</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>특정 포트를 누가 사용하는가</td>
 <td>프로세스 정보 확인과 종료 요청</td>
 </tr>
@@ -115,7 +113,7 @@ Wi-Fi SSID처럼 권한에 따라 숨겨지는 값은 그대로 숨김 상태로
 스크립트가 실행 파일, Info.plist와 아이콘을 <code>.app</code> 번들로 조립하고 로컬 개발용 ad-hoc 서명을 한다.
 현재 대상 운영체제는 macOS 15 이상이다.</p>
 <p>로컬 소스가 있는 환경에서 사용하는 명령은 다음과 같다.</p>
-<pre><code class="hljs language-sh">make build
+<pre data-lang="sh"><code>make build
 make <span class="hljs-built_in">test</span>
 open PortManager.app
 </code></pre><p>앱은 <code>.app</code> 번들로 실행한다. 테스트는 이 개발 환경에 맞춰 실행 바이너리의 <code>--selftest</code> 분기로 돌리고,

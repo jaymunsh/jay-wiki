@@ -12,14 +12,12 @@
 <p>cmux는 macOS용 오픈 소스 터미널이다. Ghostty를 포크한 앱은 아니며, 터미널 렌더링에 libghostty를 사용하고 기존 Ghostty의 테마·글꼴·색상
 설정을 읽는다. 그 위에 세로 탭, 워크스페이스, 분할 pane, 알림, 내장 브라우저와 CLI·Unix socket 기반 제어를 더한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>영역</th>
-<th>제공하는 기능</th>
-<th>여러 터미널을 쓸 때의 의미</th>
+<tbody><tr data-head="1">
+<td>영역</td>
+<td>제공하는 기능</td>
+<td>여러 터미널을 쓸 때의 의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>워크스페이스</td>
 <td>작업 단위 세로 탭</td>
 <td>프로젝트와 목적별 터미널을 하나의 묶음으로 유지</td>
@@ -80,13 +78,11 @@
 현상을 반복해서 겪었다. 잠시 기다려 복구된 경우보다 앱을 강제 종료해야 했던 경우가 더 기억에 남았고, 약 세 차례 강제 종료 후 사용을 중단했다.</p>
 <p>여기서 내가 확인한 것과 확인하지 못한 것을 구분해야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>내용</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>직접 관찰</td>
 <td>다수 workspace와 약 15개 terminal을 사용하던 중 반복적인 freeze 발생</td>
 </tr>
@@ -116,13 +112,11 @@
 <p>하지만 문서도 임의의 실행 프로세스를 checkpoint하지 않는다고 설명한다. 일반 shell 명령, vim이나 지원되지 않는 TUI는 보통 terminal로 다시 열릴 뿐,
 종료 전 프로세스가 그대로 이어지는 것은 아니다. scrollback도 제한된 텍스트를 재생하는 best effort 방식이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>복원 대상</th>
-<th>현재 cmux 문서의 범위</th>
+<tbody><tr data-head="1">
+<td>복원 대상</td>
+<td>현재 cmux 문서의 범위</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>window·workspace·pane</td>
 <td>저장된 layout을 다시 구성</td>
 </tr>
@@ -154,15 +148,13 @@ tmux의 process ownership을 함께 쓰는 편이 목적에 더 맞을 수 있�
 경험은 모순되지 않는다. 다만 다시 평가한다면 “화면이 비슷하게 돌아왔다”와 “실행하던 프로세스가 이어졌다”를 구분해 검증해야 한다.</p>
 <h2 id="cmux-ghostty와-tmux는-대체-관계만은-아니다">cmux, Ghostty와 tmux는 대체 관계만은 아니다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>기준</th>
-<th>cmux</th>
-<th>Ghostty</th>
-<th>tmux</th>
+<tbody><tr data-head="1">
+<td>기준</td>
+<td>cmux</td>
+<td>Ghostty</td>
+<td>tmux</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>주된 책임</td>
 <td>GUI workspace, 알림, split과 browser</td>
 <td>빠르고 집중된 terminal emulator</td>
@@ -223,14 +215,12 @@ tmux의 process ownership을 함께 쓰는 편이 목적에 더 맞을 수 있�
 <h2 id="다시-사용한다면-감상이-아니라-재현-기록을-남긴다">다시 사용한다면 감상이 아니라 재현 기록을 남긴다</h2>
 <p>cmux의 workspace 분리는 여전히 다시 시험할 가치가 있다. 다음에는 “많이 열었더니 멈췄다”에서 끝내지 않고 같은 환경에서 단계적으로 검증할 계획이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>검증 방법</th>
-<th>남길 증거</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>검증 방법</td>
+<td>남길 증거</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>기준선</td>
 <td>cmux·macOS 버전, Mac 사양과 Ghostty 설정 기록</td>
 <td>재현 환경</td>

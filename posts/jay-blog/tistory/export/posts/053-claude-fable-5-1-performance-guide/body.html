@@ -18,14 +18,12 @@
 <p>현재 공개된 모델 ID는 <code>claude-fable-5-1</code>이다. API 외에도 Amazon Bedrock, Google Cloud, Microsoft Foundry 등 Anthropic이 명시한 파트너 플랫폼에서 제공된다.</p>
 <h3 id="팩트체크-요약">팩트체크 요약</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>주장</th>
-<th>판정</th>
-<th>확인된 내용</th>
+<tbody><tr data-head="1">
+<td>주장</td>
+<td>판정</td>
+<td>확인된 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Fable 5.1이 2026년 9월 1일 출시됐다</td>
 <td>확인</td>
 <td>Anthropic 공식 출시 글과 모델 문서에 동일하게 기재</td>
@@ -66,16 +64,14 @@
     E["Multidisciplinary reasoning&lt;br/&gt;Humanity’s Last Exam&lt;br/&gt;with tools 65.0%"]
     F["Business workflows&lt;br/&gt;AutomationBench: 31.4%&lt;br/&gt;CursorBench 3.2.0: 73.4%"]</pre><h3 id="2-1-anthropic-공식-비교표">2-1. Anthropic 공식 비교표</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>벤치마크</th>
-<th>Claude Fable 5.1</th>
-<th>Claude Fable 5</th>
-<th>Claude Opus 5</th>
-<th>GPT-5.6 Sol</th>
+<tbody><tr data-head="1">
+<td>벤치마크</td>
+<td>Claude Fable 5.1</td>
+<td>Claude Fable 5</td>
+<td>Claude Opus 5</td>
+<td>GPT-5.6 Sol</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Terminal-Bench-Science 0.1</td>
 <td><strong>52.6%</strong></td>
 <td>24.7%</td>
@@ -161,13 +157,11 @@
     B --&gt; D["Fable 5.1&lt;br/&gt;읽기 비용 $1.25"]</pre><p>위 계산은 캐시 읽기 부분만 비교한 예시다. 100K 토큰을 50회 읽으면 5M 캐시 읽기 토큰이 되고, 기존 1달러/MTok에서는 5달러, Fable 5.1의 0.25달러/MTok에서는 1.25달러가 된다. 실제 요청의 총액에는 캐시 write, 캐시되지 않은 input, output, 도구 호출에 포함된 토큰이 추가된다.</p>
 <h3 id="3-1-fable-5-1-가격표">3-1. Fable 5.1 가격표</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>가격</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>가격</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>기본 input</td>
 <td>$10 / MTok</td>
 </tr>
@@ -213,7 +207,7 @@
     D -- "auto 또는 none" --&gt; F["정상 처리"]
     D -- "any 또는 tool 강제" --&gt; G["400 invalid_request_error"]</pre><h3 id="4-1-수동-thinking-예산은-지원되지-않는다">4-1. 수동 thinking 예산은 지원되지 않는다</h3>
 <p>Fable 5.1과 Mythos 5.1에서는 adaptive thinking이 항상 켜져 있다. 다음 설정은 기존 코드에 남아 있으면 400 오류가 된다.</p>
-<pre><code class="hljs language-python">thinking={<span class="hljs-string">"type"</span>: <span class="hljs-string">"enabled"</span>, <span class="hljs-string">"budget_tokens"</span>: <span class="hljs-number">4096</span>}
+<pre data-lang="python"><code>thinking={<span class="hljs-string">"type"</span>: <span class="hljs-string">"enabled"</span>, <span class="hljs-string">"budget_tokens"</span>: <span class="hljs-number">4096</span>}
 thinking={<span class="hljs-string">"type"</span>: <span class="hljs-string">"disabled"</span>}
 </code></pre><p>대신 <code>thinking</code> 필드를 생략하거나 <code>{"type": "adaptive"}</code>를 사용한다. 추론 깊이는 <code>effort</code>로 조절한다. 공식 문서에 나온 effort 단계는 <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code>다.</p>
 <p>모델 문서의 기본 effort는 <code>high</code>이며, Anthropic은 Claude Code에서도 <code>high</code>, Claude.ai와 Cowork에서는 <code>medium</code>을 기본값으로 설명한다. 제품별 기본값이 다를 수 있으므로 API 호출과 Claude Code의 체감을 그대로 동일시하면 안 된다.</p>
@@ -234,14 +228,12 @@ thinking={<span class="hljs-string">"type"</span>: <span class="hljs-string">"di
 <h2 id="5-claude-mythos-5-1과-enterprise-frontier-safeguards">5. Claude Mythos 5.1과 Enterprise Frontier Safeguards</h2>
 <p>Mythos 5.1은 Fable 5.1보다 더 큰 모델이거나 완전히 다른 세대의 모델이 아니다. Anthropic은 두 모델이 같은 모델이고, 안전장치 수준과 접근 정책이 다르다고 설명한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>Claude Fable 5.1</th>
-<th>Claude Mythos 5.1</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>Claude Fable 5.1</td>
+<td>Claude Mythos 5.1</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>기반 모델</td>
 <td>Fable 5.1</td>
 <td>Fable 5.1과 동일</td>

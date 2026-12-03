@@ -53,6 +53,15 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const csv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 const kst = (iso) => `${new Date(iso).toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).replace(' ', 'T')}+09:00`;
 const absolute = (path) => `${OLD_ORIGIN}/${path.replace(/^blog\//, '')}`;
+// 옮긴 글을 가리키면 티스토리 주소. 못 옮긴 글은 옛 주소로 두고 unmovedLinks 에 남긴다(나중에 옮길 때 바뀐다).
+const unmovedLinks = [];
+function linkTarget(path, from) {
+  const id = /^(?:blog\/)?(\d+)\/[^/?#]+/.exec(path)?.[1];
+  const moved = id && queueOld[id]?.tistory_url;
+  if (moved) return moved;
+  if (id && from) unmovedLinks.push(`${from.id} → ${absolute(path)}`);
+  return absolute(path);
+}
 
 async function getJson(path) {
   const res = await fetch(`${API}${path}`);
@@ -115,14 +124,24 @@ function toHtml(post, assetMap) {
     return marker(images.length);
   });
 
+  // 코드 언어는 pre 의 data-lang 으로 옮긴다. 티스토리 에디터는 code 의 class 와 pre 의 class 를 지우고
+  // 제멋대로 추정한 언어(routeros·ruby…)를 pre class 에 붙이지만, pre 의 data-* 속성은 붙여 넣기 뒤에도 남는다
+  // (2026-12-03 새 글 창에서 시험). 스킨의 highlight.js 가 이 값을 읽는다.
+  html = html.replace(/<pre><code class="hljs language-([\w+#.-]+)">/g, '<pre data-lang="$1"><code>');
+
+  // 표 머리줄: 티스토리 에디터는 th 가 든 줄을 표 밖 문단(「구분MVP 범위」)으로 빼낸다(2026-12-03 시험).
+  // tr 의 data-* 속성은 남으므로 머리줄을 일반 td 줄로 바꾸고 data-head 로 표시한다. 스킨이 이 줄을 머리줄로 칠한다.
+  html = html.replace(/<thead>\s*<tr>([\s\S]*?)<\/tr>\s*<\/thead>\s*(<tbody>)?/g, (_, cells, tbody) =>
+    `<tbody><tr data-head="1">${cells.replace(/<th\b/g, '<td').replace(/<\/th>/g, '</td>')}</tr>\n${tbody ? '' : '</tbody>'}`);
+
   // mermaid 는 div 가 아니라 pre 로 둔다. 에디터가 div 안의 줄바꿈을 접으면 도표 문법이 깨진다.
   html = html.replace(/<div class="mermaid">([\s\S]*?)<\/div>/g, '<pre class="mermaid">$1</pre>');
 
-  // 상대 주소는 옛 블로그를 가리킨다. 나중에 301 이 걸리면 그대로 새 글로 넘어간다.
-  html = html.replace(/href="\/(?!\/)([^"]*)"/g, (_, path) => {
+  // 옛 블로그 글 링크는 이미 옮긴 글이면 티스토리 주소로, 아니면 옛 주소로 두고 경고한다(301 이 걸리면 넘어간다).
+  html = html.replace(/href="(?:\/(?!\/)|https:\/\/blog\.leneu\.cloud\/)([^"]*)"/g, (_, path) => {
     const old = /^(?:blog\/)?(\d+)\/([^/?#]+)/.exec(path);
     if (old) links.push(Number(old[1]));
-    return `href="${absolute(path)}"`;
+    return `href="${linkTarget(path, post)}"`;
   });
 
   // 요약을 본문 첫 문단으로 둔다. 티스토리는 요약 칸이 없어 목록 요약과 검색 설명을 본문 앞에서 뽑는다.
@@ -140,7 +159,7 @@ function toMarkdown(post) {
     if (fence || f) return line;
     return line
       .replace(/!\[[^\]]*\]\([^)\s]+(?:\s+"[^"]*")?\)/g, () => marker(++n))
-      .replace(/\]\(\/(?!\/)([^)\s]*)/g, (_, path) => `](${absolute(path)}`);
+      .replace(/\]\((?:\/(?!\/)|https:\/\/blog\.leneu\.cloud\/)([^)\s]*)/g, (_, path) => `](${linkTarget(path)}`);
   });
   const lede = post.summary ? `<p class="post-summary">${esc(post.summary)}</p>\n\n` : '';
   return { md: `${lede}${lines.join('\n').trim()}\n\n${originLine(post)}\n`, count: n };
@@ -295,4 +314,5 @@ document.addEventListener('click', async (e) => {
 
 console.log(`글 ${rows.length}편, 그림 ${rows.reduce((n, r) => n + r.images.length, 0)}개 (저장소에 없는 것 ${rows.reduce((n, r) => n + r.images.filter((i) => !i.file).length, 0)}개), 옛 글 링크 ${rows.reduce((n, r) => n + r.links.length, 0)}개`);
 if (PER_POST) console.log(`글 폴더 ${rows.length}개, queue.json (pending ${rows.length - Object.values(queueOld).filter((q) => q.status !== 'pending').length})`);
+if (unmovedLinks.length) console.log(`아직 안 옮긴 글로 가는 링크 ${unmovedLinks.length}개 (옛 주소로 둠)\n  ${[...new Set(unmovedLinks)].join('\n  ')}`);
 console.log(failures.length ? `문제 ${failures.length}건\n  ${failures.join('\n  ')}` : '문제 0건');

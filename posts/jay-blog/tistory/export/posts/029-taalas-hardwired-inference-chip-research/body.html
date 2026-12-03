@@ -13,7 +13,7 @@
 <h2 id="모델의-가중치를-메모리가-아니라-칩의-일부로-취급한다">모델의 가중치를 메모리가 아니라 칩의 일부로 취급한다</h2>
 <p>일반적인 GPU 추론에서는 모델 가중치가 HBM이나 다른 메모리에 저장되어 있다. 토큰을 하나 생성할 때마다 연산 장치가 필요한 가중치를 읽고, 계산하고, 다음 단계로 넘긴다. 모델이 커질수록 계산 유닛의 숫자만큼이나 <strong>가중치를 얼마나 빠르게 옮길 수 있는가</strong>가 병목이 된다.</p>
 <p>Taalas는 이 이동을 줄이기 위해 가중치를 소프트웨어 파일처럼 취급하지 않는다. 공개된 인터뷰에서 설명한 구조를 단순화하면 다음과 같다.</p>
-<pre><code class="hljs language-text">고정된 모델 가중치
+<pre data-lang="text"><code>고정된 모델 가중치
         ↓
 Mask-ROM recall fabric
         ↓
@@ -29,13 +29,11 @@ KV Cache · 어댑터 · 일부 미세조정 데이터
 <h2 id="hc1은-llama-3-1-8b-하나를-위해-만들어졌다">HC1은 Llama 3.1 8B 하나를 위해 만들어졌다</h2>
 <p>Taalas가 공식 제품 페이지에서 공개한 HC1의 기본 사양은 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>공개된 내용</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>공개된 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>대상 모델</td>
 <td>Llama 3.1 8B</td>
 </tr>
@@ -66,13 +64,11 @@ KV Cache · 어댑터 · 일부 미세조정 데이터
 <p>HC1은 칩 패키지만 따로 사서 메인보드에 붙이는 부품이 아니다. 공개된 설명상 모델이 고정된 <strong>PCIe 가속 카드</strong> 형태로 제공되며, Taalas는 2소켓 x86 서버에 HC1 카드 10장을 넣은 구성을 예로 들었다. 즉 사용자가 상상해야 할 모습은 그래픽카드 한 장을 데스크톱에 꽂는 장면보다, CPU 서버에 추론 전용 카드를 여러 장 장착하고 API나 추론 서버를 연결하는 모습에 가깝다. <a href="https://www.nextplatform.com/compute/2026/02/19/taalas-etches-ai-models-onto-transistors-to-rocket-boost-inference/4092140">The Next Platform의 HC1 인터뷰</a></p>
 <p>현재 공개 자료에서 확인되는 도입 조건과 아직 공개되지 않은 항목을 나누면 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>현재 확인 가능한 내용</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>현재 확인 가능한 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>장착 형태</td>
 <td>PCIe 가속 카드 형태로 설명됨</td>
 </tr>
@@ -117,14 +113,12 @@ KV Cache · 어댑터 · 일부 미세조정 데이터
 <p>Meta가 소개한 Llama 3.1의 용도에도 장문 요약, 다국어 대화형 에이전트, 코딩 보조가 포함되어 있다. 실제 적용 사례로는 기업 교육 플랫폼의 콘텐츠 생성과 RAG 기반 검색, 개인 정보가 기기 밖으로 나가지 않도록 하는 상품 추천·엔티티 추출 사례가 공개되어 있다. 다만 이 사례들이 HC1에서 동작한다는 뜻은 아니고, <strong>Llama 3.1 8B급 모델이 실무에서 어떤 역할을 맡을 수 있는지</strong>를 보여주는 사례다. <a href="https://ai.meta.com/blog/meta-llama-3-1/">Meta의 Llama 3.1 소개</a>, <a href="https://ai.meta.com/blog/cornerstone-transforming-training-llama/">Cornerstone의 RAG·교육 콘텐츠 사례</a>, <a href="https://ai.meta.com/blog/untukmu-built-with-llama/">기기 내부 처리를 사용한 추천 사례</a></p>
 <p>실무 환경으로 옮기면 다음과 같은 업무가 먼저 떠오른다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>환경</th>
-<th>Llama 3.1 8B가 맡을 수 있는 일</th>
-<th>HC1 방식과의 궁합</th>
+<tbody><tr data-head="1">
+<td>환경</td>
+<td>Llama 3.1 8B가 맡을 수 있는 일</td>
+<td>HC1 방식과의 궁합</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>사내 지식 검색·RAG</td>
 <td>규정, 매뉴얼, 제품 문서를 검색하고 답변 초안 생성</td>
 <td>같은 모델을 대량 호출하면 유리</td>
@@ -160,14 +154,12 @@ KV Cache · 어댑터 · 일부 미세조정 데이터
 <h2 id="17-000-tokens-sec는-어떤-조건의-숫자인가">17,000 tokens/sec는 어떤 조건의 숫자인가</h2>
 <p>성능 숫자만 옮기면 HC1이 모든 AI 칩을 압도하는 것처럼 보인다. 하지만 공개된 조건을 함께 적어야 한다. Taalas 제품 페이지는 Llama 3.1 8B, 입력 1K·출력 1K 시퀀스를 기준으로 비교했고, HC1의 결과는 Taalas 자체 측정이라고 명시한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>플랫폼</th>
-<th>사용자당 생성 속도</th>
-<th>수치의 성격</th>
+<tbody><tr data-head="1">
+<td>플랫폼</td>
+<td>사용자당 생성 속도</td>
+<td>수치의 성격</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>Taalas HC1</strong></td>
 <td><strong>약 17,000 tokens/sec</strong></td>
 <td>Taalas 자체 측정</td>
@@ -215,7 +207,7 @@ KV Cache · 어댑터 · 일부 미세조정 데이터
 <h2 id="모델이-바뀌면-칩도-다시-만들어야-한다">모델이 바뀌면 칩도 다시 만들어야 한다</h2>
 <p>이 접근의 가장 명확한 약점은 모델 고정성이다. Llama 3.1에서 Llama 4로, 혹은 다른 아키텍처의 모델로 바꾸려면 기존 칩에 새 파일을 내려받는 것으로 끝나지 않는다. 베이스 가중치와 모델 구조가 고정되어 있기 때문에 새로운 칩 리스핀이 필요하다.</p>
 <p>Taalas는 이 문제를 일반적인 ASIC 설계와 다르게 풀려고 한다. 전체 칩을 처음부터 다시 설계하는 것이 아니라, 대부분의 공통 베이스 웨이퍼를 미리 준비하고 모델별로 상위 금속 레이어 일부만 바꾸는 방식이다. 회사와 인터뷰 보도는 이 과정을 약 2개월의 모델별 제조 사이클로 설명한다.</p>
-<pre><code class="hljs language-text">범용 GPU
+<pre data-lang="text"><code>범용 GPU
 모델 변경 → 파일 교체와 소프트웨어 배포
 
 Taalas 방식
@@ -226,13 +218,11 @@ Taalas 방식
 <p>모델을 칩에 고정했다고 해서 모든 사용자 맞춤화를 포기하는 것은 아니다. Taalas는 SRAM 영역에 LoRA와 같은 어댑터를 올릴 수 있다고 설명한다. 베이스 모델 자체는 바꾸지 않고 특정 도메인의 말투, 용어, 업무 패턴을 보정하는 식이다.</p>
 <p>다만 LoRA 지원을 모델 교체와 혼동하면 안 된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>변경하려는 것</th>
-<th>Taalas 방식에서의 처리</th>
+<tbody><tr data-head="1">
+<td>변경하려는 것</td>
+<td>Taalas 방식에서의 처리</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>특정 도메인 말투·용어 보정</td>
 <td>LoRA 어댑터로 대응 가능하다고 설명</td>
 </tr>
@@ -254,14 +244,12 @@ Taalas 방식
 <p>AMD 인수 계약에서 흥미로운 부분은 Taalas를 기존 GPU의 경쟁자로만 보지 않는다는 점이다. AMD의 공식 발표는 Taalas 기술을 Instinct GPU와 함께 시스템 수준으로 통합하겠다고 설명한다.</p>
 <p>추론을 단순화하면 다음처럼 역할을 나눌 수 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>추론 단계</th>
-<th>특성</th>
-<th>어울리는 하드웨어</th>
+<tbody><tr data-head="1">
+<td>추론 단계</td>
+<td>특성</td>
+<td>어울리는 하드웨어</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>프롬프트 처리(Prefill)</td>
 <td>입력 토큰을 한꺼번에 처리하는 연산 중심 단계</td>
 <td>AMD Instinct GPU 등 범용 가속기</td>

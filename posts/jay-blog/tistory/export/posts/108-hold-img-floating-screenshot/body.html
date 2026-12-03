@@ -6,13 +6,11 @@
 <p>이 아이디어는 새 것이 아니다. 예전 Mac에는 GrabIt이라는 유틸리티가 있었다 — 스크린샷을 찍으면 파일로 저장하지 않고 화면에 둥둥 떠 있는 창으로 띄워 주는 앱이다. 개발이 멈춘 지 오래됐고 지금 macOS에서는 쓸 수 없다. Windows에는 Snipaste가 같은 일을 하고 Mac용도 있지만, 단축키 흐름과 플로팅 창의 조작감이 내가 원하는 것과 달랐다. "캡처 → 핀 고정"이라는 단순한 동작 하나에 이런저런 기능을 잔뜩 얹은 앱들은 넘치는데, 정작 그 동작이 빠르고 정확한 앱은 없었다.</p>
 <p>그래서 요구 조건을 먼저 적었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>요구</th>
-<th>판단</th>
+<tbody><tr data-head="1">
+<td>요구</td>
+<td>판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>캡처가 즉시 모든 창 위에 떠야 한다</td>
 <td><code>NSPanel</code>을 <code>.floating</code> 레벨로, Dock 없는 메뉴 막대 앱</td>
 </tr>

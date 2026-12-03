@@ -12,13 +12,11 @@
 <summary>이 글에 나오는 다른 용어</summary>
 
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>용어</th>
-<th>뜻</th>
+<tbody><tr data-head="1">
+<td>용어</td>
+<td>뜻</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>CVE, GHSA, PYSEC</td>
 <td>공개된 취약점에 붙는 번호다. 같은 취약점이 출처에 따라 다른 번호로 불리기도 한다</td>
 </tr>
@@ -64,14 +62,12 @@
 <h2 id="실패-원인은-성격이-다른-두-가지였다">실패 원인은 성격이 다른 두 가지였다</h2>
 <p>로그를 열어 보니 실패 원인 중 어느 것도 이 PR의 변경과 관계가 없었다. 그리고 원인은 두 종류로 나뉘었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>종류</th>
-<th>무엇이</th>
-<th>의미</th>
+<tbody><tr data-head="1">
+<td>종류</td>
+<td>무엇이</td>
+<td>의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>새 취약점</strong></td>
 <td><code>certifi</code>(Python), <code>lz4-java</code>(Spring), Spring CVE 두 건</td>
 <td>그사이 새로 공개된 취약점이다. 검사가 제 역할을 했다</td>
@@ -83,18 +79,16 @@
 </tr>
 </tbody></table></div>
 <p>처음 로그에서는 두 번째 것만 눈에 띄었다. 로그의 마지막 줄이 이랬기 때문이다.</p>
-<pre><code class="hljs language-text">ValueError: Reassess current MVC reachability before accepting VEX
+<pre data-lang="text"><code>ValueError: Reassess current MVC reachability before accepting VEX
 </code></pre><p>유효기간이 지난 VEX를 거부하면서 다시 확인하라고 요구하는 메시지다. 그래서 처음에는 "만료일 때문에 막혔다"로만 읽었다. 새 취약점이 함께 섞여 있다는 것은 하나씩 고치면서 알게 됐다. 아래에서는 둘을 나눠서 정리한다.</p>
 <h2 id="새-취약점-1-고칠-버전이-있는-것은-올렸다">새 취약점 1: 고칠 버전이 있는 것은 올렸다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>패키지</th>
-<th>변경</th>
-<th>이유</th>
+<tbody><tr data-head="1">
+<td>패키지</td>
+<td>변경</td>
+<td>이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>certifi</code></td>
 <td>2026.10.19</td>
 <td>인증서 묶음에 든 emSign 중간 CA의 키가 유출됐다는 CRITICAL 공지가 10월 20일에 나왔다. 그 CA를 뺀 판으로 올렸다. 결제·배송 API 둘 다 운영에 실제로 들어가는 의존성이다</td>
@@ -113,15 +107,13 @@
 <p><code>certifi</code>는 이번에 잡힌 것 중 가장 실질적인 문제였다. 운영 서버가 외부와 HTTPS로 통신할 때 이 인증서 묶음을 믿는다.</p>
 <h2 id="새-취약점-2-spring-두-건은-boot-4-대신-테스트로-막았다">새 취약점 2: Spring 두 건은 Boot 4 대신 테스트로 막았다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>공지</th>
-<th>등급</th>
-<th>발동 조건</th>
-<th>공개 수정판</th>
+<tbody><tr data-head="1">
+<td>공지</td>
+<td>등급</td>
+<td>발동 조건</td>
+<td>공개 수정판</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><a href="https://spring.io/security/cve-2026-47890">CVE-2026-47890</a></td>
 <td>CRITICAL</td>
 <td>Server-Sent Events로 view fragment를 보내고, 공격자가 다른 사용자에게 가는 스트림 데이터를 제어할 수 있을 때</td>
@@ -138,7 +130,7 @@
 <p>Boot 4 이전은 이 PR에서 할 일이 아니라고 판단했다. 대신 예외를 쓰되, 그 근거를 테스트로 고정했다. 공지의 발동 조건이 이 앱에 없다는 것을 확인하고, 그 조건이 생기면 CI가 막히게 하는 방식이다.</p>
 <p>이 앱의 Spring 백엔드는 annotated controller가 응답 본문을 쓰는 REST 서버다. WebFlux 의존성은 파트너 API 리허설에서 바깥으로 요청을 보내는 <code>WebClient</code> 때문에만 들어 있다. 서버 쪽으로 SSE 엔드포인트나 <code>RouterFunction</code>을 쓰는 코드는 없다.</p>
 <p><code>MvcSseRouterReachabilityTest</code>는 실제 애플리케이션 컨텍스트를 띄우고 두 가지를 확인한다.</p>
-<pre><code class="hljs language-java"><span class="hljs-comment">// 앱의 어떤 핸들러도 스트림이나 view fragment를 돌려주지 않는다</span>
+<pre data-lang="java"><code><span class="hljs-comment">// 앱의 어떤 핸들러도 스트림이나 view fragment를 돌려주지 않는다</span>
 assertThat(ResponseBodyEmitter.class.isAssignableFrom(returnType)
         || Publisher.class.isAssignableFrom(returnType)
         || FragmentsRendering.class.isAssignableFrom(returnType)).isFalse();
@@ -150,13 +142,11 @@ assertThat(mapping.getRouterFunction()).isNull();
 </code></pre><p>나중에 누군가 SSE 엔드포인트나 <code>RouterFunction</code>을 추가하면 이 테스트가 먼저 실패한다. 그 시점에 예외 판단도 다시 해야 한다는 뜻이다. 날짜가 아니라 코드 변경이 재검토를 부르는 구조라서, 유효기간보다 이쪽이 더 확실한 장치다.</p>
 <p>VEX 문서를 검사하는 스크립트도 넓혔다. 원래는 "예외가 정확히 한 건"이어야 통과했다. 이제는 검토한 세 건만 정확히 허용하고, 각 건은 자기 제품 범위와 근거 테스트를 가져야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>바꿔서 시도한 것</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>바꿔서 시도한 것</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>47892의 범위에 <code>spring-webmvc</code>를 끼워 넣는다</td>
 <td>실패</td>
 </tr>
@@ -182,13 +172,11 @@ assertThat(mapping.getRouterFunction()).isNull();
 </ul>
 <p>유효기간이 끝났을 때 할 일은 앞에서 말한 대로다. 처음 근거가 지금도 맞는지 다시 확인한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>처음 근거</th>
-<th>10월 22일에 다시 확인한 것</th>
+<tbody><tr data-head="1">
+<td>처음 근거</td>
+<td>10월 22일에 다시 확인한 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>braces</code>에 고친 버전이 없다</td>
 <td>최신이 여전히 3.0.3이다. 공지의 영향 범위도 <code>&lt;= 3.0.3</code>이다</td>
 </tr>
@@ -213,14 +201,12 @@ assertThat(mapping.getRouterFunction()).isNull();
 <h2 id="정기-스캔은-열흘-전부터-새-취약점을-알고-있었다">정기 스캔은 열흘 전부터 새 취약점을 알고 있었다</h2>
 <p>글을 쓰려고 기록을 다시 보다가 하나를 더 알게 됐다. 이 저장소에는 PR과 별개로 매주 한 번 <code>main</code>을 스캔하는 정기 스캔이 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>정기 실행</th>
-<th>결과</th>
-<th>잡은 것</th>
+<tbody><tr data-head="1">
+<td>정기 실행</td>
+<td>결과</td>
+<td>잡은 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>10월 12일</td>
 <td>실패</td>
 <td>lz4-java, CVE-2026-47890, CVE-2026-47892</td>
@@ -243,14 +229,12 @@ assertThat(mapping.getRouterFunction()).isNull();
 <p>글을 올린 뒤 정기 스캔 기록을 더 거슬러 올라가 보니 10월 5일 실행도 실패로 남아 있었다. 10월 5일, 12일, 19일 세 번 연속 실패했는데, 결과는 GitHub 메일로만 왔고 아무도 보지 않았다. 검사는 제 할 일을 했다. 결과가 사람에게 닿는 길이 없었다.</p>
 <p>그래서 두 가지를 바꿨다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>바꾼 것</th>
-<th>전</th>
-<th>후</th>
+<tbody><tr data-head="1">
+<td>바꾼 것</td>
+<td>전</td>
+<td>후</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>검사 주기</td>
 <td>매주 월요일 06:23</td>
 <td>이틀마다 06:23</td>
@@ -264,14 +248,12 @@ assertThat(mapping.getRouterFunction()).isNull();
 <p>알림을 어디서 보내는지가 고민거리였다. 이 저장소는 공개라서 workflow 에 텔레그램 봇 토큰을 넣으면 누구나 읽는 파일 옆에 비밀값이 생긴다. 그래서 검사는 지금처럼 공개 저장소의 GitHub-hosted 러너에서 돌리고, 알림은 비공개 운영 저장소의 miniPC 러너가 1시간 뒤에 공개 API 로 결과를 읽어서 보낸다. 토큰은 이미 Alertmanager 가 쓰던 클러스터 Secret 하나를 같이 쓴다. 공개 저장소에는 비밀값이 하나도 늘지 않았다.</p>
 <p>알림은 네 가지 경우로 나눴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>경우</th>
-<th>첫 줄</th>
-<th>같이 오는 것</th>
+<tbody><tr data-head="1">
+<td>경우</td>
+<td>첫 줄</td>
+<td>같이 오는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>통과</td>
 <td>🛡 보안 검사 이상 없음</td>
 <td>통과한 단계 수, 예외 만료까지 남은 날</td>

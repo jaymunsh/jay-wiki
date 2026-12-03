@@ -7,15 +7,13 @@
 <h2 id="부서의-병목에-따라-같은-예산도-다르게-쓴다">부서의 병목에 따라 같은 예산도 다르게 쓴다</h2>
 <p>전사 공용 모델 하나부터 정하면 부서마다 다른 실패 원인을 놓치기 쉽다. 먼저 <strong>반복량이 많은가, 틀렸을 때 손실이 큰가, 긴 문서가 필요한가, 외부 도구를 실행하는가</strong>를 구분한다. 부서별 첫 도입안은 다음처럼 달라진다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>부서·업무</th>
-<th>첫 적용 범위</th>
-<th>먼저 해결할 병목</th>
-<th>예산을 우선 쓸 곳</th>
+<tbody><tr data-head="1">
+<td>부서·업무</td>
+<td>첫 적용 범위</td>
+<td>먼저 해결할 병목</td>
+<td>예산을 우선 쓸 곳</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>인사·총무</td>
 <td>규정 질의, 서식 안내, 회의·문서 요약</td>
 <td>문서 최신성, 직원별 접근 권한, 답변 근거</td>
@@ -59,15 +57,13 @@
 <p><strong>2026년 9월 9일에 공식 모델 카드를 다시 확인해 신규 도입 후보를 정리했다.</strong> Qwen3.5-35B-A3B는 뒤쪽 참고자료의 속도 측정을 재현하는 용도로 남긴다. Qwen3.6-35B-A3B는 작은 활성 파라미터의 MoE가 필요한 경우의 비교군이다. 두 모델을 최신 품질 추천의 첫 줄에 놓지는 않는다. Qwen3.8-27B는 공식 저장소가 2026년 8월 14일 공개를 명시한다. <a href="https://github.com/QwenLM/Qwen3.8/blob/main/README.md">Qwen 공식 출시 이력</a></p>
 <p>아래 순서는 공식 카드의 구조·용도와 이 글의 업무 조건을 연결한 <strong>필자의 PoC 제안</strong>이다. 동일 조건의 한국어 품질·속도 순위는 아직 확보하지 못했다. 메모리 구간도 적재 시험의 출발점이며, 실제 양자화 파일·KV 캐시·동시성을 확인하기 전에는 구매 사양으로 확정하지 않는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>먼저 시험할 업무</th>
-<th>구체적인 후보</th>
-<th>적재·장비 검토 방향</th>
-<th>선택을 바꿀 조건</th>
+<tbody><tr data-head="1">
+<td>먼저 시험할 업무</td>
+<td>구체적인 후보</td>
+<td>적재·장비 검토 방향</td>
+<td>선택을 바꿀 조건</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>총무·상담의 분류, 추출, 짧은 초안</td>
 <td>Gemma 4 12B instruction-tuned</td>
 <td>16~32GB급에서 양자화 실행을 먼저 시험</td>
@@ -104,14 +100,12 @@
 <p>Flash-Next를 개발용 우선 평가 후보로 두는 근거는 공식 코딩 평가다. 개발사 보고값은 SWE-bench Pro 62.5, DeepSWE 1.1 58.7이다. 다만 Coder-Next가 같은 비교표에 없고, SWE-bench Pro는 256K 문맥과 수정된 과제를 사용했다. 구형 모델의 별도 점수와 단순 차감해 향상률을 계산하지 않는다. <a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next#benchmark-results">Flash-Next 공식 평가 조건</a></p>
 <p>업무 범위는 다음처럼 설정하는 것이 합리적이다. 아래는 특정 모델의 정확도 보증이 아니라 <strong>초기 도입 과제를 고르기 위한 제안</strong>이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>업무</th>
-<th>우선 적용 방식</th>
-<th>품질을 판정할 기준</th>
+<tbody><tr data-head="1">
+<td>업무</td>
+<td>우선 적용 방식</td>
+<td>품질을 판정할 기준</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>사내 규정·매뉴얼 질의</td>
 <td>검색한 문단을 주고 출처와 함께 답변</td>
 <td>조항·날짜·예외 조건·접근 권한</td>
@@ -147,16 +141,14 @@
 <p>아래는 <strong>가격 통계나 외주 견적이 아닌 예산 배분 예시</strong>다. 내부 인력을 사용하는 경우에도 업무 투입 시간을 비용으로 기록한다. 단위는 만원이다.</p>
 <p>아래 배분은 다음 절의 여섯 시나리오와 같은 값이다. 장비 항목에는 해당 시나리오의 대여·검증비도 포함하며, 범위를 바꿀 때는 표와 시나리오를 함께 수정한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>초기 상한</th>
-<th>장비·검증 (만원)</th>
-<th>앱·데이터·연동 (만원)</th>
-<th>인증·운영 준비 (만원)</th>
-<th>예비비 (만원)</th>
+<tbody><tr data-head="1">
+<td>초기 상한</td>
+<td>장비·검증 (만원)</td>
+<td>앱·데이터·연동 (만원)</td>
+<td>인증·운영 준비 (만원)</td>
+<td>예비비 (만원)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>1,000만원</td>
 <td>650</td>
 <td>150</td>
@@ -202,14 +194,12 @@
 <p>3억원 예시에서는 장비 상한이 1.8억원이므로 약 2.4억원인 H200 2장 서버 표본을 그대로 선택할 수 없다. 대형 장비를 선택하는 대안은 총예산이나 업무 연동 범위를 바꾼 별도 안으로 비교한다.</p>
 <p>전담 투입량도 미리 정한다. 아래 역시 인력시장 통계가 아닌 역할 배정 제안이다. FTE는 한 사람이 전일 근무하는 양이며, 여러 사람이 나누어 맡을 수 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>운영 범위</th>
-<th>초기 구축 역할·기간의 검토안</th>
-<th>안정화 이후 투입량 검토안</th>
+<tbody><tr data-head="1">
+<td>운영 범위</td>
+<td>초기 구축 역할·기간의 검토안</td>
+<td>안정화 이후 투입량 검토안</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>단일 부서 PoC</td>
 <td>개발·인프라 담당 1명, 업무 담당 겸임, 2~4주</td>
 <td>기술 담당 0.1~0.3 FTE와 문서 담당</td>
@@ -264,7 +254,7 @@
 <p>도입안에는 계정 수, 일간 실제 이용자 수, 동시에 접수된 요청 수, 동시에 생성하는 요청 수를 따로 쓴다. GPU가 직접 감당하는 것은 마지막 두 항목이다. 사람 한 명이 에이전트 여러 개를 실행할 수도 있다.</p>
 <p>GPU 모델별 인원 보장표는 사용하지 않는다. 먼저 회사의 호출량에서 필요한 동시 용량 C를 계산하고, 공급사가 제안한 장비·모델로 그 C를 통과하는지 시험한다. <strong>C는 구매 전에 계산하는 요구량과, 시험 뒤 확인하는 수용량을 구분해서 기록한다.</strong></p>
 <p>업무 이용자 수는 다음 가정을 사용했다. 하루 8시간, 1인 하루 10건, 요청당 서버 점유 시간 30초, 피크가 평균의 4배, 검증된 용량 중 60%만 계획에 사용한다. 점유 시간 30초는 600토큰 출력 20초에 입력 처리 등 10초를 더한 설계 가정이다.</p>
-<pre><code class="hljs language-text">필요한 동시 처리 용량 C
+<pre data-lang="text"><code>필요한 동시 처리 용량 C
   = 올림(일간 이용자 N × 1인 요청 q × 점유 시간 T × 피크 계수 F
          ÷ (업무 시간 H × 3,600 × 계획 사용률 u))
 
@@ -280,14 +270,12 @@
 <h2 id="30-tok-s는-사용자-한-명의-출력-속도로-정의했다">30 tok/s는 사용자 한 명의 출력 속도로 정의했다</h2>
 <p>tok/s는 초당 토큰 수다. 토큰은 글자나 단어와 일치하지 않으며 한국어와 영어, 모델의 토크나이저에 따라 나뉘는 방식도 다르다. 이 글에서는 30 tok/s를 <strong>답변을 생성하는 동안 사용자 한 명이 받는 출력 속도</strong>로 둔다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지표</th>
-<th>무엇을 재는가</th>
-<th>사내 사용에서 필요한 이유</th>
+<tbody><tr data-head="1">
+<td>지표</td>
+<td>무엇을 재는가</td>
+<td>사내 사용에서 필요한 이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Prefill / prompt processing</td>
 <td>입력 문서를 처리하는 속도</td>
 <td>긴 규정집을 넣었을 때의 대기 시간을 좌우한다</td>
@@ -319,14 +307,12 @@
 <h2 id="구매-전에-같은-한국어-업무로-합격-여부를-판단한다">구매 전에 같은 한국어 업무로 합격 여부를 판단한다</h2>
 <p>다음은 이번 조사에서 제안하는 PoC 기준이다. 업계 공인 표준이나 이미 달성한 결과가 아니다. 한 번의 대화 시연 대신 <strong>모델 품질과 서비스 성능을 같은 구성에서 함께 측정</strong>한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>시험 항목</th>
-<th>제안 조건</th>
-<th>확인할 결과</th>
+<tbody><tr data-head="1">
+<td>시험 항목</td>
+<td>제안 조건</td>
+<td>확인할 결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>한국어 업무 품질</td>
 <td>사내 질문 100~200개. 규정·요약·추출·답이 없는 질문 포함</td>
 <td>근거 정확성, 누락, 사실 추가, 거절 적절성</td>
@@ -364,15 +350,13 @@
 <h2 id="공개-완제품-가격을-대입하면-구매-가능한-범위가-달라진다">공개 완제품 가격을 대입하면 구매 가능한 범위가 달라진다</h2>
 <p>2026년 9월 10일 직접 확인한 판매 페이지를 비교했다. 아래는 <strong>한 판매사의 공개 표시 구성·가격 표본</strong>이다. 재고와 최종 납기, 설치·앱 구축·모델 성능을 확약받은 견적이 아니며 시장 최저가 비교도 아니다. 검색 결과에 남은 예전 가격 대신 제품 페이지에서 확인한 값을 적었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>공개 제품</th>
-<th>표시 구성</th>
-<th>부가세 포함 표시 가격 (원)</th>
-<th>구매 전에 보완할 항목</th>
+<tbody><tr data-head="1">
+<td>공개 제품</td>
+<td>표시 구성</td>
+<td>부가세 포함 표시 가격 (원)</td>
+<td>구매 전에 보완할 항목</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>S773 / DELL Precision 7960 Tower</td>
 <td>Xeon W5-3423, RAM 16GB, SSD 512GB, RTX PRO 6000 Max-Q 96GB 1장</td>
 <td>40,768,500</td>
@@ -402,15 +386,13 @@
 <h2 id="가격-적재-속도-업무-품질의-근거를-따로-대조한다">가격·적재·속도·업무 품질의 근거를 따로 대조한다</h2>
 <p>제품 가격과 모델 실행 사례를 붙여도 곧바로 추천 조합이 되지는 않는다. 아래는 지금 확보한 근거와 구매 전에 비어 있는 부분을 나눈 표다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>후보 조합</th>
-<th>현재 확보한 근거</th>
-<th>확보하지 못한 근거</th>
-<th>현재 가능한 판단</th>
+<tbody><tr data-head="1">
+<td>후보 조합</td>
+<td>현재 확보한 근거</td>
+<td>확보하지 못한 근거</td>
+<td>현재 가능한 판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>RTX 5090 / Qwen3.5-35B-A3B Q4</td>
 <td>참고자료의 외부 단일 요청 실측</td>
 <td>최신 모델의 같은 속도, 회사 업무 품질·피크 부하</td>
@@ -446,14 +428,12 @@
 <h2 id="장비-견적은-gpu-이름-대신-완성된-구성으로-받는다">장비 견적은 GPU 이름 대신 완성된 구성으로 받는다</h2>
 <p>같은 GPU 이름을 붙인 견적도 실제로는 다른 제품이다. 카드·호스트·연결·실행 소프트웨어·보증을 한 묶음으로 받고, 제안받은 모델 파일을 그 장비에서 실행한 기록을 요청한다. 다음 표는 공급사가 견적서에 답하도록 보낼 항목이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>견적 항목</th>
-<th>반드시 명시할 내용</th>
-<th>구매 판단에 미치는 영향</th>
+<tbody><tr data-head="1">
+<td>견적 항목</td>
+<td>반드시 명시할 내용</td>
+<td>구매 판단에 미치는 영향</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>GPU</td>
 <td>정확한 SKU, 수량, VRAM, 워크스테이션·서버형, 신품·중고·리퍼 여부</td>
 <td>메모리 합계가 같아도 냉각·보증·연결 방식이 다름</td>
@@ -524,14 +504,12 @@
 
 <p>출시 당시 달러 가격을 환산해 예산을 잡으면 현재 국내 구매비와 어긋날 수 있다. 아래는 조사일에 확인한 <strong>특정 제품 페이지의 표시 가격</strong>이다. 시장 전체의 최저가나 실제 발주 가능한 확정 견적을 뜻하지 않는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>제품</th>
-<th>확인한 표시 가격</th>
-<th>가격을 읽는 조건</th>
+<tbody><tr data-head="1">
+<td>제품</td>
+<td>확인한 표시 가격</td>
+<td>가격을 읽는 조건</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>GIGABYTE RTX 5090 GAMING OC 32GB 제이씨현</td>
 <td>7,990,000원</td>
 <td>9월 9일 재조회한 일반 최저가. 포인트·회원 혜택 제외</td>
@@ -546,16 +524,14 @@
 <p>기업 구매에서는 세금계산서, 부가세 포함 여부, 배송비, 실제 재고, 보증 조건을 최종 견적에서 맞춰야 한다. 아래 계산은 GPU에 일반 표시 가격을 사용한다. 나머지는 시장 실측 가격이 아닌 <strong>예산 배정 가정</strong>이다.</p>
 <p>기본 호스트는 CPU 8~16코어급, RAM 64~128GB, NVMe 2~4TB, 적정 전원·케이스·냉각을 검토 대상으로 둔다. 듀얼 GPU는 PCIe 연결과 슬롯 간격 때문에 다른 플랫폼 비용을 잡는다. UPS·백업·주변 장비를 합친 항목은 현장 조건에 따라 조정한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>초기 구성</th>
-<th>GPU 비용</th>
-<th>호스트 예산 가정</th>
-<th>UPS·백업 등 가정</th>
-<th>계산 합계</th>
+<tbody><tr data-head="1">
+<td>초기 구성</td>
+<td>GPU 비용</td>
+<td>호스트 예산 가정</td>
+<td>UPS·백업 등 가정</td>
+<td>계산 합계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>R9700 ×1, 32GB</td>
 <td>약 272만원</td>
 <td>200~300만원</td>
@@ -594,14 +570,12 @@
 <summary>서버급 구성에서는 메모리와 연결 방식을 함께 주문한다</summary>
 
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>하드웨어</th>
-<th>GPU당 메모리·대역폭</th>
-<th>설계에서 주의할 점</th>
+<tbody><tr data-head="1">
+<td>하드웨어</td>
+<td>GPU당 메모리·대역폭</td>
+<td>설계에서 주의할 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>RTX PRO 6000 Blackwell Workstation Edition</td>
 <td>96GB GDDR7 ECC, 1,792GB/s</td>
 <td>600W 카드. 서버용 수동 냉각 제품과 구분</td>
@@ -631,15 +605,13 @@
 <p>MI350X와 B200은 비교 견적 후보이지, 이번 조사에서 국내 납품 가격을 확인한 추천 구매안은 아니다. H200의 가격을 B200에 적용하지 않는다. 가속기의 최신 세대 여부보다 납기, 지원되는 모델, 실제 업무 성능과 총비용을 비교한다.</p>
 <p>다음은 공급사와 이야기할 때 사용할 <strong>호스트 사양 출발점</strong>이다. 모델이 요구하는 최소 사양이나 측정된 최적값은 아니다. RAM과 저장장치는 모델 파일, 문서 처리량, 체크포인트 수에 따라 조정한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>GPU 구성</th>
-<th>CPU·시스템 RAM 검토안</th>
-<th>로컬 NVMe 검토안</th>
-<th>네트워크·설치 검토안</th>
+<tbody><tr data-head="1">
+<td>GPU 구성</td>
+<td>CPU·시스템 RAM 검토안</td>
+<td>로컬 NVMe 검토안</td>
+<td>네트워크·설치 검토안</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>32GB 1~2장</td>
 <td>8~16코어, RAM 128GB</td>
 <td>2~4TB, 백업 별도</td>
@@ -667,14 +639,12 @@
 <p>GPU 간 NVLink, 서버 간 RDMA, 직원 PC가 접속하는 사내 LAN은 역할이 다르다. 독립적인 모델 복제본으로 요청을 분산한다면, 한 모델을 여러 서버로 쪼개는 경우와 같은 네트워크를 무조건 구매할 필요는 없다. 반대로 서버 간 tensor parallel을 쓰면서 일반 LAN만 준비하면 통신이 병목이 될 수 있다. vLLM은 모델 크기와 GPU 수에 따른 tensor·pipeline·data parallel 구성을 설명한다. <a href="https://docs.vllm.ai/en/stable/serving/parallelism_scaling/">vLLM 병렬화 가이드</a></p>
 <p><strong>국내 서버 가격은 구성과 조회 시점을 함께 남긴다</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>공개 가격 표본</th>
-<th>표시된 핵심 구성</th>
-<th>조사 중 재조회한 가격</th>
+<tbody><tr data-head="1">
+<td>공개 가격 표본</td>
+<td>표시된 핵심 구성</td>
+<td>조사 중 재조회한 가격</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>SUGARCUBE S846</td>
 <td>ASUS 서버, H200 141GB 2장, RAM 512GB, NVMe 7.68TB</td>
 <td>239,594,300원</td>
@@ -700,14 +670,12 @@
 
 <p>가중치만 계산하면 <code>파라미터 수 × 비트 수 ÷ 8</code>이다. 아래 GB는 십진 단위이며 양자화 메타데이터, 일부 고정밀 텐서, KV cache, 실행 버퍼와 비전 인코더 등을 제외한 계산값이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델 크기</th>
-<th>4-bit 가중치 단순 계산</th>
-<th>메모리를 검토할 때의 해석</th>
+<tbody><tr data-head="1">
+<td>모델 크기</td>
+<td>4-bit 가중치 단순 계산</td>
+<td>메모리를 검토할 때의 해석</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>8B</td>
 <td>4GB</td>
 <td>작은 모델로 속도와 동시성을 확보하는 출발점</td>
@@ -756,15 +724,13 @@
 
 <p>아래 값은 <strong>서로 다른 실험 조건의 외부 측정</strong>이다. 장비 순위를 매기는 동일 조건 비교표가 아니다. 특히 llama-bench의 짧은 생성 시험은 RAG 서비스의 전체 지연이나 동시 사용자 성능을 재현하지 않는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>장비·모델</th>
-<th>실행·양자화 조건</th>
-<th>보고된 생성 속도</th>
-<th>근거와 한계</th>
+<tbody><tr data-head="1">
+<td>장비·모델</td>
+<td>실행·양자화 조건</td>
+<td>보고된 생성 속도</td>
+<td>근거와 한계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>RTX 5090 ×1 / Qwen3.5-35B-A3B</td>
 <td>Windows 11, Ollama 0.17.1-rc2, Q4_K_M, 단일 사용자, 최대 출력 2,048토큰</td>
 <td>139.9 tok/s</td>
@@ -811,14 +777,12 @@
 
 <p>현재 후보의 우선순위는 본문의 업무별 표를 따른다. 아래는 최신 추천과 과거 실측용 모델을 혼동하지 않도록 적재 관점에서 역할을 구분한 것이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>후보</th>
-<th>구조·메모리를 읽는 방법</th>
-<th>도입안에서 맡길 역할</th>
+<tbody><tr data-head="1">
+<td>후보</td>
+<td>구조·메모리를 읽는 방법</td>
+<td>도입안에서 맡길 역할</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Gemma 4 12B / Qwen3.8-27B</td>
 <td>소형·중형 dense의 실제 양자화 크기 확인</td>
 <td>메모리 제약이 있는 부서 업무의 첫 비교</td>
@@ -881,14 +845,12 @@
 <p>전력은 GPU 최대 전력 대신 콘센트에서 측정한 시스템 평균 전력으로 계산해야 한다. 참고로 제조사 최대 전력은 RTX 5090 575W, R9700 300W이며 실제 시스템 평균 소비전력과 같지 않다. <a href="https://www.nvidia.com/ko-kr/geforce/graphics-cards/50-series/rtx-5090/">NVIDIA 전력 사양</a>, <a href="https://www.amd.com/en/products/graphics/workstations/radeon-ai-pro/ai-9000-series/amd-radeon-ai-pro-r9700.html">AMD 전력 사양</a></p>
 <p>아래는 전력비의 크기를 보는 <strong>가정 계산</strong>이다. 평균 시스템 전력 0.5kW, 전력 단가 200원/kWh를 임의로 둔다. 실제 산업용·일반용 요금표를 적용한 견적이 아니며 기본요금·계절·시간대·냉방·세금도 제외한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>운전 시간 가정</th>
-<th>연간 소비량</th>
-<th>가정 단가로 계산한 전력비</th>
+<tbody><tr data-head="1">
+<td>운전 시간 가정</td>
+<td>연간 소비량</td>
+<td>가정 단가로 계산한 전력비</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>하루 8시간, 연 250일</td>
 <td>1,000kWh</td>
 <td>연 20만원</td>
@@ -909,14 +871,12 @@
 
 <p>도구는 전부 설치하는 목록이 아니다. 각 층에서 요구 기능을 만족하는 최소 조합을 고른다. 빌드 도구에는 모델 실행 엔진뿐 아니라 업무 앱 제작, 문서 처리, 이미지 빌드·배포와 운영 도구까지 포함한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>층</th>
-<th>후보 도구</th>
-<th>선택 기준과 맡는 일</th>
+<tbody><tr data-head="1">
+<td>층</td>
+<td>후보 도구</td>
+<td>선택 기준과 맡는 일</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>간단한 로컬 실행</td>
 <td>Ollama, llama.cpp</td>
 <td>모델 적재·양자화 실행·기초 API. 단일 장비 검증 출발점</td>
@@ -1003,15 +963,13 @@
 
 <p>개발 범위는 <strong>로컬 LLM으로 개발자를 돕는 일</strong>, <strong>로컬 LLM을 이용한 업무 앱 개발</strong>, <strong>모델 자체를 튜닝하는 일</strong>로 나눈다. 셋은 비용과 합격 기준이 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>개발 활용</th>
-<th>우선 시험할 모델·구성</th>
-<th>기대할 수 있는 작업</th>
-<th>검증할 경계</th>
+<tbody><tr data-head="1">
+<td>개발 활용</td>
+<td>우선 시험할 모델·구성</td>
+<td>기대할 수 있는 작업</td>
+<td>검증할 경계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>코드 설명·함수 초안·테스트 초안</td>
 <td>8~32B, 단일 GPU부터</td>
 <td>반복 코드, SQL 초안, 오류 설명</td>
@@ -1058,14 +1016,12 @@
 <summary>모델 개발은 RAG와 파인튜닝의 목적을 구분한다</summary>
 
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>개발 방식</th>
-<th>바꾸는 것</th>
-<th>예산과 장비 관점</th>
+<tbody><tr data-head="1">
+<td>개발 방식</td>
+<td>바꾸는 것</td>
+<td>예산과 장비 관점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>프롬프트·출력 스키마·도구 연결</td>
 <td>모델 사용 방식</td>
 <td>모든 구간의 첫 단계</td>

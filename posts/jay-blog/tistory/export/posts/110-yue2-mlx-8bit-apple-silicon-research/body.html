@@ -7,15 +7,13 @@
 <h2 id="출시는-2026년-9월-중순이며-비교-대상도-빠르게-바뀌고-있다">출시는 2026년 9월 중순이며, 비교 대상도 빠르게 바뀌고 있다</h2>
 <p>YuE2는 <a href="https://github.com/multimodal-art-projection/YuE">공식 저장소의 공개 일정</a>상 2026년 9월 14일 전체 언어 지원을 먼저 공개했고, 9월 17일 글로벌 공개, 9월 20일 text-to-audio 공개를 이어갔다. 그래서 이 글을 쓰는 시점에는 출시 직후의 모델에 가깝다. 반면 <a href="https://suno.com/release-notes/introducing-v6">Suno v6</a>는 9월 9일 공개됐고, ACE-Step v1.5는 <a href="https://github.com/ace-step/ACE-Step">2026년 1월 28일</a>, 더 큰 XL 계열은 <a href="https://github.com/ace-step/ACE-Step-1.5/releases">4월 2일</a>에 나왔다. 세 모델을 같은 세대의 완성도라고 전제하면 안 되는 이유다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>최근 기준 시점</th>
-<th>주된 작업 방식</th>
-<th>Mac에서의 현실적인 경로</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>최근 기준 시점</td>
+<td>주된 작업 방식</td>
+<td>Mac에서의 현실적인 경로</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>YuE2</strong></td>
 <td>2026년 9월 14~20일 순차 공개</td>
 <td>가사·스타일 → 편집 가능한 멜로디·화성 계획 → 음원</td>
@@ -47,14 +45,12 @@
 <h2 id="suno와-ace-step을-수치로-읽을-때는-best-of-8을-분리해야-한다">Suno와 ACE-Step을 수치로 읽을 때는 best-of-8을 분리해야 한다</h2>
 <p><a href="https://github.com/multimodal-art-projection/YuE/blob/main/docs/benchmarks.md">YuE2 팀의 WildSongBench 결과</a>는 2026년 9월 12일, 192개 프롬프트·17개 설정을 자동 평가했다고 설명한다. 이 표는 서로 다른 회사 모델을 한 조건에 놓은 유용한 참고 자료지만, YuE2가 공개한 자체 평가라는 한계도 함께 가진다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>설정</th>
-<th>SongBench Avg ↑</th>
-<th>이 수치를 읽는 법</th>
+<tbody><tr data-head="1">
+<td>설정</td>
+<td>SongBench Avg ↑</td>
+<td>이 수치를 읽는 법</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>YuE2 (best-of-8)</td>
 <td><strong>6.9632</strong></td>
 <td>여덟 후보 중 선택한 결과라 생성 비용과 선택 과정이 더 든다.</td>
@@ -90,14 +86,12 @@
 <h2 id="mlx-8bit은-공식-배포물이-아니라-apple-silicon용-커뮤니티-포트다">MLX 8bit은 공식 배포물이 아니라 Apple Silicon용 커뮤니티 포트다</h2>
 <p>공식 YuE2 빠른 시작은 Linux, Python 3.12, BF16을 지원하는 24GB NVIDIA GPU를 전제로 한다. 즉 Mac 사용자가 원본 경로를 그대로 따라가도록 설계된 배포는 아니다. 반면 <a href="https://huggingface.co/ahmadw/YuE2-3B-MLX">ahmadw의 YuE2-3B-MLX</a>는 YuE2-3B와 VAE를 Apple Silicon의 MLX용으로 옮긴 커뮤니티 포트다. PyTorch 의존성 없이 가사·스타일 입력에서 48kHz 스테레오 음원과 선택적 ABC 계획을 생성한다고 설명한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>경로</th>
-<th>무엇을 제공하나</th>
-<th>판단할 때 주의할 점</th>
+<tbody><tr data-head="1">
+<td>경로</td>
+<td>무엇을 제공하나</td>
+<td>판단할 때 주의할 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><a href="https://github.com/multimodal-art-projection/YuE">YuE2 원본</a></td>
 <td>모델 팀의 코드, 생성·편집 파이프라인</td>
 <td>기본 빠른 시작은 NVIDIA CUDA 기준이다.</td>
@@ -117,15 +111,13 @@
 <h2 id="8bit은-용량만-줄인-절충안이-아니라-기본-선택에-가깝다">8bit은 용량만 줄인 절충안이 아니라 기본 선택에 가깝다</h2>
 <p>MLX 포트 모델 카드는 세 가지 변형을 제공한다. 아래의 오류율과 속도 설명은 모두 포트 유지보수자가 원본 torch BF16과 비교해 제시한 값이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>변형</th>
-<th>내려받을 가중치</th>
-<th>유지보수자 비교값</th>
-<th>선택</th>
+<tbody><tr data-head="1">
+<td>변형</td>
+<td>내려받을 가중치</td>
+<td>유지보수자 비교값</td>
+<td>선택</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>BF16</td>
 <td>7.0GB</td>
 <td>AR 1.4% / NAR 1.6% 오차</td>
@@ -148,14 +140,12 @@
 <h2 id="커뮤니티-반응은-기대와-불만이-선명하게-갈린다">커뮤니티 반응은 기대와 불만이 선명하게 갈린다</h2>
 <p>출시 직후의 반응은 충분히 많지만, 아직 독립적인 대규모 청취 연구로 볼 수는 없다. 아래는 Reddit과 오픈소스 사용자 커뮤니티에서 반복해서 나오는 <strong>경험담의 경향</strong>이다. 표의 평가는 벤치마크 결과가 아니라 개인의 생성 설정·장르·취향에 따라 달라지는 반응이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>반복해서 나온 반응</th>
-<th>구체적으로 언급된 장점·문제</th>
-<th>읽는 방법</th>
+<tbody><tr data-head="1">
+<td>반복해서 나온 반응</td>
+<td>구체적으로 언급된 장점·문제</td>
+<td>읽는 방법</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>로컬 모델 중 가장 강력한 후보라는 기대</td>
 <td><a href="https://www.reddit.com/r/StableDiffusion/comments/1wgorug/yue2_is_the_first_real_suno_local_model/">ComfyUI 사용자의 초기 비교</a>에서는 기존 로컬 모델보다 낫고 cover가 특히 인상적이라는 반응이 나왔다.</td>
 <td>첫 인상·개별 워크플로의 평가다. 공식 벤치마크의 대체가 아니다.</td>
@@ -187,13 +177,11 @@
 <h2 id="선택-기준은-품질-순위보다-사용-목적과-라이선스다">선택 기준은 품질 순위보다 사용 목적과 라이선스다</h2>
 <p>어느 하나를 “더 좋은 모델”로 정하기보다, 아래처럼 목적을 나누면 판단이 단순해진다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>상황</th>
-<th>더 맞는 선택</th>
+<tbody><tr data-head="1">
+<td>상황</td>
+<td>더 맞는 선택</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Apple Silicon에서 가사·스타일·악보 계획을 직접 시험하고 싶다</td>
 <td>YuE2 MLX 8bit을 선택적으로 내려받아 ABC 계획과 재렌더링을 확인한다.</td>
 </tr>

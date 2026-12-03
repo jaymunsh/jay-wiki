@@ -20,14 +20,12 @@
     V41 --&gt; EFF["KV 890바이트/토큰&lt;br/&gt;V4 Flash의 4분의 1"]
     V41 --&gt; MM["네이티브 멀티모달&lt;br/&gt;이미지·텍스트 단일 모델"]</pre><p>핵심 스펙은 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>V4.1 Flash</th>
-<th>직전 세대와의 관계</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>V4.1 Flash</td>
+<td>직전 세대와의 관계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>전체 파라미터</td>
 <td>552B MoE 백본 + 196B Engram 파라미터</td>
 <td>V4 Flash 284B의 약 2배, V4 Pro 1.6T의 약 3분의 1</td>
@@ -77,15 +75,13 @@
 최고점이다. 제작사가 고른 모델·하네스·추론 설정으로 만든 공식 비교이므로, 아래의 Vals 독립 평가와는 분리해서 읽는다.</p>
 <h3 id="3-1-베이스-전작-대비-소폭-상승이다">3-1. 베이스: 전작 대비 소폭 상승이다</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가</th>
-<th>V4.1 Flash 베이스</th>
-<th>V4 Pro 베이스</th>
-<th>V4 Flash 베이스의 참고값</th>
+<tbody><tr data-head="1">
+<td>평가</td>
+<td>V4.1 Flash 베이스</td>
+<td>V4 Pro 베이스</td>
+<td>V4 Flash 베이스의 참고값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>MMLU-Pro</td>
 <td>74.1</td>
 <td>73.5</td>
@@ -107,15 +103,13 @@
 <p>베이스만 보면 점프가 아니라 전진이다. MMLU-Pro는 V4 Pro 베이스보다 0.6점, HumanEval은 2.6점, GSM8K는 0.4점 높다. 발표가 앞세우는 "Pro 초과"는 베이스 점수가 아니라 아래의 추론 강화 모드에서 나온다.</p>
 <h3 id="3-2-추론-강화-에이전트-코딩에서-앞선다">3-2. 추론 강화: 에이전트 코딩에서 앞선다</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가</th>
-<th>V4.1 Flash</th>
-<th>가장 가까운 비교 모델</th>
-<th>공식 표 기준 위치</th>
+<tbody><tr data-head="1">
+<td>평가</td>
+<td>V4.1 Flash</td>
+<td>가장 가까운 비교 모델</td>
+<td>공식 표 기준 위치</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Codeforces 레이팅</td>
 <td><strong>3,471</strong></td>
 <td>V4 Pro 0813 3,348</td>
@@ -170,14 +164,12 @@ Terminal-Bench 3.0·4.0, ProgramBench, NL2Repo-Bench, SEC-Bench Pro, ExploitGym�
 <p>계보로 보면 V4 Pro Max가 LiveCodeBench 93.5와 Codeforces 3,206으로 공개 모델 상단을 찍은 뒤, V4.1 Flash가 에이전트 벤치에서 그 위를 노린 흐름이다. V4 Pro Max의 프론티어 대비 표(SWE-Bench Verified 80.6으로 Opus-4.6 Max 80.8과 동점 구간, MMLU-Pro 87.5, GPQA 90.1)가 이미 있었고, V4.1은 그 성능을 Flash 가격대로 내리는 쪽에 방점이 있다.</p>
 <h3 id="3-3-뒤처진-축도-함께-공개됐다">3-3. 뒤처진 축도 함께 공개됐다</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가</th>
-<th>V4.1 Flash의 위치</th>
-<th>읽는 법</th>
+<tbody><tr data-head="1">
+<td>평가</td>
+<td>V4.1 Flash의 위치</td>
+<td>읽는 법</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>GPQA Diamond</td>
 <td>대형 비교 모델에 뒤처진다</td>
 <td>대학원급 추론의 상한은 여전히 대형 모델 쪽이다</td>
@@ -202,14 +194,12 @@ Terminal-Bench 3.0·4.0, ProgramBench, NL2Repo-Bench, SEC-Bench Pro, ExploitGym�
 <h2 id="4-독립-평가는-가격-대비-성능으로-다시-계산했다">4. 독립 평가는 가격 대비 성능으로 다시 계산했다</h2>
 <p>공식 수치는 제작자가 고른 조건이다. 독립 평가인 Vals는 같은 모델을 실무형 작업 묶음으로 돌려 비용과 시간까지 함께 매긴다. 평가는 temperature 1, 기본 top-p, high 추론 노력 조건에서 수행됐다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지표</th>
-<th>V4.1 Flash</th>
-<th>비교군의 같은 조건 값</th>
+<tbody><tr data-head="1">
+<td>지표</td>
+<td>V4.1 Flash</td>
+<td>비교군의 같은 조건 값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Vals Index</td>
 <td>57.86%±1.16, 전체 56개 중 15위</td>
 <td>오픈 가중치 중 1위. Kimi K3 57.81%를 근소하게 앞선다</td>
@@ -255,14 +245,12 @@ Terminal-Bench 3.0·4.0, ProgramBench, NL2Repo-Bench, SEC-Bench Pro, ExploitGym�
 <h2 id="5-효율의-실체는-kv-캐시-압축에-있다">5. 효율의 실체는 KV 캐시 압축에 있다</h2>
 <p>V4.1 Flash의 가격 구조는 구조적 효율에서 나온다. 긴 컨텍스트 에이전트 작업의 병목은 파라미터가 아니라 KV 캐시다. 컨텍스트가 길어질수록 캐시가 메모리를 잠식하고, 이 비용이 그대로 과금과 지연으로 전가된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>효율 항목</th>
-<th>V4.1 Flash</th>
-<th>전작과의 관계</th>
+<tbody><tr data-head="1">
+<td>효율 항목</td>
+<td>V4.1 Flash</td>
+<td>전작과의 관계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>전역 KV 캐시</td>
 <td>토큰당 890바이트, 항상 HBM 상주</td>
 <td>V4 Flash의 약 4분의 1, V1 대비 약 437분의 1</td>
@@ -294,15 +282,13 @@ Terminal-Bench 3.0·4.0, ProgramBench, NL2Repo-Bench, SEC-Bench Pro, ExploitGym�
 저장소의 체크포인트는 48개 safetensors 파일, 합계 약 510GB(475GiB)다. 552B 백본 외에 약 196B Engram, MTP와 비전 인코더가
 더해지기 때문이다. 따라서 일반 데스크톱 한 대에서 원본 체크포인트를 GPU에 모두 올리는 모델은 아니다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>사용 방식</th>
-<th>최소로 잡을 구성</th>
-<th>현실적인 권장 구성</th>
-<th>판단</th>
+<tbody><tr data-head="1">
+<td>사용 방식</td>
+<td>최소로 잡을 구성</td>
+<td>현실적인 권장 구성</td>
+<td>판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>공식 API</td>
 <td>RAM 16GB 수준의 일반 개발 PC</td>
 <td>안정적인 네트워크와 API 키</td>
@@ -343,15 +329,13 @@ Terminal-Bench 3.0·4.0, ProgramBench, NL2Repo-Bench, SEC-Bench Pro, ExploitGym�
 <p>2026년 9월 11일 기준으로 장비값을 가장 적게 쓰는 순서부터 보면 다음과 같다. 중고 서버 가격은 상태와 메모리 구성에 따라 차이가
 커서 정가처럼 적지 않았다. 달러 가격은 세금·배송·스위치·케이블을 제외한 공개 가격이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구성</th>
-<th>대략적인 진입 비용</th>
-<th>어떤 상태로 쓰나</th>
-<th>주의할 점</th>
+<tbody><tr data-head="1">
+<td>구성</td>
+<td>대략적인 진입 비용</td>
+<td>어떤 상태로 쓰나</td>
+<td>주의할 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>기존 중고 2소켓 EPYC 서버 + RAM 512~768GB + RTX 3090 24GB 1~2장 + NVMe 2TB</td>
 <td>보유 장비·중고 부품을 쓰면 가장 저렴</td>
 <td>공식 FP4를 시스템 RAM에 두고 일부 층만 GPU로 오프로드</td>
@@ -404,7 +388,7 @@ V4.1 지원 상태와 양자화 제작자의 실제 로드 로그를 먼저 확�
 <h2 id="7-가격과-라우팅-변경을-호출-전에-확인했다">7. 가격과 라우팅 변경을 호출 전에 확인했다</h2>
 <p>V4.1 Flash 출시는 가격표와 라우팅 변경을 동반한다. 코드를 고치기 전에 세 가지를 확인한다.</p>
 <p>첫째, 모델 식별자다. 최신 V4.1 Flash를 쓰려면 모델명을 <code>deepseek-flash</code>로 지정한다. 기존 <code>deepseek-v4-flash</code>와 비전 실험 식별자로 보낸 요청은 당분간 V4.1 Flash로 라우팅된다. 베이스 URL은 그대로 <code>https://api.deepseek.com</code>이며 모델 문자열만 바꾼다.</p>
-<pre><code class="hljs language-python"><span class="hljs-keyword">from</span> openai <span class="hljs-keyword">import</span> OpenAI
+<pre data-lang="python"><code><span class="hljs-keyword">from</span> openai <span class="hljs-keyword">import</span> OpenAI
 
 client = OpenAI(api_key=<span class="hljs-string">""</span>, base_url=<span class="hljs-string">"https://api.deepseek.com"</span>)
 response = client.chat.completions.create(
@@ -417,14 +401,12 @@ response = client.chat.completions.create(
 </code></pre><p>둘째, Pro 단계적 폐지다. 2026년 9월 14일 정오(베이징 시간)부터 V4.1 Pro가 나올 때까지 <code>deepseek-v4-pro</code> 요청은 V4.1 Flash로 라우팅되고 Flash 가격으로 과금된다. Pro를 쓰고 있었다면 14일 이후 응답이 바뀌는 것이 정상이다.</p>
 <p>셋째, 가격이다. 공식 API는 피크·오프피크 이중 요금이며, V4.1 Flash 발효 시점(9월 10일 정오, 베이징 시간)부터 캐시 히트 입력이 60%, 캐시 미스 입력이 약 33%, 출력이 약 11% 인하됐다. 캐시를 많이 타는 반복 판독 작업의 인하폭이 가장 크다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>1M 토큰당</th>
-<th>오프피크</th>
-<th>피크</th>
+<tbody><tr data-head="1">
+<td>1M 토큰당</td>
+<td>오프피크</td>
+<td>피크</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>캐시 히트 입력</td>
 <td>0.02위안</td>
 <td>0.04위안</td>
@@ -445,14 +427,12 @@ response = client.chat.completions.create(
 <h2 id="8-커뮤니티는-가격-파괴에-환호하고-아키텍처를-검증했다">8. 커뮤니티는 가격 파괴에 환호하고 아키텍처를 검증했다</h2>
 <p>발표 당일의 반응은 두 갈래다. API 사용자들은 가격에, 자가 호스팅 사용자들은 구조와 실행 가능성에 반응했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>커뮤니티 출처</th>
-<th>환경과 방법</th>
-<th>V4.1 Flash에 대한 평가</th>
+<tbody><tr data-head="1">
+<td>커뮤니티 출처</td>
+<td>환경과 방법</td>
+<td>V4.1 Flash에 대한 평가</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><a href="https://www.reddit.com/r/LocalLLaMA/comments/1wcb0o3/deepseek_v41_flash_stronger_faster_more_accessible/">Reddit r/LocalLLaMA 공식 발표 스레드</a></td>
 <td>발표 직후 공개 모델 사용자 반응</td>
 <td>V4 Pro를 넘는 Flash라는 발표와 속도를 반겼다. 다만 게시물 자체가 공식 발표를 옮긴 것이어서 성능의 독립 검증으로 보지는 않는다</td>

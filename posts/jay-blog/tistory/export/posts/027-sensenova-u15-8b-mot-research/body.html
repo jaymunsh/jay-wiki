@@ -10,14 +10,12 @@
 <p data-tistory-image="1" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 1</p>
 <p>이름은 이렇게 읽는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>이름 조각</th>
-<th>의미</th>
-<th>근거</th>
+<tbody><tr data-head="1">
+<td>이름 조각</td>
+<td>의미</td>
+<td>근거</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>U1.5</td>
 <td>시리즈 버전. 2026년 4월의 U1 다음</td>
 <td><a href="https://github.com/OpenSenseNova/SenseNova-U1">GitHub 릴리스 노트</a></td>
@@ -39,14 +37,12 @@
 <h2 id="컬렉션의-네-저장소는-무엇이-다른가">컬렉션의 네 저장소는 무엇이 다른가</h2>
 <p><a href="https://huggingface.co/collections/sensenova/sensenova-u15">U1.5 컬렉션</a>에는 네 항목이 있다. 이름이 비슷해서 하나로 보이지만 역할이 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>저장소</th>
-<th>정체</th>
-<th>누구용인가</th>
+<tbody><tr data-head="1">
+<td>저장소</td>
+<td>정체</td>
+<td>누구용인가</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><a href="https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT">8B-MoT</a></td>
 <td><strong>최종 릴리스. SFT 이후 RL까지 거친 체크포인트</strong></td>
 <td>그냥 쓰려는 사람. 기본 선택지</td>
@@ -97,14 +93,12 @@
 <h2 id="공개된-한계-벤더-스스로-적어둔-것">공개된 한계 - 벤더 스스로 적어둔 것</h2>
 <p>모델 카드의 Ongoing Improvements 절은 이 모델이 아직 못 하는 것을 꽤 구체적으로 적고 있다. 이 부분이 이 글에서 가장 실용적인 절일 수 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>한계</th>
-<th>내용</th>
-<th>완화 방법(카드 명시)</th>
+<tbody><tr data-head="1">
+<td>한계</td>
+<td>내용</td>
+<td>완화 방법(카드 명시)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>색·디테일 과잉</td>
 <td>과포화 색, 과도한 고주파 디테일이 나올 수 있다</td>
 <td><code>cfg_scale</code> 낮추기</td>
@@ -133,13 +127,11 @@
 <p>여기에 U1 세대 카드부터 이어지는 제약 하나가 더 있다. <strong>컨텍스트 길이가 32K 토큰</strong>이라는 것. 이해 모델로서 긴 문서나 많은 이미지를 한 번에 넣는 용도에는 제한이 있다. 이 모델의 자리는 "긴 컨텍스트 이해기"가 아니라 "이미지를 보고 그리는 모델"임을 다시 확인해주는 수치다.</p>
 <h2 id="실행하려면">실행하려면</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>확인된 내용</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>확인된 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>라이선스</td>
 <td>Apache 2.0 (상업적 사용 가능)</td>
 </tr>
@@ -175,14 +167,12 @@
 <p>주의할 점은 이 모델이 <strong>일반적인 텍스트 생성 모델 파이프라인과 다르다</strong>는 것이다. <code>AutoModel.from_pretrained</code>에 <code>trust_remote_code=True</code>가 필요하고, 텍스트-이미지 생성과 편집이 서로 다른 예제 스크립트로 분리되어 있다. Ollama 같은 도구에 익숙한 사람이 "8B니까 로컬에서 돌리겠다"고 접근하면 환경 준비(CUDA GPU)부터 장벽이 있다. 가장 빠른 확인 경로는 웹 데모다.</p>
 <h2 id="정리-이-모델의-자리">정리 - 이 모델의 자리</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>사용 상황</th>
-<th>판단</th>
-<th>근거</th>
+<tbody><tr data-head="1">
+<td>사용 상황</td>
+<td>판단</td>
+<td>근거</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>텍스트 많은 이미지·인포그래픽 생성</td>
 <td><strong>시험해볼 가치가 있다</strong></td>
 <td>벤더 수치상 강조점이고, 통합 구조의 이론적 이점 영역</td>

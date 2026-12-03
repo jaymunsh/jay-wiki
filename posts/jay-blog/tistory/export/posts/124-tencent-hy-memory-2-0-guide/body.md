@@ -26,7 +26,7 @@
 | 작업 기억 | 작업 목표, 결정, 중간 결과, 그리고 적용 조건이 붙은 교훈 |
 | 코드 기억 | 같은 방식을 소프트웨어 개발 작업에 적용한다 |
 
-MemHub가 흥미롭다. Claude Code, Cursor, Codex, OpenCode, Qwen Code, DeepSeek Harness 같은 도구의 대화 기록과 작업 흔적을 사용자 허락 아래 로컬 디렉터리로 모은다. 그러면 한 도구에서 한 일을 다른 도구가 참조할 수 있다. 중국 보도에 따르면 지원 도구는 10개다. 세션이 끊기면 맥락이 사라지는 문제를 플러그인으로 풀었던 [jay-session](https://blog.leneu.cloud/14/jay-session-claude-code-plugin)과 같은 문제를, 도구 사이의 경계에서 푸는 시도다.
+MemHub가 흥미롭다. Claude Code, Cursor, Codex, OpenCode, Qwen Code, DeepSeek Harness 같은 도구의 대화 기록과 작업 흔적을 사용자 허락 아래 로컬 디렉터리로 모은다. 그러면 한 도구에서 한 일을 다른 도구가 참조할 수 있다. 중국 보도에 따르면 지원 도구는 10개다. 세션이 끊기면 맥락이 사라지는 문제를 플러그인으로 풀었던 [jay-session](https://jaymunsh.tistory.com/67)과 같은 문제를, 도구 사이의 경계에서 푸는 시도다.
 
 ## 3. 작은 모델은 두 단계로 '기억 쓰는 법'을 배웠다
 

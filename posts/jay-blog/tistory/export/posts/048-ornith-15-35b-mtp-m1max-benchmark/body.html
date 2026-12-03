@@ -8,13 +8,11 @@
 <h2 id="1-모델과-실행-조건을-고정해-비교-기준을-세우다">1. 모델과 실행 조건을 고정해 비교 기준을 세우다</h2>
 <p>이번 기준 모델은 <a href="https://huggingface.co/RukaRat/Ornith-1.5-35B-A3B-oQ6-gs128-mtp-vision">RukaRat Ornith-1.5-35B-A3B-oQ6-gs128-mtp-vision</a>이다. 이름처럼 비전 구성요소가 포함된 모델이지만, 이번 테스트는 이미지를 넣지 않은 텍스트 작업으로 진행했다. 모델 카드에 MTP head가 포함되어 있고, oMLX에서는 Native Lightning MTP를 활성화했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>이번 측정값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>이번 측정값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>하드웨어</td>
 <td>Apple M1 Max · 통합 메모리 64GB</td>
 </tr>
@@ -72,17 +70,15 @@
 <h2 id="2-짧은-생성에서는-ornith가-50-tok-s-중반을-안정적으로-냈다">2. 짧은 생성에서는 Ornith가 50 tok/s 중반을 안정적으로 냈다</h2>
 <p>웹 생성 세 가지와 새로 추가한 갤러그 과제를 실행했다. 모두 외부 리소스 없이 단일 HTML을 출력하도록 지시했고, 출력이 중간에 끊겼는지와 핵심 기능이 들어갔는지를 자동 검사했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>테스트</th>
-<th>출력 토큰</th>
-<th>속도</th>
-<th>TTFT</th>
-<th>형식·완결성</th>
-<th>종료</th>
+<tbody><tr data-head="1">
+<td>테스트</td>
+<td>출력 토큰</td>
+<td>속도</td>
+<td>TTFT</td>
+<td>형식·완결성</td>
+<td>종료</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>제품 소개 페이지</td>
 <td>7,267</td>
 <td>54.47 tok/s</td>
@@ -126,14 +122,12 @@
 <h2 id="3-랜딩-페이지의-언어-혼입은-한국어-평가와-분리해-기록했다">3. 랜딩 페이지의 언어 혼입은 한국어 평가와 분리해 기록했다</h2>
 <p>앞의 웹 생성 테스트에서 확인한 언어 혼입은 장문 요약이나 자유 글쓰기의 한국어 품질과 다른 문제다. 랜딩 페이지는 모델이 긴 HTML을 생성하는 동안 사용자에게 보이는 문장과 코드 안의 문자열을 함께 만들어야 하므로, 이 결과는 <strong>웹 산출물의 언어 안정성</strong>으로 따로 기록했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>결과</th>
-<th>설정</th>
-<th>관찰</th>
+<tbody><tr data-head="1">
+<td>결과</td>
+<td>설정</td>
+<td>관찰</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>초기 MTP 랜딩</td>
 <td><code>temperature=0.2</code></td>
 <td>한국어 문장에 아랍어 <code>خارج</code>가 두 번 섞였다</td>
@@ -150,16 +144,14 @@
 <h2 id="4-모델-구조-차이가-oq6-단독-효과보다-큰-설명-후보로-보였다">4. 모델 구조 차이가 oQ6 단독 효과보다 큰 설명 후보로 보였다</h2>
 <p>이전 테스트와 단순 속도를 나란히 놓으면 차이가 분명하다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델·구성</th>
-<th>작업과 조건</th>
-<th>관측 속도</th>
-<th>비교 가능성</th>
-<th>해석</th>
+<tbody><tr data-head="1">
+<td>모델·구성</td>
+<td>작업과 조건</td>
+<td>관측 속도</td>
+<td>비교 가능성</td>
+<td>해석</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Ornith oQ6 MTP</td>
 <td>웹 생성·warm·현재 스위트</td>
 <td>54.47~60.34 tok/s</td>
@@ -215,15 +207,13 @@
 <h2 id="5-lightning-mtp-동작과-속도-차이는-확인했지만-효과는-추가-반복이-필요하다">5. Lightning MTP 동작과 속도 차이는 확인했지만 효과는 추가 반복이 필요하다</h2>
 <p>oMLX 로그에서 Ornith 모델의 내장 MTP 경로가 활성화된 것을 확인했다. 이전 랜딩 페이지 비교에서는 다음과 같은 값이 나왔다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>상태</th>
-<th>속도</th>
-<th>MTP 로그</th>
-<th>출력</th>
+<tbody><tr data-head="1">
+<td>상태</td>
+<td>속도</td>
+<td>MTP 로그</td>
+<td>출력</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>MTP off</td>
 <td>47.23 tok/s</td>
 <td>해당 없음</td>
@@ -241,14 +231,12 @@
 <h2 id="6-한국어-품질은-속도와-별도의-축으로-확인해야-했다">6. 한국어 품질은 속도와 별도의 축으로 확인해야 했다</h2>
 <p>이번 섹션은 랜딩 페이지 HTML이 아니라 한국어 장문 요약·자유 글쓰기·번역·형식 제약처럼 텍스트 응답 자체를 평가한 결과다. 여기서는 사실 보존, 문체 일관성, 엄격한 출력 형식 준수를 따로 확인했다. 랜딩 페이지의 언어 혼입은 앞 절에서 별도의 웹 산출물 품질 문제로 다뤘다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>언어·형식 테스트</th>
-<th>속도</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>언어·형식 테스트</td>
+<td>속도</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>한국어 장문 요약</td>
 <td>51.63 tok/s</td>
 <td>자동 0.4 · 핵심 사실 3개 누락, 외국 문자 혼입 없음</td>
@@ -288,7 +276,7 @@
 <blockquote>
 <p>공개 전 확인: 원본 실행 로그에서 이 실행은 <code>private: true</code>로 표시되어 있다. 아래 전문은 공개 가능한 결과라는 전제가 확인된 경우에만 유지하고, 그렇지 않다면 공개본에서는 요약 평가만 남긴다.</p>
 </blockquote>
-<pre><code class="hljs language-text"># 요약
+<pre data-lang="text"><code># 요약
 
 Quantinue는 미국 주식 모의 운용을 무인으로 돌리는 AI 시스템으로, 시세·공시·뉴스는 실물 데이터로 받고 판단은 LLM이 내리며 크리틱이 반박하고 돈은 모의 계좌에서만 움직인다.
 
@@ -307,7 +295,7 @@ Quantinue는 미국 주식 모의 운용을 무인으로 돌리는 AI 시스템�
 원장은 2026-07-27 기준 판단 342·검토 323·체결 62건이며, openai 4일 $0.53이 사용되었다.
 </code></pre><p>이 실행은 외국 문자 혼입은 없었지만 자동검사 점수는 <code>0.4</code>였다. <code>MVP-2</code>, <code>WatchRunner</code>, <code>멱등</code>과 관련된 핵심 사실을 놓쳤기 때문이다. 한국어 문장이 자연스럽다는 것과 원문 사실을 빠짐없이 보존한다는 것은 별개의 능력이다.</p>
 <p><strong>한국어 자유 글쓰기 · <code>run_id: 75bbac51</code></strong></p>
-<pre><code class="hljs language-text"># M1 Max 64GB 맥북에서 로컬 LLM 실무 활용기
+<pre data-lang="text"><code># M1 Max 64GB 맥북에서 로컬 LLM 실무 활용기
 
 ## 왜 하필 M1 Max일까
 
@@ -326,13 +314,11 @@ Quantinue는 미국 주식 모의 운용을 무인으로 돌리는 AI 시스템�
 <h2 id="7-도구-호출은-가능하지만-검색-테스트의-의미를-구분해야-한다">7. 도구 호출은 가능하지만 검색 테스트의 의미를 구분해야 한다</h2>
 <p>에이전트 하네스 테스트에서는 다음 결과를 얻었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>첫 툴콜</td>
 <td><code>read</code> 호출, 자동 1.0</td>
 </tr>
@@ -359,15 +345,13 @@ Quantinue는 미국 주식 모의 운용을 무인으로 돌리는 AI 시스템�
 <p>현재 Ornith 프로필은 컨텍스트 상한을 49,152로 두었다. 이 상한은 짧은 응답 생성에는 영향을 거의 주지 않지만, 64K 또는 96K 문서를 그대로 넣는 테스트에는 부족하다. 그래서 이번 전체 스위트의 <code>ctx-64k</code>와 <code>ctx-96k</code>는 긴 프리필 대기만 남길 수 있어 실행하지 않았다.</p>
 <p>이전에 다른 설정에서 확인한 장문 수치는 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델·작업</th>
-<th>입력</th>
-<th>속도</th>
-<th>주의점</th>
+<tbody><tr data-head="1">
+<td>모델·작업</td>
+<td>입력</td>
+<td>속도</td>
+<td>주의점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Ornith MLX 6bit · ctx-96k</td>
 <td>90,171 tokens</td>
 <td>cold 29.32 / warm 29.88 tok/s</td>
@@ -403,14 +387,12 @@ Quantinue는 미국 주식 모의 운용을 무인으로 돌리는 AI 시스템�
 </ul>
 <p>작업별로 고르면 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>작업</th>
-<th>현재 추천</th>
-<th>주의점</th>
+<tbody><tr data-head="1">
+<td>작업</td>
+<td>현재 추천</td>
+<td>주의점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>짧은 코드·HTML 생성</td>
 <td>oQ6 + Lightning MTP</td>
 <td>언어 안정성과 실제 동작을 따로 확인</td>

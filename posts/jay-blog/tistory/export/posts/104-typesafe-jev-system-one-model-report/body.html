@@ -7,13 +7,11 @@
 <p>TypeSafe AI는 이 지점을 정면으로 건드렸다. 2026년 9월 15일 스텔스에서 나와 첫 모델 Jev를 early access로 열었다. 캐치프레이즈는 frontier-intelligence function call이다. 비정형 상태를 넣으면 타입이 보장된 결정을 확률과 함께 내놓는다는 주장이다.</p>
 <h2 id="1-공개된-사실만-먼저-묶는다">1. 공개된 사실만 먼저 묶는다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>확인된 내용</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>확인된 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>회사</td>
 <td>TypeSafe AI, 2024년 설립, 샌프란시스코. machine-native composable AI를 표방한다</td>
 </tr>
@@ -43,14 +41,12 @@
 <p>System One이라는 이름은 Kahneman의 System 1에서 왔다. 빠르고 직관적인 판단을 가리킨다. Jev라는 이름은 William Stanley Jevons에서 따왔다. 지능 단가가 떨어지면 수요가 늘어난다는 경로를 기대한다는 뜻이다.</p>
 <p>핵심 차이는 출력이 문자열이 아니라는 점이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>기존 LLM</th>
-<th>Jev</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>기존 LLM</td>
+<td>Jev</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>최적화</td>
 <td>RLHF(인간 선호), RLVR(검증 가능한 보상)</td>
 <td>RLCD(Reinforcement Learning for Calibrated Decisions)</td>
@@ -85,14 +81,12 @@
 <h2 id="3-속도와-가격은-직접-확인할-수-있는-주장부터-본다">3. 속도와 가격은 직접 확인할 수 있는 주장부터 본다</h2>
 <p>공식 수치는 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>Jev</th>
-<th>비교 대상</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>Jev</td>
+<td>비교 대상</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>종단 지연</td>
 <td>70ms~500ms</td>
 <td>프론티어 모델 3초~329초</td>
@@ -133,14 +127,12 @@
 <h2 id="6-호출법은-다섯-갈래로-굳어진다">6. 호출법은 다섯 갈래로 굳어진다</h2>
 <p>공식 문서가 제시하는 진입점은 다섯 가지다. 개념이 아니라 실제 호출 형태까지 정해져 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>진입점</th>
-<th>위치</th>
-<th>맞는 상황</th>
+<tbody><tr data-head="1">
+<td>진입점</td>
+<td>위치</td>
+<td>맞는 상황</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Playground</td>
 <td><code>console.typesafe.ai/playground</code></td>
 <td>스키마를 잡기 전 감각을 볼 때</td>
@@ -167,7 +159,7 @@
 </tr>
 </tbody></table></div>
 <p>호출 모양은 항상 같다. <code>state</code> 하나에 <code>questions</code> 여러 개를 얹고, 답은 타입 값과 분포, 신뢰도로 돌아온다. 질문은 한 호출 안에서 병렬로 평가되며, 질문을 늘려도 지연이 거의 늘지 않고 문맥 오염도 생기지 않는다고 문서에 적혀 있다.</p>
-<pre><code class="hljs language-bash">curl -X POST https://api.typesafe.ai/v1/systemone \
+<pre data-lang="bash"><code>curl -X POST https://api.typesafe.ai/v1/systemone \
   -H <span class="hljs-string">"Authorization: Bearer <span class="hljs-variable">$TYPESAFE_API_KEY</span>"</span> \
   -H <span class="hljs-string">"Content-Type: application/json"</span> \
   -d @- &lt;&lt;<span class="hljs-string">'EOF'</span>
@@ -182,7 +174,7 @@
   }
 }
 EOF
-</code></pre><pre><code class="hljs language-python"><span class="hljs-keyword">from</span> typesafe_sdk <span class="hljs-keyword">import</span> Choice, Noul, TypeSafeClient
+</code></pre><pre data-lang="python"><code><span class="hljs-keyword">from</span> typesafe_sdk <span class="hljs-keyword">import</span> Choice, Noul, TypeSafeClient
 
 client = TypeSafeClient()
 res = client.system_one(
@@ -200,7 +192,7 @@ res = client.system_one(
         ),
     },
 )
-</code></pre><pre><code class="hljs language-ts"><span class="hljs-keyword">import</span> { experimental_evaluate <span class="hljs-keyword">as</span> evaluate } <span class="hljs-keyword">from</span> <span class="hljs-string">'ai'</span>;
+</code></pre><pre data-lang="ts"><code><span class="hljs-keyword">import</span> { experimental_evaluate <span class="hljs-keyword">as</span> evaluate } <span class="hljs-keyword">from</span> <span class="hljs-string">'ai'</span>;
 
 <span class="hljs-keyword">const</span> res = <span class="hljs-keyword">await</span> <span class="hljs-title">evaluate</span>({
   <span class="hljs-attr">model</span>: <span class="hljs-string">'typesafe-ai/jev'</span>,
@@ -231,14 +223,12 @@ res = client.system_one(
 <h2 id="7-커뮤니티에서-올라오는-활용사례를-읽는다">7. 커뮤니티에서 올라오는 활용사례를 읽는다</h2>
 <p>출시 이틀 만에 Hacker News와 주변 생태계에서 실제 접목 시도가 보인다. 아직 검증된 성공담이 아니라 방향을 보여주는 신호로 읽는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>사례</th>
-<th>출처</th>
-<th>내용</th>
+<tbody><tr data-head="1">
+<td>사례</td>
+<td>출처</td>
+<td>내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>코드 리뷰 핵심 심볼 탐색</td>
 <td>HN, ellipsis.dev 관계자</td>
 <td>코드 생성·리뷰 전에 코드베이스의 핵심 심볼을 찾는 데 Jev가 맞겠다고 제안하고 TypeSafe에 메일을 보냈다고 적었다</td>

@@ -8,15 +8,13 @@
 <h2 id="1-같은-klein이라는-이름-아래-라이선스가-세-번-바뀌었다">1. 같은 Klein이라는 이름 아래 라이선스가 세 번 바뀌었다</h2>
 <p>"Klein"은 Black Forest Labs가 작고 빠른 모델에 붙이는 이름이다. 문제는 세대마다 라이선스가 다르다는 점이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>크기</th>
-<th>라이선스</th>
-<th>상업적 사용</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>크기</td>
+<td>라이선스</td>
+<td>상업적 사용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>FLUX.2 [klein] 4B</td>
 <td>4B</td>
 <td>Apache 2.0</td>
@@ -38,13 +36,11 @@
 <p>4B를 쓰던 팀이 "같은 Klein의 새 버전"이라고 생각하고 그대로 바꾸면, Apache 2.0에서 조건부 라이선스로 넘어가게 된다. 이 글의 대부분을 라이선스에 쓰는 이유다.</p>
 <h2 id="2-모델-자체는-로컬-구동에-맞춰-나왔다">2. 모델 자체는 로컬 구동에 맞춰 나왔다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>내용</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>크기</td>
 <td>이미지 트랜스포머 5.6B. 텍스트 인코더는 별도(Qwen3-VL-4B-Instruct, Apache 2.0)</td>
 </tr>
@@ -68,14 +64,12 @@
 <p>모델 카드에 적힌 주의점도 있다. 바운딩 박스는 픽셀을 강제하는 마스크가 아니다. 글자 렌더링은 부정확할 수 있다. 짧은 프롬프트는 평범한 결과를 내므로 프롬프트 업샘플러가 필요하다.</p>
 <p>하드웨어 수치는 두 출처가 다르다. "8GB로 돈다"는 것은 BFL의 주장이고, BFL은 8GB 최소 구성과 4K 출력을 직접 시험하지 않았다. 모델 카드에 적힌 B200 기준 1024×1024 최대 메모리는 BF16에서 31GB, FP8에서 26GB, NVFP4에서 25GB다. 프롬프트 업샘플러를 켜면 약 28GB가 더 든다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>환경 (기사 기준)</th>
-<th>1024² 생성 / 편집</th>
-<th>2048² 생성 / 편집</th>
+<tbody><tr data-head="1">
+<td>환경 (기사 기준)</td>
+<td>1024² 생성 / 편집</td>
+<td>2048² 생성 / 편집</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>RTX 5090, INT8, 16스텝</td>
 <td>4.1초 / 7.2초</td>
 <td>15초 / 43초</td>
@@ -93,14 +87,12 @@
 </tbody></table></div>
 <h2 id="3-api로-쓰면-1k-한-장에-1센트가-안-된다">3. API로 쓰면 1K 한 장에 1센트가 안 된다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>해상도</th>
-<th>Klein API</th>
-<th>비교</th>
+<tbody><tr data-head="1">
+<td>해상도</td>
+<td>Klein API</td>
+<td>비교</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>768×768</td>
 <td>$0.008</td>
 <td></td>
@@ -130,13 +122,11 @@
 </blockquote>
 <p>이 문장에서 읽어야 할 것은 세 가지다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>문구</th>
-<th>의미</th>
+<tbody><tr data-head="1">
+<td>문구</td>
+<td>의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>together with your affiliates</td>
 <td>내 회사만이 아니라 계열사 매출을 합친다. 작은 자회사라도 큰 그룹에 속하면 해당하지 않는다</td>
 </tr>
@@ -153,14 +143,12 @@
 <h2 id="5-자격이-있어도-출력물-과-모델-은-따로-다룬다">5. 자격이 있어도 '출력물'과 '모델'은 따로 다룬다</h2>
 <p>이 라이선스에서 가장 중요한 구분이다. 상업적 예외는 <strong>출력물을 상업적으로 쓰는 것</strong>에만 열려 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>하려는 일</th>
-<th>연매출 500만 달러 미만</th>
-<th>그 이상</th>
+<tbody><tr data-head="1">
+<td>하려는 일</td>
+<td>연매출 500만 달러 미만</td>
+<td>그 이상</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>생성한 이미지를 상업적으로 쓴다</td>
 <td>가능 (§2.a(ii)). 아래 필터·검토 조건이 붙는다</td>
 <td>별도 라이선스 또는 API</td>
@@ -218,13 +206,11 @@
 <p>종료되면 모델과 파생물의 사용·배포를 모두 멈춰야 한다. 두 번째 조건 때문에, 이 라이선스는 Apache 2.0처럼 "한 번 받으면 계속 쓸 수 있는" 권리가 아니다.</p>
 <h2 id="7-정리-작은-팀의-이미지-생성에는-열렸고-모델을-다루는-일에는-닫혀-있다">7. 정리: 작은 팀의 이미지 생성에는 열렸고, 모델을 다루는 일에는 닫혀 있다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>이런 경우라면</th>
-<th>판단</th>
+<tbody><tr data-head="1">
+<td>이런 경우라면</td>
+<td>판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>연매출 500만 달러 미만 팀이 마케팅 이미지를 만든다</td>
 <td>쓸 수 있다. 필터 또는 검토 절차와 AI 표시를 갖춘다</td>
 </tr>
@@ -255,16 +241,14 @@
 <h2 id="10월-22일-수정-경쟁-오픈-모델과의-비교">10월 22일 수정: 경쟁 오픈 모델과의 비교</h2>
 <p>발행 다음 날 <a href="https://www.orcarouter.ai/blog/flux-3-image-klein-vs-qwen-image-2-1-turbo">OrcaRouter</a>가 일주일 먼저 나온 Qwen-Image 2.1 Turbo와 비교한 글을 냈다. 여기에 기존 Apache 모델 둘을 더해 정리했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>FLUX 3 Image Klein</th>
-<th>Qwen-Image 2.1 Turbo</th>
-<th>Z-Image Turbo</th>
-<th>FLUX.2 Klein 4B</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>FLUX 3 Image Klein</td>
+<td>Qwen-Image 2.1 Turbo</td>
+<td>Z-Image Turbo</td>
+<td>FLUX.2 Klein 4B</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>라이선스</td>
 <td>FLUX Kommunity (연매출 500만 달러 미만 상업 허용)</td>
 <td>Qwen Research (상업은 별도 계약)</td>

@@ -6,13 +6,11 @@
 <p><code>35B-A3B</code>에서 앞의 35B는 모델 전체에 저장된 파라미터 수이고, 뒤의 A3B는 한 토큰을 처리할 때 활성화되는 파라미터 규모다. Qwen 계열 모델 카드에 따르면 Qwen3.5와 Qwen3.6은 35B 전체 중 약 3B를 활성화하고, 256개의 expert 가운데 8개의 routed expert와 1개의 shared expert를 사용한다. <a href="https://huggingface.co/Qwen/Qwen3.5-35B-A3B">Qwen3.5 모델 카드</a>와 <a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B">Qwen3.6 모델 카드</a>에 같은 구조가 적혀 있다.</p>
 <p>이 숫자를 dense 3B 모델처럼 읽으면 안 된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>의미</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>35B total</td>
 <td>모델 파일에 들어 있는 전체 지식 용량과 가중치 규모</td>
 </tr>
@@ -33,16 +31,14 @@
 <h2 id="올해-공개된-35b급-후보는-이-여덟-가지다">올해 공개된 35B급 후보는 이 여덟 가지다</h2>
 <p>아래 목록은 수많은 커뮤니티 파인튜닝을 제외하고, 공식 가중치나 공식 기술보고서가 확인되는 모델·모델 패밀리 중심으로 정리한 것이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>공개 시점</th>
-<th>규모</th>
-<th>주된 방향</th>
-<th>공개 형태</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>공개 시점</td>
+<td>규모</td>
+<td>주된 방향</td>
+<td>공개 형태</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen3.5-35B-A3B</td>
 <td>2026-02-24</td>
 <td>35B / 3B active</td>
@@ -103,17 +99,15 @@
 <h2 id="공통-코딩-벤치마크에서는-ornith-계열이-앞선다">공통 코딩 벤치마크에서는 Ornith 계열이 앞선다</h2>
 <p>가장 비교하기 쉬운 축은 코딩 에이전트 벤치마크다. Qwen3.6과 Ornith의 공식 비교표에 함께 등장하는 지표를 모았다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>SWE-bench Verified</th>
-<th>SWE-bench Pro</th>
-<th>SWE-bench Multilingual</th>
-<th>NL2Repo</th>
-<th>ClawEval Avg</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>SWE-bench Verified</td>
+<td>SWE-bench Pro</td>
+<td>SWE-bench Multilingual</td>
+<td>NL2Repo</td>
+<td>ClawEval Avg</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen3.5-35B-A3B</td>
 <td>70.0</td>
 <td>44.6</td>
@@ -152,15 +146,13 @@
 <h2 id="에이전트와-검색-능력은-별도-지표로-봐야-한다">에이전트와 검색 능력은 별도 지표로 봐야 한다</h2>
 <p>코딩 벤치마크에 점수를 내지 않은 모델까지 억지로 넣는 대신, 각 모델이 공개한 대표 에이전트 지표를 따로 놓았다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>대표 지표</th>
-<th>공개 점수</th>
-<th>읽는 법</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>대표 지표</td>
+<td>공개 점수</td>
+<td>읽는 법</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen3.5-35B-A3B</td>
 <td>MMLU-Pro / GPQA Diamond / IFBench / BrowseComp</td>
 <td>85.3 / 84.2 / 70.2 / 61.0</td>
@@ -246,14 +238,12 @@
 <h2 id="한-장의-순위표보다-용도별-선택표가-정확하다">한 장의 순위표보다 용도별 선택표가 정확하다</h2>
 <p>공개 수치를 용도에 맞게 다시 읽으면 추천은 다음처럼 갈린다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>목적</th>
-<th>우선 후보</th>
-<th>이유</th>
+<tbody><tr data-head="1">
+<td>목적</td>
+<td>우선 후보</td>
+<td>이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>범용 멀티모달·로컬 기준선</td>
 <td>Qwen3.5-35B-A3B</td>
 <td>범용성, 비전 입력, 35B/3B 구조가 명확함</td>
@@ -297,14 +287,12 @@
 <h2 id="벤치마크-점수는-모델-이름보다-평가-조건을-먼저-봐야-한다">벤치마크 점수는 모델 이름보다 평가 조건을 먼저 봐야 한다</h2>
 <p>이번 비교에서 가장 큰 결론은 “35B MoE 중 1등이 하나 있다”가 아니다. 모델이 무엇을 잘하도록 학습되었는지에 따라 점수를 읽는 축이 달라진다는 것이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>벤치마크</th>
-<th>측정하려는 능력</th>
-<th>주의할 점</th>
+<tbody><tr data-head="1">
+<td>벤치마크</td>
+<td>측정하려는 능력</td>
+<td>주의할 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>SWE-bench Verified</td>
 <td>실제 GitHub 이슈 해결</td>
 <td>harness, timeout, 수정된 문제셋에 따라 달라짐</td>

@@ -12,7 +12,7 @@
 <li>miniPC가 그 지시를 받아 창고의 해당 제품을 k3s에 설치한다.</li>
 </ul>
 <p>private ops는 설계도를 다시 그리는 곳이 아니다. 이미 완성된 제품 가운데 <strong>어느 번호를 운영에 설치할지 결정하는 곳</strong>이다.</p>
-<pre><code class="hljs language-text">[누구나 볼 수 있는 영역]
+<pre data-lang="text"><code>[누구나 볼 수 있는 영역]
 소스 코드 ──검사·포장──&gt; jay-wiki-20260915-2030 ──&gt; GHCR 창고
 
 [관리자만 들어가는 영역]
@@ -20,7 +20,7 @@
 </code></pre><p>저장소를 나누는 이유도 단순하다. 앱의 설계도는 공개할 수 있지만, 실제 운영 서버를 바꿀 수 있는 열쇠까지 공개 저장소의 자동화에 연결할 필요는 없기 때문이다.</p>
 <p><code>jay-wiki-20260915-2030</code>은 사람이 읽기 위한 배포판 이름이다. <code>jay-wiki</code>, 2026년 9월 15일, 20시 30분에 만든 판이라는 뜻이라 로그와 운영 화면에서 알아보기 쉽다. <code>snapshot</code>을 붙여 <code>jay-wiki-20260915-2030-snapshot</code>이라고 부를 수도 있지만, 운영에 승인한 완성본에는 snapshot을 빼는 편이 상태를 오해하지 않는다.</p>
 <p>컴퓨터는 이 이름만 믿지 않는다. private ops의 배포 기록은 읽기 쉬운 이름과 변경 불가능한 전체 commit SHA를 함께 연결한다.</p>
-<pre><code class="hljs language-text">사람이 보는 배포판: jay-wiki-20260915-2030
+<pre data-lang="text"><code>사람이 보는 배포판: jay-wiki-20260915-2030
 시스템이 확인하는 원본: 40자리 전체 commit SHA
 실제로 내려받는 대상: 그 SHA로 빌드된 GHCR 이미지
 </code></pre><p>이후 설명에서는 긴 SHA 대신 <code>jay-wiki-20260915-2030</code>이라는 배포판 이름을 사용한다. 새 그림에서도 GHCR 상자에 이 이름을 붙였다. 실제 GHCR 조회와 workflow 검증은 전체 SHA를 사용하므로 설명용 이름을 별도 이미지 태그로 추가할 필요는 없다.</p>
@@ -36,14 +36,12 @@
 <h3 id="각-단계에서-실제로-복사되는-것은-서로-다르다">각 단계에서 실제로 복사되는 것은 서로 다르다</h3>
 <p>“결국 전부 복사하는 것 아닌가?”라는 의문은 파일 이름보다 파일의 역할을 보면 풀린다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>움직이는 것</th>
-<th>어디에서 어디로 가는가</th>
-<th>계속 관리하는 원본인가</th>
+<tbody><tr data-head="1">
+<td>움직이는 것</td>
+<td>어디에서 어디로 가는가</td>
+<td>계속 관리하는 원본인가</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>소스 코드</td>
 <td>내 컴퓨터 → public Git 저장소</td>
 <td><strong>그렇다. 소스 원본은 여기 하나다</strong></td>
@@ -71,7 +69,7 @@
 </tbody></table></div>
 <p>miniPC가 public 저장소를 잠시 내려받는 이유는 현재 배포 스크립트와 Kubernetes 설정이 그 버전의 소스 안에 있기 때문이다. miniPC가 그 코드를 새 원본으로 관리하거나 private 저장소에 다시 올리지는 않는다. 노트북에 저장소를 clone했다고 원격 저장소가 하나 더 생기지 않는 것과 같다.</p>
 <h3 id="기존-방식과-새-방식의-차이는-운영-열쇠의-위치다">기존 방식과 새 방식의 차이는 운영 열쇠의 위치다</h3>
-<pre><code class="hljs language-text">기존
+<pre data-lang="text"><code>기존
 private jay-wiki
   ├─ 소스 코드
   ├─ 검사·이미지 빌드
@@ -88,13 +86,11 @@ private ops
 </code></pre><p>앱을 만드는 결과는 같지만 권한이 닿는 범위가 달라진다. public 저장소에서 들어온 변경은 GitHub가 제공하는 일회성 작업 컴퓨터까지만 간다. 운영 서버를 바꾸는 명령은 private ops에서만 miniPC로 전달된다.</p>
 <h3 id="가장-자주-생기는-질문만-먼저-답하면">가장 자주 생기는 질문만 먼저 답하면</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>질문</th>
-<th>짧은 답</th>
+<tbody><tr data-head="1">
+<td>질문</td>
+<td>짧은 답</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>저장소가 두 개면 코드를 두 번 수정하나?</td>
 <td>아니다. 코드는 public 저장소에서만 수정한다.</td>
 </tr>
@@ -128,15 +124,13 @@ private ops
 <h2 id="jay-wiki에-반영하면-어디까지-자동으로-진행되는가">jay-wiki에 반영하면 어디까지 자동으로 진행되는가</h2>
 <p>현재 제안한 구조는 <strong>소스 반영 한 번으로 운영 배포까지 직행하는 완전 자동 배포가 아니다.</strong> <code>jay-wiki</code> 반영과 운영 반영 사이에 의도적인 정지 지점이 하나 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구간</th>
-<th>시작 조건</th>
-<th>사용하는 Actions</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>구간</td>
+<td>시작 조건</td>
+<td>사용하는 Actions</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>제품 만들기</td>
 <td>public <code>jay-wiki</code>의 <code>main</code> 반영</td>
 <td>public 저장소의 GitHub-hosted runner</td>
@@ -151,7 +145,7 @@ private ops
 </tbody></table></div>
 <p>public Actions가 성공하면 GHCR 창고에 배포 가능한 제품이 생긴다. 그러나 GHCR이 miniPC에 먼저 이미지를 밀어 넣거나 운영을 자동으로 바꾸지는 않는다. GHCR은 요청받은 이미지를 보관하고 내주는 수동적인 창고다.</p>
 <p>private ops에서 배포를 실행하면 두 번째 Actions가 시작된다. 이 Actions는 선택한 배포판이 public <code>main</code>에서 만들어졌는지, 검사가 성공했는지, 해당 GHCR 이미지가 실제로 존재하는지 확인한다. 검증이 끝나면 miniPC runner에 배포 작업을 전달하고, miniPC 위의 k3s가 GHCR에서 이미지를 <strong>당겨와서</strong> 기존 컨테이너를 교체한다.</p>
-<pre><code class="hljs language-text">public jay-wiki main 반영
+<pre data-lang="text"><code>public jay-wiki main 반영
   └─ 자동: 검사 → 빌드 → GHCR 업로드
                          └─ 여기서 대기
 
@@ -160,9 +154,9 @@ private ops에서 배포 승인
 </code></pre><p>기술적으로는 public Actions가 private ops에 이벤트를 보내 운영까지 연달아 실행하게 만들 수 있다. 그러려면 public workflow가 private 저장소를 호출할 자격 증명을 가져야 하고, 잘못 반영된 <code>main</code>도 즉시 운영까지 갈 수 있다. 이번 분리의 목적에는 <strong>빌드는 자동, 운영 배포는 승인 후 시작</strong>하는 방식이 더 잘 맞는다.</p>
 <h2 id="에이전트가-배포-버튼을-대신-누르면-사용자는-한-번만-요청한다">에이전트가 배포 버튼을 대신 누르면 사용자는 한 번만 요청한다</h2>
 <p>구조상으로는 public 빌드와 private 배포가 두 단계지만, 사용자가 매번 두 저장소를 직접 열 필요는 없다. 다음처럼 에이전트에게 운영 배포를 요청하면 된다.</p>
-<pre><code class="hljs language-text">jay-wiki의 최신 main 성공 빌드를 운영에 배포해줘.
+<pre data-lang="text"><code>jay-wiki의 최신 main 성공 빌드를 운영에 배포해줘.
 </code></pre><p>에이전트는 별도의 배포 방식을 만드는 것이 아니라 사람이 GitHub에서 누를 private workflow를 CLI로 대신 실행한다.</p>
-<pre><code class="hljs language-text">사용자의 요청 한 번
+<pre data-lang="text"><code>사용자의 요청 한 번
   → 최신 public main SHA 확인
   → CI와 GHCR 이미지 확인
   → private release record 갱신
@@ -172,15 +166,13 @@ private ops에서 배포 승인
   → 결과 보고
 </code></pre><p>이 방식에서는 사용 경험만 보면 한 번의 요청으로 끝난다. 그러나 시스템 안에는 의도적으로 두 단계가 남는다. public 저장소의 Actions가 private 저장소를 자동 호출하는 것이 아니라, private 저장소 접근 권한을 가진 에이전트가 사용자의 요청을 받아 배포판을 확인하고 workflow를 실행한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>방법</th>
-<th>사람이 하는 일</th>
-<th>public에 private 호출 token 필요</th>
-<th>에이전트가 없을 때</th>
+<tbody><tr data-head="1">
+<td>방법</td>
+<td>사람이 하는 일</td>
+<td>public에 private 호출 token 필요</td>
+<td>에이전트가 없을 때</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>GitHub에서 직접 실행</td>
 <td>private ops의 Run workflow 클릭</td>
 <td>없음</td>
@@ -204,14 +196,12 @@ private ops에서 배포 승인
 <h2 id="먼저-용어부터-짚어-본다">먼저 용어부터 짚어 본다</h2>
 <p>CI/CD를 처음 접하면 저장소, runner, 이미지와 서버가 한 덩어리처럼 보이기 쉽다. 이 글에서 사용하는 단어를 일상적인 물건에 비유하면 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>용어</th>
-<th>하는 일</th>
-<th>비유</th>
+<tbody><tr data-head="1">
+<td>용어</td>
+<td>하는 일</td>
+<td>비유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Git 저장소</td>
 <td>소스와 변경 이력을 보관한다</td>
 <td>설계도 보관함</td>
@@ -268,15 +258,13 @@ private ops에서 배포 승인
 <p>얼마나 줄어드는지는 두 단계로 나눠 봐야 한다. 첫째는 <strong>바뀐 부분만 검사하는 일</strong>이다. 실행 자체가 줄어든다. 둘째는 <strong>저장소를 public으로 바꾸는 일</strong>이다. 남은 실행이 더는 private 할당량을 쓰지 않는다. 둘을 섞으면 실행 시간이 통째로 사라지는 것처럼 오해하기 쉽다.</p>
 <p>비교 기준은 2026년 9월 12일에 완료된 기존 PR 실행 한 쌍이다. GitHub API에서 각 job의 시작·종료 시간을 읽어 계산했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>기존 PR 검사</th>
-<th>job 수</th>
-<th>실제 job 실행시간 합계</th>
-<th>job별 분 올림 추정</th>
+<tbody><tr data-head="1">
+<td>기존 PR 검사</td>
+<td>job 수</td>
+<td>실제 job 실행시간 합계</td>
+<td>job별 분 올림 추정</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>CI 실행 <code>34690294105</code></td>
 <td>5개</td>
 <td>10.70분</td>
@@ -303,15 +291,13 @@ private ops에서 배포 승인
 <li>Security: 변경 범위 선택, 공개 HTTP 경계 검사, 전체 이력 비밀정보 검사</li>
 </ul>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>비교</th>
-<th>기존</th>
-<th>변경 범위 적용 후 예상</th>
-<th>감소량</th>
+<tbody><tr data-head="1">
+<td>비교</td>
+<td>기존</td>
+<td>변경 범위 적용 후 예상</td>
+<td>감소량</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>실행 job</td>
 <td>17개</td>
 <td>5개</td>
@@ -335,15 +321,13 @@ private ops에서 배포 승인
 <h3 id="public-소스-저장소가-되면-남은-소스-검사-할당량은-0분이-된다">public 소스 저장소가 되면 남은 소스 검사 할당량은 0분이 된다</h3>
 <p>GitHub 과금 기준을 보면 public 저장소에서는 표준 GitHub-hosted runner도 self-hosted runner도 분당 요금이 없다. 따라서 같은 PR 검사가 계속 돌아도 소스 저장소 쪽 private 할당량은 다음처럼 바뀐다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>private 저장소 유지</th>
-<th>public 소스 저장소</th>
-<th>private 할당량 감소</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>private 저장소 유지</td>
+<td>public 소스 저장소</td>
+<td>private 할당량 감소</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>기존 전체 PR 검사 기준</td>
 <td>약 34분</td>
 <td>0분</td>
@@ -360,15 +344,13 @@ private ops에서 배포 승인
 <h3 id="운영-배포의-private-할당량은-약-19분에서-35분으로-줄어들-것으로-본다">운영 배포의 private 할당량은 약 19분에서 3~5분으로 줄어들 것으로 본다</h3>
 <p>2026년 9월 11일 성공한 기존 배포 실행 <code>34573861451</code>의 기록은 다음과 같았다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>기존 배포 job</th>
-<th>runner</th>
-<th>실제 시간</th>
-<th>분 올림 추정</th>
+<tbody><tr data-head="1">
+<td>기존 배포 job</td>
+<td>runner</td>
+<td>실제 시간</td>
+<td>분 올림 추정</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>애플리케이션 검증</td>
 <td>GitHub-hosted</td>
 <td>8분 34초</td>
@@ -401,15 +383,13 @@ private ops에서 배포 승인
 </tbody></table></div>
 <p>분리하면 검증과 이미지 빌드는 public 저장소가 한다. private ops에는 배포할 버전이 맞는지 확인하는 검사, miniPC 배포, 운영 smoke test만 남는다. 지금 workflow 초안을 기준으로 버전 검사가 1분 안에 끝나고 smoke test가 기존과 비슷하다면 약 3분이다. 검사에 걸어 둔 timeout 3분을 전부 쓴다고 잡아도 약 5분이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>운영 반영 비교</th>
-<th>기존</th>
-<th>분리안 예상</th>
-<th>감소량</th>
+<tbody><tr data-head="1">
+<td>운영 반영 비교</td>
+<td>기존</td>
+<td>분리안 예상</td>
+<td>감소량</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>private GitHub-hosted 할당량</td>
 <td>약 19분</td>
 <td>약 3~5분</td>
@@ -425,12 +405,12 @@ private ops에서 배포 승인
 <p>private ops의 workflow는 아직 한 번도 실제로 돌리지 않았으므로 3~5분은 재 본 값이 아니다. 첫 preflight와 배포에서 버전 검사·smoke test 시간을 측정해야 확정할 수 있다.</p>
 <h3 id="pr-검사-한-번과-운영-배포-한-번을-묶으면-약-53분에서-35분이다">PR 검사 한 번과 운영 배포 한 번을 묶으면 약 53분에서 3~5분이다</h3>
 <p>앞선 두 기준 실행을 하나의 예시로 합치면 기존 private 할당량은 <code>PR 검사 34분 + 배포 19분 = 53분</code>이다. public 소스와 private ops로 나눈 뒤에는 소스 검사·빌드가 0분이고 private 승인·smoke test만 약 3~5분 남는다.</p>
-<pre><code class="hljs language-text">기존:       34분(PR) + 19분(배포) = 약 53분
+<pre data-lang="text"><code>기존:       34분(PR) + 19분(배포) = 약 53분
 분리 후:     0분(public 소스) + 3~5분(private ops) = 약 3~5분
 예상 감소:  48~50분, 약 90.6~94.3%
 </code></pre><p>할당량을 넘길 때 나가는 돈으로 환산해 보면 — 현재 표준 Linux runner가 분당 0.006달러다 — 한 묶음이 약 0.318달러에서 0.018~0.030달러로 준다. 계정의 무료 분이 남아 있으면 실제 청구액은 둘 다 0달러일 수 있다. 그래서 이 계산의 핵심은 당장의 결제액보다 “매달 정해진 private 시간을 얼마나 덜 쓰느냐”다.</p>
 <p>이 비율을 월간 예상 절감률로 그대로 사용해서는 안 된다. 코드 PR의 변경 범위, 배포 횟수, 캐시 적중 여부와 실패 재실행 횟수가 매달 다르기 때문이다. 전환 후에는 아래 식으로 실제 값을 다시 계산할 수 있다.</p>
-<pre><code class="hljs language-text">절감률 = (기존 private 분 - 전환 후 private 분) / 기존 private 분 × 100
+<pre data-lang="text"><code>절감률 = (기존 private 분 - 전환 후 private 분) / 기존 private 분 × 100
 </code></pre><h2 id="public-저장소에-운영-runner를-그대로-연결하기-어려운-이유">public 저장소에 운영 runner를 그대로 연결하기 어려운 이유</h2>
 <p>self-hosted runner는 남의 코드를 검사하는 도구와 결이 다르다. workflow가 도는 동안 그 컴퓨터의 파일과 네트워크, 연결된 자격 증명에 손이 닿는다. miniPC runner는 실제로 k3s를 바꾸는 일을 하므로, 운영 환경과 맞닿아 있을 수밖에 없다.</p>
 <p>GitHub 공식 문서도 같은 위험을 경고한다. public 저장소는 누구나 fork하고 pull request를 열 수 있다. 그 코드가 self-hosted runner에서 실행된다는 것은, 남이 쓴 코드를 내 컴퓨터가 돌려 준다는 뜻이다. GitHub-hosted runner는 작업마다 새 가상 머신을 받아 쓰고 버리지만, self-hosted runner는 같은 장비를 계속 쓴다. 한 작업에 남은 것이 다음 작업이나 내부 네트워크로 번질 수 있다.</p>
@@ -442,14 +422,12 @@ private ops에서 배포 승인
 <h2 id="두-저장소는-소스를-복제하는-구조가-아니다">두 저장소는 소스를 복제하는 구조가 아니다</h2>
 <p>제안한 구조에는 저장소가 두 개 있지만 역할은 겹치지 않는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>위치</th>
-<th>보관하는 것</th>
-<th>보관하지 않는 것</th>
+<tbody><tr data-head="1">
+<td>위치</td>
+<td>보관하는 것</td>
+<td>보관하지 않는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>public <code>jay-wiki</code></td>
 <td>web·Spring·서비스 소스, 테스트, Dockerfile, 공개 가능한 설계 문서</td>
 <td>운영 자격 증명, 실제 서버 복구 기록, 배포 승인 권한</td>
@@ -493,7 +471,7 @@ private ops에서 배포 승인
 <p>개발자가 <code>jay-wiki</code>의 <code>main</code>에 코드를 반영한다. GitHub-hosted runner는 테스트, 빌드와 공개 적합성 검사를 수행한다. 이 단계의 runner는 miniPC가 아니며 운영 클러스터의 권한도 받지 않는다.</p>
 <h3 id="2-같은-배포판을-구성하는-컨테이너-이미지를-만든다">2. 같은 배포판을 구성하는 컨테이너 이미지를 만든다</h3>
 <p>검사가 통과하면 <code>jay-wiki-20260915-2030</code> 배포판을 구성하는 이미지를 GHCR에 저장한다. 사람이 보는 이름 뒤에서는 각 이미지가 실제 전체 commit SHA로 고정된다.</p>
-<pre><code class="hljs language-text">배포판: jay-wiki-20260915-2030
+<pre data-lang="text"><code>배포판: jay-wiki-20260915-2030
 web: ghcr.io/jaymunsh/jay-wiki-web:&lt;전체-commit-SHA&gt;
 API: ghcr.io/jaymunsh/jay-wiki-backend:&lt;전체-commit-SHA&gt;
 </code></pre><p><code>latest</code>만 사용하면 시간이 지난 뒤 어떤 코드를 배포했는지 모호해진다. 변하지 않는 SHA 태그를 사용하면 public 저장소의 소스, CI 결과와 운영 이미지가 같은 번호로 연결된다.</p>
@@ -501,14 +479,12 @@ API: ghcr.io/jaymunsh/jay-wiki-backend:&lt;전체-commit-SHA&gt;
 <p>운영 workflow에서 <code>jay-wiki-20260915-2030</code> 배포판을 선택한다. 배포 기록은 이 이름과 실제 전체 SHA를 함께 가진다. 둘 다 비밀번호는 아니다. private으로 보호할 것은 이름이나 SHA 자체보다 <strong>그 배포판을 운영에 적용할 수 있는 Actions 권한, runner 연결과 배포 절차</strong>다.</p>
 <p>배포 버전을 넘기는 방식은 두 가지가 가능하다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>방식</th>
-<th>장점</th>
-<th>고려할 점</th>
+<tbody><tr data-head="1">
+<td>방식</td>
+<td>장점</td>
+<td>고려할 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>수동 workflow 입력에 전체 SHA 전달</td>
 <td>구성이 단순하고 별도 파일을 계속 수정하지 않는다</td>
 <td>누가 무엇을 배포했는지는 Actions 실행 기록에서 확인한다</td>
@@ -533,7 +509,7 @@ API: ghcr.io/jaymunsh/jay-wiki-backend:&lt;전체-commit-SHA&gt;
 <p>k3s가 받는 핵심 값은 배포판 이름과 연결된 실제 GHCR 이미지 주소다. k3s는 GHCR에서 이미지를 내려받고 기존 Pod를 새 Pod로 교체한다. rollout이 정상인지 확인한 뒤 간단한 화면·API 점검까지 통과해야 배포 성공으로 판단한다.</p>
 <h2 id="결국-배포할-때-다-올리는-것-아닌가-를-구분해-본다">“결국 배포할 때 다 올리는 것 아닌가?”를 구분해 본다</h2>
 <p>네트워크를 통해 여러 파일이 이동하는 것은 맞다. 하지만 <strong>이동한다</strong>와 <strong>두 저장소에서 원본으로 관리한다</strong>는 다른 말이다.</p>
-<pre><code class="hljs language-text">개발자가 수정하는 원본
+<pre data-lang="text"><code>개발자가 수정하는 원본
   └─ public Git 저장소에 한 번 저장
 
 CI가 만드는 실행 결과
@@ -562,7 +538,7 @@ CI가 만드는 실행 결과
 <h2 id="실패했을-때는-새-빌드보다-이전-sha가-중요하다">실패했을 때는 새 빌드보다 이전 SHA가 중요하다</h2>
 <p>public CI 성공은 “이 코드를 빌드하고 검사했다”는 뜻이다. 운영 환경에서 정상 동작한다는 보장은 아니다. DB 상태, Secret, 스토리지와 네트워크는 CI 환경과 다르기 때문이다.</p>
 <p>배포 workflow는 변경 전 web·API 이미지 주소를 먼저 기록해야 한다. 새 버전 rollout이나 smoke test가 실패하면 그 주소로 되돌린다.</p>
-<pre><code class="hljs language-text">현재 운영 이미지 기록
+<pre data-lang="text"><code>현재 운영 이미지 기록
         ↓
 jay-wiki-20260915-2030 이미지와 CI 성공 확인
         ↓
@@ -575,14 +551,12 @@ jay-wiki-20260915-2030 이미지와 CI 성공 확인
 </code></pre><p>rollback이 새 이미지를 급히 다시 빌드하는 작업이어서는 안 된다. 이미 운영했던 이전 SHA의 이미지를 그대로 지정해야 복구 과정에 새로운 변수를 넣지 않는다.</p>
 <h2 id="다른-구성도-가능하지만-기준이-달라진다">다른 구성도 가능하지만 기준이 달라진다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구성</th>
-<th>장점</th>
-<th>한계</th>
+<tbody><tr data-head="1">
+<td>구성</td>
+<td>장점</td>
+<td>한계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>private 저장소 하나 유지</td>
 <td>구조 변경이 없다</td>
 <td>private Actions 사용량 문제가 남는다</td>
@@ -631,13 +605,11 @@ jay-wiki-20260915-2030 이미지와 CI 성공 확인
 </ol>
 <p>공개 snapshot에는 애플리케이션 코드, 재현 가능한 설정 예제, 공개 문서와 공개를 승인한 글·이미지를 넣는다. 다음 자료는 제외하거나 별도 판단이 끝날 때까지 보류한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>공개 snapshot에 포함</th>
-<th>private 또는 검토 대기</th>
+<tbody><tr data-head="1">
+<td>공개 snapshot에 포함</td>
+<td>private 또는 검토 대기</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>web</code>, <code>spring</code>, <code>services</code>, <code>scripts</code>, 공개용 <code>infra</code></td>
 <td><code>leneu/ops-manual</code>, 자격증명, DB dump와 로컬 백업</td>
 </tr>

@@ -11,14 +11,12 @@
 <p>이 블로그의 목록은 한 페이지 30편으로 나뉘어 있고, 전체·카테고리·태그·검색 네 화면이 모두 페이저를 그린다. 2페이지도 실제로 존재한다. 즉 <strong>페이징은 이미 적용된 상태</strong>다.</p>
 <p>없는 것은 페이징이 아니라 DB에서 자르는 질의다. 지금은 서버가 전체 목록을 주고 화면이 30편만 그린다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>화면에서 자르기 (현재)</th>
-<th>DB에서 자르기</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>화면에서 자르기 (현재)</td>
+<td>DB에서 자르기</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>질의</td>
 <td>전체 조회</td>
 <td><code>LIMIT</code> / <code>OFFSET</code></td>
@@ -58,13 +56,11 @@
 <h2 id="지금-목록이-느린-이유부터-확인했다">지금 목록이 느린 이유부터 확인했다</h2>
 <p>먼저 운영 API를 스무 번 불렀다. 명령줄에서 잰 값이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>응답 크기</td>
 <td>19,857 B (35편)</td>
 </tr>
@@ -86,15 +82,13 @@
 <h2 id="같은-질의가-로컬에서는-17밀리초였다">같은 질의가 로컬에서는 17밀리초였다</h2>
 <p>같은 Spring 애플리케이션을 로컬에서 직접 불렀다. 이쪽은 글이 38편이라 응답이 더 크다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>편수</th>
-<th>응답 크기</th>
-<th>소요 시간</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>편수</td>
+<td>응답 크기</td>
+<td>소요 시간</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>로컬 Spring 직접</td>
 <td>38</td>
 <td>21,603 B</td>
@@ -113,14 +107,12 @@
 <p>명령줄 측정에는 함정이 있었다. <code>curl</code>은 요청마다 새 연결을 맺어 TLS 핸드셰이크를 처음부터 다시 한다. 브라우저는 한 번 맺은 연결을 계속 쓰므로 그 비용을 내지 않는다.</p>
 <p>실제 방문자 쪽에서 개발자 도구로 잰 값은 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구간</th>
-<th>시간</th>
-<th>무엇인가</th>
+<tbody><tr data-head="1">
+<td>구간</td>
+<td>시간</td>
+<td>무엇인가</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Queueing · Stalled · Request sent</td>
 <td>0.62 ms</td>
 <td>연결이 이미 있어 거의 0이다</td>
@@ -145,7 +137,7 @@
 <p>앞의 명령줄 측정에서 연결을 재사용해 다시 재 봤을 때 327밀리초가 나왔는데, 브라우저 실측 337밀리초와 거의 같다. <strong>명령줄의 0.9초는 측정 방식이 만든 값이고, 방문자가 겪는 값은 0.34초다.</strong></p>
 <h2 id="요청이-태평양을-두-번-건너고-있었다">요청이 태평양을 두 번 건너고 있었다</h2>
 <p>317밀리초가 어디로 가는지는 응답 헤더에 적혀 있었다.</p>
-<pre><code class="hljs language-text">Cf-Ray: a329bb443f6cd8c2-SJC
+<pre data-lang="text"><code>Cf-Ray: a329bb443f6cd8c2-SJC
 </code></pre><p>끝의 <code>SJC</code>는 요청이 도달한 Cloudflare 엣지다. <strong>한국에서 접속해도 미국 서부 엣지로 붙는다.</strong> 오리진인 miniPC는 한국에 있으므로 경로는 이렇게 된다.</p>
 <pre class="mermaid">flowchart TB
     A[방문자 · 한국] --&gt; B[Cloudflare 엣지 · 미국 서부]
@@ -155,14 +147,12 @@
 <h2 id="그래서-db-페이징으로-줄어드는-몫을-계산했다">그래서 DB 페이징으로 줄어드는 몫을 계산했다</h2>
 <p>DB 페이징을 넣으면 응답에서 5편이 빠진다. 35편 중 30편만 내려오기 때문이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>현재</th>
-<th>DB 페이징 적용 시</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>현재</td>
+<td>DB 페이징 적용 시</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>응답 크기</td>
 <td>19,857 B</td>
 <td>약 17,000 B (-14%)</td>
@@ -190,7 +180,7 @@
 <p>그리고 셋 모두 해결책이 있다. 어렵지도 않다.</p>
 <h3 id="사이트맵은-전체-목록-api를-그대로-쓰면-된다">사이트맵은 전체 목록 API를 그대로 쓰면 된다</h3>
 <p><code>sitemap.ts</code>는 받아 온 목록을 그대로 URL 항목으로 펼친다.</p>
-<pre><code class="hljs language-ts">...posts.<span class="hljs-title">map</span>(<span class="hljs-function">(<span class="hljs-params">post</span>) =&gt;</span> ({
+<pre data-lang="ts"><code>...posts.<span class="hljs-title">map</span>(<span class="hljs-function">(<span class="hljs-params">post</span>) =&gt;</span> ({
   <span class="hljs-attr">url</span>: <span class="hljs-title">blogAbsoluteUrl</span>(<span class="hljs-title">blogPostHref</span>(post.<span class="hljs-property">id</span>, post.<span class="hljs-property">slug</span>)),
   <span class="hljs-attr">lastModified</span>: post.<span class="hljs-property">publishedAt</span> ? <span class="hljs-keyword">new</span> <span class="hljs-title">Date</span>(post.<span class="hljs-property">publishedAt</span>) : <span class="hljs-literal">undefined</span>,
 }))
@@ -200,12 +190,12 @@
 <p>"페이징을 넣으면 모든 소비자가 페이지를 받아야 한다"고 전제한 것이 착각이었다. 걸림돌로 보였던 것이 사실은 <strong>아무것도 안 해도 되는 자리</strong>였다. 더 줄이고 싶다면 id·slug·발행일만 담는 경량 응답을 두는 선택지가 남아 있지만, 그것도 지금 필요한 일은 아니다.</p>
 <h3 id="공유-카드는-조회수를-안-올리는-단건-조회를-만들면-된다">공유 카드는 조회수를 안 올리는 단건 조회를 만들면 된다</h3>
 <p>이쪽이 가장 알아채기 어려운 자리다. <code>opengraph-image.tsx</code>는 단건 조회 API를 쓰지 않고 목록에서 글을 찾는다.</p>
-<pre><code class="hljs language-tsx"><span class="hljs-comment">// 단건 조회 API 는 조회수를 올린다. 크롤러가 카드를 받을 때마다 오르면 통계가 망가지므로 목록에서 찾는다.</span>
+<pre data-lang="tsx"><code><span class="hljs-comment">// 단건 조회 API 는 조회수를 올린다. 크롤러가 카드를 받을 때마다 오르면 통계가 망가지므로 목록에서 찾는다.</span>
 <span class="hljs-keyword">const</span> post = (<span class="hljs-keyword">await</span> <span class="hljs-title">getBlogPosts</span>()).<span class="hljs-title">find</span>(<span class="hljs-function">(<span class="hljs-params">p</span>) =&gt;</span> <span class="hljs-title">String</span>(p.<span class="hljs-property">id</span>) === id);
 <span class="hljs-keyword">const</span> src = <span class="hljs-title">blogAbsoluteUrl</span>(post?.<span class="hljs-property">coverImageUrl</span> ?? <span class="hljs-string">'/og-image-1200x630.png'</span>);
 </code></pre><p>목록에 없는 id를 찾으면 <code>find</code>가 <code>undefined</code>를 주고, 옵셔널 체이닝이 그것을 받아 기본 이미지로 넘어간다. 오류도 로그도 없다. 31번째 이후 글을 공유하면 표지 대신 사이트 기본 카드가 나가는데, 이것을 알아차리려면 그 글을 실제로 어딘가에 공유해 봐야 한다.</p>
 <p><strong>단건 조회로 바꾸면 되는 것 아니냐</strong>는 것이 자연스러운 질문이고, 답은 그렇다는 쪽이다. 걸림돌이던 조회수 문제도 실제 코드를 보면 생각보다 작다.</p>
-<pre><code class="hljs language-java"><span class="hljs-meta">@GetMapping("/posts/{id}")</span>
+<pre data-lang="java"><code><span class="hljs-meta">@GetMapping("/posts/{id}")</span>
 <span class="hljs-keyword">public</span> BlogPostDto <span class="hljs-title">post</span><span class="hljs-params">(<span class="hljs-meta">@PathVariable</span> Long id, HttpServletRequest request)</span> {
     <span class="hljs-type">BlogPostDto</span> <span class="hljs-variable">found</span> <span class="hljs-operator">=</span> postService.get(id);
     stats.recordView(id, ClientIpResolver.resolve(request), request.getHeader(<span class="hljs-string">"referer"</span>),
@@ -216,22 +206,20 @@
 <p>카드에 필요한 것이 표지 주소 하나뿐이므로, 본문까지 실어 보내지 않는 가벼운 응답으로 두면 지금보다 오히려 가벼워진다. 목록 전체를 받아 배열을 훑던 일이 id 하나로 바로 찾는 일이 되기 때문이다.</p>
 <h3 id="관련-글은-전용-질의를-두는-편이-지금보다-낫다">관련 글은 전용 질의를 두는 편이 지금보다 낫다</h3>
 <p>글 하단의 관련 글은 같은 카테고리 목록을 통째로 받아 다섯 편을 고른다.</p>
-<pre><code class="hljs language-tsx">post.<span class="hljs-property">categorySlug</span> ? <span class="hljs-title">getBlogPostsByCategory</span>(post.<span class="hljs-property">categorySlug</span>) : <span class="hljs-title">Promise</span>.<span class="hljs-title">resolve</span>([])
+<pre data-lang="tsx"><code>post.<span class="hljs-property">categorySlug</span> ? <span class="hljs-title">getBlogPostsByCategory</span>(post.<span class="hljs-property">categorySlug</span>) : <span class="hljs-title">Promise</span>.<span class="hljs-title">resolve</span>([])
 ...
 <span class="hljs-keyword">const</span> others = sameCategory.<span class="hljs-title">filter</span>(<span class="hljs-function">(<span class="hljs-params">p</span>) =&gt;</span> p.<span class="hljs-property">id</span> !== post.<span class="hljs-property">id</span>).<span class="hljs-title">slice</span>(<span class="hljs-number">0</span>, <span class="hljs-number">5</span>);
 </code></pre><p>카테고리 API도 페이지 형태가 되면 한 카테고리에 30편이 넘을 때부터 뒤쪽 글이 후보에서 빠진다. 지금은 가장 큰 카테고리가 열 편 남짓이라 여유가 있다.</p>
 <p><strong>해결은 <code>/posts/{id}/related?limit=5</code> 같은 전용 경로를 두는 것이다.</strong> DB에서 같은 카테고리 다섯 편만 뽑아 오면 되므로, 전체를 받아 자바스크립트에서 자르는 지금보다 구조가 낫다. 카테고리에 글이 몇 편이든 응답이 다섯 편으로 고정된다.</p>
 <h3 id="정리">정리</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>소비자</th>
-<th>잘리면 생기는 일</th>
-<th>해결</th>
-<th>드는 값</th>
+<tbody><tr data-head="1">
+<td>소비자</td>
+<td>잘리면 생기는 일</td>
+<td>해결</td>
+<td>드는 값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>사이트맵</td>
 <td>31번째 이후 URL 누락</td>
 <td>전체 목록 API를 계속 쓴다</td>
@@ -254,14 +242,12 @@
 <h2 id="그런데도-지금-옮기기로-했다">그런데도 지금 옮기기로 했다</h2>
 <p>여기까지 재고 나면 "지금은 그냥 두자"가 자연스러운 결론이다. 실제로 처음에는 그렇게 정리했다. 옮길 기준을 숫자로 적어 두고, 그 선에 닿으면 그때 옮기자는 쪽이었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>신호</th>
-<th>기준</th>
-<th>현재 값</th>
+<tbody><tr data-head="1">
+<td>신호</td>
+<td>기준</td>
+<td>현재 값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>목록 응답 크기</td>
 <td>100 KB 초과</td>
 <td>19.9 KB</td>
@@ -279,14 +265,12 @@
 </tbody></table></div>
 <p>그런데 이 표를 적고 나서 질문이 하나 남았다. <strong>어차피 180편에서 반드시 해야 하는 일이라면, 35편인 지금 하는 것과 180편일 때 하는 것 중 어느 쪽이 싼가.</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>지금 옮기기</th>
-<th>180편에서 옮기기</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>지금 옮기기</td>
+<td>180편에서 옮기기</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>손봐야 할 소비자</td>
 <td>셋</td>
 <td>셋 + 그 사이 늘어난 것</td>
@@ -312,14 +296,12 @@
 <h2 id="목록-조회-api-하나를-네-화면이-함께-쓰게-만든다">목록 조회 API 하나를 네 화면이 함께 쓰게 만든다</h2>
 <p>지금은 목록을 주는 경로가 넷으로 갈라져 있고, 자르는 일은 화면이 각자 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>화면</th>
-<th>지금 부르는 것</th>
-<th>자르는 곳</th>
+<tbody><tr data-head="1">
+<td>화면</td>
+<td>지금 부르는 것</td>
+<td>자르는 곳</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>전체</td>
 <td><code>/posts</code></td>
 <td>화면</td>
@@ -341,7 +323,7 @@
 </tr>
 </tbody></table></div>
 <p>넷 다 "조건에 맞는 글을 페이지 단위로 달라"는 같은 요청이다. 그래서 조건만 다른 하나의 질의로 묶는다.</p>
-<pre><code class="hljs language-text">GET /api/blog/posts?page=1&amp;size=30
+<pre data-lang="text"><code>GET /api/blog/posts?page=1&amp;size=30
 GET /api/blog/posts?category=tech-lab&amp;page=1&amp;size=30
 GET /api/blog/posts?tag=mlx&amp;page=1&amp;size=30
 GET /api/blog/search?q=페이징&amp;page=1&amp;size=30
@@ -351,13 +333,11 @@ GET /api/blog/search?q=페이징&amp;page=1&amp;size=30
 <p><code>?size=100000</code> 한 번이면 페이징이 통째로 무력화되기 때문이다. 페이징을 넣은 이유가 전체를 한 번에 안 주려는 것인데, 크기를 자유롭게 열어 두면 그 문을 다시 여는 셈이다.</p>
 <p>그래서 <strong>크기를 자유로운 정수가 아니라 정해진 선택지로 다룬다.</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>다루는 방식</th>
-<th>문제</th>
+<tbody><tr data-head="1">
+<td>다루는 방식</td>
+<td>문제</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>int size</code> 를 그대로 받는다</td>
 <td>임의의 큰 값으로 전체를 긁을 수 있다</td>
 </tr>
@@ -375,14 +355,12 @@ GET /api/blog/search?q=페이징&amp;page=1&amp;size=30
 <p>응답도 마찬가지다. 항목 배열만 주면 화면이 총 편수와 마지막 페이지를 알 수 없으므로, 항목과 페이지 정보를 함께 담는 껍데기를 하나 두고 목록과 검색이 같이 쓴다. 안에 담기는 타입만 다르고 껍데기는 하나다.</p>
 <p>정리하면 새로 만드는 것은 셋이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>무엇</th>
-<th>하는 일</th>
-<th>왜 따로 두나</th>
+<tbody><tr data-head="1">
+<td>무엇</td>
+<td>하는 일</td>
+<td>왜 따로 두나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>조회 조건 객체</td>
 <td>카테고리·태그·검색어·페이지·크기를 묶는다</td>
 <td>조건이 늘어도 서명이 안 바뀐다</td>
@@ -402,14 +380,12 @@ GET /api/blog/search?q=페이징&amp;page=1&amp;size=30
 <h2 id="옮기고-나서-다시-쟀다">옮기고 나서 다시 쟀다</h2>
 <p>설계한 대로 만들고 같은 조건에서 다시 쟀다. 로컬 서버 기준이고, 이 시점의 글은 39편이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>대상</th>
-<th>응답 크기</th>
-<th>소요 시간</th>
+<tbody><tr data-head="1">
+<td>대상</td>
+<td>응답 크기</td>
+<td>소요 시간</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>전체 목록 API (39편)</td>
 <td>22,194 B</td>
 <td>0.018 ~ 0.028 s</td>
@@ -428,14 +404,12 @@ GET /api/blog/search?q=페이징&amp;page=1&amp;size=30
 <p><strong>응답은 21% 작아졌고 시간은 그대로다.</strong> 앞에서 계산한 그대로다. size를 10으로 줄이면 시간이 12밀리초로 내려가는데, 이것은 직렬화할 항목이 4분의 1이 되어서지 페이징 자체의 효과라고 보기는 어렵다.</p>
 <p>이 결과를 실패로 읽으면 안 된다. 애초에 판정 기준을 이렇게 잡아 두었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>볼 것</th>
-<th>기대</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>볼 것</td>
+<td>기대</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>응답 크기</td>
 <td>편수가 늘어도 고정되는가</td>
 <td>30편 몫으로 고정됐다</td>
@@ -473,21 +447,19 @@ GET /api/blog/search?q=페이징&amp;page=1&amp;size=30
 <h2 id="페이징과-별개로-진짜-병목은-그대로-남는다">페이징과 별개로, 진짜 병목은 그대로 남는다</h2>
 <p>317밀리초는 페이징을 옮겨도 1밀리초도 줄지 않는다. 이쪽을 손대는 방법은 하나뿐이다.</p>
 <p>응답 헤더가 지금 상태를 그대로 보여 준다.</p>
-<pre><code class="hljs language-text">Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+<pre data-lang="text"><code>Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
 Cf-Cache-Status: DYNAMIC
 </code></pre><p><strong>Next 가 캐시 금지를 명시해서 보내므로 Cloudflare 가 손댈 수 없다.</strong> 그래서 모든 요청이 오리진까지 간다.</p>
 <p>목록 응답을 엣지에서 캐시하면 태평양 왕복이 두 번에서 한 번으로 준다. 엣지가 가진 것을 바로 주면 되기 때문이다. 317밀리초 중 오리진까지 다녀오는 몫이 사라지므로, 페이징으로 얻은 3밀리초와는 자릿수가 다르다.</p>
 <p>문제는 캐시가 낡는 것인데, 이 블로그는 발행 시점을 스크립트가 정확히 알고 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>방법</th>
-<th>오리진 왕복이 사라지나</th>
-<th>낡은 목록이 보이나</th>
-<th>드는 값</th>
+<tbody><tr data-head="1">
+<td>방법</td>
+<td>오리진 왕복이 사라지나</td>
+<td>낡은 목록이 보이나</td>
+<td>드는 값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>시간 기반 만료</td>
 <td>만료 주기 동안만</td>
 <td>만료 주기만큼</td>

@@ -200,6 +200,78 @@
     document.head.appendChild(s);
   }
 
+  /* ---- 본문 표 ----
+     티스토리 에디터는 th 가 든 머리줄을 표 앞의 맨 글자(「구분 MVP 범위」)로 빼낸다. 칸 경계는 사라진다.
+     - convert.mjs 가 남긴 tr[data-head] 가 있으면 그 줄이 머리줄이다(새로 옮기는 글).
+     - 표 앞에 빠진 머리줄 글자가 있고 낱말 수가 칸 수와 같으면 머리줄을 되살린다. 다르면 표 제목(.table-cap)으로 둔다.
+     - 빠진 글자가 없는 표(에디터에서 바로 만든 표)는 첫 줄을 머리줄로 본다.
+     가로로 넘치면 .table-scroll 만 옆으로 밀린다. 작업물 표는 위에서 카드로 바뀌었다. */
+  if (body) $$('table', body).forEach(function (table) {
+    if (table.closest('.another_category')) return;
+    var host = table.parentNode;
+    var lost = '';
+    if (host.tagName === 'DIV' && host !== body && !host.classList.contains('table-scroll')) {
+      Array.prototype.slice.call(host.childNodes).forEach(function (n) {
+        if (n.nodeType === 3 && n.nodeValue.trim()) { lost += ' ' + n.nodeValue.trim(); n.nodeValue = ''; }
+      });
+      lost = lost.trim();
+    }
+    var first = table.rows[0];
+    var cols = first ? first.cells.length : 0;
+    var head = !!table.querySelector('tr[data-head]');
+    if (!head && lost) {
+      var words = lost.split(/\s+/);
+      if (words.length === cols) {
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-head', '1');
+        words.forEach(function (w) { var td = document.createElement('td'); td.textContent = w; tr.appendChild(td); });
+        first.parentNode.insertBefore(tr, first);
+        head = true;
+      } else {
+        var cap = document.createElement('p');
+        cap.className = 'table-cap';
+        cap.textContent = lost;
+        host.insertBefore(cap, table);
+      }
+    } else if (!head && first) {
+      first.setAttribute('data-head', '1');
+      head = true;
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'table-scroll';
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+
+  /* ---- 코드 블록 문법 색 (highlight.js) ----
+     티스토리가 pre 에 붙이는 class(routeros·ruby…)는 에디터의 추정이라 믿지 않는다.
+     convert.mjs 가 남긴 pre[data-lang] 이 있으면 그 언어로, 없으면 흔한 언어 안에서 자동 감지한다.
+     자동 감지가 자신 없으면(relevance < 8, 대개 한글 예시 글) 칠하지 않는다. mermaid 는 건너뛴다. */
+  var codeBlocks = body ? $$('pre > code', body).filter(function (c) { return !c.parentNode.classList.contains('mermaid'); }) : [];
+  if (codeBlocks.length) {
+    var ALIAS = { tsx: 'typescript', jsx: 'javascript', zsh: 'bash', sh: 'bash', console: 'bash', html: 'xml', yml: 'yaml' };
+    var AUTO = ['bash', 'javascript', 'typescript', 'python', 'java', 'json', 'yaml', 'sql', 'xml', 'css', 'markdown', 'go', 'kotlin', 'dockerfile'];
+    var paint = function () {
+      codeBlocks.forEach(function (code) {
+        var lang = (code.parentNode.getAttribute('data-lang') || '').toLowerCase();
+        lang = ALIAS[lang] || lang;
+        if (lang === 'text' || lang === 'plaintext' || lang === 'mermaid') return;
+        var src = code.textContent, res = null;
+        try {
+          if (lang && window.hljs.getLanguage(lang)) res = window.hljs.highlight(src, { language: lang, ignoreIllegals: true });
+          else if (!lang) { res = window.hljs.highlightAuto(src, AUTO.filter(function (l) { return window.hljs.getLanguage(l); })); if (res.relevance < 8) res = null; }
+        } catch (e) { res = null; }
+        if (!res) return;
+        code.innerHTML = res.value;
+        code.classList.add('hljs');
+      });
+    };
+    var hs = document.createElement('script');
+    hs.src = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js';
+    hs.onload = paint;
+    document.head.appendChild(hs);
+  }
+
   /* ---- 목록 날짜를 2026.12.03 한 형식으로 ----
      티스토리는 오늘 글을 시각(13:45:43)으로, 다른 목록은 「2026. 10. 10.」처럼 준다. 오늘은 한국 시간 기준 */
   function pad(n) { return (n < 10 ? '0' : '') + n; }

@@ -19,15 +19,13 @@
 </ul>
 <h3 id="실무-선택">실무 선택</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>우선순위</th>
-<th>추천 조합</th>
-<th>측정 속도</th>
-<th>비고</th>
+<tbody><tr data-head="1">
+<td>우선순위</td>
+<td>추천 조합</td>
+<td>측정 속도</td>
+<td>비고</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>순수 생성 속도</td>
 <td><code>Qwen3.8-27B-4bit + DFlash2</code></td>
 <td><strong>16.52 tok/s</strong></td>
@@ -85,15 +83,13 @@
 </ul>
 <p>공개 결과는 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>draft 설정</th>
-<th>acceptance</th>
-<th>지속 속도</th>
-<th>해석</th>
+<tbody><tr data-head="1">
+<td>draft 설정</td>
+<td>acceptance</td>
+<td>지속 속도</td>
+<td>해석</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>기본 <code>w4</code></td>
 <td>0.000</td>
 <td>8.15 tok/s</td>
@@ -116,7 +112,7 @@
 <strong>DFlash2 draft의 activation 정밀도와 block 설정이 맞으면 특정 직접 실행 경로에서
 27 tok/s대가 관측될 수 있다</strong>는 것이다.</p>
 <p>원문 재현 명령은 다음과 같다.</p>
-<pre><code class="hljs language-bash">dflash benchmark \
+<pre data-lang="bash"><code>dflash benchmark \
   --model mlx-community/Qwen3.8-27B-4bit \
   --draft z-lab/Qwen3.8-27B-DFlash2 \
   --draft-quant w4a32:gs64 \
@@ -150,18 +146,16 @@
 경로는 서로 대체 관계이므로, DFlash2 결과는 MTP 결과가 아니다.</p>
 <h3 id="4-2-결과">4.2 결과</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>run_id</th>
-<th>target</th>
-<th>출력</th>
-<th>속도</th>
-<th>TTFT</th>
-<th>peak memory</th>
-<th>acceptance</th>
+<tbody><tr data-head="1">
+<td>run_id</td>
+<td>target</td>
+<td>출력</td>
+<td>속도</td>
+<td>TTFT</td>
+<td>peak memory</td>
+<td>acceptance</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>1bade19b</code></td>
 <td><code>Qwen3.8-27B-4bit</code></td>
 <td>4,096</td>
@@ -178,14 +172,12 @@ oMLX에서 실패했다고 볼 수는 없다. oMLX 로그에 draft 로드와 spe
 남았고, acceptance도 72.1%로 확인됐기 때문이다.</p>
 <h3 id="4-3-공개-수치와-직접-비교할-때의-차이">4.3 공개 수치와 직접 비교할 때의 차이</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>공개 Issue #60</th>
-<th>이번 oMLX 실행</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>공개 Issue #60</td>
+<td>이번 oMLX 실행</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>런타임</td>
 <td><code>dflash-mlx</code> 직접 CLI</td>
 <td>oMLX 0.6.3rc3 API/GUI 서버</td>
@@ -239,7 +231,7 @@ oMLX에서 실패했다고 볼 수는 없다. oMLX 로그에 draft 로드와 spe
 개념이라는 점이었다.</p>
 <h3 id="5-1-qwen3-8-본체는-omlx에서-vlm으로-인식된다">5.1 Qwen3.8 본체는 oMLX에서 VLM으로 인식된다</h3>
 <p>oMLX discovery 로그는 다음 본체들을 모두 이렇게 분류했다.</p>
-<pre><code class="hljs language-text">Qwen3.8-27B-4bit   -&gt; type: vlm, engine: vlm
+<pre data-lang="text"><code>Qwen3.8-27B-4bit   -&gt; type: vlm, engine: vlm
 Qwen3.8-27B-nvfp4  -&gt; type: vlm, engine: vlm
 Qwen3.8-27B-mxfp4  -&gt; type: vlm, engine: vlm
 </code></pre><p>따라서 이름에 <code>4bit</code>, <code>nvfp4</code>, <code>mxfp4</code>가 붙었다고 해서 순수 텍스트 전용 engine을
@@ -247,7 +239,7 @@ Qwen3.8-27B-mxfp4  -&gt; type: vlm, engine: vlm
 로드된다.</p>
 <h3 id="5-2-mtp-파일은-본체가-아니라-draft다">5.2 MTP 파일은 본체가 아니라 draft다</h3>
 <p>다음 파일들은 27B target 본체가 아니다.</p>
-<pre><code class="hljs language-text">Qwen3.8-27B-MTP-4bit
+<pre data-lang="text"><code>Qwen3.8-27B-MTP-4bit
 Qwen3.8-27B-MTP-nvfp4
 Qwen3.8-27B-MTP-mxfp4
 </code></pre><p>이 파일들은 MTP draft 가중치만 담고 있으며, target 본체와 함께 사용해야 한다.
@@ -255,14 +247,12 @@ Qwen3.8-27B-MTP-mxfp4
 27B 모델을 대체할 수 없다.</p>
 <h3 id="5-3-lightning-mtp와-vlm-mtp">5.3 Lightning MTP와 VLM MTP</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>경로</th>
-<th>대표 모델</th>
-<th>oMLX 설정</th>
+<tbody><tr data-head="1">
+<td>경로</td>
+<td>대표 모델</td>
+<td>oMLX 설정</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>native/Lightning MTP</td>
 <td><code>Jundot/Qwen3.8-27B-oQ4e-mtp</code></td>
 <td><code>mtp_enabled=true</code>, <code>vlm_mtp_enabled=false</code></td>
@@ -295,20 +285,18 @@ Qwen3.8 VLM 본체에 external MTP draft를 붙이는 실행 경로의 이름이
 </ul>
 <h3 id="6-2-결과">6.2 결과</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>run_id</th>
-<th>target</th>
-<th>MTP 경로</th>
-<th>draft</th>
-<th>속도</th>
-<th>TTFT</th>
-<th>peak memory</th>
-<th>MTP 수용률</th>
-<th>토큰/라운드</th>
+<tbody><tr data-head="1">
+<td>run_id</td>
+<td>target</td>
+<td>MTP 경로</td>
+<td>draft</td>
+<td>속도</td>
+<td>TTFT</td>
+<td>peak memory</td>
+<td>MTP 수용률</td>
+<td>토큰/라운드</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>b55bd1ec</code></td>
 <td><code>oQ4e-mtp</code></td>
 <td>Lightning/native</td>
@@ -356,7 +344,7 @@ Qwen3.8 VLM 본체에 external MTP draft를 붙이는 실행 경로의 이름이
 <h3 id="6-3-해석">6.3 해석</h3>
 <h4>MTP는 모두 실제 작동했다</h4>
 <p>각 모델의 oMLX 로그에 다음과 같은 형태의 기록이 남았다.</p>
-<pre><code class="hljs language-text">VLM MTP enabled for Qwen3.8-27B-...
+<pre data-lang="text"><code>VLM MTP enabled for Qwen3.8-27B-...
 VLM MTP drafter loaded: ...MTP-...
 vlm_mtp stats: accepted=.../... tokens_per_round=...
 </code></pre><p>따라서 4bit MTP가 11.75 tok/s로 나온 원인을 “MTP가 꺼져 있었다”라고 볼 수
@@ -381,16 +369,14 @@ target 쪽 양자화·실행 경로 비용으로 보는 편이 타당하다.</p>
 <h2 id="7-과거-실행과-최종-실행의-차이">7. 과거 실행과 최종 실행의 차이</h2>
 <p>최종 비교 이전에도 짧은 smoke test와 다른 컨텍스트 상한으로 몇 차례 실행했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>run_id</th>
-<th>모델</th>
-<th>조건</th>
-<th>속도</th>
-<th>용도</th>
+<tbody><tr data-head="1">
+<td>run_id</td>
+<td>모델</td>
+<td>조건</td>
+<td>속도</td>
+<td>용도</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>4c6115a2</code></td>
 <td>4bit + VLM MTP</td>
 <td>max 256, temperature 0.0, context 98,304</td>
@@ -491,7 +477,7 @@ vision-language 모델로 표시되어 있다. <code>Text-only mode</code>가 �
 기준은 순수 생성 속도라면 <code>4bit + DFlash2</code>, MTP 방식이라면 <code>mxfp4 + VLM MTP</code>다.</p>
 <h2 id="10-재현-명령">10. 재현 명령</h2>
 <p>oMLX 서버가 실행 중이고 <code>.env.local</code>에 <code>OMLX_API_KEY</code>가 있다는 전제다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">set</span> -a
+<pre data-lang="bash"><code><span class="hljs-built_in">set</span> -a
 <span class="hljs-built_in">source</span> .env.local
 <span class="hljs-built_in">set</span> +a
 
@@ -505,21 +491,21 @@ vision-language 모델로 표시되어 있다. <code>Text-only mode</code>가 �
   --<span class="hljs-built_in">timeout</span> 900 \
   --note <span class="hljs-string">'qwen38-4bit-vlm-mtp-web-4k'</span>
 </code></pre><p>모델명만 다음처럼 바꾸면 MTP 비교를 재현할 수 있다.</p>
-<pre><code class="hljs language-text">Qwen3.8-27B-mxfp4
+<pre data-lang="text"><code>Qwen3.8-27B-mxfp4
 Qwen3.8-27B-nvfp4
 Qwen3.8-27B-4bit
 </code></pre><p>각 모델에 맞는 draft가 oMLX 모델 목록에 있어야 한다.</p>
-<pre><code class="hljs language-text">Qwen3.8-27B-MTP-mxfp4
+<pre data-lang="text"><code>Qwen3.8-27B-MTP-mxfp4
 Qwen3.8-27B-MTP-nvfp4
 Qwen3.8-27B-MTP-4bit
 </code></pre><h2 id="11-로그에서-확인해야-하는-항목">11. 로그에서 확인해야 하는 항목</h2>
 <h3 id="vlm-mtp-조합">VLM MTP 조합</h3>
-<pre><code class="hljs language-text">VLM MTP drafter loaded
+<pre data-lang="text"><code>VLM MTP drafter loaded
 VLM MTP drafter attached to engine
 VLM MTP enabled for Qwen3.8-27B-...
 vlm_mtp stats: accepted=... tokens_per_round=...
 </code></pre><h3 id="native-lightning-mtp-조합">native/Lightning MTP 조합</h3>
-<pre><code class="hljs language-text">MTP path activated
+<pre data-lang="text"><code>MTP path activated
 MTP[...] accept=...
 </code></pre><h3 id="잘못된-비교로-보지-말아야-할-경우">잘못된 비교로 보지 말아야 할 경우</h3>
 <ul>

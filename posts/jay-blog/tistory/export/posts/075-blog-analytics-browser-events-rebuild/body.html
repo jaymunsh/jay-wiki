@@ -11,14 +11,12 @@
 <h2 id="상세-api를-읽으면-독자가-없어도-조회수가-올랐다">상세 API를 읽으면 독자가 없어도 조회수가 올랐다</h2>
 <p>블로그의 공개 상세 API를 확인하니 글을 찾은 직후 조회수 기록 함수를 호출하고 있었다. 글이 존재하는 한 브라우저 화면을 열었는지, 동기화 스크립트가 읽었는지와 관계없이 같은 경로를 탔다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>요청</th>
-<th>기존 결과</th>
-<th>개편 후 결과</th>
+<tbody><tr data-head="1">
+<td>요청</td>
+<td>기존 결과</td>
+<td>개편 후 결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>글 비교 스크립트가 상세 API 읽기</td>
 <td>조회 증가</td>
 <td>읽기만 수행</td>
@@ -46,14 +44,12 @@
 <p>새 방식에서는 브라우저에 하루 동안 유지되는 임의 번호를 둔다. 한국 시간 자정에 만료되고, 서버에는 날짜와 비밀값으로 다시 변환한 대조값을 저장한다. 원본 번호와 IP를 통계 DB에 남기지 않는다.</p>
 <p>이 값을 사람 수라고 부르지는 않았다. 한 사람이 노트북과 휴대폰을 쓰면 둘이고, 저장소를 지우면 다시 구분될 수 있다. 같은 브라우저로 여러 사람이 읽는 상황도 알 수 없다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지표</th>
-<th>새 정의</th>
-<th>해석할 때 주의할 점</th>
+<tbody><tr data-head="1">
+<td>지표</td>
+<td>새 정의</td>
+<td>해석할 때 주의할 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>조회</td>
 <td>공개 페이지가 화면에 약 1초 이상 표시됨</td>
 <td>아주 짧은 방문은 빠짐</td>
@@ -94,7 +90,7 @@
 <p>모든 자동화를 알아낼 수 있는 것은 아니다. 일반 브라우저처럼 행동하는 봇은 들어올 수 있고, 스크립트를 막은 실제 독자는 빠질 수 있다. 표시 이벤트를 받는 방식은 사람을 증명하는 수단이 아니라 기존 API 호출보다 읽기 상황에 가까운 관측 방식이다.</p>
 <h3 id="화면-표시-조건은-브라우저-타이머에서-확인한다">화면 표시 조건은 브라우저 타이머에서 확인한다</h3>
 <p>다음은 <code>BrowserAnalytics.tsx</code>의 1초 간격 타이머 안에서 조회를 보내는 부분이다. 날짜 전환·세션 갱신과 정리 코드는 생략했다. 독립 실행 예제가 아니라 실제 구현의 핵심 발췌다.</p>
-<pre><code class="hljs language-typescript"><span class="hljs-keyword">if</span> (<span class="hljs-variable">document</span>.<span class="hljs-property">visibilityState</span> !== <span class="hljs-string">'visible'</span> || sending) <span class="hljs-keyword">return</span>;
+<pre data-lang="typescript"><code><span class="hljs-keyword">if</span> (<span class="hljs-variable">document</span>.<span class="hljs-property">visibilityState</span> !== <span class="hljs-string">'visible'</span> || sending) <span class="hljs-keyword">return</span>;
 <span class="hljs-comment">// 날짜 전환과 세션 갱신 생략</span>
 active++;
 <span class="hljs-keyword">if</span> (!sent &amp;&amp; attempts &lt; <span class="hljs-number">3</span>) {
@@ -108,13 +104,11 @@ active++;
 <h2 id="한-번의-방문에서-세-종류의-번호가-다른-일을-한다">한 번의 방문에서 세 종류의 번호가 다른 일을 한다</h2>
 <p>공유 링크로 글에 들어와 다른 글을 읽고 새로고침하는 상황을 따라가면 집계 단위가 드러난다. 브라우저 번호는 그날의 중복 방문을 구분하고, 세션 번호는 탭 안에서 이어지는 방문을 묶고, 이벤트 번호는 한 번 표시된 페이지의 전송을 구분한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>행동</th>
-<th>번호와 집계의 변화</th>
+<tbody><tr data-head="1">
+<td>행동</td>
+<td>번호와 집계의 변화</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>처음 글을 열고 화면에 표시</td>
 <td>브라우저·세션·이벤트 번호를 준비하고, 표시 조건을 충족하면 조회를 보낸다</td>
 </tr>
@@ -143,7 +137,7 @@ active++;
 <p>여기서 활동은 키보드나 마우스를 움직였다는 뜻이 아니다. 현재 구현은 화면에 보이는 동안 타이머로 마지막 활동 시점을 갱신한다. 화면을 켜 둔 채 자리를 비우면 방문이 이어질 수 있다. 이 한계를 숨기지 않고 방문당 조회나 참여율을 보조 지표로 읽는다.</p>
 <p>수집 요청에는 사이트, 정규화한 페이지, 세 종류의 임의 번호, 축약한 출처, 제한된 캠페인, 이벤트 종류를 보낸다. 서버는 Origin과 사이트의 대응, 공개 페이지 여부, 입력 길이, 관리자·봇·수집 거부 조건, 요청량을 확인한 뒤 저장한다. 검증을 통과하지 못한 요청이 통계에 들어오지 않는지 별도로 테스트했다.</p>
 <p>실제 요청은 다음처럼 보낸다. <code>payload</code>에는 앞서 준비한 <code>site</code>, <code>page</code>, <code>eventId</code>, <code>visitorId</code>, <code>sessionId</code>, <code>referrer</code>, <code>campaign</code>이 들어 있다. 새 표시에서는 이벤트 번호를 만들고, 같은 표시의 재시도에서는 이 객체를 유지한다.</p>
-<pre><code class="hljs language-typescript"><span class="hljs-keyword">const</span> r = <span class="hljs-keyword">await</span> <span class="hljs-title">fetch</span>(<span class="hljs-string">'/api/bff/analytics/events'</span>, {
+<pre data-lang="typescript"><code><span class="hljs-keyword">const</span> r = <span class="hljs-keyword">await</span> <span class="hljs-title">fetch</span>(<span class="hljs-string">'/api/bff/analytics/events'</span>, {
   <span class="hljs-attr">method</span>: <span class="hljs-string">'POST'</span>,
   <span class="hljs-attr">headers</span>: { <span class="hljs-string">'content-type'</span>: <span class="hljs-string">'application/json'</span> },
   <span class="hljs-attr">body</span>: <span class="hljs-title">JSON</span>.<span class="hljs-title">stringify</span>({ ...payload, <span class="hljs-keyword">type</span> }),
@@ -160,7 +154,7 @@ active++;
 <p>‘직접 유입’이라는 이름도 ‘직접 / 출처 미상’으로 바꿨다. referrer가 비었다고 주소를 직접 입력했다고 확정할 수는 없다. 앱 공유나 브라우저의 출처 전달 정책 때문에 빠졌을 수 있다. 새 화면은 모르는 값을 직접 방문이라고 단정하지 않는다.</p>
 <h3 id="브라우저에서-줄이고-서버에서-다시-분류한다">브라우저에서 줄이고 서버에서 다시 분류한다</h3>
 <p><code>analyticsAttribution.ts</code>는 문서 진입 시 출처와 쿼리를 읽는다. 출처는 HTTP·HTTPS URL의 origin만 남긴다. 다음은 해당 부분이다.</p>
-<pre><code class="hljs language-typescript"><span class="hljs-keyword">let</span> origin = <span class="hljs-string">''</span>;
+<pre data-lang="typescript"><code><span class="hljs-keyword">let</span> origin = <span class="hljs-string">''</span>;
 <span class="hljs-keyword">try</span> {
   <span class="hljs-keyword">const</span> url = <span class="hljs-keyword">new</span> <span class="hljs-title">URL</span>(referrer);
   <span class="hljs-keyword">if</span> ([<span class="hljs-string">'http:'</span>, <span class="hljs-string">'https:'</span>].<span class="hljs-title">includes</span>(url.<span class="hljs-property">protocol</span>)) {
@@ -172,7 +166,7 @@ active++;
 </code></pre><p>함수의 <code>referrer</code> 인수는 <code>document.referrer</code>에서 온다. 이 값은 새 문서 진입으로 인정할 때에만 새 세션의 <code>referrer</code>에 저장한다. 이후 전송 객체에는 현재 문서의 출처를 다시 읽는 대신 <code>referrer: session.referrer</code>를 넣는다. 서버도 세션을 처음 생성할 때 출처를 저장하고, 이후 조회에는 저장된 세션의 출처를 사용한다. 페이지가 바뀔 때마다 유입을 덮어쓰지 않는 구조다.</p>
 <p>여기서 읽는 값은 브라우저의 <code>document.referrer</code>다. 수집 API 요청 자체의 HTTP <code>Referer</code> 헤더로 외부 유입을 판단하지 않는다. 수집 요청의 출발지는 내 블로그 페이지이므로, 그 헤더만 보면 독자가 처음 들어온 외부 경로를 놓칠 수 있다.</p>
 <p>서버의 <code>BrowserAnalyticsService.source()</code>는 전달받은 값을 다시 호스트로 줄이고 분류한다. 아래는 실제 함수의 로직이며 읽기 쉽게 줄을 나눴다.</p>
-<pre><code class="hljs language-java"><span class="hljs-keyword">static</span> String <span class="hljs-title">source</span><span class="hljs-params">(String referrer)</span> {
+<pre data-lang="java"><code><span class="hljs-keyword">static</span> String <span class="hljs-title">source</span><span class="hljs-params">(String referrer)</span> {
     <span class="hljs-type">String</span> <span class="hljs-variable">host</span> <span class="hljs-operator">=</span> Referrer.hostOf(referrer);
     <span class="hljs-keyword">if</span> (host == <span class="hljs-literal">null</span> || host.length() &gt; <span class="hljs-number">160</span>
             || !host.matches(<span class="hljs-string">"[a-zA-Z0-9.-]+"</span>)) {
@@ -185,12 +179,12 @@ active++;
 }
 </code></pre><p><code>direct</code>는 내부 코드 이름이고 화면에서는 ‘직접 / 출처 미상’으로 표시한다. 이 함수에서는 누락뿐 아니라 해석할 수 없는 값도 이 범주에 들어간다. 알려진 호스트는 <code>google</code>, <code>naver</code>, <code>sns:x</code>, <code>internal</code> 등으로 분류하고, 목록 밖의 유효한 호스트는 이름을 남긴다.</p>
 <p>분류기의 도메인 비교는 단순 포함 검색이 아니다. <code>Referrer.matches()</code>는 다음 조건을 사용한다.</p>
-<pre><code class="hljs language-java"><span class="hljs-keyword">return</span> host.equals(domain) || host.endsWith(<span class="hljs-string">"."</span> + domain);
+<pre data-lang="java"><code><span class="hljs-keyword">return</span> host.equals(domain) || host.endsWith(<span class="hljs-string">"."</span> + domain);
 </code></pre><p>예를 들어 <code>google.com</code>과 <code>www.google.com</code>은 같은 규칙에 들어가지만 <code>mygoogle.com</code>과 <code>google.com.example.org</code>는 들어가지 않는다. 문자열에 검색 서비스 이름이 들어 있다는 이유만으로 검색 유입으로 오분류하지 않기 위해서다.</p>
 <p>다만 출처는 인증된 증거가 아니다. 브라우저가 전달하지 않으면 복원할 수 없고 클라이언트가 보내는 값은 조작될 수도 있다. 또한 <code>document.referrer</code>는 SPA 내부 이동마다 갱신되는 직전 경로가 아니다. 초기 구현에서는 오래 열린 문서의 세션이 만료되면 최초 출처를 다시 사용할 수 있었다. 이 문제는 아래와 같이 문서별로 한 번만 출처를 소비하도록 수정했다. 여전히 모든 이동 경로를 재구성하는 클릭 추적은 아니다.</p>
 <h3 id="오래-열린-문서의-출처를-새로운-유입으로-재사용하지-않는다">오래 열린 문서의 출처를 새로운 유입으로 재사용하지 않는다</h3>
 <p>새 문서에서 관측한 출처와 UTM은 한 번만 사용할 수 있게 했다. <code>createDocumentAttribution()</code> 내부의 다음 함수가 그 경계다. <code>entry</code>는 앞서 축약한 출처와 검증한 캠페인이고, <code>empty()</code>는 두 필드가 빈 객체를 반환한다.</p>
-<pre><code class="hljs language-typescript"><span class="hljs-keyword">return</span> (<span class="hljs-attr">newSession</span>: <span class="hljs-built_in">boolean</span>): <span class="hljs-function"><span class="hljs-params">Attribution</span> =&gt;</span> {
+<pre data-lang="typescript"><code><span class="hljs-keyword">return</span> (<span class="hljs-attr">newSession</span>: <span class="hljs-built_in">boolean</span>): <span class="hljs-function"><span class="hljs-params">Attribution</span> =&gt;</span> {
   <span class="hljs-keyword">const</span> available = !consumed;
   consumed = <span class="hljs-literal">true</span>;
   <span class="hljs-keyword">return</span> available &amp;&amp; newSession &amp;&amp; navigationType === <span class="hljs-string">'navigate'</span>
@@ -207,7 +201,7 @@ active++;
 <p>아무 문자열이나 저장하지는 않는다. 각 값은 40자 이하의 영문·숫자·하이픈·밑줄만 허용한다. <code>utm_term</code>과 <code>utm_content</code>는 수집하지 않는다. 캠페인 이름에 사람 이름이나 식별 정보를 넣지 않는 운영 규칙도 필요하다. 허용 문자가 제한됐다고 의미까지 안전하다고 판단할 수는 없다.</p>
 <h3 id="utm은-새-방문을-만들-때-제한된-값만-읽는다">UTM은 새 방문을 만들 때 제한된 값만 읽는다</h3>
 <p>다음은 문서 진입에서 UTM을 읽는 로직을 설명용으로 정리한 코드다. 실제 구현은 <code>analyticsAttribution.ts</code>에 있으며, 결과는 앞서 설명한 문서별 소비 조건을 통과한 새 방문에만 저장한다.</p>
-<pre><code class="hljs language-typescript"><span class="hljs-keyword">const</span> query = <span class="hljs-keyword">new</span> <span class="hljs-title">URLSearchParams</span>(location.<span class="hljs-property">search</span>);
+<pre data-lang="typescript"><code><span class="hljs-keyword">const</span> query = <span class="hljs-keyword">new</span> <span class="hljs-title">URLSearchParams</span>(location.<span class="hljs-property">search</span>);
 <span class="hljs-keyword">const</span> <span class="hljs-title">tag</span> = (<span class="hljs-params"><span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span></span>) =&gt; {
   <span class="hljs-keyword">const</span> v = query.<span class="hljs-title">get</span>(name) ?? <span class="hljs-string">''</span>;
   <span class="hljs-keyword">return</span> <span class="hljs-regexp">/^[a-zA-Z0-9_-]{1,40}$/</span>.<span class="hljs-title">test</span>(v) ? v : <span class="hljs-string">''</span>;
@@ -230,7 +224,7 @@ active++;
 <p>방문을 처음 세는 작업도 세션 행 잠금 아래에서 처리한다. 세션 조회 수가 0일 때만 방문과 첫 페이지를 증가시킨다. 이벤트 삽입과 집계를 한 트랜잭션으로 묶어 일부 카운터만 남는 상황을 줄였다.</p>
 <h3 id="이벤트를-새로-넣은-요청만-카운터를-증가시킨다">이벤트를 새로 넣은 요청만 카운터를 증가시킨다</h3>
 <p><code>BrowserAnalyticsService.record()</code>는 <code>@Transactional</code>로 실행된다. 아래는 세션을 잠그는 조회와 이벤트를 삽입하는 SQL의 핵심이다. 파라미터 바인딩과 Java 매핑은 생략했다. 두 SQL은 같은 트랜잭션 안에서 이 순서로 실행한다.</p>
-<pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> visitor, source, campaign, device, landing, views
+<pre data-lang="sql"><code><span class="hljs-keyword">SELECT</span> visitor, source, campaign, device, landing, views
 <span class="hljs-keyword">FROM</span> public.tb_analytics_session
 <span class="hljs-keyword">WHERE</span> site <span class="hljs-operator">=</span> ? <span class="hljs-keyword">AND</span> <span class="hljs-keyword">day</span> <span class="hljs-operator">=</span> ? <span class="hljs-keyword">AND</span> token <span class="hljs-operator">=</span> ?
 <span class="hljs-keyword">FOR</span> <span class="hljs-keyword">UPDATE</span>;
@@ -249,7 +243,7 @@ active++;
 <p>참여 이벤트만 먼저 보내면 조회가 생기지 않는다. 기존 조회 이벤트가 있어야 하고, 같은 세션·페이지이며 최소 시간이 지나야 반영된다. 같은 참여를 여러 번 보내도 한 번만 증가한다.</p>
 <h3 id="참여는-브라우저-조건과-서버-조건을-나눠-검사한다">참여는 브라우저 조건과 서버 조건을 나눠 검사한다</h3>
 <p>브라우저에서는 타이머의 표시 횟수와 페이지 도달 비율을 함께 확인한다. 다음은 현재 코드의 참여 전송 부분이다.</p>
-<pre><code class="hljs language-typescript"><span class="hljs-keyword">const</span> root = <span class="hljs-variable">document</span>.<span class="hljs-property">documentElement</span>;
+<pre data-lang="typescript"><code><span class="hljs-keyword">const</span> root = <span class="hljs-variable">document</span>.<span class="hljs-property">documentElement</span>;
 <span class="hljs-keyword">const</span> progress = (<span class="hljs-variable">window</span>.<span class="hljs-property">scrollY</span> + <span class="hljs-variable">window</span>.<span class="hljs-property">innerHeight</span>)
   / <span class="hljs-title">Math</span>.<span class="hljs-title">max</span>(root.<span class="hljs-property">scrollHeight</span>, <span class="hljs-variable">window</span>.<span class="hljs-property">innerHeight</span>);
 <span class="hljs-keyword">if</span> (sent &amp;&amp; !engaged &amp;&amp; engagementAttempts &lt; <span class="hljs-number">3</span>
@@ -259,7 +253,7 @@ active++;
   <span class="hljs-keyword">if</span> (!(<span class="hljs-keyword">await</span> <span class="hljs-title">send</span>(<span class="hljs-string">'engaged'</span>))) engaged = <span class="hljs-literal">false</span>;
 }
 </code></pre><p>첫 타이머에서 조회를 보내고 표시 타이머가 31회에 도달하면 참여를 시도한다. 타이머 횟수는 정밀한 경과 시간과 같지 않으므로 UI에는 약 30초의 행동 기준으로 설명한다. 서버에서는 조회를 저장한 뒤 최소 시간이 지났는지도 따로 검사한다.</p>
-<pre><code class="hljs language-sql"><span class="hljs-keyword">UPDATE</span> public.tb_analytics_event
+<pre data-lang="sql"><code><span class="hljs-keyword">UPDATE</span> public.tb_analytics_event
 <span class="hljs-keyword">SET</span> engaged <span class="hljs-operator">=</span> <span class="hljs-literal">true</span>
 <span class="hljs-keyword">WHERE</span> site <span class="hljs-operator">=</span> ? <span class="hljs-keyword">AND</span> <span class="hljs-keyword">day</span> <span class="hljs-operator">=</span> ? <span class="hljs-keyword">AND</span> token <span class="hljs-operator">=</span> ?
   <span class="hljs-keyword">AND</span> session <span class="hljs-operator">=</span> ? <span class="hljs-keyword">AND</span> page <span class="hljs-operator">=</span> ?
@@ -272,14 +266,12 @@ active++;
 <p>새 정의를 과거 데이터에 다시 적용할 방법은 없다. API 요청을 조회로 세던 시기의 숫자만 보고 실제 브라우저 표시, 방문, 참여를 복원할 수 없기 때문이다. 그렇다고 기존 누적값을 모두 버리면 글과 사이트가 오래 운영된 흔적도 함께 사라진다.</p>
 <p>처음에는 이전 집계와 새 집계를 완전히 갈라 표시했다. 구조는 정직했지만 공개 화면의 누적 방문이 운영 전환 직후 1부터 시작했다. DB가 초기화된 것은 아니었지만 사용자에게는 기록을 잃은 것처럼 보였다. 여기서 과거 행을 새 일별 표에 복사하는 방법도 검토했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>방법</th>
-<th>장점</th>
-<th>문제</th>
+<tbody><tr data-head="1">
+<td>방법</td>
+<td>장점</td>
+<td>문제</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>이전 일별 행을 새 표로 복사</td>
 <td>그래프가 바로 채워짐</td>
 <td>서로 다른 조회 정의가 같은 기간 지표처럼 보임</td>
@@ -301,7 +293,7 @@ active++;
 </tr>
 </tbody></table></div>
 <p>마지막 방법을 골랐다. <code>tb_analytics_baseline</code>에는 사이트별로 기준일, 이전 조회 합계, 이전 일별 고유 방문 합계 한 행만 둔다. 운영 값은 코드에 직접 적지 않는다. v2 시작일의 전날까지 기존 일별 표를 합산해 마이그레이션이 한 번 만들고, 이후 애플리케이션은 읽기만 한다.</p>
-<pre><code class="hljs language-sql"><span class="hljs-keyword">WITH</span> boundary <span class="hljs-keyword">AS</span> (
+<pre data-lang="sql"><code><span class="hljs-keyword">WITH</span> boundary <span class="hljs-keyword">AS</span> (
   <span class="hljs-keyword">SELECT</span> (started_at <span class="hljs-keyword">AT</span> <span class="hljs-type">TIME</span> ZONE <span class="hljs-string">'Asia/Seoul'</span>)::<span class="hljs-type">date</span> <span class="hljs-operator">-</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AS</span> through_date
   <span class="hljs-keyword">FROM</span> public.tb_analytics_meta
   <span class="hljs-keyword">WHERE</span> version <span class="hljs-operator">=</span> <span class="hljs-number">2</span>
@@ -315,7 +307,7 @@ active++;
 <span class="hljs-keyword">WHERE</span> legacy.stat_date <span class="hljs-operator">&lt;=</span> boundary.through_date
 <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> legacy.site, boundary.through_date;
 </code></pre><p>전환 당일을 이전 합계에서 뺀 이유는 롤링 배포 중 두 수집기가 잠시 교차할 수 있기 때문이다. 운영에서는 2026년 9월 10일까지를 시작 잔액으로 확정하고 9월 11일부터 v2 집계만 증가시킨다.</p>
-<pre><code class="hljs language-text">참고용 누적 조회 = 고정된 이전 조회 잔액 + v2 일별 조회 합계
+<pre data-lang="text"><code>참고용 누적 조회 = 고정된 이전 조회 잔액 + v2 일별 조회 합계
 참고용 누적 방문 = 고정된 이전 일별 방문 잔액 + v2 일별 브라우저 합계
 </code></pre><p>새 조회가 들어와도 잔액은 바뀌지 않는다. 이벤트 한 건이 중복 검사를 통과하면 그날 조회와 글 조회수가 여전히 1씩 증가한다. 시작 잔액은 새 이벤트를 만들지 않고 누적 카드를 읽을 때만 한 번 더한다. 기간 그래프, 방문, 방문당 조회, 참여율, 페이지와 캠페인 분석에는 섞지 않는다.</p>
 <p>이 구분은 방문자 수의 이름에도 필요하다. 이전 값은 날짜·IP 해시로 하루 중복을 제거한 뒤 더한 수치이고, 새 값은 날짜·브라우저 번호로 중복을 제거한 합계다. 둘을 더한 값은 전체 기간의 실제 고유 인원이 아니다. 그래서 화면에는 <code>참고용 누적 일별 고유 브라우저 합계</code>라고 쓰고, 기준일과 이전 값이 포함됐다는 설명을 바로 붙였다.</p>

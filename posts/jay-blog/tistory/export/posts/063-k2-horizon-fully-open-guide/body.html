@@ -22,16 +22,14 @@
     S1 --&gt; S2 --&gt; S3 --&gt; M1
     M1 -.-&gt;|"같은 조건에서 비교"| M2
     M2 --&gt; L1</pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>구조</th>
-<th>저장·활성 파라미터</th>
-<th>컨텍스트</th>
-<th>IFM이 내세운 위치</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>구조</td>
+<td>저장·활성 파라미터</td>
+<td>컨텍스트</td>
+<td>IFM이 내세운 위치</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>0.9B</td>
 <td>Dense</td>
 <td>0.9B 저장·활성</td>
@@ -78,14 +76,12 @@
 <h2 id="3-학습-생애주기-전체를-공개한다는-말이-의미하는-것을-뜯어보다">3. 학습 생애주기 전체를 공개한다는 말이 의미하는 것을 뜯어보다</h2>
 <p>"완전 공개"의 실체는 공개 목록을 나열하면 분명해진다. IFM이 약속한 것은 최종 가중치 하나가 아니라 사전학습부터 에이전트 사후학습까지의 개발 과정이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>공개 항목</th>
-<th>내용</th>
-<th>왜 다른가</th>
+<tbody><tr data-head="1">
+<td>공개 항목</td>
+<td>내용</td>
+<td>왜 다른가</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>중간 체크포인트</td>
 <td><code>base_final</code>, <code>mid_1_final</code>~`mid_4_final<code>, </code>main` 등 단계별 가중치</td>
 <td>최종본 하나가 아니라 능력이 발현되는 과정을 추적할 수 있다</td>
@@ -119,13 +115,11 @@
 <h2 id="4-36b-a4b의-mova와-moe-조합이-효율을-만드는-방식을-이해하다">4. 36B-A4B의 MoVA와 MoE 조합이 효율을 만드는 방식을 이해하다</h2>
 <p>이번 글의 비교 대상인 K2-Horizon-MoVA-36B-A4B는 플릿의 스파스 담당이다. 36B를 저장하고 토큰당 약 4B(임베딩 포함 약 5.95B)만 활성화한다. 같은 학습 조건에서 dense 32B에 약간 못 미치는 성능을 훨씬 적은 활성 파라미터로 낸다는 것이 IFM의 설명이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>K2-Horizon-MoVA-36B-A4B</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>K2-Horizon-MoVA-36B-A4B</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>저장 파라미터</td>
 <td>37.44B (임베딩 포함, 코어 36.16B)</td>
 </tr>
@@ -159,15 +153,13 @@
 <h3 id="4-1-k2의-추론-강도는-high-medium-low-세-단계다">4-1. K2의 추론 강도는 high·medium·low 세 단계다</h3>
 <p>K2 Horizon의 채팅 템플릿은 <code>reasoning_effort</code>에 <code>high</code>, <code>medium</code>, <code>low</code>를 받는다. 별도의 <code>xhigh</code>나 추론 비활성 모드는 정의되어 있지 않다. 값을 생략하면 <code>high</code>가 기본이며, 지원하지 않는 문자열을 넣으면 템플릿 단계에서 오류를 낸다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>설정</th>
-<th>템플릿이 여는 추론 태그</th>
-<th>기대 효과</th>
-<th>권장 용도</th>
+<tbody><tr data-head="1">
+<td>설정</td>
+<td>템플릿이 여는 추론 태그</td>
+<td>기대 효과</td>
+<td>권장 용도</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>high</code></td>
 <td><code>ifm|think</code></td>
 <td>가장 긴 추론, 높은 품질, 가장 큰 지연·출력량</td>
@@ -191,14 +183,12 @@
 <h2 id="5-같은-체급-qwen3-6-35b-a3b와-나란히-놓고-비교하다">5. 같은 체급 Qwen3.6-35B-A3B와 나란히 놓고 비교하다</h2>
 <p>비교 상대인 Qwen3.6-35B-A3B는 2026년 4월 공개된 Alibaba Qwen의 개방형 MoE다. 총 35B 중 토큰당 3B를 활성화하며, 에이전트 코딩과 멀티모달 추론을 내세운다. Apache 2.0이며 Hugging Face·ModelScope에서 가중치를 내려받고 Qwen Studio·API로도 쓸 수 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>비교 항목</th>
-<th>K2-Horizon-MoVA-36B-A4B</th>
-<th>Qwen3.6-35B-A3B</th>
+<tbody><tr data-head="1">
+<td>비교 항목</td>
+<td>K2-Horizon-MoVA-36B-A4B</td>
+<td>Qwen3.6-35B-A3B</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>총·활성 파라미터</td>
 <td>37.4B 저장·토큰당 약 4~6B 활성</td>
 <td>35B 저장·토큰당 3B 활성</td>
@@ -242,19 +232,17 @@
 <h3 id="5-1-30b대-전체-비교표로-강점-위치를-확인하다">5-1. 30B대 전체 비교표로 강점 위치를 확인하다</h3>
 <p>아래는 IFM의 36B-A4B 페이지가 제시한 자체 측정값이다. IFM 실행 조건(높은 추론 노력, 온도 1.0·top_p 0.95, 검증된 SGLang·vLLM 레시피)에서의 값이며, 독립 검증이 아니다. 베이스라인은 Artificial Analysis 값이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가</th>
-<th>K2 36B-A4B</th>
-<th>Nemotron 3 Ultra</th>
-<th>Nemotron 3 Super</th>
-<th>G9v3-39A5B</th>
-<th>Qwen3.6-35B-A3B</th>
-<th>Muse Glimmer-30B</th>
-<th>Gemma 4 31B-it</th>
+<tbody><tr data-head="1">
+<td>평가</td>
+<td>K2 36B-A4B</td>
+<td>Nemotron 3 Ultra</td>
+<td>Nemotron 3 Super</td>
+<td>G9v3-39A5B</td>
+<td>Qwen3.6-35B-A3B</td>
+<td>Muse Glimmer-30B</td>
+<td>Gemma 4 31B-it</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>총·활성 파라미터</td>
 <td>36B·4B</td>
 <td>550B·55B</td>
@@ -372,17 +360,15 @@
 <p>K2 Horizon 플릿의 최상위 모델은 <code>375B-A23B</code>다. 전체 375B 가운데 토큰당 약 23B를 활성화하며, 512K 컨텍스트를 지원한다. 36B-A4B가 로컬 워크스테이션과 효율적인 서빙을 겨냥한다면, 375B-A23B는 8×H200급 엔터프라이즈 배포를 전제로 한 절대 성능 모델이다. 그래서 30B대 표에는 넣지 않았지만, 플릿 전체를 이해하려면 별도로 봐야 한다.</p>
 <p>아래는 IFM 모델 카드에 공개된 대형 개방형 모델 비교 중 대표 항목을 추린 것이다. 각 행의 최고 점수를 굵게 표시했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가</th>
-<th>K2 375B-A23B</th>
-<th>Nemotron 3 Ultra</th>
-<th>Inkling (xhigh)</th>
-<th>MiniMax-M3</th>
-<th>GLM 5.2 (max)</th>
+<tbody><tr data-head="1">
+<td>평가</td>
+<td>K2 375B-A23B</td>
+<td>Nemotron 3 Ultra</td>
+<td>Inkling (xhigh)</td>
+<td>MiniMax-M3</td>
+<td>GLM 5.2 (max)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>총·활성 파라미터</td>
 <td>375B·23B</td>
 <td>550B·55B</td>
@@ -443,17 +429,15 @@
 <h3 id="5-4-실사용-후보에는-qwen3-8-flash-next와-deepseek-v4-flash도-넣어야-한다">5-4. 실사용 후보에는 Qwen3.8 Flash Next와 DeepSeek V4 Flash도 넣어야 한다</h3>
 <p>위 표만 보면 현재 오픈웨이트 생태계의 선택지가 충분히 드러나지 않는다. IFM이 375B 모델 카드에 넣은 비교군은 대형 모델 중심이고, 실제 로컬·온프레미스 사용자가 많이 검토하는 효율형 모델인 <code>Qwen3.8-Flash-Next</code>와 <code>DeepSeek-V4-Flash-0731</code>은 빠져 있다. 두 모델은 375B와 같은 총 파라미터 체급은 아니지만 활성 파라미터가 작아, 같은 하드웨어 예산에서 더 현실적인 경쟁 상대다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>전체·활성 파라미터</th>
-<th>컨텍스트</th>
-<th>입력 형태</th>
-<th>라이선스·공개 성격</th>
-<th>비교할 이유</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>전체·활성 파라미터</td>
+<td>컨텍스트</td>
+<td>입력 형태</td>
+<td>라이선스·공개 성격</td>
+<td>비교할 이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>K2 Horizon 375B-A23B</td>
 <td>375B·23B</td>
 <td>네이티브 512K</td>
@@ -504,16 +488,14 @@
 </tbody></table></div>
 <p>이 글의 주인공은 K2이므로 Qwen과 DeepSeek만 길게 비교하는 것보다, <strong>세 모델 카드에 공통으로 공개된 항목</strong>을 K2와 함께 보는 편이 낫다. 아래 표에서 K2 열은 IFM 모델 카드, Qwen과 DeepSeek 열은 Qwen 공식 카드의 재평가값이다. 출처와 실행 조건이 다른 공급자 발표값을 한데 모은 <strong>교차 참고표</strong>이며, 동일 하네스의 순위표는 아니다. 굵은 값도 오직 공개 숫자를 읽기 쉽게 표시한 행별 최고값이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가</th>
-<th>K2 375B-A23B</th>
-<th>K2 36B-A4B</th>
-<th>Qwen3.8-Flash-Next</th>
-<th>DeepSeek V4 Flash 0731</th>
+<tbody><tr data-head="1">
+<td>평가</td>
+<td>K2 375B-A23B</td>
+<td>K2 36B-A4B</td>
+<td>Qwen3.8-Flash-Next</td>
+<td>DeepSeek V4 Flash 0731</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>전체·활성 파라미터</td>
 <td>375B·23B</td>
 <td>36B·약 4B</td>
@@ -549,14 +531,12 @@
 <h2 id="6-로컬-온프레미스-관점에서-36b급을-고를-때-따질-것을-정리하다">6. 로컬·온프레미스 관점에서 36B급을 고를 때 따질 것을 정리하다</h2>
 <p>두 모델 모두 개인 노트북에 내려받아 돌리는 가벼운 무게는 아니다. 선택 기준을 하드웨어·컨텍스트·라이선스로 나눈다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>따질 것</th>
-<th>K2 36B-A4B</th>
-<th>Qwen3.6-35B-A3B</th>
+<tbody><tr data-head="1">
+<td>따질 것</td>
+<td>K2 36B-A4B</td>
+<td>Qwen3.6-35B-A3B</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>내려받는 크기 감각</td>
 <td>공식 BF16 체크포인트 약 74.9GB, 공식 검증은 2×H200</td>
 <td>공식 BF16 가중치 약 70GB급, 양자화·서빙 구성에 따라 소비자 장비에서도 시도 가능</td>
@@ -586,14 +566,12 @@
 <h3 id="6-1-개인-장비에서는-양자화와-실제-컨텍스트가-핵심이다">6-1. 개인 장비에서는 양자화와 실제 컨텍스트가 핵심이다</h3>
 <p>아래는 체크포인트 파라미터 수를 바탕으로 잡은 <strong>용량 계획용 추정치</strong>다. 특정 양자화 파일의 실측값이 아니며, 런타임 버퍼·KV 캐시·비전 모듈 유무·백엔드에 따라 달라진다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>실행 방식</th>
-<th>가중치만 본 대략적 크기</th>
-<th>현실적인 판단</th>
+<tbody><tr data-head="1">
+<td>실행 방식</td>
+<td>가중치만 본 대략적 크기</td>
+<td>현실적인 판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>BF16</td>
 <td>약 75GB</td>
 <td>단일 80GB GPU도 긴 컨텍스트 여유가 부족하다. 공식 검증처럼 다중 가속기가 안전하다</td>
@@ -618,14 +596,12 @@
 <h3 id="6-2-지금-바로-재현-가능한-공개-범위를-구분한다">6-2. 지금 바로 재현 가능한 공개 범위를 구분한다</h3>
 <p>K2 Horizon의 방향은 분명히 완전 공개지만, 2026년 9월 5일 현재 모델별 공개 진도는 같지 않다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>현재 확인 상태</th>
-<th>도입자가 할 일</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>현재 확인 상태</td>
+<td>도입자가 할 일</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>최종 가중치·모델 카드</td>
 <td>공개</td>
 <td>리비전 해시를 고정하고 다운로드 크기를 기록한다</td>
@@ -656,16 +632,14 @@
 <h3 id="7-1-0-9b-시계-안경급에서-추론과-도구-사용을-얹다">7-1. 0.9B: 시계·안경급에서 추론과 도구 사용을 얹다</h3>
 <p>수학·코드·STEM·지시 따르기를 담당한 도메인 교사 모델들의 증류로 학습됐으며, 128K 컨텍스트(YaRN RoPE 스케일링)를 지원한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가</th>
-<th>K2 0.9B</th>
-<th>Qwen3.5-0.8B</th>
-<th>OpenBMB-1B</th>
-<th>Qwen3.5-2B</th>
+<tbody><tr data-head="1">
+<td>평가</td>
+<td>K2 0.9B</td>
+<td>Qwen3.5-0.8B</td>
+<td>OpenBMB-1B</td>
+<td>Qwen3.5-2B</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>AIME 2025</td>
 <td>41.7%</td>
 <td>1.0%</td>
@@ -712,16 +686,14 @@
 <h3 id="7-2-3-7b-파인튜닝-친화-구간에서-공학-점수가-튄다">7-2. 3.7B: 파인튜닝 친화 구간에서 공학 점수가 튄다</h3>
 <p>휴대폰 탑재와 개발자 파인튜닝을 겨냥한 크기이며, 512K 네이티브 컨텍스트를 지원한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가</th>
-<th>K2 3.7B</th>
-<th>Qwen3.5-4B</th>
-<th>Granite 4.2-3B</th>
-<th>Nemotron 3 Nano-4B</th>
+<tbody><tr data-head="1">
+<td>평가</td>
+<td>K2 3.7B</td>
+<td>Qwen3.5-4B</td>
+<td>Granite 4.2-3B</td>
+<td>Nemotron 3 Nano-4B</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>HMMT Feb 2026</td>
 <td>70.5%</td>
 <td>61.6%</td>
@@ -775,16 +747,14 @@
 <h3 id="7-3-7b-처음-돌려볼-모델로-문서가-가장-갖춰져-있다">7-3. 7B: 처음 돌려볼 모델로 문서가 가장 갖춰져 있다</h3>
 <p>10B 미만 구간의 대표이며, 서빙 문서(vLLM·SGLang 레시피, 파서, 리비전 고정)가 가장 충실하다. 네이티브 512K를 지원하지만 검증된 예시는 최대 길이 131,072 토큰 기준이므로, 지원 한도와 검증 길이를 구분한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가</th>
-<th>K2 7B</th>
-<th>Qwen3.5-9B</th>
-<th>Gemma 4-12B</th>
-<th>Granite 4.2-8B</th>
+<tbody><tr data-head="1">
+<td>평가</td>
+<td>K2 7B</td>
+<td>Qwen3.5-9B</td>
+<td>Gemma 4-12B</td>
+<td>Granite 4.2-8B</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>HMMT Feb 2026</td>
 <td>73.3%</td>
 <td>65.7%</td>
@@ -849,14 +819,12 @@
     E36 --&gt; E375["375B-A23B&lt;br/&gt;클러스터급"]</pre><h2 id="8-출시-이틀-차-커뮤니티-반응-36b는-qwen-대체-후보지만-아직-교체-결론은-아니다">8. 출시 이틀 차 커뮤니티 반응: 36B는 Qwen 대체 후보지만 아직 교체 결론은 아니다</h2>
 <p>공식 소개 글의 게시일은 <strong>2026년 9월 3일</strong>이다. 9월 5일 현재 Hacker News와 Reddit r/LocalLLaMA에 초기 토론과 소수의 직접 실행기가 올라왔지만, 며칠 또는 몇 주간 주력 모델로 사용한 장기 평가는 아직 없다. 따라서 아래 내용은 제품 평판이 아니라 출시 직후의 관찰 기록으로 읽어야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>관찰 지점</th>
-<th>출시 직후 반응</th>
-<th>실무적으로 읽을 점</th>
+<tbody><tr data-head="1">
+<td>관찰 지점</td>
+<td>출시 직후 반응</td>
+<td>실무적으로 읽을 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen3.6-35B-A3B와 품질</td>
 <td>한 사용자는 두 모델이 성공할 만한 에이전트 코딩 작업에서 K2도 준수했다고 평가했지만, 기다리던 차세대 Qwen 35B를 대체할 정도는 아니라고 봤다</td>
 <td>공식 Terminal-Bench 우위만 보고 전체 상위호환으로 단정하기 어렵다</td>
@@ -914,13 +882,11 @@
 </ol>
 <p>다음 실험으로는 큰 마이그레이션보다 작은 고정 실험이 맞다. K2 36B, Qwen3.6-35B-A3B, Qwen3.8-27B를 같은 양자화 오차 범위와 같은 에이전트 하네스에 올리고 다음 항목을 남긴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>재현 항목</th>
-<th>기록할 값</th>
+<tbody><tr data-head="1">
+<td>재현 항목</td>
+<td>기록할 값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>짧은 코딩 수정 10건</td>
 <td>성공률, 테스트 재실행 횟수, 잘못 고친 파일 수</td>
 </tr>

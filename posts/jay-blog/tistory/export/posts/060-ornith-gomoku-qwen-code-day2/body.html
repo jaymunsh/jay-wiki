@@ -10,13 +10,11 @@
 <summary>IMPLEMENTATION_PLAN_DAY2.md에서 이번 작업의 범위만 펼쳐보기</summary>
 
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>영역</th>
-<th>계획서에 적은 확인 항목</th>
+<tbody><tr data-head="1">
+<td>영역</td>
+<td>계획서에 적은 확인 항목</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>규칙</td>
 <td>표준 렌주룰의 흑 33·44·장목 금수, 백 허용, 자유 오목·양쪽 33 변형, 가장자리와 복합 위협</td>
 </tr>
@@ -47,7 +45,7 @@
 </tbody></table></div>
 <p>계획서의 핵심은 기능 목록만이 아니었다. 규칙 엔진을 먼저 확인하고, 상태를 안정화한 뒤, UI와 봇을 연결하고, 마지막에 브라우저에서 직접 검증하라는 순서까지 정해두었다. 이 순서 덕분에 “테스트는 통과했는데 화면은 빈 화면”인 상태를 완료로 착각하지 않을 수 있었다.</p>
 <p>아래에는 요약이 아니라 실제 <code>IMPLEMENTATION_PLAN_DAY2.md</code> 원문을 그대로 보관했다. 접힌 상태에서는 글의 흐름을 방해하지 않고, 펼치면 당시 에이전트에게 전달한 범위·순서·완료 조건을 확인할 수 있다.</p>
-<pre><code class="hljs language-markdown"><span class="hljs-section"># 오목 웹앱 Day 2 작업 계획</span>
+<pre data-lang="markdown"><code><span class="hljs-section"># 오목 웹앱 Day 2 작업 계획</span>
 
 <span class="hljs-section">## 목표</span>
 
@@ -318,7 +316,7 @@ UI 작업에서는 보드 좌표 라벨의 여백과 우측 패널의 실제 기
 </code></pre></details>
 
 <p>당시 Qwen Code 세션에 실제로 입력한 <code>/goal</code> 프롬프트는 다음과 같다. Qwen Code의 세션 기록에 남아 있는 목표 원문을 그대로 옮겼다.</p>
-<pre><code class="hljs language-text">/goal
+<pre data-lang="text"><code>/goal
 
 현재 디렉터리의 IMPLEMENTATION_PLAN_DAY2.md를 읽고, 계획에 정의된 작업을 완료 조건까지 전부 진행해줘.
 
@@ -359,13 +357,11 @@ Node 테스트 통과만으로 완료 처리하지 말고 실제 브라우저에
 <h2 id="요청한-항목과-실제-반영-결과를-대조했다">요청한 항목과 실제 반영 결과를 대조했다</h2>
 <p>작업 후 “전반적으로 반영되지 않은 것 같다”는 느낌이 들 수 있어서, 화면의 인상 대신 계획서와 QA 리포트를 한 항목씩 맞춰봤다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>요청 항목</th>
-<th>실제 구현·검증 결과</th>
+<tbody><tr data-head="1">
+<td>요청 항목</td>
+<td>실제 구현·검증 결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>오목판과 우측 패널 높이 일치</td>
 <td><code>.game-area</code>와 <code>.panel-area</code>를 stretch하고 브라우저에서 높이 차이를 3px 미만으로 확인</td>
 </tr>
@@ -423,14 +419,12 @@ Node 테스트 통과만으로 완료 처리하지 말고 실제 브라우저에
 <h2 id="요청했던-항목이-실제로-끝났는지-마지막에-다시-체크했다">요청했던 항목이 실제로 끝났는지 마지막에 다시 체크했다</h2>
 <p>계획서의 문장을 그대로 기준으로 삼아, “완료”, “부분 완료”, “범위 제외”를 나눴다. 특히 좌표 라벨은 QA 리포트의 성공 문구만으로 완료 처리하지 않고 실제 캡처와 코드까지 대조했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>요청 항목</th>
-<th>최종 판정</th>
-<th>근거</th>
+<tbody><tr data-head="1">
+<td>요청 항목</td>
+<td>최종 판정</td>
+<td>근거</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>오목판·우측 패널 전체 높이 일치</td>
 <td>완료</td>
 <td>stretch 레이아웃과 브라우저 높이 차이 테스트</td>
@@ -500,13 +494,11 @@ Node 테스트 통과만으로 완료 처리하지 말고 실제 브라우저에
 <h2 id="day-1과-day-2의-오목판을-나란히-비교했다">Day 1과 Day 2의 오목판을 나란히 비교했다</h2>
 <p>글을 정리한 뒤에도 어제 세션이 조금 남아 있어 오목판을 다시 실행해봤다. 아래는 전체 화면에서 <strong>오목판 영역만 같은 방식으로 잘라낸 Day 1·Day 2 비교 컷</strong>이다. 두 화면은 착수 수와 게임 상태가 다르므로 픽셀 단위의 A/B 테스트가 아니라, <strong>좌표 라벨·첫 교차점·보드 바깥 여백이 실제로 어떻게 보이는지 확인하는 시각 자료</strong>로 봐야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Day 1 오목판</th>
-<th>Day 2 오목판</th>
+<tbody><tr data-head="1">
+<td>Day 1 오목판</td>
+<td>Day 2 오목판</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><p data-tistory-image="1" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 1</p></td>
 <td><p data-tistory-image="2" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 2</p></td>
 </tr>
@@ -529,7 +521,7 @@ Node 테스트 통과만으로 완료 처리하지 말고 실제 브라우저에
     M-&gt;&gt;S: 새 게임으로 reset
     B-&gt;&gt;M: 오래된 gen=1 콜백 실행 시도
     M--&gt;&gt;B: gen 불일치, 조용히 취소</pre><p>수정은 작았다. 하지만 이 버그는 일반적인 느린 클릭에서는 잘 드러나지 않고, 봇 예약 직후의 빠른 조작에서만 발생한다. 그래서 Day 2 회귀 테스트는 클릭과 재시작 또는 옵션 저장을 40ms 창 안에 연속으로 실행해 이 경계를 결정적으로 확인했다.</p>
-<pre><code class="hljs language-js"><span class="hljs-keyword">function</span> <span class="hljs-title">handleReset</span>(<span class="hljs-params"></span>) {
+<pre data-lang="js"><code><span class="hljs-keyword">function</span> <span class="hljs-title">handleReset</span>(<span class="hljs-params"></span>) {
   botGeneration++;
   <span class="hljs-title">resetGame</span>(state, { <span class="hljs-attr">gameStatus</span>: <span class="hljs-variable">STATUS</span>.<span class="hljs-property">PLAYING</span> });
   <span class="hljs-title">ensureClockRunning</span>();
@@ -556,20 +548,18 @@ Node 테스트 통과만으로 완료 처리하지 말고 실제 브라우저에
 <h2 id="세션이-끝나기-직전에는-앱이-아니라-에이전트가-멈췄다">세션이 끝나기 직전에는 앱이 아니라 에이전트가 멈췄다</h2>
 <p>Qwen Code 화면에는 세션이 끝나기 직전의 상태가 <code>Goal paused (2h 27m)</code>과 <code>21 tasks done</code>으로 표시됐다. 이 캡처는 최종 완료 화면이 아니라, 마무리 단계에서 잠시 멈춘 시점의 기록이다. 그 바로 위에 다음 메시지가 남았다.</p>
 <p data-tistory-image="3" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 3</p>
-<pre><code class="hljs language-text">A potential loop was detected. This can happen due to repetitive tool calls
+<pre data-lang="text"><code>A potential loop was detected. This can happen due to repetitive tool calls
 or other model behavior. The request has been halted.
 </code></pre><p>이 문구를 보고 “오목 앱에 무한 루프가 있었다”고 해석하면 안 된다. 여기서 멈춘 주체는 브라우저의 게임 루프가 아니라, Qwen Code가 모델의 도구 호출 흐름에서 반복 패턴을 감지하는 보호 장치다. 파일 읽기·편집·재시도·검증이 같은 형태로 반복되면 실제 애플리케이션이 정상이어도 하네스가 작업을 중단할 수 있다.</p>
 <p>비슷한 현상은 Qwen Code의 <a href="https://github.com/QwenLM/qwen-code/issues/865">loop detection 관련 이슈</a>와 <a href="https://github.com/QwenLM/qwen-code/issues/223">반복 도구 호출이 중단되는 사례</a>에서도 보고돼 있다. 이런 이슈는 “모델이 정말 무한 루프에 빠졌다”는 증거라기보다, 에이전트가 반복적인 수정·검증을 계속할 때 하네스의 안전장치와 실제 작업의 정상 반복을 어떻게 구분할지 아직 까다롭다는 점을 보여준다.</p>
 <p>이번 세션 기록만으로 정확히 어떤 호출 시퀀스가 임계값을 넘었는지는 단정하지 않았다. 다만 화면에 표시된 21개 작업과 최종 QA 결과를 함께 보면, 잠재적 루프가 애플리케이션 실행 실패를 의미한다고 보기는 어렵다. 안전한 해석은 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>관찰</th>
-<th>말할 수 있는 것</th>
-<th>말할 수 없는 것</th>
+<tbody><tr data-head="1">
+<td>관찰</td>
+<td>말할 수 있는 것</td>
+<td>말할 수 없는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>potential loop</code> 메시지</td>
 <td>에이전트 요청이 반복 호출 보호 장치에 의해 중단됨</td>
 <td>앱 코드에 무한 루프가 있었다는 결론</td>
@@ -596,7 +586,7 @@ or other model behavior. The request has been halted.
 </ul>
 <p>한글이 깨졌다고 해서 항상 UTF-8 인코딩 전체가 망가진 것은 아니다. 이번 로그에서는 비슷하게 보이는 문자, 잘못된 코드 포인트, 대체 문자 여부가 섞이면서 “눈으로 보기에는 비슷하지만 exact match는 실패하는” 상황이 생겼다. 그래서 모델은 문자열 일부를 억지로 다시 쓰는 대신, Python으로 정확한 코드 포인트를 기준으로 한 번만 교체하고 파일 전체에서 <code>U+FFFD</code>와 비ASCII 이상 문자를 스캔했다.</p>
 <p>최종 파일의 테스트 이름은 다음처럼 정상화됐다.</p>
-<pre><code class="hljs language-js"><span class="hljs-title">test</span>(<span class="hljs-string">'timeout: 시간 초과는 상대 승리로 전환된다'</span>, <span class="hljs-function">() =&gt;</span> {
+<pre data-lang="js"><code><span class="hljs-title">test</span>(<span class="hljs-string">'timeout: 시간 초과는 상대 승리로 전환된다'</span>, <span class="hljs-function">() =&gt;</span> {
   <span class="hljs-keyword">const</span> s = <span class="hljs-title">createGameState</span>();
   s.<span class="hljs-property">gameStatus</span> = <span class="hljs-variable">STATUS</span>.<span class="hljs-property">PLAYING</span>;
   <span class="hljs-title">timeout</span>(s, <span class="hljs-variable">WHITE</span>);
@@ -607,14 +597,12 @@ or other model behavior. The request has been halted.
 <p>문제 수정 뒤 <code>DAY2_QA_REPORT.md</code>에 남은 최종 검증 결과는 다음과 같다.</p>
 <p data-tistory-image="5" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 5</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>검증 층</th>
-<th>명령 또는 확인 방법</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>검증 층</td>
+<td>명령 또는 확인 방법</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>규칙·상태·봇</td>
 <td><code>npm test</code></td>
 <td>85 pass / 0 fail</td>
@@ -663,14 +651,12 @@ or other model behavior. The request has been halted.
 <p>브라우저 테스트는 총 8개가 통과했다. 특히 이 실험에서는 Node 테스트만으로 완료 처리하지 않도록 요청했기 때문에, 서버를 실제로 띄우고 Chrome에서 DOM과 콘솔을 확인한 점이 중요하다. 과거 Day 1처럼 모듈 import가 어긋나면 테스트 파일만으로는 알기 어려운 빈 화면이 생길 수 있기 때문이다.</p>
 <p>세부 테스트 수는 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>테스트 파일</th>
-<th>수</th>
-<th>범위</th>
+<tbody><tr data-head="1">
+<td>테스트 파일</td>
+<td>수</td>
+<td>범위</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>tests/rules.test.mjs</code></td>
 <td>20</td>
 <td>렌주 금수와 승리 판정</td>
@@ -718,7 +704,7 @@ or other model behavior. The request has been halted.
 <p>이 화면만 보면 완성된 작은 게임처럼 보인다. 하지만 실제로 더 중요했던 것은 화면 뒤의 상태 전이다. 무르기를 누른 뒤 봇 응답이 다시 오지 않는지, 재시작 뒤 보드가 정말 비어 있는지, 옵션을 바꾼 뒤 이전 타이머가 살아 있지 않은지처럼 사용자가 한 번에 알아채기 어려운 경계를 확인했다.</p>
 <h2 id="좌측-상단-1a-여백은-계획서만큼-개선되지-않았다">좌측 상단 <code>1A</code> 여백은 계획서만큼 개선되지 않았다</h2>
 <p>여기서는 QA 리포트의 표현을 그대로 받아들이지 않고 실제 화면을 기준으로 정정한다. 현재 <code>BoardView</code>에는 <code>this.padding = 38</code>이 들어가고, 격자는 그 값에서 시작한다. 그러나 좌표 문자는 <code>p * 0.4</code> 위치에 그려진다.</p>
-<pre><code class="hljs language-js"><span class="hljs-keyword">const</span> p = <span class="hljs-variable">this</span>.<span class="hljs-property">padding</span>; <span class="hljs-comment">// 38px</span>
+<pre data-lang="js"><code><span class="hljs-keyword">const</span> p = <span class="hljs-variable">this</span>.<span class="hljs-property">padding</span>; <span class="hljs-comment">// 38px</span>
 
 <span class="hljs-comment">// 격자 첫 교차점</span>
 <span class="hljs-keyword">const</span> firstGridPoint = p;
@@ -729,14 +715,12 @@ ctx.<span class="hljs-title">fillText</span>(<span class="hljs-title">String</sp
 </code></pre><p>따라서 첫 교차점과 라벨 중심의 차이는 <code>38 - 15.2</code>, 즉 약 22.8 CSS 픽셀이다. 라벨이 격자 안에 들어간 것은 아니지만, 사용자가 말한 “좌측 상단의 1A 쪽을 더 떨어뜨려 달라”는 기준으로 보면 충분한 시각적 여백이라고 하기 어렵다. Day 2 테스트는 이 값을 이용한 클릭 좌표와 보드·패널 높이를 검증했을 뿐, 라벨과 첫 교차점 사이의 실제 시각 간격을 판정하지 않았다.</p>
 <p>이 부분은 계획서의 문장과 테스트의 성공을 분리해서 읽어야 하는 사례다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>판정 대상</th>
-<th>Day 2에서 확인한 것</th>
-<th>아직 부족한 것</th>
+<tbody><tr data-head="1">
+<td>판정 대상</td>
+<td>Day 2에서 확인한 것</td>
+<td>아직 부족한 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>좌표 계산</td>
 <td><code>padding = 38</code> 기준으로 클릭 위치가 보드 좌표로 변환됨</td>
 <td>없음</td>
@@ -756,14 +740,12 @@ ctx.<span class="hljs-title">fillText</span>(<span class="hljs-title">String</sp
 <h2 id="day-2의-시간과-토큰을-day-1과-분리해서-기록했다">Day 2의 시간과 토큰을 Day 1과 분리해서 기록했다</h2>
 <p>이번 세션은 모델 자체의 단일 요청 속도만 재는 벤치마크가 아니라, Qwen Code가 파일을 읽고 편집하고 테스트를 다시 실행한 전체 에이전트 작업이다. 그래서 화면에 표시된 Goal 사용 시간과 API 사용량 로그를 같은 수치로 취급하지 않았다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지표</th>
-<th>Day 1</th>
-<th>Day 2</th>
+<tbody><tr data-head="1">
+<td>지표</td>
+<td>Day 1</td>
+<td>Day 2</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>화면에 표시된 Goal 시간</td>
 <td>2시간 58분</td>
 <td>2시간 27분</td>
@@ -808,13 +790,11 @@ ctx.<span class="hljs-title">fillText</span>(<span class="hljs-title">String</sp
 <p>다만 마지막 행의 속도를 일반적인 모델 Decode TPS라고 부르면 안 된다. <code>API 처리 시간</code>에는 긴 컨텍스트의 프리필, 추론 토큰, 도구 호출 사이의 대기, 재시도와 요청 오버헤드가 섞여 있다. 순수한 모델 생성 속도나 M1 Max의 GPU·ANE·CPU 처리량을 비교하려면 별도의 짧은 프롬프트 실험과 TTFT, prefill, decode, 메모리, 워밍업 전후를 따로 측정해야 한다.</p>
 <p>이번 Day 2 세션의 사용량 로그를 세션 ID로 합산한 값은 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>관찰값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>관찰값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>모델</td>
 <td><code>Ornith-1.5-35B-A3B-oQ6-gs128-mtp-vision</code></td>
 </tr>
@@ -859,13 +839,11 @@ ctx.<span class="hljs-title">fillText</span>(<span class="hljs-title">String</sp
 <h2 id="이번-결과를-완료-라고-부르면서도-남은-것을-적었다">이번 결과를 “완료”라고 부르면서도 남은 것을 적었다</h2>
 <p>이번 작업은 계획서의 자동 검증을 통과했지만, 사람의 화면 판정과 제품 수준의 검증까지 모두 끝난 것은 아니다. 아래 항목은 여전히 남아 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>남은 항목</th>
-<th>현재 상태</th>
+<tbody><tr data-head="1">
+<td>남은 항목</td>
+<td>현재 상태</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>멀티플레이</td>
 <td>실제 WebSocket 서버는 의도적으로 제외. <code>GameState</code>와 인터페이스만 확장 가능하게 남김</td>
 </tr>
@@ -895,14 +873,12 @@ ctx.<span class="hljs-title">fillText</span>(<span class="hljs-title">String</sp
 <p>이번 계획서의 최종 체크표는 총 13개 항목이다. 이 가운데 WebSocket 멀티플레이 1개는 처음부터 범위에서 제외했고, 실제 작업 범위 12개 중 11개는 완료, 좌표 라벨의 시각적 여백 1개는 부분 완료로 판정했다. 이를 단순히 나누면 <strong>범위 내 요구사항의 완전 충족률은 11/12, 약 91.7%다.</strong></p>
 <p>이 숫자는 모델 종합 점수도, 다른 프로젝트에서 재현된 성공률도 아니다. 한 번의 세션에서 이 계획서와 이 코드베이스를 기준으로 사람이 사후 판정한 결과다. 부분 완료를 임의로 0.5점 처리하지 않은 이유도 여기에 있다. 기능·상태 검증과 시각적 만족도를 하나의 숫자로 합치면 <code>A1</code> 여백에서 드러난 차이가 다시 가려진다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>항목 수</th>
-<th>이번에 말할 수 있는 것</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>항목 수</td>
+<td>이번에 말할 수 있는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>완료</td>
 <td>11</td>
 <td>코드·테스트·브라우저 또는 실제 조작으로 계획서 조건을 확인</td>
@@ -925,14 +901,12 @@ ctx.<span class="hljs-title">fillText</span>(<span class="hljs-title">String</sp
 </tbody></table></div>
 <p>자율성도 “2시간 27분 동안 전부 알아서 했다”라고 요약하면 부정확하다. 이번 기록에서 사람이 관여한 지점은 코드 작성보다 <strong>범위 설정, 중단 후 재개 판단, 최종 화면 판정</strong>에 몰려 있었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>시점</th>
-<th>에이전트가 한 일</th>
-<th>사람에게 남은 일</th>
+<tbody><tr data-head="1">
+<td>시점</td>
+<td>에이전트가 한 일</td>
+<td>사람에게 남은 일</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>실행 전</td>
 <td>계획서를 읽고 파일·테스트 순서를 구성</td>
 <td>구현 범위와 제외 범위, 완료 조건을 먼저 작성</td>
@@ -962,15 +936,13 @@ ctx.<span class="hljs-title">fillText</span>(<span class="hljs-title">String</sp
 <h2 id="다음-실험에서-특히-검증할-것-day-3-실행-프로토콜">다음 실험에서 특히 검증할 것: Day 3 실행 프로토콜</h2>
 <p>다음 실험의 핵심 질문은 “Ornith가 앱을 한 번 만들 수 있는가”가 아니다. <strong>같은 시작점과 같은 명세에서 다시 실행해도, 비슷한 품질에 적은 사람 개입으로 도달하는가</strong>를 확인해야 한다. 우선순위는 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>우선순위</th>
-<th>검증 항목</th>
-<th>실행 방법</th>
-<th>남길 지표</th>
+<tbody><tr data-head="1">
+<td>우선순위</td>
+<td>검증 항목</td>
+<td>실행 방법</td>
+<td>남길 지표</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>1</td>
 <td>재현성</td>
 <td>동일한 기준 커밋에서 새 브랜치·새 세션으로 같은 계획을 최소 3회 실행</td>
@@ -1025,14 +997,12 @@ ctx.<span class="hljs-title">fillText</span>(<span class="hljs-title">String</sp
 <h3 id="사람의-개입은-메시지-수와-코드-수정으로-나눠-센다">사람의 개입은 메시지 수와 코드 수정으로 나눠 센다</h3>
 <p>“사람이 한 번 개입했다”는 말에는 전혀 다른 비용이 섞인다. 단순히 <code>계속해</code>라고 재개한 것과, 오류 원인을 찾아 파일과 줄을 직접 지정한 것, 사람이 코드를 고친 것은 같은 개입이 아니다. 다음에는 아래처럼 단계별로 기록한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>개입 등급</th>
-<th>예시</th>
-<th>해석</th>
+<tbody><tr data-head="1">
+<td>개입 등급</td>
+<td>예시</td>
+<td>해석</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>0</td>
 <td>최초 계획 전달 뒤 추가 입력 없음</td>
 <td>완전 자율 실행에 가장 가까움</td>

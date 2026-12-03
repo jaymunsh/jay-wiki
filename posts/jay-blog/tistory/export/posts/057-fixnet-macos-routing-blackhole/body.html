@@ -7,15 +7,13 @@
 <h2 id="경로를-지워-복구한-기록이-여섯-번-쌓였다">경로를 지워 복구한 기록이 여섯 번 쌓였다</h2>
 <p><a href="https://blog.leneu.cloud/17/macbook-wifi-issue-when-moved">와이파이를 옮길 때마다 맥북 인터넷이 작동 안하던 이유</a>를 쓴 뒤, <code>fixnet</code>은 장애 때 어느 단계에서 풀렸는지를 <code>~/fixnet.log</code>에 남겨 왔다. 9월 8일까지 기록된 결과는 다음과 같다. 시각은 모두 한국 시간이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>실행 시각</th>
-<th>게이트웨이</th>
-<th>문제 경로의 터널</th>
-<th>기록된 결과</th>
+<tbody><tr data-head="1">
+<td>실행 시각</td>
+<td>게이트웨이</td>
+<td>문제 경로의 터널</td>
+<td>기록된 결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>08-15 00:32:55</td>
 <td><code>192.168.0.1</code></td>
 <td><code>utun4</code></td>
@@ -71,14 +69,12 @@
 <p>9월 3일 카페에서는 DHCP로 주소와 게이트웨이를 받은 뒤에도 외부 통신이 실패했다. 16시 22분과 38분에 경로 삭제로 복구했지만, 삭제 직후 실제 경로는 따로 남기지 않았다. 공유기로 돌아갔다는 설명은 당시에는 라우팅 원리와 ping 성공을 바탕으로 한 추론이었다.</p>
 <p>9월 8일에는 <code>fixnet.log</code>, macOS 통합 로그, 유니콘 자체 로그를 대조했다. 조사한 환경은 macOS 26.6.2, 유니콘 Pro 1.15.0, Tailscale 1.102.3이었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>9월 8일 시각</th>
-<th>출처</th>
-<th>확인한 내용</th>
+<tbody><tr data-head="1">
+<td>9월 8일 시각</td>
+<td>출처</td>
+<td>확인한 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>18:30부터</td>
 <td>macOS 통합 로그</td>
 <td>여러 앱이 <code>utun8</code>에서 통신에 실패하고 Tailscale도 외부 서버에 연결하지 못함</td>
@@ -121,20 +117,18 @@
 </tbody></table></div>
 <p><code>fixnet.log</code>의 시각은 함수 시작 때 한 번 만든 값이다. 따라서 마지막 결과 줄의 <code>18:33:56</code>을 실제 복구 완료 시각으로 읽으면 안 된다. 다른 로그와 맞추면 경로 전환은 18시 34분 5초에 나타난다.</p>
 <p>macOS가 남긴 핵심 문장은 이것이다.</p>
-<pre><code class="hljs language-text">Detected that the primary physical interface changed: utun8 =&gt; en0
+<pre data-lang="text"><code>Detected that the primary physical interface changed: utun8 =&gt; en0
 </code></pre><p>여기서 <code>physical</code>은 로그의 표현이다. <code>utun8</code>이 물리 장치라는 뜻은 아니다. <strong>경로 삭제 직후 시스템이 선택하던 인터페이스가 터널에서 Wi-Fi로 바뀌었다</strong>는 증거로 읽었다.</p>
 <p>Wi-Fi가 실제로 끊겼다가 연결된 흔적도 있다. 다만 오류는 18시 30분부터 이미 있었으므로, 18시 33분의 재연결을 최초 원인으로 지목할 수는 없다. 사용자 조작인지 자동 재연결인지도 이 로그만으로는 구분하지 못했다.</p>
 <h2 id="네-개의-경로를-지우면-공유기로-나갈-수-있었다">네 개의 경로를 지우면 공유기로 나갈 수 있었다</h2>
 <p>9월 8일 장애 때 <code>fixnet</code>이 남긴 경로를 목적지와 인터페이스 중심으로 옮기면 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>목적지</th>
-<th>게이트웨이·연결 대상</th>
-<th>인터페이스</th>
+<tbody><tr data-head="1">
+<td>목적지</td>
+<td>게이트웨이·연결 대상</td>
+<td>인터페이스</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>0.0.0.0/2</code></td>
 <td><code>utun8</code></td>
 <td><code>utun8</code></td>
@@ -167,13 +161,11 @@
 </tbody></table></div>
 <p><code>/2</code>는 IPv4 주소의 앞 2비트로 범위를 나눈다는 뜻이다. 첫 두 비트는 <code>00</code>, <code>01</code>, <code>10</code>, <code>11</code> 네 가지이므로, 이 네 경로를 합치면 IPv4 주소 전체를 덮는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>경로</th>
-<th>첫 옥텟 범위</th>
+<tbody><tr data-head="1">
+<td>경로</td>
+<td>첫 옥텟 범위</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>0.0.0.0/2</code></td>
 <td>0–63</td>
 </tr>
@@ -203,13 +195,11 @@
 <p>처음에는 Tailscale 로그에 <code>network is unreachable</code>, <code>no route to host</code>, <code>PollNetMap</code> 실패가 반복된다는 점에 집중했다. 하지만 인터넷에 의존하는 프로그램은 다른 프로그램의 터널 때문에 막혀도 같은 오류를 낼 수 있다. 오류를 기록한 프로세스와 장애 경로의 소유자를 구분해야 했다.</p>
 <p>9월 8일에는 다음처럼 나뉘었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>확인 대상</th>
-<th>관찰한 상태</th>
+<tbody><tr data-head="1">
+<td>확인 대상</td>
+<td>관찰한 상태</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>문제 경로</td>
 <td>네 개의 <code>/2</code>가 <code>utun8</code>로 향함</td>
 </tr>
@@ -242,13 +232,11 @@
 <p>18시 36분 조사에서는 <code>/2</code> 네 경로가 다시 있었고, <code>route -n get 1.1.1.1</code>도 <code>utun8</code>을 가리켰다. 그런데 ping은 3회 모두 성공했고 평균 약 5ms였다. 별도로 보낸 IPv4 HTTPS 요청도 HTTP 200을 반환했다.</p>
 <p>9월 4일 아침에 남긴 정상 스냅샷에도 <code>/2</code> 경로와 터널을 향하는 조회 결과가 있었다. 따라서 네 줄의 존재 자체를 고장으로 취급하면 정상 상태까지 지우게 된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>이번 조사에서 말할 수 있는 것</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>이번 조사에서 말할 수 있는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>복구 동작</td>
 <td>장애 중 네 경로를 삭제한 뒤 <code>en0</code> 전환과 외부 통신 회복을 확인</td>
 </tr>
@@ -271,19 +259,17 @@
 <p>9월 4일에는 <code>netsnap</code>을 추가했다. 정상 상태, 삭제 직전, 삭제 직후에 같은 항목을 저장하고 비교하려는 함수였다. 그런데 9월 7일 두 번과 8일 한 번의 복구 로그에는 <code>증거:</code>와 <code>삭제 후:</code> 줄이 모두 없었다. 조사 때 확인한 파일도 9월 4일의 정상 스냅샷 하나뿐이었다.</p>
 <p>반면 디스크의 <code>~/.zshrc</code>에는 <code>netsnap down</code>과 <code>netsnap after</code> 호출이 들어 있었다. <strong>오래 열어 둔 터미널에 수정 전 함수가 남아 있었을 가능성이 높다.</strong> 실행한 셸 내부를 당시 그대로 확인한 것은 아니므로, 다른 함수 정의가 덮었을 가능성까지 지울 수는 없다.</p>
 <p>셸 설정 파일을 고쳐도 이미 실행 중인 셸의 함수가 저절로 바뀌지는 않는다. 새 터미널을 열거나 <code>source ~/.zshrc</code>로 다시 읽은 뒤, 실제 실행할 정의를 확인해야 한다.</p>
-<pre><code class="hljs language-zsh"><span class="hljs-built_in">type</span> fixnet
+<pre data-lang="zsh"><code><span class="hljs-built_in">type</span> fixnet
 <span class="hljs-built_in">functions</span> fixnet
 <span class="hljs-built_in">functions</span> netsnap
 </code></pre><p><code>fixnet</code> 정의에 두 스냅샷 호출이 있는지 보고, 정상일 때 <code>netsnap ok</code>를 실행해 반환된 파일이 생성됐는지까지 확인한다. 코드에 기능을 추가한 것과 그 기능이 실제로 실행된 것은 다른 일이었다.</p>
 <p>기존 <code>netsnap</code>은 라우팅·Tailscale 상태·Tailscale 프로세스·DERP 도달성을 모은다. 이번 조사 이후에는 그것만으로 부족하다. 다음 비교에는 아래 자료를 함께 보존해야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>자료</th>
-<th>확인하려는 것</th>
+<tbody><tr data-head="1">
+<td>자료</td>
+<td>확인하려는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>전체 IPv4 경로, <code>route -n get 1.1.1.1</code>, <code>ifconfig</code></td>
 <td>목적지 경로와 각 터널의 주소</td>
 </tr>
@@ -308,18 +294,16 @@
 <p>이 목록을 다음번에 다시 기억해야 한다면 같은 일이 반복될 것 같았다. 그래서 9월 10일에는 수집 항목을 <code>netrecord</code>라는 별도 실행 파일로 옮겼다. Python 3 표준 라이브러리와 macOS 기본 명령만 사용하고, 진단 자료를 모으는 동안 라우팅·VPN·DNS 설정은 바꾸지 않는다.</p>
 <h2 id="다음-조사자가-읽을-폴더를-남기도록-만들었다">다음 조사자가 읽을 폴더를 남기도록 만들었다</h2>
 <p>설치한 도구는 아래처럼 실행한다. <code>ok</code>는 정상 비교 자료, <code>down</code>은 장애 중 기록, <code>after</code>는 조치 뒤 기록이다. 이 이름은 사용자가 붙이는 표식이며 도구가 정상이나 장애를 확정한 결과는 아니다.</p>
-<pre><code class="hljs language-zsh">netrecord ok
+<pre data-lang="zsh"><code>netrecord ok
 netrecord down --note <span class="hljs-string">'브라우저와 메신저 불통'</span>
 netrecord after --note <span class="hljs-string">'유니콘 보호 재시작 후'</span>
 </code></pre><p>결과는 <code>~/netrecords/</code> 안에 날짜·시각·종류별 폴더로 쌓인다. 요약과 원본을 함께 남겨 다음 조사자가 결론만 보고 원인을 추측하지 않도록 했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>파일</th>
-<th>남기는 내용</th>
+<tbody><tr data-head="1">
+<td>파일</td>
+<td>남기는 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>SUMMARY.md</code></td>
 <td>주요 관찰값, 직전 완료 기록과의 차이, 누락 항목, 조사 순서</td>
 </tr>

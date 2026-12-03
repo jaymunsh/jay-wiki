@@ -1,6 +1,6 @@
 <p class="post-summary">우연히 본 텔레그램 알림에 회원가입 경로가 찍혀 있었다. 이 사이트에 가입할 사람이 없는데 누가 가입한 것이다. 궁금해서 열어 보려다가 정작 운영 DB를 들여다볼 도구가 이 맥에 하나도 없다는 걸 알았다. Beekeeper Studio를 알게 되고, ClusterIP에 붙는 길을 만들고, Cloudflare 터널을 못 타는 벽에 부딪혀 이미 쓰고 있던 Tailscale을 이 클러스터에 들이고, 실제로 넣어 예측과 대조하기까지의 기록이다.</p>
 <p>저녁에 텔레그램을 우연히 봤다. 알림이 하나 와 있었다.</p>
-<pre><code class="hljs language-text">[jay-wiki] JaywikiApi400Observed
+<pre data-lang="text"><code>[jay-wiki] JaywikiApi400Observed
 시간: 2026-09-06 18:04:01 KST
 내용: 400 잘못된 요청 · POST /api/auth/register
 네임스페이스: backend
@@ -11,24 +11,22 @@
 <p>그래서 봤다. 고쳐야 할 버그가 있어서가 아니라 그냥 궁금해서였다. 그리고 그 궁금증은 끝내 못 풀었는데, 대신 훨씬 쓸모 있는 걸 알게 됐다. <strong>나는 운영 데이터베이스를 들여다볼 도구가 하나도 없었다.</strong></p>
 <h2 id="로그를-먼저-열었는데-아무것도-없었다">로그를 먼저 열었는데 아무것도 없었다</h2>
 <p>알림 문구는 다음에 할 일을 적어 두고 있었다. "Grafana - Explore - Loki 에서 unreadable request body 로 확인합니다." 그래서 로그부터 봤다.</p>
-<pre><code class="hljs language-bash">kubectl -n backend logs jaywiki-789f9cd48-mplzr --since=6h | grep -i <span class="hljs-string">"register\|unreadable\|BAD_REQUEST"</span>
+<pre data-lang="bash"><code>kubectl -n backend logs jaywiki-789f9cd48-mplzr --since=6h | grep -i <span class="hljs-string">"register\|unreadable\|BAD_REQUEST"</span>
 </code></pre><p>한 줄도 안 나왔다. 파드 둘 다 마찬가지였다. 범위를 넓혀 보니 이유가 명확했다. <strong>애플리케이션이 마지막으로 뭔가를 찍은 시각이 이틀 전, 파드가 기동한 순간이었다.</strong> 그 뒤로는 Kafka 컨슈머 리밸런싱 로그를 끝으로 완전히 조용했다.</p>
 <p>당연한 일이다. Spring MVC는 4xx 응답을 예외로 취급하지 않는다. 컨트롤러가 <code>ResponseEntity.status(400)</code> 을 돌려주고 끝나면 그건 정상적인 응답 흐름이고, 로거는 아무 관심이 없다. <strong>로그가 없다는 것은 "아무 일도 없었다"가 아니라 "로그로 남기지 않기로 한 일이 일어났다"는 뜻이다.</strong></p>
 <h2 id="exception-라벨-하나가-범인을-갈랐다">exception 라벨 하나가 범인을 갈랐다</h2>
 <p>답은 로그가 아니라 메트릭에 있었다. Micrometer가 <code>http_server_requests_seconds_count</code> 를 내보내고 있고, 애초에 알림을 발사한 것도 그 지표다. 알림이 태어난 자리로 되돌아가는 게 맞았다.</p>
-<pre><code class="hljs language-bash">kubectl -n obs port-forward svc/prom-prometheus-server 19090:80
+<pre data-lang="bash"><code>kubectl -n obs port-forward svc/prom-prometheus-server 19090:80
 curl -sG http://127.0.0.1:19090/api/v1/query \
   --data-urlencode <span class="hljs-string">'query=http_server_requests_seconds_count{uri="/api/auth/register"}'</span>
 </code></pre><p>돌아온 시계열의 라벨이 상황을 거의 다 설명해 줬다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>라벨</th>
-<th>값</th>
-<th>무엇을 뜻하나</th>
+<tbody><tr data-head="1">
+<td>라벨</td>
+<td>값</td>
+<td>무엇을 뜻하나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>status</code></td>
 <td><code>400</code></td>
 <td>서버가 요청을 거절했다</td>
@@ -48,7 +46,7 @@ curl -sG http://127.0.0.1:19090/api/v1/query \
 <p><strong>첫째, 요청 본문을 못 읽은 경우다.</strong> JSON이 깨졌거나 필드 타입이 안 맞으면 <code>HttpMessageNotReadableException</code> 이 뜨고, 그 이름이 메트릭 라벨에 그대로 박힌다. 알림 문구가 언급한 "unreadable request body" 가 이 갈래다. 봇이 이상한 페이로드를 던졌을 때 주로 생긴다.</p>
 <p><strong>둘째, 컨트롤러가 스스로 거절한 경우다.</strong> 본문은 멀쩡히 읽혔고 검증 로직이 값을 보고 돌려보낸 것이다. 예외가 안 나므로 라벨은 <code>none</code> 이다.</p>
 <p>우리 건 두 번째였다. 그러면 <code>AuthController</code> 에서 400을 내는 자리만 보면 된다. 두 군데뿐이었다.</p>
-<pre><code class="hljs language-java"><span class="hljs-keyword">if</span> (username.length() &lt; <span class="hljs-number">3</span> || username.length() &gt; <span class="hljs-number">30</span> || !username.matches(<span class="hljs-string">"[a-zA-Z0-9_.-]+"</span>)) {
+<pre data-lang="java"><code><span class="hljs-keyword">if</span> (username.length() &lt; <span class="hljs-number">3</span> || username.length() &gt; <span class="hljs-number">30</span> || !username.matches(<span class="hljs-string">"[a-zA-Z0-9_.-]+"</span>)) {
     <span class="hljs-keyword">return</span> ResponseEntity.status(HttpStatus.BAD_REQUEST)
             .body(Map.of(<span class="hljs-string">"error"</span>, <span class="hljs-string">"아이디는 3~30자의 영문, 숫자, _, ., - 만 사용할 수 있습니다."</span>));
 }
@@ -59,17 +57,15 @@ curl -sG http://127.0.0.1:19090/api/v1/query \
 </code></pre><p>아이디 규칙에 안 맞았거나 비밀번호가 8자 미만이었다는 뜻이다. 서버는 정확히 시킨 대로 동작했고 고칠 버그는 없었다.</p>
 <h2 id="상태-코드-셋을-같이-놓으니-사람의-흔적이-보였다">상태 코드 셋을 같이 놓으니 사람의 흔적이 보였다</h2>
 <p>400만 보면 "누가 실패했다" 까지밖에 안 나온다. 같은 엔드포인트의 다른 상태 코드를 함께 세어 보면 이야기가 달라진다.</p>
-<pre><code class="hljs language-bash">curl -sG http://127.0.0.1:19090/api/v1/query \
+<pre data-lang="bash"><code>curl -sG http://127.0.0.1:19090/api/v1/query \
   --data-urlencode <span class="hljs-string">'query=sum by (status) (http_server_requests_seconds_count{uri="/api/auth/register"})'</span>
 </code></pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>상태</th>
-<th>누적 건수</th>
-<th>서버가 왜 그렇게 답했나</th>
+<tbody><tr data-head="1">
+<td>상태</td>
+<td>누적 건수</td>
+<td>서버가 왜 그렇게 답했나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>400</td>
 <td>4</td>
 <td>아이디 규칙 위반 또는 비밀번호 8자 미만</td>
@@ -87,15 +83,13 @@ curl -sG http://127.0.0.1:19090/api/v1/query \
 </tbody></table></div>
 <p>그리고 이 아홉 건이 언제 찍혔는지를 분 단위로 훑었다. 누적 카운터를 시간축에 펼치면 계단이 어디서 올라갔는지 보인다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>시각</th>
-<th>200</th>
-<th>400</th>
-<th>409</th>
+<tbody><tr data-head="1">
+<td>시각</td>
+<td>200</td>
+<td>400</td>
+<td>409</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>18:04</td>
 <td>1</td>
 <td>1</td>
@@ -113,34 +107,32 @@ curl -sG http://127.0.0.1:19090/api/v1/query \
 <p>한 가지 덧붙이면, <code>increase()</code> 로 볼 때 값이 <code>2.65</code> 같은 소수로 나오는 건 이상 현상이 아니다. Prometheus는 스크레이프 간격 사이를 선형으로 외삽하기 때문에 창 경계에 걸친 증가분이 소수가 된다. <strong>정확한 건수를 세려면 <code>increase()</code> 가 아니라 누적 카운터를 두 시점에서 비교해야 한다.</strong> 위 표를 굳이 계단 형태로 뽑은 이유다.</p>
 <h2 id="정작-궁금한-걸-볼-도구가-없었다">정작 궁금한 걸 볼 도구가 없었다</h2>
 <p>CLI로 못 볼 건 없다. 이렇게 치면 나온다.</p>
-<pre><code class="hljs language-bash">kubectl -n data <span class="hljs-built_in">exec</span> pg-postgresql-0 -- <span class="hljs-built_in">env</span> PGPASSWORD=<span class="hljs-string">"<span class="hljs-subst">$(kubectl -n data get secret \
+<pre data-lang="bash"><code>kubectl -n data <span class="hljs-built_in">exec</span> pg-postgresql-0 -- <span class="hljs-built_in">env</span> PGPASSWORD=<span class="hljs-string">"<span class="hljs-subst">$(kubectl -n data get secret \
   pg-postgresql -o jsonpath='{.data.postgres-password}' | base64 -d)</span>"</span> \
   psql -U postgres -d portfolio \
   -c <span class="hljs-string">"select id, username, nickname, role, created_at from tb_user order by id desc limit 8;"</span>
 </code></pre><p>한 줄이긴 한데, 이 한 줄을 완성하려면 미리 알고 있어야 하는 게 셋이다.</p>
 <p><strong>비밀번호를 실어 보내야 한다.</strong> 컨테이너 안에서도 <code>postgres</code> 사용자는 인증을 거친다. 그런데 <code>kubectl exec</code> 를 <code>-it</code> 없이 돌리면 비밀번호를 받을 자리가 없어서, Secret에서 꺼낸 값을 <code>env PGPASSWORD=</code> 로 미리 넣어 줘야 한다. 그래서 명령 안에 명령이 하나 더 들어간다.</p>
 <p><strong>테이블 이름을 알아야 한다.</strong> 엔티티 클래스는 <code>AccountUser</code> 인데 테이블은 <code>tb_user</code> 다. 이 저장소가 <code>tb_</code> 접두사를 쓰기 때문인데, 이건 소스를 열어야 확인된다.</p>
-<pre><code class="hljs language-java"><span class="hljs-meta">@Table(schema = "public", name = "tb_user")</span>
+<pre data-lang="java"><code><span class="hljs-meta">@Table(schema = "public", name = "tb_user")</span>
 <span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">AccountUser</span> {
 </code></pre><p><strong>컬럼 이름도 알아야 한다.</strong> <code>select *</code> 로 던지면 되긴 하지만, 터미널에서는 컬럼이 많을수록 줄이 접혀서 오히려 못 읽는다. 볼 것만 골라 적으려면 스키마를 기억하고 있어야 한다.</p>
 <p>한 번 조립해 두면 다음부터는 히스토리에서 꺼내 쓰면 된다. <strong>문제는 데이터를 확인하는 일이 대개 한 번의 질의로 안 끝난다는 것이다.</strong> 계정 목록을 보면 그다음엔 그 계정이 뭘 했는지 궁금해지고, 그러면 다른 테이블로 옮겨 가고, 아까 본 결과와 지금 결과를 나란히 놓고 비교하게 된다. 터미널에서는 이 왕복이 전부 명령 재입력이다.</p>
 <p>전에 일할 때 항상 도구를 띄워 놓고 봤던 게 이래서였다. <strong>비밀번호는 연결 설정에 한 번 저장하면 끝이고, 테이블 이름과 컬럼은 왼쪽 목록에서 눈으로 찾아 누르면 된다.</strong> 소스를 열어 <code>@Table</code> 어노테이션을 확인할 일이 없다. 도구가 대단한 기능을 주는 게 아니라, 매번 다시 조립하던 것을 한 번만 조립하게 해 준다.</p>
 <p>그래서 도구를 띄우려고 했는데, 없었다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> psql pgcli dbeaver-ce datagrip usql; <span class="hljs-keyword">do</span> <span class="hljs-built_in">command</span> -v <span class="hljs-variable">$c</span> || <span class="hljs-built_in">echo</span> <span class="hljs-string">"-"</span>; <span class="hljs-keyword">done</span>
+<pre data-lang="bash"><code><span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> psql pgcli dbeaver-ce datagrip usql; <span class="hljs-keyword">do</span> <span class="hljs-built_in">command</span> -v <span class="hljs-variable">$c</span> || <span class="hljs-built_in">echo</span> <span class="hljs-string">"-"</span>; <span class="hljs-keyword">done</span>
 <span class="hljs-built_in">ls</span> /Applications | grep -iE <span class="hljs-string">"dbeaver|datagrip|tableplus|postico|beekeeper|pgadmin"</span>
 </code></pre><p><strong>하나도 없었다.</strong> <code>psql</code> 조차 없었다. 이 맥에서는 그동안 데이터베이스를 클러스터 안에서만 만졌기 때문이다. 결국 궁금증은 도구를 고르는 일로 넘어갔다.</p>
 <h2 id="겸사겸사-찾다가-beekeeper-studio를-알게-됐다">겸사겸사 찾다가 Beekeeper Studio를 알게 됐다</h2>
 <p>처음에는 예전에 쓰던 것들을 떠올렸는데, 이왕 새로 까는 김에 요즘 뭘 쓰는지 찾아봤다. 그러다 처음 알게 된 게 Beekeeper Studio다.</p>
 <p>후보는 사실상 둘로 좁혀졌다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>TablePlus</th>
-<th>Beekeeper Studio</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>TablePlus</td>
+<td>Beekeeper Studio</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>라이선스</td>
 <td>상용</td>
 <td>GPLv3 오픈소스</td>
@@ -169,20 +161,20 @@ curl -sG http://127.0.0.1:19090/api/v1/query \
 <p>처음에는 TablePlus로 기울었다. 네이티브 앱의 반응 속도는 매일 쓰는 도구에서 무시할 수 없고, 무료판에 시간 제한이 없다는 점도 좋았다.</p>
 <p><strong>판단을 뒤집은 건 제한의 내용이었다.</strong> TablePlus 무료판은 탭 두 개, 연결 두 개, 필터 두 개까지다. 그런데 이 클러스터에는 PostgreSQL이 둘 있다. 위키와 블로그가 쓰는 <code>pg-postgresql</code>, 주문 데모가 쓰는 <code>pg-services</code>. <strong>둘을 동시에 열면 연결 두 개를 이미 다 쓴다.</strong> 그 상태에서 테이블 몇 개를 나란히 놓고 비교하려는 순간 탭 제한에 걸린다.</p>
 <p>바로 앞에서 "도구를 쓰는 이유가 왕복과 비교" 라고 적었는데, 무료판 제한이 정확히 그 왕복을 막는 자리에 걸려 있었다. 그래서 Beekeeper Studio로 정했다. Electron이라 조금 무겁지만, 하루에 몇 번 여는 도구에서 1~2초는 체감되지 않는다.</p>
-<pre><code class="hljs language-bash">brew install --cask beekeeper-studio
+<pre data-lang="bash"><code>brew install --cask beekeeper-studio
 </code></pre><p>한 가지 짚어 둘 게 있다. <strong>Homebrew로 깔리는 것은 상용 기능 체험이 포함된 통합 빌드다.</strong> 순수 Community Edition만 원하면 GitHub 릴리스에서 따로 받아야 한다. 조회 위주로 쓸 거라면 체험 기간이 끝나도 기본 기능은 계속 쓸 수 있어서 그냥 브루로 깔았다.</p>
 <h2 id="도구보다-어려웠던-건-붙는-길이었다">도구보다 어려웠던 건 붙는 길이었다</h2>
 <p>앱을 깔고 나서야 진짜 문제가 시작됐다. 어디에 붙을 것인가.</p>
-<pre><code class="hljs language-bash">kubectl -n data get svc pg-postgresql pg-services
-</code></pre><pre><code class="hljs language-text">NAME            TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)
+<pre data-lang="bash"><code>kubectl -n data get svc pg-postgresql pg-services
+</code></pre><pre data-lang="text"><code>NAME            TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)
 pg-postgresql   ClusterIP   10.43.202.14   &lt;none&gt;        5432/TCP
 pg-services     ClusterIP   10.43.55.36    &lt;none&gt;        5432/TCP
 </code></pre><p>둘 다 <code>ClusterIP</code> 다. <code>EXTERNAL-IP</code> 가 없다는 건 클러스터 밖에서는 존재하지 않는 주소라는 뜻이다. 이건 실수가 아니라 이 저장소의 원칙이다. 데이터베이스를 인터넷에 노출하지 않고, 인바운드 포트도 열지 않는다.</p>
 <p>그래서 기본 처방은 <code>kubectl port-forward</code> 를 겹치는 것이다. 로컬에서 SSH로 miniPC에 들어가고, 거기서 port-forward를 띄우고, 그 포트를 다시 로컬로 당긴다.</p>
-<pre><code class="hljs language-bash">ssh -N -L 15432:127.0.0.1:15432 miniPC \
+<pre data-lang="bash"><code>ssh -N -L 15432:127.0.0.1:15432 miniPC \
   <span class="hljs-string">'kubectl -n data port-forward svc/pg-postgresql 15432:5432'</span>
 </code></pre><p>돌아가긴 하는데 부품이 둘이다. 그런데 확인해 보니 그중 하나가 필요 없었다.</p>
-<pre><code class="hljs language-bash">nc -z -w3 10.43.202.14 5432
+<pre data-lang="bash"><code>nc -z -w3 10.43.202.14 5432
 <span class="hljs-comment"># Connection to 10.43.202.14 5432 port [tcp/postgresql] succeeded!</span>
 </code></pre><p><strong>miniPC 호스트에서 ClusterIP에 직접 붙는다.</strong> 당연하다면 당연한데 의식하고 있지 않았다. k3s 노드에서는 kube-proxy가 만든 iptables 규칙이 호스트 네트워크 네임스페이스에 살아 있어서, 노드 자신이 ClusterIP로 나가는 트래픽을 파드로 넘겨준다. <strong>ClusterIP가 "클러스터 안에서만 유효한 주소" 라고 할 때의 '안'에는 노드 자신이 포함된다.</strong></p>
 <p>그러면 <code>kubectl port-forward</code> 단계가 통째로 빠진다. SSH가 노드까지 닿기만 하면 그다음은 노드가 알아서 넘긴다.</p>
@@ -193,7 +185,7 @@ pg-services     ClusterIP   10.43.55.36    &lt;none&gt;        5432/TCP
 <h2 id="beekeeper가-cloudflare-터널을-못-탄다">Beekeeper가 Cloudflare 터널을 못 탄다</h2>
 <p>집에서는 위 구성이 그대로 돌아간다. SSH Host에 랜 주소 <code>192.168.0.82</code> 를 넣으면 된다.</p>
 <p>문제는 밖에서다. 이 저장소의 <code>~/.ssh/config</code> 는 이렇게 생겼다.</p>
-<pre><code class="hljs language-text">Host miniPC
+<pre data-lang="text"><code>Host miniPC
   HostName ssh.leneu.cloud
   User jaymunsh
   ProxyCommand /opt/homebrew/bin/cloudflared access ssh --hostname %h
@@ -202,14 +194,12 @@ pg-services     ClusterIP   10.43.55.36    &lt;none&gt;        5432/TCP
 <p>Beekeeper는 그걸 못 한다. 확인해 보니 알려진 제약이고 기능 요청이 여러 건 올라와 있다. <strong>Beekeeper의 SSH 터널은 <code>ProxyCommand</code> 를 지원하지 않고 <code>~/.ssh/config</code> 도 읽지 않는다.</strong> 내부적으로 Node의 SSH 라이브러리를 쓰는데, 호스트·포트·사용자·키 파일만 받고 임의의 외부 프로세스를 프록시로 끼우는 경로가 없다.</p>
 <p>여기서 방금 해결한 port-forward 문제와 성격이 다르다는 걸 짚어야 한다. <strong>port-forward는 부품을 하나 줄이면 되는 문제였고, 이건 밖에서는 아예 길이 없는 문제다.</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>집 (랜)</th>
-<th>밖 (Cloudflare Access)</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>집 (랜)</td>
+<td>밖 (Cloudflare Access)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Beekeeper 내장 터널</td>
 <td>된다</td>
 <td><strong>안 된다</strong></td>
@@ -241,14 +231,12 @@ pg-services     ClusterIP   10.43.55.36    &lt;none&gt;        5432/TCP
 <p>그래서 정리하면 Tailscale을 들이는 이유는 하나로 좁혀진다. <strong>포트 포워딩 때문이 아니라, Cloudflare 터널을 Beekeeper가 못 타기 때문이다.</strong> port-forward는 앞에서 이미 걷어냈다. 남은 건 <code>ProxyCommand</code> 하나였고, Tailscale은 그걸 필요 없게 만든다. tailnet 주소는 그냥 IP라서 평범한 SSH 클라이언트가 그대로 붙는다.</p>
 <p>대안도 놓고 봤다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>방법</th>
-<th>얻는 것</th>
-<th>잃는 것</th>
+<tbody><tr data-head="1">
+<td>방법</td>
+<td>얻는 것</td>
+<td>잃는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>cloudflared 유지</td>
 <td>부품이 안 는다</td>
 <td>밖에서 볼 때마다 터미널과 재인증</td>
@@ -272,13 +260,11 @@ pg-services     ClusterIP   10.43.55.36    &lt;none&gt;        5432/TCP
 <h3 id="주소-대역은-안-겹친다">주소 대역은 안 겹친다</h3>
 <p>가장 먼저 볼 것은 CIDR 충돌이다. 겹치면 라우팅이 조용히 어긋난다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>무엇</th>
-<th>대역</th>
+<tbody><tr data-head="1">
+<td>무엇</td>
+<td>대역</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Tailscale</td>
 <td><code>100.64.0.0/10</code></td>
 </tr>
@@ -297,39 +283,39 @@ pg-services     ClusterIP   10.43.55.36    &lt;none&gt;        5432/TCP
 </tbody></table></div>
 <p>넷이 서로 안 겹친다. Tailscale이 쓰는 <code>100.64.0.0/10</code> 은 통신사 대규모 NAT용으로 예약된 대역이라, 사설망에서 쓰는 <code>10.</code> 이나 <code>192.168.</code> 과 부딪힐 일이 구조적으로 적다.</p>
 <p>표만 보고 넘기지는 않았다. 그 대역을 이미 점유한 경로가 하나라도 있으면 표는 아무 의미가 없다.</p>
-<pre><code class="hljs language-bash">ip route show 100.64.0.0/10
+<pre data-lang="bash"><code>ip route show 100.64.0.0/10
 <span class="hljs-comment"># (한 줄도 안 나온다)</span>
 </code></pre><p>비어 있다. Tailscale이 들어올 자리가 그대로 남아 있으니, subnet router로 쓰지 않는 한 라우팅 테이블에 생기는 변화는 <code>100.64.0.0/10</code> 한 줄이 늘어나는 정도일 것이다. <strong>이 예측은 나중에 틀린 것으로 드러나는데, 다행히 틀린 방향이 좋은 쪽이었다.</strong></p>
 <h3 id="정작-beekeeper가-쓸-길은-라우팅-테이블에-없었다">정작 Beekeeper가 쓸 길은 라우팅 테이블에 없었다</h3>
 <p>대역을 확인하고 나니 다른 게 걸렸다. 내가 붙으려는 주소는 서비스 대역의 <code>10.43.202.14</code> 인데, 라우팅 테이블에 <code>10.43.0.0/16</code> 이 없다. 파드 대역인 <code>10.42.0.0/24</code> 는 <code>cni0</code> 로 올라와 있는데 서비스 대역만 빠져 있다. 그래서 커널에 직접 물었다.</p>
-<pre><code class="hljs language-bash">ip route get 10.43.202.14
+<pre data-lang="bash"><code>ip route get 10.43.202.14
 <span class="hljs-comment"># 10.43.202.14 via 192.168.0.1 dev enp2s0 src 192.168.0.82</span>
 </code></pre><p>이 주소를 공유기로 내보내겠다는 답이다. 공유기는 당연히 <code>10.43.</code> 대역을 모른다. 그런데 실제로 두드리면 붙는다.</p>
-<pre><code class="hljs language-bash">nc -z 10.43.202.14 5432
+<pre data-lang="bash"><code>nc -z 10.43.202.14 5432
 <span class="hljs-comment"># Connection to 10.43.202.14 5432 port [tcp/postgresql] succeeded!</span>
 </code></pre><p>조회 결과와 실제 동작이 어긋난 것처럼 보이지만 둘 다 맞다. <strong>ClusterIP는 어느 인터페이스에도 실재하지 않는 가상 주소이고, 목적지가 먼저 바뀐 다음에 라우팅이 일어나기 때문이다.</strong> kube-proxy가 nat 테이블의 OUTPUT 체인에 DNAT 규칙을 걸어 두고, 패킷이 노드를 떠나기 전에 목적지를 실제 파드 IP인 <code>10.42.0.x</code> 로 갈아치운다. 경로는 그 뒤에 정해지고, 그때는 <code>cni0</code> 로 간다. <code>ip route get</code> 은 규칙이 적용되기 전 주소로 묻는 것이라 기본 경로를 답할 수밖에 없다.</p>
 <p>이게 Tailscale 판단에 중요한 이유가 있다. <strong>Beekeeper가 탈 경로는 라우팅 테이블이 아니라 방화벽 규칙에 얹혀 있다</strong>는 뜻이기 때문이다. Tailscale은 POSTROUTING에 자기 체인을 하나 붙이지만 그것은 <code>tailscale0</code> 로 나가는 트래픽에만 걸리고, nat 테이블의 OUTPUT 체인은 건드리지 않는다. 라우팅 테이블이 어떻게 바뀌든 이 길은 그대로 남는다.</p>
 <h3 id="dns-위험은-생각보다-작았다">DNS 위험은 생각보다 작았다</h3>
 <p>여기서 판단을 한 번 고쳤다. 처음에는 이렇게 걱정했다. Tailscale이 MagicDNS를 켜면 호스트의 <code>/etc/resolv.conf</code> 를 자기 것으로 바꾸고, k3s의 CoreDNS는 노드의 resolv.conf를 상위 서버로 쓰니, <strong>DNS가 뒤틀리면 파드 전체의 외부 이름 풀이가 같이 흔들린다</strong>는 것이었다.</p>
 <p>그래서 실제 설정을 봤다.</p>
-<pre><code class="hljs language-bash">kubectl -n kube-system get cm coredns -o jsonpath=<span class="hljs-string">'{.data.Corefile}'</span> | grep forward
+<pre data-lang="bash"><code>kubectl -n kube-system get cm coredns -o jsonpath=<span class="hljs-string">'{.data.Corefile}'</span> | grep forward
 <span class="hljs-comment">#     forward . /etc/resolv.conf</span>
 
 <span class="hljs-built_in">ls</span> -l /etc/resolv.conf
 <span class="hljs-comment"># /etc/resolv.conf -&gt; ../run/systemd/resolve/stub-resolv.conf</span>
 </code></pre><p>호스트의 <code>/etc/resolv.conf</code> 는 systemd-resolved의 스텁을 가리킨다. 스텁 주소는 <code>127.0.0.53</code> 인데, <strong>이건 파드 안에서 쓸 수 없는 주소다.</strong> 파드의 루프백은 노드의 루프백이 아니기 때문이다. 그런데 CoreDNS는 멀쩡히 외부 이름을 풀고 있었다.</p>
-<pre><code class="hljs language-bash">nslookup github.com 10.43.0.10
+<pre data-lang="bash"><code>nslookup github.com 10.43.0.10
 <span class="hljs-comment"># Name: github.com</span>
 <span class="hljs-comment"># Address: 20.200.245.247</span>
 </code></pre><p>이유는 k3s가 그 함정을 이미 피해 뒀기 때문이다. <strong>k3s는 systemd-resolved를 감지하면 스텁이 아닌 실제 상위 서버가 적힌 파일을 따로 만들어 kubelet에 물린다.</strong> 그래서 CoreDNS 파드가 받는 resolv.conf에는 스텁 대신 통신사 DNS가 들어 있다.</p>
 <p>정리하면 <strong>Tailscale이 건드리는 것은 호스트의 시스템 DNS이고, CoreDNS가 보는 것은 k3s가 따로 만든 파일이다.</strong> 두 경로가 갈라져 있어서 처음 걱정한 만큼의 위험은 아니다. 게다가 systemd-resolved가 떠 있는 시스템에서는 Tailscale이 파일을 덮어쓰지 않고 resolved의 D-Bus API로 스플릿 DNS를 설정한다. 파일을 통째로 갈아엎는 것은 DNS 관리자가 아예 없는 시스템에서 일어나는 일이다.</p>
 <p><strong>그래도 방어는 남긴다.</strong> 이 조합에서 예상과 다르게 동작한 사례가 보고돼 있고, 확인 비용보다 예방 비용이 훨씬 싸다. MagicDNS 이름을 포기하고 숫자 주소를 쓰면 그만이다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> tailscale up --accept-dns=<span class="hljs-literal">false</span>
+<pre data-lang="bash"><code><span class="hljs-built_in">sudo</span> tailscale up --accept-dns=<span class="hljs-literal">false</span>
 </code></pre><h3 id="남는-부담-셋">남는 부담 셋</h3>
 <p><strong>첫째, root 권한 데몬이 하나 늘어난다.</strong> 커널 수준 네트워크를 만지는 상주 프로세스라 공격면이 넓어지는 건 사실이다. 다만 cloudflared도 이미 같은 성격이라 새로운 종류의 위험은 아니다.</p>
 <p><strong>둘째, iptables 규칙이 겹친다.</strong> flannel이 이미 규칙을 관리하고 있고 Tailscale도 자기 규칙을 넣는다. 보통은 공존하지만 이 조합에서 문제가 보고된 적이 있다.</p>
 <p>다만 그 사고의 대표적인 형태 하나는 미리 지울 수 있었다. 요즘 배포판에는 <code>iptables</code> 명령이 둘 있다. 옛 커널 인터페이스를 쓰는 legacy 판과, 그 명령을 nftables로 번역해 넣는 nft 판이다. <strong>두 쪽이 서로 다른 판을 잡으면 각자는 규칙을 잘 넣었는데 상대의 규칙이 안 보인다.</strong> 그래서 따로 보면 멀쩡하고 합쳐 놓으면 엉뚱하게 도는, 제일 찾기 싫은 종류의 고장이 난다.</p>
-<pre><code class="hljs language-bash">iptables --version
+<pre data-lang="bash"><code>iptables --version
 <span class="hljs-comment"># iptables v1.8.10 (nf_tables)</span>
 update-alternatives --query iptables | grep <span class="hljs-string">'^Value:'</span>
 <span class="hljs-comment"># Value: /usr/sbin/iptables-nft</span>
@@ -348,13 +334,11 @@ update-alternatives --query iptables | grep <span class="hljs-string">'^Value:'<
 </ol>
 <p>4번에서 볼 것은 미리 재 뒀다. <strong>바꾸기 전의 값을 안 적어 두면 바꾼 뒤에 뭐가 달라졌는지 알 수 없다.</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>확인할 것</th>
-<th>지금 값</th>
+<tbody><tr data-head="1">
+<td>확인할 것</td>
+<td>지금 값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>CoreDNS 외부 이름 풀이</td>
 <td><code>nslookup github.com 10.43.0.10</code> 이 응답</td>
 </tr>
@@ -372,25 +356,23 @@ update-alternatives --query iptables | grep <span class="hljs-string">'^Value:'<
 </tr>
 </tbody></table></div>
 <p><strong>1번은 원래 계획에 없었다.</strong> 노드에 들어가 보니 <code>*** System restart required ***</code> 가 떠 있었다. 커널 패키지가 올라온 뒤로 16일 동안 재부팅을 안 한 상태였다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">cat</span> /var/run/reboot-required.pkgs
+<pre data-lang="bash"><code><span class="hljs-built_in">cat</span> /var/run/reboot-required.pkgs
 <span class="hljs-comment"># linux-image-6.8.0-139-generic</span>
 <span class="hljs-comment"># linux-base</span>
 </code></pre><p>그냥 두고 진행할 수도 있었다. 하지만 Tailscale을 넣은 뒤에 뭔가 이상해지면, 원인이 Tailscale인지 반년 가까이 밀린 커널인지 가릴 방법이 없다. <strong>변수를 하나만 남기려고 순서를 이렇게 잡았다.</strong> 재부팅 뒤에 커널이 <code>6.8.0-139</code> 로 올라갔고, 위 표의 네 항목은 전부 그대로였다. 파드 재시작 횟수만 늘었는데 재부팅했으니 당연한 값이다. 이제 다음에 뭐가 깨지면 범인은 하나다.</p>
 <p>그리고 <strong>이 작업은 집 랜에 있을 때 한다.</strong> 무언가 어긋나도 <code>192.168.0.82</code> 로 붙어 되돌릴 수 있기 때문이다. 밖에서 하다가 네트워크가 흔들리면 복구 경로가 없다. cloudflared 사고 때 배운 것이 정확히 이것이다. <strong>원격 접속 경로를 고치는 작업은, 그 경로가 끊겨도 살아남는 다른 경로가 있을 때만 안전하다.</strong></p>
 <h2 id="넣고-나서-재-보니-예상보다-조용했다">넣고 나서 재 보니 예상보다 조용했다</h2>
 <p>설치는 한 줄이었고 브라우저 인증을 한 번 눌렀다.</p>
-<pre><code class="hljs language-bash">curl -fsSL https://tailscale.com/install.sh | sh
+<pre data-lang="bash"><code>curl -fsSL https://tailscale.com/install.sh | sh
 <span class="hljs-built_in">sudo</span> tailscale up --accept-dns=<span class="hljs-literal">false</span>
 </code></pre><p>노드가 <code>100.116.204.88</code> 을 받았다. 그리고 앞에서 적어 둔 표를 그대로 다시 쟀다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>확인할 것</th>
-<th>설치 전</th>
-<th>설치 후</th>
+<tbody><tr data-head="1">
+<td>확인할 것</td>
+<td>설치 전</td>
+<td>설치 후</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>/etc/resolv.conf</code></td>
 <td>systemd-resolved 스텁 링크</td>
 <td><strong>한 글자도 안 바뀜</strong></td>
@@ -419,7 +401,7 @@ update-alternatives --query iptables | grep <span class="hljs-string">'^Value:'<
 <p>DNS 방어는 예상대로 동작했다. systemd-resolved가 떠 있는 시스템에서 <code>--accept-dns=false</code> 를 주면 Tailscale은 파일에 손을 안 댄다.</p>
 <h3 id="예측이-틀렸다-main-라우팅-테이블은-한-줄도-안-바뀌었다">예측이 틀렸다 — main 라우팅 테이블은 한 줄도 안 바뀌었다</h3>
 <p><code>100.64.0.0/10</code> 한 줄이 늘어날 거라고 적었는데, main 테이블은 설치 전과 완전히 같았다. Tailscale은 거기에 아무것도 넣지 않았다.</p>
-<pre><code class="hljs language-bash">ip rule
+<pre data-lang="bash"><code>ip rule
 <span class="hljs-comment"># 5270:  from all lookup 52</span>
 <span class="hljs-comment"># 32766: from all lookup main</span>
 
@@ -435,14 +417,12 @@ ip route show table 52
 <h4>둘은 애초에 같은 자원을 안 쓴다</h4>
 <p>이름이 둘 다 "터널" 이라 비슷해 보이지만 커널이 보기에는 전혀 다른 물건이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>cloudflared</th>
-<th>Tailscale</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>cloudflared</td>
+<td>Tailscale</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>네트워크 인터페이스</td>
 <td><strong>안 만든다</strong></td>
 <td><code>tailscale0</code> 을 만든다</td>
@@ -464,13 +444,13 @@ ip route show table 52
 </tr>
 </tbody></table></div>
 <p><strong>cloudflared는 라우팅 계층에 아예 안 내려온다.</strong> 사용자 공간 프로세스 하나가 Cloudflare 엣지로 바깥쪽 연결을 걸어 놓고 붙들고 있을 뿐이다. 인바운드 포트를 안 여는 게 이 방식의 요점이기도 하다. 로그를 보면 그게 그대로 보인다.</p>
-<pre><code class="hljs language-text">ERR ... connIndex=2 dest=https://blog.leneu.cloud/api/wiki-assets/... ip=198.41.200.23
+<pre data-lang="text"><code>ERR ... connIndex=2 dest=https://blog.leneu.cloud/api/wiki-assets/... ip=198.41.200.23
 ERR ... connIndex=2 ingressRule=1 originService=http://localhost:30220
 </code></pre><p>바깥쪽은 <code>198.41.200.23</code> 이라는 Cloudflare 주소로 걸어 둔 연결이고, 안쪽은 <code>localhost:30220</code> 이라는 루프백이다. 그 사이를 프로세스가 이어 준다. <strong>루프백은 어떤 라우팅 계층도 안 지난다.</strong> Tailscale이 라우팅 테이블에 무슨 짓을 하든 이 구간은 원리적으로 영향을 못 받는다.</p>
 <h4>진짜 확인해야 하는 건 규칙의 순서다</h4>
 <p>그래도 한 군데는 실제로 봐야 했다. Tailscale이 만든 규칙이 <strong>main 테이블보다 먼저 조회되기 때문이다.</strong></p>
-<pre><code class="hljs language-bash">ip rule
-</code></pre><pre><code class="hljs language-text">0:      from all lookup local
+<pre data-lang="bash"><code>ip rule
+</code></pre><pre data-lang="text"><code>0:      from all lookup local
 5210:   from all fwmark 0x80000/0xff0000 lookup main
 5230:   from all fwmark 0x80000/0xff0000 lookup default
 5250:   from all fwmark 0x80000/0xff0000 unreachable
@@ -479,12 +459,12 @@ ERR ... connIndex=2 ingressRule=1 originService=http://localhost:30220
 32767:  from all lookup default
 </code></pre><p>숫자가 작을수록 먼저 본다. <strong><code>5270</code> 이 <code>from all</code> 이다.</strong> 조건 없이 모든 패킷에 걸리고, main(32766)보다 한참 앞이다. 여기서 답이 나와 버리면 원래 경로는 조회조차 안 된다. cloudflared가 Cloudflare로 나가는 패킷도 예외가 아니다.</p>
 <p>그래서 그 테이블에 뭐가 들었는지가 전부다.</p>
-<pre><code class="hljs language-bash">ip route show table 52
-</code></pre><pre><code class="hljs language-text">100.100.100.100 dev tailscale0
+<pre data-lang="bash"><code>ip route show table 52
+</code></pre><pre data-lang="text"><code>100.100.100.100 dev tailscale0
 100.118.146.16  dev tailscale0
 100.125.174.2   dev tailscale0
 </code></pre><p><strong>세 줄뿐이고 전부 <code>/32</code> 다.</strong> 내 tailnet의 다른 장치 둘과 MagicDNS용 주소 하나다. 대역을 통째로 잡는 항목이 없다. 그래서 <code>198.41.200.23</code> 처럼 여기 없는 주소는 규칙 5270에서 답을 못 찾고, 다음 규칙으로 내려가 결국 32766의 main을 만난다. 커널에 직접 물어봐도 그렇다.</p>
-<pre><code class="hljs language-bash">ip route get 172.237.28.183     <span class="hljs-comment"># cloudflared가 붙어 있는 바깥 주소</span>
+<pre data-lang="bash"><code>ip route get 172.237.28.183     <span class="hljs-comment"># cloudflared가 붙어 있는 바깥 주소</span>
 <span class="hljs-comment"># 172.237.28.183 via 192.168.0.1 dev enp2s0 src 192.168.0.82</span>
 </code></pre><p><code>tailscale0</code> 이 아니라 원래 쓰던 랜카드로 나간다. 설치 전과 같은 답이다.</p>
 <p>위쪽 <code>5210</code>~`5250<code>의</code>fwmark` 규칙 셋은 Tailscale이 <strong>자기가 만든 패킷에만</strong> 붙이는 표식을 보는 것이다. 터널로 들어갈 패킷이 다시 터널로 들어가 무한히 도는 걸 막는 장치라, 표식이 없는 다른 프로세스의 트래픽은 애초에 안 걸린다.</p>
@@ -494,13 +474,11 @@ ERR ... connIndex=2 ingressRule=1 originService=http://localhost:30220
 <h4>재부팅을 먼저 한 것이 여기서 값을 했다</h4>
 <p>증거는 시각에서 나왔다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>서비스</th>
-<th>시작 시각</th>
+<tbody><tr data-head="1">
+<td>서비스</td>
+<td>시작 시각</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>cloudflared</td>
 <td>03:42:34</td>
 </tr>
@@ -517,27 +495,25 @@ ERR ... connIndex=2 ingressRule=1 originService=http://localhost:30220
 <p><strong>커널 업데이트를 먼저 반영해 둔 덕에 이 대조가 가능했다.</strong> 만약 재부팅을 나중으로 미뤘다면 두 서비스가 같은 시각에 올라와 있어서, "Tailscale을 넣었는데 안 죽었다" 를 시각으로 보일 방법이 없었다. <strong>변수를 하나만 남기려고 순서를 바꾼 것이, 나중에 근거를 만들어 줬다.</strong></p>
 <h3 id="마지막-관문은-라우팅이-아니라-호스트-키였다">마지막 관문은 라우팅이 아니라 호스트 키였다</h3>
 <p>정작 막힌 곳은 엉뚱했다. 새 주소로 SSH를 걸었더니 거절당했다.</p>
-<pre><code class="hljs language-text">Host key verification failed.
+<pre data-lang="text"><code>Host key verification failed.
 </code></pre><p>당연한 일이다. <strong>SSH는 주소마다 키를 기억하는데, 같은 서버라도 <code>192.168.0.82</code> 와 <code>100.116.204.88</code> 은 다른 주소다.</strong> 랜으로 붙을 때 확인해 둔 신뢰가 새 주소로 따라오지 않는다.</p>
 <p>여기서 <code>StrictHostKeyChecking=no</code> 를 붙이거나 묻는 대로 yes를 치면 그 자리는 넘어간다. 하지만 그건 <strong>처음 보는 키를 검증 없이 신뢰하겠다는 뜻</strong>이고, 접속 경로를 새로 까는 중에 할 일은 아니다. 대신 이미 신뢰하고 있는 값과 대조했다.</p>
-<pre><code class="hljs language-bash">ssh-keyscan -t ed25519 192.168.0.82      <span class="hljs-comment"># 랜 주소가 지금 내미는 키</span>
+<pre data-lang="bash"><code>ssh-keyscan -t ed25519 192.168.0.82      <span class="hljs-comment"># 랜 주소가 지금 내미는 키</span>
 ssh-keyscan -t ed25519 100.116.204.88    <span class="hljs-comment"># Tailscale 주소가 지금 내미는 키</span>
 ssh-keygen -F 192.168.0.82               <span class="hljs-comment"># known_hosts에 적혀 있는 옛 키</span>
 </code></pre><p>셋이 같은 값이었다. 같은 서버라는 게 확인됐으니 그 줄을 새 주소로 복사해 넣었다. <strong>새 접속 경로를 만들 때 늘어나는 건 경로만이 아니라 신뢰해야 할 이름도 하나 늘어난다는 것을, 막히고 나서야 알았다.</strong></p>
 <p>이제 붙는다.</p>
-<pre><code class="hljs language-bash">ssh jaymunsh@100.116.204.88 <span class="hljs-string">'nc -z 10.43.202.14 5432'</span>
+<pre data-lang="bash"><code>ssh jaymunsh@100.116.204.88 <span class="hljs-string">'nc -z 10.43.202.14 5432'</span>
 <span class="hljs-comment"># Connection to 10.43.202.14 5432 port [tcp/postgresql] succeeded!</span>
 </code></pre><h3 id="beekeeper-설정에서-헷갈리는-칸은-둘이다">Beekeeper 설정에서 헷갈리는 칸은 둘이다</h3>
 <p>Beekeeper의 연결 화면에는 주소를 넣는 칸이 둘 있는데 계층이 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>칸</th>
-<th>값</th>
-<th>무엇인가</th>
+<tbody><tr data-head="1">
+<td>칸</td>
+<td>값</td>
+<td>무엇인가</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Host</td>
 <td><code>10.43.202.14</code></td>
 <td>터널을 <strong>통과한 뒤에</strong> 찾아갈 DB 주소</td>
@@ -562,7 +538,7 @@ ssh-keygen -F 192.168.0.82               <span class="hljs-comment"># known_host
 <p>이건 따로 다뤄야 할 주제라 여기서는 여기까지만 적는다. <strong>화면을 하나씩 짚어 가며 정리하는 글을 따로 쓸 생각이다.</strong> 캡처가 많이 필요한 내용이라 블로그보다 위키 쪽이 맞다.</p>
 <h2 id="남은-것과-안-한-것">남은 것과 안 한 것</h2>
 <p><strong>정작 밖에서는 아직 안 써 봤다.</strong> 이게 제일 큰 구멍이다. 설치부터 연결까지 전부 집 랜에서 했다.</p>
-<pre><code class="hljs language-text">100.116.204.88  jaypc  active; direct 192.168.0.82:41641
+<pre data-lang="text"><code>100.116.204.88  jaypc  active; direct 192.168.0.82:41641
 Relay: tok
 </code></pre><p>이 줄은 처음에 이상해 보였다. Tailscale 주소로 붙었는데 왜 내부 IP가 찍히나. <strong>두 값이 다른 계층이기 때문이다.</strong> <code>100.116.204.88</code> 은 Beekeeper에 적어 둔 주소이고 바뀌지 않는다. <code>192.168.0.82:41641</code> 은 Tailscale이 지금 고른 운반 수단이다. 양쪽이 같은 공유기 아래에 있으니 인터넷을 돌지 않고 랜으로 직결한 것이고, 응답이 3ms인 이유도 그거다.</p>
 <p>밖으로 나가면 이 값은 알아서 바뀐다. NAT을 뚫으면 집의 공인 IP가 되고, 못 뚫으면 <code>Relay: tok</code> 에 적힌 도쿄 중계 서버를 거친다. <strong>적어 둔 주소는 그대로고 밑의 길만 갈린다.</strong> 다만 그건 설계상 그렇다는 것이고, 실제로 그렇게 도는 걸 아직 못 봤다. <strong>밖에서 쓰려고 들인 도구인데 정작 밖에서 도는 걸 못 봤다.</strong> 카페에서 한 번 열어 봐야 끝난다.</p>

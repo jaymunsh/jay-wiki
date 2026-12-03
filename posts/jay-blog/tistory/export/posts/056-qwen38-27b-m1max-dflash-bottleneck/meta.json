@@ -21,6 +21,10 @@
   "updated_at": "2026-09-03T01:50:17+09:00",
   "images": [],
   "cover": null,
-  "old_links": [],
+  "old_links": [
+    48,
+    26,
+    38
+  ],
   "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/56"
 }

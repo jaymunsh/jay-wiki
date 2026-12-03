@@ -10,13 +10,11 @@
 <p>지난 글에서 설명한 측정 도구는 모델 서버를 직접 띄우지 않고 OpenAI 호환 endpoint에 연결한다. 이번 결과는 Apple Silicon M1 Max 64GB에서 oMLX와 llama.cpp 계열 환경을 사용해 수집했다.</p>
 <p>리포트의 현재 스냅샷에는 <strong>26개 조합과 254회 실행</strong>이 기록되어 있다. 짧은 출력 속도만 재지 않고 다음 작업을 함께 넣었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>영역</th>
-<th>확인한 작업</th>
+<tbody><tr data-head="1">
+<td>영역</td>
+<td>확인한 작업</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>한국어·장문</td>
 <td>한국어 요약, HTML 노이즈가 섞인 문서 요약</td>
 </tr>
@@ -45,15 +43,13 @@
 <h2 id="균형을-보면-qwen3-6-개인적인-선호는-ornith였다">균형을 보면 Qwen3.6, 개인적인 선호는 Ornith였다</h2>
 <p>이번에 측정한 네 조합의 위치는 다음과 같았다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>조합</th>
-<th>판정</th>
-<th>관찰된 수치</th>
-<th>의미</th>
+<tbody><tr data-head="1">
+<td>조합</td>
+<td>판정</td>
+<td>관찰된 수치</td>
+<td>의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen3.6-35B-A3B OptiQ 4bit</td>
 <td>AI 종합 판단상 균형 후보</td>
 <td>생성 78.2 tok/s · 96K warm 2.5초 · peak 28.3GB · 사람 채점 4.27</td>
@@ -84,17 +80,15 @@
 <p>사람이 채점한 11개 항목의 평균은 Ornith 4.36, Qwen3.6 4.27, Qwen3.8 3.97, Gemma 3.73이었다. 숫자만 보면 모두 어느 정도 쓸 수 있는 것처럼 보인다.</p>
 <p>하지만 실제 선택을 가른 것은 평균 차이가 아니라 특정 작업에서의 실패였다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>테스트</th>
-<th>Qwen3.6</th>
-<th>Ornith</th>
-<th>Qwen3.8</th>
-<th>Gemma</th>
-<th>실제로 갈린 부분</th>
+<tbody><tr data-head="1">
+<td>테스트</td>
+<td>Qwen3.6</td>
+<td>Ornith</td>
+<td>Qwen3.8</td>
+<td>Gemma</td>
+<td>실제로 갈린 부분</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>harness-websearch</code></td>
 <td>5.0</td>
 <td>4.5</td>
@@ -132,17 +126,15 @@
 <h2 id="qwen3-6과-ornith는-모델보다-빌드-차이까지-봐야-한다">Qwen3.6과 Ornith는 모델보다 빌드 차이까지 봐야 한다</h2>
 <p>이번 비교에서 가장 조심해야 하는 부분은 Qwen3.6과 Ornith가 같은 조건의 모델 카드 대결이 아니라는 점이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>빌드</th>
-<th>짧은 입력 생성</th>
-<th>96K 생성</th>
-<th>96K warm</th>
-<th>96K cold</th>
-<th>peak</th>
+<tbody><tr data-head="1">
+<td>빌드</td>
+<td>짧은 입력 생성</td>
+<td>96K 생성</td>
+<td>96K warm</td>
+<td>96K cold</td>
+<td>peak</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen3.6-35B-A3B OptiQ 4bit</td>
 <td>103.4 tok/s</td>
 <td>79.1 tok/s</td>

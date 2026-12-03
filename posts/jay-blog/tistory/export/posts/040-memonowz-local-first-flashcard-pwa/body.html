@@ -7,14 +7,12 @@
 <h2 id="카드-유형과-학습-방식을-따로-정했다">카드 유형과 학습 방식을 따로 정했다</h2>
 <p>카드의 입력 형식은 <code>term</code>과 <code>mcq</code> 두 가지다. 짧은 용어와 긴 질문을 별도 유형으로 계속 늘리기보다, 카드에 무엇을 저장하는지와 답을 어떻게 확인하는지를 나눴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>카드 유형</th>
-<th>필수 항목</th>
-<th>단어장 덱에서 시험볼 때</th>
+<tbody><tr data-head="1">
+<td>카드 유형</td>
+<td>필수 항목</td>
+<td>단어장 덱에서 시험볼 때</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>term</code></td>
 <td>앞면 <code>front</code>, 뒷면 <code>back</code></td>
 <td>오답 보기를 만들고 정답을 고른다</td>
@@ -45,13 +43,11 @@
 <h2 id="두-열짜리-자료는-그대로-붙여넣게-했다">두 열짜리 자료는 그대로 붙여넣게 했다</h2>
 <p>용어와 뜻만 있는 자료라면 JSON을 만들 필요가 없다. Excel이나 Google Sheets에서 <strong>앞면·뒷면 두 열의 데이터만, 제목 행 없이</strong> 복사한 뒤 덱 메뉴 → 불러오기 → 붙여넣기에 넣는다. 기본값은 한 줄에 한 장, 탭으로 앞뒤 나누기다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>앞면</th>
-<th>뒷면</th>
+<tbody><tr data-head="1">
+<td>앞면</td>
+<td>뒷면</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>cohesion</td>
 <td>응집도</td>
 </tr>
@@ -66,7 +62,7 @@
 <p data-tistory-image="3" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 3</p>
 <h2 id="설명과-객관식이-필요할-때는-json-파일로-넣는다">설명과 객관식이 필요할 때는 JSON 파일로 넣는다</h2>
 <p>태그, 개념 설명, 직접 만든 객관식까지 담으려면 JSON 파일을 쓴다. 아래 예시는 그대로 복사해 UTF-8 텍스트 파일 <code>web-basics.json</code>으로 저장할 수 있다. 코드블록의 시작과 끝에 있는 백틱은 파일에 넣지 않는다.</p>
-<pre><code class="hljs language-json"><span class="hljs-punctuation">[</span>
+<pre data-lang="json"><code><span class="hljs-punctuation">[</span>
   <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">"type"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"term"</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">"front"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"cohesion"</span><span class="hljs-punctuation">,</span>
@@ -94,13 +90,11 @@
 </ol>
 <p><code>answer</code>는 <strong>원본 <code>choices</code> 배열에서 0부터 센 위치</strong>다. 위 예시의 <code>2</code>는 세 번째 보기 <code>[] === []</code>를 가리킨다. 보기 네 개라면 0·1·2·3 중 하나여야 한다. 시험 화면은 보기를 섞지만 원래 인덱스를 함께 옮기므로 JSON의 정답 위치는 바꿀 필요가 없다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>필드</th>
-<th>규칙</th>
+<tbody><tr data-head="1">
+<td>필드</td>
+<td>규칙</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>type</code></td>
 <td><code>term</code> 또는 <code>mcq</code></td>
 </tr>
@@ -141,7 +135,7 @@
 <p>문서 전체가 JSON으로 읽히지 않으면 파일을 다시 고쳐야 한다. JSON은 읽혔지만 카드 일부가 스키마에 맞지 않는 경우에는 통과한 카드만 가져올 수 있다. 구문 오류와 카드 오류를 구분해 처리한 이유다.</p>
 <h2 id="덱-이름과-학습-방식도-파일에-담을-수-있다">덱 이름과 학습 방식도 파일에 담을 수 있다</h2>
 <p>카드 배열만 있는 파일은 이미 만든 덱에 추가할 때 쓰기 좋다. 새 덱까지 한 번에 만들려면 <code>deck</code>과 <code>cards</code>로 감싼다. 아래 파일을 <code>interview.json</code>으로 저장해 설정 → 백업 또는 덱 파일 가져오기에서 선택하면 플래시카드 덱이 생긴다.</p>
-<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+<pre data-lang="json"><code><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">"deck"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">"name"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"프론트엔드 면접 질문"</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">"description"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"답을 떠올린 뒤 뒤집어 확인하는 질문 모음"</span><span class="hljs-punctuation">,</span>
@@ -171,7 +165,7 @@
 <summary>덱 여러 개를 한 파일에 담는 예시</summary>
 
 <p>각 덱을 <code>decks</code> 배열에 넣는다. 아래는 단어장과 플래시카드를 하나씩 만드는 완전한 JSON이다.</p>
-<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+<pre data-lang="json"><code><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">"decks"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
     <span class="hljs-punctuation">{</span>
       <span class="hljs-attr">"deck"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-attr">"name"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"영단어"</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">"flipOnly"</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
@@ -198,7 +192,7 @@
 <h2 id="카드-생성은-외부-도구에-맡기고-검증은-앱에서-한다">카드 생성은 외부 도구에 맡기고 검증은 앱에서 한다</h2>
 <p>강의 노트나 기술 문서를 카드로 바꾸는 생성기는 앱에 넣지 않았다. 대신 사람이 직접 작성하거나 외부 AI로 만든 JSON을 받아, 같은 카드 스키마로 검증한다. 파일을 받아들이는 형식 검증과 정답의 사실 확인은 별개다. 문법이 맞아도 오답이나 부정확한 설명이 들어갈 수 있다.</p>
 <p>외부 모델을 사용할 때는 다음처럼 출력 형식과 카드의 기준을 함께 준다. 주제와 장수는 내가 공부할 자료에 맞춰 바꾼다.</p>
-<pre><code class="hljs language-text">아래 자료에서 암기 카드를 만들고 JSON 배열만 출력해라.
+<pre data-lang="text"><code>아래 자료에서 암기 카드를 만들고 JSON 배열만 출력해라.
 설명 문장, 주석, Markdown 코드펜스는 출력하지 마라.
 
 단어 형식:
@@ -232,14 +226,12 @@ id, deckId, stats는 넣지 마라.
 <h2 id="자료-공유와-전체-백업은-다른-파일로-내보낸다">자료 공유와 전체 백업은 다른 파일로 내보낸다</h2>
 <p>덱 내보내기는 다른 사람이나 다른 덱으로 <strong>카드 내용을 옮기는 파일</strong>이다. 전체 백업은 <strong>내 학습 상태까지 옮기는 파일</strong>이다. 둘 다 JSON이지만 포함하는 정보가 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>내보내는 위치</th>
-<th>형식과 포함 내용</th>
-<th>설정에서 가져올 때</th>
+<tbody><tr data-head="1">
+<td>내보내는 위치</td>
+<td>형식과 포함 내용</td>
+<td>설정에서 가져올 때</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>덱 메뉴 → 덱 내보내기</td>
 <td><code>{ deck, cards }</code>. 덱 유형·카드 내용·핵심 표시</td>
 <td>새 덱으로 추가. 통계는 새로 시작</td>

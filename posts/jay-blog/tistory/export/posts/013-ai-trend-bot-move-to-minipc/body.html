@@ -9,14 +9,12 @@
 <h2 id="백업-크론은-폐기를-막았지-지연은-못-막았다">백업 크론은 폐기를 막았지 지연은 못 막았다</h2>
 <p>백업은 제 몫을 했다. 나흘간 브리핑이 한 번도 안 온 날은 없었다. 대신 도착 시각이 이렇게 됐다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>목표 (KST)</th>
-<th>실제 도착</th>
-<th>밀림</th>
+<tbody><tr data-head="1">
+<td>목표 (KST)</td>
+<td>실제 도착</td>
+<td>밀림</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>07:23</td>
 <td>08:26</td>
 <td>+63분</td>
@@ -48,15 +46,13 @@
 </ul>
 <p>지연이 트리거 축에서만 나므로, <strong>실행 위치를 바꿔도 정시성에는 아무 도움이 안 된다.</strong> 이걸 분리하고 나니 선택지가 네 개로 갈렸다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>트리거</th>
-<th>실행</th>
-<th>정시성이 의존하는 것</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>트리거</td>
+<td>실행</td>
+<td>정시성이 의존하는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>A</td>
 <td>미니PC cron이 GitHub API 호출</td>
 <td>GitHub</td>
@@ -109,10 +105,10 @@ User
 <p>남은 건 호스트 cron으로 그냥 돌리는 안(E)이었다. 컨테이너도 러너도 없이 <code>git clone</code> 하고 <code>uv run</code> 한다.</p>
 <h2 id="상태-파일-한-줄이-저장소를-붙잡고-있었다">상태 파일 한 줄이 저장소를 붙잡고 있었다</h2>
 <p>E로 가려니 걸리는 게 하나 있었다. 코드가 발송 기록의 경로를 저장소 안에 박아 두고 있었다.</p>
-<pre><code class="hljs language-python">SENT_LOG_PATH: Final = Path(<span class="hljs-string">"data/sent.jsonl"</span>)
+<pre data-lang="python"><code>SENT_LOG_PATH: Final = Path(<span class="hljs-string">"data/sent.jsonl"</span>)
 </code></pre><p>clone해서 그대로 돌리면 매 실행이 이 추적 파일을 수정한다. 그러면 다음에 코드를 받으려고 <code>git pull</code> 할 때 로컬 변경 때문에 막힌다. 되돌리려면 push를 해야 하고, push를 하려면 쓰기 토큰을 심어야 한다. 토큰을 심으면 만료 관리가 따라온다.</p>
 <p>경로를 환경변수로 뺐다.</p>
-<pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title">sent_log_path</span>() -&gt; Path:
+<pre data-lang="python"><code><span class="hljs-keyword">def</span> <span class="hljs-title">sent_log_path</span>() -&gt; Path:
     override = os.environ.get(<span class="hljs-string">"AI_TREND_BOT_SENT_LOG"</span>)
     <span class="hljs-keyword">return</span> Path(override) <span class="hljs-keyword">if</span> override <span class="hljs-keyword">else</span> SENT_LOG_PATH
 </code></pre><p><strong>상수에 값을 박지 않고 함수로 감싼 건 테스트 때문이다.</strong> 모듈 상수는 import 시점에 한 번만 평가된다. 그러면 테스트가 환경변수를 바꿔도 반영되지 않고, 먼저 import한 테스트가 뒤의 테스트를 오염시킨다.</p>
@@ -126,7 +122,7 @@ User
 <p>지금은 <code>~/.local/state/ai-trend-bot/sent.jsonl</code>에 쓴다. 저장소의 <code>data/sent.jsonl</code>은 이관 시점 178줄에서 멈춘 스냅샷으로 남았다.</p>
 <h3 id="저장되는-건-이-파일-하나뿐이다">저장되는 건 이 파일 하나뿐이다</h3>
 <p>DB도 캐시도 없다. RSS로 받은 원문과 Gemini 요약은 텔레그램으로 나가고 버려진다. 남는 상태는 append-only JSONL 한 줄씩이 전부다.</p>
-<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+<pre data-lang="json"><code><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">"key"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"URL의 sha256"</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"title"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"..."</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"url"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"..."</span><span class="hljs-punctuation">,</span>
@@ -138,14 +134,12 @@ User
 </code></pre><h3 id="이-파일은-중복-방지만-하는-게-아니다">이 파일은 중복 방지만 하는 게 아니다</h3>
 <p>옮기면서 코드를 다시 읽다가 알았다. 세 곳에서 읽는데 그중 하나가 요약 품질에 물려 있었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>읽는 곳</th>
-<th>쓰는 범위</th>
-<th>없으면</th>
+<tbody><tr data-head="1">
+<td>읽는 곳</td>
+<td>쓰는 범위</td>
+<td>없으면</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>unseen()</code></td>
 <td>전 기간의 <code>key</code></td>
 <td>이미 보낸 항목을 다시 보낸다</td>
@@ -165,7 +159,7 @@ User
 <h3 id="첫-실행-전에-기존-기록을-복사해야-했다">첫 실행 전에 기존 기록을 복사해야 했다</h3>
 <p><code>unseen()</code>은 파일에 없는 키를 전부 미발송으로 본다. 빈 파일로 시작하면 최근 RSS 항목이 전부 새 것으로 보여서 <strong>이미 보낸 브리핑이 통째로 다시 간다.</strong></p>
 <p>그래서 이관 순서에 이 한 줄이 들어갔다. 빼먹으면 첫 자동 실행이 대형 사고가 된다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">cp</span> ~/apps/ai-trend-bot/data/sent.jsonl ~/.local/state/ai-trend-bot/sent.jsonl
+<pre data-lang="bash"><code><span class="hljs-built_in">cp</span> ~/apps/ai-trend-bot/data/sent.jsonl ~/.local/state/ai-trend-bot/sent.jsonl
 </code></pre><h3 id="크기를-재고-나서-가지치기를-안-하기로-했다">크기를 재고 나서 가지치기를 안 하기로 했다</h3>
 <p>옮기기 전에 실제 파일로 계산했다. 167줄에 68KB, 줄당 407바이트다. 정상 회차가 평균 7.9줄이고 하루 세 번이니 24줄, 하루 9.4KB, <strong>연 3.4MB</strong>다.</p>
 <p>처음 어림한 값은 연 150KB였는데 20배 틀렸다. 하루 발송 건수를 10줄로 잡은 게 원인이었고, 실제 이력을 세 보고서야 24줄인 걸 알았다.</p>
@@ -205,13 +199,11 @@ User
   state -. "최근 14일 사건 요지" .-&gt; tri</pre><p>발송 경로에 GitHub이 없다. 코드를 받아오는 화살표 하나만 남았고, 그마저 실패해도 이전 코드로 발송은 그대로 나간다.</p>
 <p>미니PC에 올라간 건 이게 전부다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>위치</th>
-<th>무엇</th>
+<tbody><tr data-head="1">
+<td>위치</td>
+<td>무엇</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>~/apps/ai-trend-bot</code></td>
 <td>clone. 읽기 전용</td>
 </tr>
@@ -237,19 +229,17 @@ User
 </tr>
 </tbody></table></div>
 <p>스크립트에서 정작 중요한 줄은 화려한 데가 아니라 이거였다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> <span class="hljs-string">"<span class="hljs-variable">$REPO</span>"</span>
+<pre data-lang="bash"><code><span class="hljs-built_in">cd</span> <span class="hljs-string">"<span class="hljs-variable">$REPO</span>"</span>
 </code></pre><p>수집처 설정과 편집 기준 파일을 현재 디렉터리 기준 상대 경로로 연다. cron은 홈 디렉터리에서 시작하므로 <code>cd</code> 없이는 설정 파일을 못 찾는다.</p>
 <h2 id="리소스는-재-보니-예상보다-훨씬-적었다">리소스는 재 보니 예상보다 훨씬 적었다</h2>
 <p>상시 도는 프로세스가 없다. cron이 시각에만 띄우고 80초 뒤에 죽는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>추정했던 값</th>
-<th>실측</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>추정했던 값</td>
+<td>실측</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>실행 시간</td>
 <td>90초</td>
 <td>80초</td>
@@ -292,14 +282,12 @@ User
 </code></pre><p><strong>발사부터 완료까지 71초.</strong> 예상했던 80초보다 조금 빨랐다.</p>
 <p>GitHub 시절과 나란히 놓으면 이렇다. 왼쪽은 <code>schedule</code> 이벤트 26회를 각 회차의 예정 시각과 비교해 잰 것이고, 오른쪽은 미니PC cron이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>GitHub Actions (26회)</th>
-<th>미니PC cron (2회)</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>GitHub Actions (26회)</td>
+<td>미니PC cron (2회)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>최소 지연</td>
 <td>15.2분</td>
 <td>5초</td>

@@ -11,14 +11,12 @@ content-length: 866375        ← 새 파일이 맞다
 <pre class="mermaid">flowchart TB
     B["브라우저 캐시&lt;br/&gt;내 기계에만 있다"] --&gt; E["Cloudflare 엣지 캐시&lt;br/&gt;전 세계 데이터센터"]
     E --&gt; O["원본 서버&lt;br/&gt;미니PC"]</pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>층</th>
-<th>누가 지우나</th>
-<th>내가 원격으로 지울 수 있나</th>
+<tbody><tr data-head="1">
+<td>층</td>
+<td>누가 지우나</td>
+<td>내가 원격으로 지울 수 있나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>브라우저</td>
 <td>방문자 각자</td>
 <td><strong>못 한다</strong></td>
@@ -42,14 +40,12 @@ content-length: 866375        ← 새 파일이 맞다
 cf-cache-status: REVALIDATED
 </code></pre><p>내가 이번에 실제로 본 값은 셋이었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>값</th>
-<th>뜻</th>
-<th>이때 할 일</th>
+<tbody><tr data-head="1">
+<td>값</td>
+<td>뜻</td>
+<td>이때 할 일</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>DYNAMIC</code></td>
 <td>엣지가 아예 캐시하지 않는 대상</td>
 <td>엣지 퍼지는 의미 없다</td>
@@ -82,7 +78,7 @@ cf-cache-status: REVALIDATED
 <strong>"없다"는 답이 아니라 "이거다"라는 답을 캐시해 버려서</strong>다.</p>
 <p>고친 방법은 퍼지가 아니라 서버 쪽이었다. 확장자가 있는데 파일이 없으면 SPA 로 보내지 않고
 404 를 준다.</p>
-<pre><code class="hljs language-ts"><span class="hljs-comment">// 확장자가 있는데 파일이 없으면 404다. 여기서 index.html 을 200 으로 돌려주면</span>
+<pre data-lang="ts"><code><span class="hljs-comment">// 확장자가 있는데 파일이 없으면 404다. 여기서 index.html 을 200 으로 돌려주면</span>
 <span class="hljs-comment">// CDN 이 그 HTML 을 그 주소의 정답으로 캐시한다.</span>
 <span class="hljs-keyword">if</span> (<span class="hljs-regexp">/\.[a-z0-9]+$/i</span>.<span class="hljs-title">test</span>(url.<span class="hljs-property">pathname</span>))
   <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title">Response</span>(<span class="hljs-string">"not found"</span>, { <span class="hljs-attr">status</span>: <span class="hljs-number">404</span> });
@@ -101,16 +97,14 @@ Cloudflare 가 <code>Cache-Control</code> 을 건드리지 않는다.</p>
 <p>찾아보니 2025년 4월에 바뀌었다. 예전에는 태그·접두어 퍼지가 상위 플랜 전용이었는데
 지금은 <strong>URL·호스트명·태그·접두어·전체</strong>를 모든 플랜에서 쓸 수 있다.</p>
 <p>전부 같은 엔드포인트에 본문만 바꿔 보낸다.</p>
-<pre><code class="hljs language-bash">POST https://api.cloudflare.com/client/v4/zones/{zone_id}/purge_cache
+<pre data-lang="bash"><code>POST https://api.cloudflare.com/client/v4/zones/{zone_id}/purge_cache
 Authorization: Bearer <span class="hljs-variable">$CLOUDFLARE_API_TOKEN</span>
 </code></pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>방식</th>
-<th>본문</th>
+<tbody><tr data-head="1">
+<td>방식</td>
+<td>본문</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>전체</td>
 <td><code>{"purge_everything": true}</code></td>
 </tr>
@@ -134,14 +128,12 @@ Authorization: Bearer <span class="hljs-variable">$CLOUDFLARE_API_TOKEN</span>
 <p>한 번에 보낼 수 있는 개수는 요청당 <strong>100건</strong>이다(Enterprise 500).</p>
 <p>속도 제한은 방식에 따라 크게 갈린다. URL 퍼지가 훨씬 후하다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>플랜</th>
-<th>호스트·태그·접두어·전체</th>
-<th>URL 퍼지</th>
+<tbody><tr data-head="1">
+<td>플랜</td>
+<td>호스트·태그·접두어·전체</td>
+<td>URL 퍼지</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Free</td>
 <td>분당 5회</td>
 <td>초당 800 URL</td>
@@ -184,14 +176,12 @@ Authorization: Bearer <span class="hljs-variable">$CLOUDFLARE_API_TOKEN</span>
 생기지 않는다.</strong> 그래서 오늘 배포에서 JS 와 CSS 는 아무 문제가 없었다.</p>
 <p>문제가 난 건 내가 손으로 넣은 파일들이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>자산</th>
-<th>이름</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>자산</td>
+<td>이름</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>빌드 산출물</td>
 <td><code>index-moIOHiOK.js</code></td>
 <td>문제 없음</td>
@@ -204,14 +194,12 @@ Authorization: Bearer <span class="hljs-variable">$CLOUDFLARE_API_TOKEN</span>
 </tbody></table></div>
 <p>정리하면 선택지는 셋인데, 값이 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>선택지</th>
-<th>값</th>
-<th>비용</th>
+<tbody><tr data-head="1">
+<td>선택지</td>
+<td>값</td>
+<td>비용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>배포마다 전체 퍼지</td>
 <td>확실하다</td>
 <td>무료 분당 5회 제한, 원본 부하, 브라우저 캐시는 그대로</td>

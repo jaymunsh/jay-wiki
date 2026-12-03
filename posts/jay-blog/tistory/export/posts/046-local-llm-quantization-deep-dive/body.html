@@ -1,6 +1,6 @@
 <p class="post-summary">같은 6비트 모델인데도 용량과 속도, 품질이 다른 이유를 텐서·BPW·그룹 크기·혼합 정밀도·KV 캐시·MTP 관점에서 해부하고, 내 장비에 맞는 파일 선택과 재현 가능한 측정법까지 정리한다.</p>
 <p>Hugging Face에서 모델을 고르다 보면 이름부터 암호처럼 보인다.</p>
-<pre><code class="hljs language-text">Ornith-1.5-35B-A3B-oQ6-gs128-mtp-vision
+<pre data-lang="text"><code>Ornith-1.5-35B-A3B-oQ6-gs128-mtp-vision
 </code></pre><p><code>35B-A3B</code>, <code>oQ6</code>, <code>gs128</code>, <code>fp16</code>, <code>MTP</code>가 각각 무엇을 뜻하는지 모르면 결국 숫자가 큰 파일을 고르게 된다. 그러나 같은 Q6라도 실제 평균 비트 수와 비양자화 텐서, 그룹 크기, 양자화 알고리즘이 다르다. Q8이 Q6보다 항상 빠르거나 정확하다고 단정할 수도 없다.</p>
 <p>이 글은 <a href="https://blog.leneu.cloud/31/local-llm-complete-guide">로컬 LLM 완전 정복 가이드</a>에서 다룬 모델 크기, 양자화, KV 캐시의 기초를 한 단계 더 깊게 파고든다. 목표는 이름을 외우는 것이 아니라 모델 카드와 벤치마크를 읽고 내 장비에 맞는 파일을 판별하는 것이다.</p>
 <blockquote>
@@ -15,13 +15,11 @@
 </ol>
 <p>양자화는 첫 번째 질문인 메모리 문제에서 출발하지만, 세 질문 모두에 영향을 준다. 낮은 비트로 가중치를 줄이면 더 큰 모델이나 긴 문맥을 넣을 여지가 생기지만, 역양자화 커널과 숫자 오차가 속도와 출력 품질을 바꾼다. 반대로 높은 정밀도를 고르면 기준 모델에 가까워질 가능성은 커지지만, 메모리와 대역폭 비용이 늘어난다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>로컬 LLM에서 확인할 문제</th>
-<th>함께 봐야 할 요소</th>
+<tbody><tr data-head="1">
+<td>로컬 LLM에서 확인할 문제</td>
+<td>함께 봐야 할 요소</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>메모리에 들어가는가</td>
 <td>전체 파라미터, 실제 BPW, 비양자화 텐서, KV 캐시, 런타임 오버헤드</td>
 </tr>
@@ -38,7 +36,7 @@
 <h2 id="파일을-고르기-전에-메모리-예산부터-적어야-한다">파일을 고르기 전에 메모리 예산부터 적어야 한다</h2>
 <p>모델 파일이 장비의 통합 메모리보다 작다고 바로 실행 가능한 것은 아니다. 모델을 로드한 뒤에는 비양자화 텐서, KV 캐시, prefill 임시 버퍼, 런타임·Metal 할당기, 운영체제와 다른 앱이 함께 메모리를 사용한다.</p>
 <p>거친 1차 필터는 다음처럼 계산할 수 있다.</p>
-<pre><code class="hljs language-text">estimated_weight_bytes
+<pre data-lang="text"><code>estimated_weight_bytes
   ≈ parameter_count × achieved_bpw / 8
 
 total_runtime_memory
@@ -49,14 +47,12 @@ total_runtime_memory
   + runtime_overhead
 </code></pre><p>이 식은 정확한 메모리 예측기가 아니다. 그래도 <code>35B × 6bit = 26.25GB</code>라는 식으로 모든 비용을 가중치만으로 계산하는 실수를 피하는 데 유용하다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>상태</th>
-<th>의미</th>
-<th>다음 행동</th>
+<tbody><tr data-head="1">
+<td>상태</td>
+<td>의미</td>
+<td>다음 행동</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>가중치 추정치부터 메모리보다 큼</td>
 <td>모델만으로도 들어가지 않음</td>
 <td>더 낮은 BPW·Expert pruning·오프로딩을 검토</td>
@@ -76,14 +72,12 @@ total_runtime_memory
 <h2 id="먼저-모델-이름을-한-줄씩-해독해-보자">먼저 모델 이름을 한 줄씩 해독해 보자</h2>
 <p><code>Ornith-1.5-35B-A3B-oQ6-gs128-mtp-vision</code>을 예로 들면 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>조각</th>
-<th>의미</th>
-<th>실제로 확인할 것</th>
+<tbody><tr data-head="1">
+<td>조각</td>
+<td>의미</td>
+<td>실제로 확인할 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>Ornith-1.5</code></td>
 <td>모델 계열과 버전</td>
 <td>학습 데이터, 채팅 템플릿, 도구 호출 성향</td>
@@ -123,14 +117,12 @@ total_runtime_memory
 <h2 id="모든-출발점은-텐서다">모든 출발점은 텐서다</h2>
 <p>텐서(tensor)는 숫자를 여러 차원으로 배열한 데이터 구조다. 스칼라는 0차원 텐서, 벡터는 1차원 텐서, 행렬은 2차원 텐서라고 생각하면 된다. LLM 체크포인트는 수많은 텐서의 묶음이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>텐서 종류</th>
-<th>하는 일</th>
-<th>양자화 시 주의점</th>
+<tbody><tr data-head="1">
+<td>텐서 종류</td>
+<td>하는 일</td>
+<td>양자화 시 주의점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>임베딩</td>
 <td>토큰 ID를 내부 벡터로 변환</td>
 <td>출력 헤드와 가중치를 공유하기도 함</td>
@@ -171,16 +163,14 @@ total_runtime_memory
 <h2 id="fp16과-bf16은-같은-16비트지만-성격이-다르다">FP16과 BF16은 같은 16비트지만 성격이 다르다</h2>
 <p>둘 다 숫자 하나를 16비트로 저장하지만 비트 배치가 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>형식</th>
-<th>부호</th>
-<th>지수부</th>
-<th>가수부</th>
-<th>성격</th>
+<tbody><tr data-head="1">
+<td>형식</td>
+<td>부호</td>
+<td>지수부</td>
+<td>가수부</td>
+<td>성격</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>FP16</td>
 <td>1비트</td>
 <td>5비트</td>
@@ -206,11 +196,11 @@ total_runtime_memory
 <p>MLX 모델명 끝의 <code>fp16</code>은 보통 <strong>양자화되지 않은 텐서를 FP16으로 저장했다</strong>는 뜻이다. Q6 가중치가 갑자기 전부 FP16이라는 뜻은 아니다. 예를 들어 RukaRat의 Ornith oQ6 모델 카드는 6비트 affine 가중치와 FP16 비양자화 텐서를 함께 사용한다고 명시한다. 해당 변환은 M1·M2 환경의 실행 경로를 고려해 BF16 대신 FP16을 선택했다. 이는 그 변환의 최적화 선택이지 모든 Apple Silicon과 모든 연산에 적용되는 보편 법칙은 아니다.</p>
 <h2 id="q6은-실수를-6비트-정수-근처로-접는-과정이다">Q6은 실수를 6비트 정수 근처로 접는 과정이다</h2>
 <p>가중치 <code>w</code>를 양자화할 때 가장 단순한 affine 방식은 다음처럼 이해할 수 있다.</p>
-<pre><code class="hljs language-text">q = round(w / scale) + zero_point
+<pre data-lang="text"><code>q = round(w / scale) + zero_point
 w_hat = scale × (q - zero_point)
 </code></pre><p><code>q</code>는 저장되는 낮은 비트 정수이고, <code>w_hat</code>은 추론할 때 복원해 사용하는 근삿값이다. <code>scale</code>은 숫자의 간격, <code>zero_point</code>는 0의 위치를 정한다.</p>
 <p>예를 들어 한 그룹의 범위가 -1.0부터 1.0이고 2비트로 네 단계만 표현한다고 가정하자.</p>
-<pre><code class="hljs language-text">원본:  -1.00  -0.20   0.10   0.90
+<pre data-lang="text"><code>원본:  -1.00  -0.20   0.10   0.90
 근사:  -1.00  -0.33   0.33   1.00
 오차:   0.00   0.13   0.23   0.10
 </code></pre><p>실제 Q6은 더 많은 단계와 정교한 보정법을 사용하지만 본질은 같다. 저장 공간과 메모리 대역폭을 줄이는 대신 원래 숫자에 작은 오차를 넣는다.</p>
@@ -221,14 +211,12 @@ w_hat = scale × (q - zero_point)
     W --&gt; B[그룹 2: 128개]
     A --&gt; AS[scale·bias 1세트]
     B --&gt; BS[scale·bias 1세트]</pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>설정</th>
-<th>256개 가중치의 그룹 수</th>
-<th>일반적인 장단점</th>
+<tbody><tr data-head="1">
+<td>설정</td>
+<td>256개 가중치의 그룹 수</td>
+<td>일반적인 장단점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>gs32</code></td>
 <td>8</td>
 <td>국소 범위에 더 잘 맞지만 메타데이터와 처리 횟수가 늘어남</td>
@@ -248,7 +236,7 @@ w_hat = scale × (q - zero_point)
 <p>구체적인 사례로 RukaRat은 M2 Max 64GB와 oMLX 0.6.2에서 거의 같은 Ornith oQ6 <code>gs64</code>와 <code>gs128</code>을 여섯 번 교차 측정했고, <code>gs128</code>이 평균 8.7% 빨랐다고 보고했다. 저자는 scale·bias 배열과 그룹별 역양자화 오버헤드 감소를 원인으로 해석했다. 다만 한 장비와 한 런타임에서 얻은 결과이므로 다른 MLX 버전이나 모델에 그대로 일반화하면 안 된다.</p>
 <h2 id="q4-q6-q8보다-실제-bpw가-더-많은-것을-말해준다">Q4·Q6·Q8보다 실제 BPW가 더 많은 것을 말해준다</h2>
 <p><code>Q6</code>은 양자화 등급 또는 주된 가중치의 비트 수를 나타내지만 파일 전체가 정확히 6.000 bit/weight라는 뜻은 아니다.</p>
-<pre><code class="hljs language-text">BPW ≈ 가중치 저장에 사용한 전체 비트 / 파라미터 수
+<pre data-lang="text"><code>BPW ≈ 가중치 저장에 사용한 전체 비트 / 파라미터 수
 </code></pre><p>실제 평균에는 다음 요소가 섞인다.</p>
 <ul>
 <li>레이어마다 다른 비트 수를 쓰는 혼합 정밀도</li>
@@ -261,7 +249,7 @@ w_hat = scale × (q - zero_point)
 <p>따라서 모델을 비교할 때는 <code>Q6인가</code> 다음에 <code>실제 BPW는 얼마인가</code>, <code>어떤 텐서가 고정밀로 남았는가</code>를 물어야 한다.</p>
 <h2 id="oq와-optiq는-비트-수가-아니라-배분-방식까지-포함한다">oQ와 OptiQ는 비트 수가 아니라 배분 방식까지 포함한다</h2>
 <p>균일 양자화는 가능한 한 모든 대상 레이어에 같은 비트 수를 적용한다. 혼합 정밀도 양자화는 오차에 민감한 레이어에는 더 많은 비트를 주고, 둔감한 레이어에는 적은 비트를 준다.</p>
-<pre><code class="hljs language-text">균일 Q6:       [6][6][6][6][6][6]
+<pre data-lang="text"><code>균일 Q6:       [6][6][6][6][6][6]
 혼합 정밀도:  [8][4][6][8][4][6]  → 평균은 약 6 BPW
 </code></pre><p><code>oQ</code>, <code>OptiQ</code>, <code>DWQ</code> 같은 이름은 Q6처럼 범용 표준이 아니다. 특정 도구나 제작자가 정한 양자화 레시피다. 같은 <code>OptiQ-4bit</code>라도 보정 데이터와 민감도 측정법, 고정밀 레이어 수가 다르면 결과가 달라질 수 있다.</p>
 <p><a href="https://mlx-optiq.com/docs/quants">mlx-optiq 문서</a>는 레이어별 비트 폭을 메타데이터에 기록하며, 표준 아키텍처 모델은 일반 MLX 체크포인트처럼 불러올 수 있다고 설명한다. <code>optiq/metadata.json</code>의 <code>achieved_bpw</code>, 고비트·저비트 레이어 수를 보면 이름보다 구체적인 배분을 확인할 수 있다.</p>
@@ -296,15 +284,13 @@ w_hat = scale × (q - zero_point)
 <h2 id="모델-가중치-양자화와-kv-캐시-양자화는-별개의-축이다">모델 가중치 양자화와 KV 캐시 양자화는 별개의 축이다</h2>
 <p>Q6 모델을 실행하면서 KV 캐시는 8비트로 둘 수 있다. 둘은 줄이는 대상이 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>대상</th>
-<th>저장하는 것</th>
-<th>주로 영향을 받는 구간</th>
-<th>위험</th>
+<tbody><tr data-head="1">
+<td>대상</td>
+<td>저장하는 것</td>
+<td>주로 영향을 받는 구간</td>
+<td>위험</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>가중치 양자화</td>
 <td>학습된 모델 파라미터</td>
 <td>모든 프롬프트와 생성</td>
@@ -318,20 +304,18 @@ w_hat = scale × (q - zero_point)
 </tr>
 </tbody></table></div>
 <p>100K 근처의 문맥을 쓰면 모델 파일만 보고 메모리를 계산해서는 안 된다. KV 캐시는 레이어 수, KV head 수, head dimension, 문맥 길이, 배치 크기, 캐시 dtype에 비례해 증가한다.</p>
-<pre><code class="hljs language-text">KV cache bytes
+<pre data-lang="text"><code>KV cache bytes
 ≈ 2(K와 V) × layers × context
   × kv_heads × head_dim × bytes_per_element × batch
 </code></pre><p>가중치 Q8에서 Q6으로 내려 확보한 메모리를 더 긴 KV 캐시에 쓸 수도 있다. 반대로 Q8 가중치를 유지하고 KV 캐시만 줄이는 선택도 가능하다. 어느 쪽이 품질에 덜 해로운지는 모델과 작업에 따라 측정해야 한다.</p>
 <h2 id="속도는-tok-s-하나가-아니라-네-구간으로-나눠야-한다">속도는 tok/s 하나가 아니라 네 구간으로 나눠야 한다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지표</th>
-<th>뜻</th>
-<th>사용자 체감</th>
+<tbody><tr data-head="1">
+<td>지표</td>
+<td>뜻</td>
+<td>사용자 체감</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Prefill tok/s</td>
 <td>입력 문맥을 처음 읽는 속도</td>
 <td>긴 문서를 넣은 뒤 첫 답까지의 대기</td>
@@ -355,7 +339,7 @@ w_hat = scale × (q - zero_point)
 <p>Q6은 Q8보다 읽어야 할 가중치가 적으므로 메모리 대역폭이 병목인 디코딩에서 유리할 가능성이 크다. 하지만 비트 패킹을 푸는 커널, 그룹 크기, 프롬프트 길이, MTP acceptance가 결과를 뒤집을 수 있다.</p>
 <p>특히 에이전트에서는 raw tok/s가 가장 빠른 모델이 최단 시간에 일을 끝낸다는 보장이 없다. 더 정확한 모델이 도구 호출과 수정 루프를 줄이면 생성 속도가 조금 느려도 wall time은 짧아질 수 있다.</p>
 <p>벤치마크는 다음처럼 기록하는 편이 좋다.</p>
-<pre><code class="hljs language-text">모델 / 정확한 리비전:
+<pre data-lang="text"><code>모델 / 정확한 리비전:
 런타임 / 버전:
 macOS / 전원·열 상태:
 프롬프트 토큰 / 생성 토큰:
@@ -365,14 +349,12 @@ Prefill tok/s / Decode tok/s / TTFT / Peak memory:
 작업 성공 여부 / 도구 호출 횟수 / 총 wall time:
 </code></pre><h2 id="품질은-kld부터-실제-작업-성공률까지-층별로-본다">품질은 KLD부터 실제 작업 성공률까지 층별로 본다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지표</th>
-<th>측정하는 것</th>
-<th>놓치는 것</th>
+<tbody><tr data-head="1">
+<td>지표</td>
+<td>측정하는 것</td>
+<td>놓치는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Perplexity</td>
 <td>정답 토큰에 부여한 확률의 평균적 적합도</td>
 <td>도구 호출이나 지시 이행 같은 실제 행동</td>
@@ -402,20 +384,18 @@ Prefill tok/s / Decode tok/s / TTFT / Peak memory:
 <p>반대로 작은 KLD 차이가 실제 벤치마크 차이로 이어지지 않을 수도 있다. 온도 0에 가까운 결정적 테스트, 여러 도메인의 프롬프트, 충분한 반복 횟수를 함께 사용해야 한다.</p>
 <h3 id="개발-노트에-기록할-최소-비교표">개발 노트에 기록할 최소 비교표</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>실제 BPW</th>
-<th>파일 크기</th>
-<th>로드 직후</th>
-<th>16K peak</th>
-<th>Prefill</th>
-<th>Decode</th>
-<th>KLD</th>
-<th>작업 성공률</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>실제 BPW</td>
+<td>파일 크기</td>
+<td>로드 직후</td>
+<td>16K peak</td>
+<td>Prefill</td>
+<td>Decode</td>
+<td>KLD</td>
+<td>작업 성공률</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Q4 레시피 A</td>
 <td></td>
 <td></td>
@@ -463,7 +443,7 @@ Prefill tok/s / Decode tok/s / TTFT / Peak memory:
 <p>100K 문맥을 목표로 한다면 짧은 프롬프트 벤치마크만으로 결정하지 않는 것이 중요하다. 최소한 1K, 16K, 64K, 목표치 근처에서 각각 메모리와 TTFT를 측정해야 한다. 100K를 매번 채울 필요가 없는 작업이라면 최대 문맥을 고정 예약하는 런타임인지, 필요한 만큼 캐시를 늘리는 런타임인지도 확인한다.</p>
 <h2 id="변환을-끝냈다고-모델-검증이-끝난-것은-아니다">변환을 끝냈다고 모델 검증이 끝난 것은 아니다</h2>
 <p>MLX-LM은 Hugging Face 모델을 MLX 형식으로 변환하고 양자화하는 경로를 제공한다. 기본 affine Q6 변환의 실험 예시는 다음과 같다.</p>
-<pre><code class="hljs language-bash">mlx_lm.convert \
+<pre data-lang="bash"><code>mlx_lm.convert \
   --hf-path /path/to/hf-model \
   --mlx-path /path/to/mlx-model-q6 \
   --quantize \
@@ -481,7 +461,7 @@ Prefill tok/s / Decode tok/s / TTFT / Peak memory:
 <li>Vision tower와 MTP head의 포함·활성 여부</li>
 </ul>
 <p>MLX-LM 공식 코드에는 q-bits, q-group-size, q-mode, dtype과 혼합 비트 레시피 옵션이 있다. 사용 중인 릴리스에서 옵션 이름이나 지원 아키텍처가 달라질 수 있으므로, 변환 로그와 함께 <code>mlx_lm.convert --help</code> 출력도 보관하는 것이 좋다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">du</span> -sh /path/to/mlx-model-q6
+<pre data-lang="bash"><code><span class="hljs-built_in">du</span> -sh /path/to/mlx-model-q6
 jq <span class="hljs-string">'.quantization // .quantization_config'</span> /path/to/mlx-model-q6/config.json
 mlx_lm.generate \
   --model /path/to/mlx-model-q6 \
@@ -509,13 +489,11 @@ mlx_lm.generate \
 </ul>
 <h2 id="흔한-오해를-짧게-정리하면-이렇다">흔한 오해를 짧게 정리하면 이렇다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>오해</th>
-<th>실제 의미</th>
+<tbody><tr data-head="1">
+<td>오해</td>
+<td>실제 의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Q8은 Q6보다 비트가 많으니 더 빠르다</td>
 <td>품질 가능성은 높지만 읽을 데이터도 많다. 실제 속도는 커널과 대역폭 측정이 필요하다</td>
 </tr>

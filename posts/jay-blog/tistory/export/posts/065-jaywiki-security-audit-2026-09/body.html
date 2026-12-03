@@ -6,13 +6,11 @@
 <h2 id="점검-범위를-여덟-갈래로-잡았다">점검 범위를 여덟 갈래로 잡았다</h2>
 <p>무엇을 볼지부터 적었다. 범위를 안 적고 시작하면 눈에 띄는 것만 보다가 끝난다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>갈래</th>
-<th>무엇을 보나</th>
+<tbody><tr data-head="1">
+<td>갈래</td>
+<td>무엇을 보나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>호스트 권한</td>
 <td>파일 권한, 관리자 자격 증명이 놓인 자리</td>
 </tr>
@@ -59,14 +57,14 @@
 <h3 id="저장소가-아니라-클러스터를-열어-봤다">저장소가 아니라 클러스터를 열어 봤다</h3>
 <p>처음 저장소를 읽었을 때는 일부 데이터 서비스에만 접근 정책이 있는 것으로 보였다. 그런데 클러스터에 붙어 보니 Helm이 만든 정책이 더 있었다. 차트가 자기 정책을 함께 설치하기 때문이다. <strong>파일 목록만으로 운영 설정을 설명하면 틀린다.</strong> 저장소는 무엇을 의도했는지를 말하고, 클러스터는 무엇이 있는지를 말한다.</p>
 <p>정책이 있다는 것으로 끝낼 수도 없었다. 규칙 내용을 열어 보니 이랬다.</p>
-<pre><code class="hljs language-json"><span class="hljs-attr">"ingress"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+<pre data-lang="json"><code><span class="hljs-attr">"ingress"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
   <span class="hljs-punctuation">{</span> <span class="hljs-attr">"ports"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">"port"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">6379</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">"protocol"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"TCP"</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">]</span> <span class="hljs-punctuation">}</span>
 <span class="hljs-punctuation">]</span>
 </code></pre><p><strong><code>from</code> 이 없다.</strong> 목적지 포트만 있고 접속 주체 제한이 없다. NetworkPolicy에서 <code>from</code> 이 빠진 규칙은 "이 포트는 누구에게나 연다"는 뜻이다. 정책 객체는 존재하는데 아무도 막지 않고 있었다. 검색 엔진 쪽에는 정책이 아예 없었다.</p>
 <h3 id="말로-끝내지-않고-두-방향으로-두드려-봤다">말로 끝내지 않고 두 방향으로 두드려 봤다</h3>
 <p>이 두 서비스를 쓸 이유가 전혀 없는 프런트엔드 파드에서 연결을 시도했다. 붙었다.</p>
 <p>접근 대상을 필요한 백엔드로 좁힌 뒤 같은 검사를 반복했다.</p>
-<pre><code class="hljs language-text">backend:  Redis and OpenSearch TCP access passed
+<pre data-lang="text"><code>backend:  Redis and OpenSearch TCP access passed
 frontend: [{"host":"redis...","reachable":false,"reason":"ECONNREFUSED"},
            {"host":"opensearch...","reachable":false,"reason":"ECONNREFUSED"}]
 </code></pre><p><strong>두 방향을 같이 재야 변경을 설명할 수 있다.</strong> 필요한 연결이 살아 있다는 검사만 하면 아무것도 안 막았을 때도 통과한다. 불필요한 연결이 막혔다는 검사만 하면 서비스를 죽여 놓고도 통과한다. 둘을 함께 놓아야 "좁혔고 살아 있다"가 된다.</p>
@@ -89,7 +87,7 @@ frontend: [{"host":"redis...","reachable":false,"reason":"ECONNREFUSED"},
 <h2 id="검사-도구가-0개-파일을-읽고-성공을-반환했다">검사 도구가 0개 파일을 읽고 성공을 반환했다</h2>
 <p>의존성은 세 갈래를 따로 봤다. Node와 Python은 잠금 파일을, Java는 <strong>실제 실행 JAR에 들어간 라이브러리</strong>를 봤다. 선언된 의존성 목록과 최종 산출물이 항상 같지는 않기 때문이다.</p>
 <p>그런데 Java 검사가 한 번 이상하게 끝났다. 도구는 성공으로 종료했고 취약점은 0건이었다. 디버그 로그를 열어 보니 이랬다.</p>
-<pre><code class="hljs language-text">INFO  Number of language-specific files  num=0
+<pre data-lang="text"><code>INFO  Number of language-specific files  num=0
 WARN  [report] Supported files for scanner(s) not found.  scanners=[vuln]
 </code></pre><p><strong>파일을 하나도 안 읽었다.</strong> 취약점이 0건인 게 아니라 검사 대상이 0개였다. 종료 코드만 봤으면 이 결과를 「취약점 없음」으로 적었을 것이다.</p>
 <p>JAR을 직접 읽는 방식으로 바꾸자 실제 결과가 나왔다. Critical 3, High 6, Medium 15였다. 프레임워크 구성요소를 올려서 다시 재니 0건이 됐다.</p>
@@ -99,15 +97,13 @@ WARN  [report] Supported files for scanner(s) not found.  scanners=[vuln]
 <p>당연한 일이다. 이미지에는 애플리케이션 라이브러리만 들어 있는 게 아니다. 운영체제 패키지와 런타임 도구가 함께 있다. <strong>앱의 잠금 파일 검사와 배포 이미지 검사는 서로 다른 질문에 답한다.</strong> 앞의 것은 "내가 가져다 쓴 것이 안전한가"이고, 뒤의 것은 "실제로 서버에서 도는 덩어리가 안전한가"다.</p>
 <p>이미지에 OS 패치 단계를 넣고, 웹 런타임에서는 실행 중에 쓰지 않는 패키지 관리자를 지웠다. 그리고 다섯 이미지를 최종 설정으로 빌드해서 다시 쟀다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>이미지</th>
-<th>최초</th>
-<th>최종</th>
-<th>수정본이 있는데 안 잡은 것</th>
+<tbody><tr data-head="1">
+<td>이미지</td>
+<td>최초</td>
+<td>최종</td>
+<td>수정본이 있는데 안 잡은 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>웹</td>
 <td>High 12 / Critical 1</td>
 <td><strong>0건</strong></td>
@@ -149,7 +145,7 @@ WARN  [report] Supported files for scanner(s) not found.  scanners=[vuln]
 <h2 id="미확인으로-남겨-둔-항목에서-진짜-결함이-나왔다">미확인으로 남겨 둔 항목에서 진짜 결함이 나왔다</h2>
 <p>Redis 접근 정책은 점검 당시 운영 클러스터에 직접 패치했고, Helm values에도 대응 설정을 적어 뒀다. 그런데 그 values로 차트를 렌더하면 운영과 같은 정책이 나오는지는 그때 확인하지 못했다. 기록에는 그대로 「미확인」으로 남겨 뒀다.</p>
 <p>나중에 대조해 봤다. <strong>유지되지 않았다.</strong> 저장소의 values로 차트를 렌더하니, 운영에 적용된 정책에 없는 항목이 하나 더 들어 있었다.</p>
-<pre><code class="hljs language-yaml"><span class="hljs-attr">from:</span>
+<pre data-lang="yaml"><code><span class="hljs-attr">from:</span>
   <span class="hljs-bullet">-</span> <span class="hljs-attr">podSelector:</span>
       <span class="hljs-attr">matchLabels:</span>
         <span class="hljs-attr">redis-client:</span> <span class="hljs-string">"true"</span>     <span class="hljs-comment"># 운영 정책에는 없다</span>
@@ -172,13 +168,11 @@ WARN  [report] Supported files for scanner(s) not found.  scanners=[vuln]
 <h2 id="고친-것과-운영에-반영한-것을-따로-적는다">고친 것과 운영에 반영한 것을 따로 적는다</h2>
 <p>다음은 <strong>9월 7일 첫 점검 변경분</strong>의 상태다. 후속 구현까지 운영에 들어갔다는 뜻은 아니다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>상태</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>상태</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>호스트 권한·SSH 설정</td>
 <td>운영 반영 완료. 새 접속과 클러스터 접근으로 확인</td>
 </tr>

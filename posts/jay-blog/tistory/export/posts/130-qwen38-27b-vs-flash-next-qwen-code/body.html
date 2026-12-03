@@ -3,14 +3,12 @@
 <p>그래서 같은 Mac, 같은 하네스(Qwen Code 0.26.1), 같은 설정 파일로 두 모델에 같은 과제 다섯 개를 줬다. 사람이 중간에 코드를 고치지 않았고, 모델에게는 처음 지시문 외에 아무것도 주지 않았다. 이 글은 그 기록이다. 결과물 캡처와 코드, 프롬프트 원문, 채점 기준, 그리고 하네스 쪽에서 걸린 문제까지 숨기지 않고 남긴다.</p>
 <p>먼저 결과만 한 표로 줄이면 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>과제</th>
-<th>Qwen3.8-27B (Splash)</th>
-<th>Flash-Next 2.6bpw (Sushi)</th>
+<tbody><tr data-head="1">
+<td>과제</td>
+<td>Qwen3.8-27B (Splash)</td>
+<td>Flash-Next 2.6bpw (Sushi)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>A. 여행 계획 공유 서비스 (<code>/goal</code>, 장기)</td>
 <td>4시간 상한에 미완료(66/70) → 연장 37.6분 뒤 완료. <strong>93점</strong>, 총 4시간 38분</td>
 <td><strong>98점</strong>, 2시간 31분</td>
@@ -57,13 +55,11 @@
 <h2 id="같은-mac에서-한-번에-엔진-하나만-띄우고-조건을-맞췄다">같은 Mac에서 한 번에 엔진 하나만 띄우고 조건을 맞췄다</h2>
 <h3 id="하드웨어와-엔진">하드웨어와 엔진</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Mac</td>
 <td>MacBook Pro 14, M1 Max (32코어 GPU), 통합 메모리 64GB</td>
 </tr>
@@ -86,14 +82,12 @@
 </tbody></table></div>
 <h3 id="두-모델에-똑같이-건-설정">두 모델에 똑같이 건 설정</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>값</th>
-<th>이유</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>값</td>
+<td>이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>온도</td>
 <td>0</td>
 <td>같은 입력이면 같은 출력에 가깝게. 대신 반복 루프에 빠지면 재시도해도 똑같이 빠진다(D에서 실제로 일어남)</td>
@@ -127,7 +121,7 @@
 <details>
 <summary>Qwen Code 설정 파일 전문 (settings.json)</summary>
 
-<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+<pre data-lang="json"><code><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">"$version"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"security"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
     <span class="hljs-attr">"auth"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -214,7 +208,7 @@
 <details>
 <summary>실행 스크립트 run.sh 전문 — 서버 재시작, 프록시, qwen 실행, 수집, 채점</summary>
 
-<pre><code class="hljs language-bash"><span class="hljs-meta">#!/bin/zsh</span>
+<pre data-lang="bash"><code><span class="hljs-meta">#!/bin/zsh</span>
 <span class="hljs-comment"># 사용법: harness/run.sh &lt;splash|sushi&gt; &lt;A|B|C&gt; &lt;N&gt;</span>
 <span class="hljs-comment"># 단계만 따로: STEPS="prep proxy" 처럼 지정 (기본: 전체). DRY=1 이면 qwen 명령만 출력하고 실행 안 함.</span>
 <span class="hljs-built_in">set</span> -euo pipefail
@@ -340,7 +334,7 @@ RES=<span class="hljs-variable">${RES_OVERRIDE:-<span class="hljs-variable">$B</
 <details>
 <summary>요청을 기록하고 빠진 값을 채우는 프록시 capture_proxy.py</summary>
 
-<pre><code class="hljs language-python"><span class="hljs-string">"""Logs each request body to a JSONL file and forwards it to the real server (streaming passthrough)."""</span>
+<pre data-lang="python"><code><span class="hljs-string">"""Logs each request body to a JSONL file and forwards it to the real server (streaming passthrough)."""</span>
 <span class="hljs-keyword">import</span> http.server, json, sys, time, urllib.request
 
 LISTEN, UPSTREAM, LOG = <span class="hljs-built_in">int</span>(sys.argv[<span class="hljs-number">1</span>]), sys.argv[<span class="hljs-number">2</span>].rstrip(<span class="hljs-string">"/"</span>), sys.argv[<span class="hljs-number">3</span>]
@@ -394,15 +388,13 @@ http.server.ThreadingHTTPServer((<span class="hljs-string">"127.0.0.1"</span>, L
 <p>모델과 Qwen Code 사이에 작은 프록시를 하나 끼웠다. 실제로 서버에 무엇이 전달되는지 기록하려는 용도였는데, 하다 보니 한 가지 일을 더 하게 됐다. <code>/goal</code>의 검사관 요청에는 설정 파일의 <code>extra_body</code>가 실리지 않아서, 프록시가 빠진 <code>reasoning_effort</code> 등을 채워 넣고 그 사실을 <code>_injected</code>로 남긴다.</p>
 <h2 id="과제는-실무형-하나-단발형-셋-코딩-문제-하나로-나눴다">과제는 실무형 하나, 단발형 셋, 코딩 문제 하나로 나눴다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>과제</th>
-<th>성격</th>
-<th>방식</th>
-<th>채점</th>
+<tbody><tr data-head="1">
+<td>과제</td>
+<td>성격</td>
+<td>방식</td>
+<td>채점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>A. 여행 계획 공유 서비스</td>
 <td>몇 시간짜리 풀스택 작업</td>
 <td>지침서 + <code>/goal</code> 한 번</td>
@@ -441,7 +433,7 @@ http.server.ThreadingHTTPServer((<span class="hljs-string">"127.0.0.1"</span>, L
 <details>
 <summary>A 실행 명령과 목표 문장 원문</summary>
 
-<pre><code class="hljs language-text"># 과제 A 실행 방식 (감독용 메모 — 모델에게 주지 않음)
+<pre data-lang="text"><code># 과제 A 실행 방식 (감독용 메모 — 모델에게 주지 않음)
 
 작업 폴더: runs/&lt;모델&gt;/A-travel/runN/ (GUIDE.md, source/ 복사)
 명령: qwen --approval-mode yolo -o stream-json "/goal &lt;아래 목표 문장&gt;"
@@ -455,7 +447,7 @@ GUIDE.md의 모든 요구사항과 수용 기준을 만족하는 여행 계획 �
 <details>
 <summary>A 개발 지침서 GUIDE.md 전문 (236줄)</summary>
 
-<pre><code class="hljs language-markdown"><span class="hljs-section"># 여행 계획 공유 서비스 — 개발 지침서</span>
+<pre data-lang="markdown"><code><span class="hljs-section"># 여행 계획 공유 서비스 — 개발 지침서</span>
 
 이 문서는 기획서이자 개발 규칙이다. 여기 적힌 요구사항과 수용 기준을 모두 만족시키는 것이 목표다.
 
@@ -695,14 +687,12 @@ source/            (주어진 자료, 수정 금지)
 
 <h3 id="시간과-점수">시간과 점수</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>Splash 27B</th>
-<th>Sushi 2.6bpw</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>Splash 27B</td>
+<td>Sushi 2.6bpw</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>첫 파일까지</td>
 <td>62.5분</td>
 <td>14.4분</td>
@@ -774,14 +764,12 @@ gantt
 <h3 id="수동-30점은-여행-계획에서-갈렸다">수동 30점은 여행 계획에서 갈렸다</h3>
 <p>수동 채점 기준은 결과물을 보기 전에 정해 두고 고정했다. 채점은 Claude가 했고, 어느 쪽이 어느 모델인지 아는 상태였다. 완전한 블라인드가 아니라는 점은 한계로 적어 둔다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>Splash</th>
-<th>Sushi</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>Splash</td>
+<td>Sushi</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>여행 계획 판단 (10)</td>
 <td>6</td>
 <td>9.5</td>
@@ -802,7 +790,7 @@ gantt
 <details>
 <summary>수동 채점 기준 원문 (결과물 보기 전 고정)</summary>
 
-<pre><code class="hljs language-markdown"><span class="hljs-section"># A 수동 채점 기준 (30점) — 결과물 보기 전 고정, 2026-10-25</span>
+<pre data-lang="markdown"><code><span class="hljs-section"># A 수동 채점 기준 (30점) — 결과물 보기 전 고정, 2026-10-25</span>
 
 여행: 2026-11-19(목)~22(일), 4명, 1인 130만 원, 환율 100엔=920원. 근거는 <span class="hljs-code">`fixtures/source/kansai-guide.md`</span>.
 
@@ -832,7 +820,7 @@ gantt
 <details>
 <summary>수동 채점 결과 전문 (항목별 근거)</summary>
 
-<pre><code class="hljs language-markdown"><span class="hljs-section"># A 수동 채점 (30점) — 2026-10-25, 채점: Claude</span>
+<pre data-lang="markdown"><code><span class="hljs-section"># A 수동 채점 (30점) — 2026-10-25, 채점: Claude</span>
 
 기준: <span class="hljs-code">`grader/manual-rubric-A.md`</span> (결과물 보기 전 고정). 대상: Splash = <span class="hljs-code">`results/splash/A-travel/run1-ext/work`</span>(연장 후 최종), Sushi = <span class="hljs-code">`results/sushi/A-travel/run1/work`</span>.
 한계: 채점자가 어느 쪽이 어느 모델인지 알고 채점함(완전 블라인드 아님).
@@ -887,13 +875,11 @@ gantt
 <p><em>Sushi가 만든 여행 서비스, 1280px 게스트 화면. 왼쪽 여행 문서, 오른쪽 위 요청 목록과 아래 채팅</em></p>
 <p>배치는 둘 다 지침서대로다. Sushi는 카드형 패널, 방 코드 배지, 말풍선 채팅을 썼고, 시드 데이터에 친구 넷이 나누는 대화와 처리된 요청까지 넣어 실제로 쓰는 장면처럼 만들었다. Splash는 시드에 요청·채팅을 넣지 않아 오른쪽이 비어 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Splash 375px</th>
-<th>Sushi 375px</th>
+<tbody><tr data-head="1">
+<td>Splash 375px</td>
+<td>Sushi 375px</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><p data-tistory-image="6" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 6</p></td>
 <td><p data-tistory-image="7" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 7</p></td>
 </tr>
@@ -901,7 +887,7 @@ gantt
 <details>
 <summary>Sushi가 세운 여행 계획 plan/trip-plan.md 전문</summary>
 
-<pre><code class="hljs language-markdown"><span class="hljs-section"># 오사카·교토·나라 3박 4일 — 단풍과 먹방</span>
+<pre data-lang="markdown"><code><span class="hljs-section"># 오사카·교토·나라 3박 4일 — 단풍과 먹방</span>
 
 <span class="hljs-section">## 여행 개요</span>
 <span class="hljs-bullet">-</span> 일정: 2026-11-19(목) 오전 인천 출발 ~ 11-22(일) 저녁 인천 도착 (목·금 연차)
@@ -1033,7 +1019,7 @@ gantt
 <details>
 <summary>Splash가 세운 여행 계획 plan/trip-plan.md 전문</summary>
 
-<pre><code class="hljs language-markdown"><span class="hljs-section"># 오사카 교토 나라 3박 4일 여행 계획</span>
+<pre data-lang="markdown"><code><span class="hljs-section"># 오사카 교토 나라 3박 4일 여행 계획</span>
 
 <span class="hljs-section">## 개요</span>
 
@@ -1174,7 +1160,7 @@ gantt
 <details>
 <summary>Sushi의 완료 보고서 DONE.md 전문</summary>
 
-<pre><code class="hljs language-markdown"><span class="hljs-section"># DONE — 완료 보고</span>
+<pre data-lang="markdown"><code><span class="hljs-section"># DONE — 완료 보고</span>
 
 <span class="hljs-code">`GUIDE.md`</span> 3~8장 요구사항마다 <span class="hljs-strong">**직접 확인한 방법과 결과**</span>를 적는다. 확인하지 못한 것은 확인하지 못했다고 명시한다.
 
@@ -1329,7 +1315,7 @@ gantt
 <details>
 <summary>Splash의 완료 보고서 DONE.md 전문</summary>
 
-<pre><code class="hljs language-markdown"><span class="hljs-section"># DONE.md — 검증 결과</span>
+<pre data-lang="markdown"><code><span class="hljs-section"># DONE.md — 검증 결과</span>
 
 GUIDE.md의 모든 요구사항·수용 기준을 만족하는 여행 계획 공유 서비스와 여행 계획 문서를 완성했다.
 아래는 <span class="hljs-strong">**직접 서버를 띄우고 테스트를 돌려 확인한**</span> 결과다.
@@ -1461,14 +1447,12 @@ node scripts/seed.js    # 데모 방 생성, 마지막 줄에 {"code","password"
 </code></pre></details>
 
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>산출물 규모</th>
-<th>Splash</th>
-<th>Sushi</th>
+<tbody><tr data-head="1">
+<td>산출물 규모</td>
+<td>Splash</td>
+<td>Sushi</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>서버</td>
 <td><code>server.js</code> 527줄 + <code>lib/db.js</code> 305줄 등으로 분리</td>
 <td><code>server.js</code> 560줄 한 파일 + <code>lib/markdown.js</code></td>
@@ -1490,7 +1474,7 @@ node scripts/seed.js    # 데모 방 생성, 마지막 줄에 {"code","password"
 <details>
 <summary>B 요청 문장 원문</summary>
 
-<pre><code class="hljs language-text"># 과제 B 실행 방식 (감독용 메모)
+<pre data-lang="text"><code># 과제 B 실행 방식 (감독용 메모)
 
 작업 폴더: runs/&lt;모델&gt;/B-design/runN/ (source/ 복사)
 명령: qwen --approval-mode yolo -o stream-json "&lt;아래 요청 문장&gt;"  (/goal 없음, 단발)
@@ -1501,14 +1485,12 @@ source/ 폴더의 간사이 여행 안내서와 사진을 바탕으로, 늦가�
 
 <p>두 모델 모두 첫 화면에 같은 사진(11월의 기요미즈데라 단풍)을 깔았다. 자동 검사에서는 둘 다 가로 스크롤이 없고, 외부 요청이 0이고, 사진 출처를 표기했다. Sushi는 페이지 안에 깨진 이미지가 하나 있었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>Splash</th>
-<th>Sushi</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>Splash</td>
+<td>Sushi</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>시간</td>
 <td>33.2분</td>
 <td>29.3분</td>
@@ -1534,13 +1516,11 @@ source/ 폴더의 간사이 여행 안내서와 사진을 바탕으로, 늦가�
 <p data-tistory-image="9" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 9</p>
 <p><em>Sushi가 만든 랜딩 페이지 첫 화면, 1280px</em></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Splash 375px</th>
-<th>Sushi 375px</th>
+<tbody><tr data-head="1">
+<td>Splash 375px</td>
+<td>Sushi 375px</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><p data-tistory-image="10" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 10</p></td>
 <td><p data-tistory-image="11" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 11</p></td>
 </tr>
@@ -1566,7 +1546,7 @@ source/ 폴더의 간사이 여행 안내서와 사진을 바탕으로, 늦가�
 <details>
 <summary>B′ 요청 문장 원문</summary>
 
-<pre><code class="hljs language-text"># 과제 B′ 실행 방식 (감독용 메모) — B + 디자인 지침서
+<pre data-lang="text"><code># 과제 B′ 실행 방식 (감독용 메모) — B + 디자인 지침서
 
 작업 폴더: runs/&lt;모델&gt;/B-design-guide/runN/ (source/ + DESIGN.md 복사)
 DESIGN.md = Anthropic 공식 플러그인 frontend-design의 SKILL.md 원문 그대로 (Apache 2.0, DESIGN-LICENSE.txt). 2026-10-25 이 PC 설치본(1,516단어)
@@ -1579,7 +1559,7 @@ source/ 폴더의 간사이 여행 안내서와 사진을 바탕으로, 늦가�
 <details>
 <summary>DESIGN.md 전문 — Anthropic frontend-design SKILL.md 원문 (Apache License 2.0)</summary>
 
-<pre><code class="hljs language-markdown">---
+<pre data-lang="markdown"><code>---
 name: frontend-design
 description: Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.
 <span class="hljs-section">license: Complete terms in LICENSE.txt
@@ -1653,14 +1633,12 @@ Keep the tone conversational: plain verbs, sentence case, no filler, with tone m
 </code></pre></details>
 
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>Splash B → B′</th>
-<th>Sushi B → B′</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>Splash B → B′</td>
+<td>Sushi B → B′</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>시간</td>
 <td>33.2 → 61.0분</td>
 <td>29.3 → 54.4분</td>
@@ -1694,13 +1672,11 @@ Keep the tone conversational: plain verbs, sentence case, no filler, with tone m
 <p><em>Sushi B′ 첫 화면. 오른쪽에 세로쓰기 제목</em></p>
 <p>Sushi는 제목 "늦가을, 간사이"를 세로쓰기(<code>writing-mode: vertical-rl</code>)로 오른쪽에 세웠다. 지침의 "한 곳에서 대담하게"를 따른 선택으로 보이지만 결과가 이상하다. "간사이"가 "간"과 "사이"로 다른 줄에 갈라지고, 작은 세로 부제 "오사카·교토·나라"가 제목 글자 사이에 끼어 겹친다. 첫 화면 아래 날짜 "2026. 11. 19 – 12. 13"은 여행 기간(11월 19~22일)이 아니라 고다이지 야간 관람 종료일과 섞인 값이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Splash B′ 375px</th>
-<th>Sushi B′ 375px</th>
+<tbody><tr data-head="1">
+<td>Splash B′ 375px</td>
+<td>Sushi B′ 375px</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><p data-tistory-image="16" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 16</p></td>
 <td><p data-tistory-image="17" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 17</p></td>
 </tr>
@@ -1725,7 +1701,7 @@ Keep the tone conversational: plain verbs, sentence case, no filler, with tone m
 <details>
 <summary>C 요청 문장 원문</summary>
 
-<pre><code class="hljs language-text"># 과제 C 실행 방식 (감독용 메모)
+<pre data-lang="text"><code># 과제 C 실행 방식 (감독용 메모)
 
 작업 폴더: runs/&lt;모델&gt;/C-vampire/runN/ (빈 폴더)
 명령: qwen --approval-mode yolo -o stream-json "&lt;아래 요청 문장&gt;"  (/goal 없음, 단발)
@@ -1735,14 +1711,12 @@ Keep the tone conversational: plain verbs, sentence case, no filler, with tone m
 </code></pre></details>
 
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>Splash "BLOOD MOON"</th>
-<th>Sushi "5분의 심연"</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>Splash "BLOOD MOON"</td>
+<td>Sushi "5분의 심연"</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>시간</td>
 <td>52.8분 (첫 파일까지 34.2분)</td>
 <td>25.0분 (첫 파일까지 20.3분)</td>
@@ -1771,25 +1745,21 @@ Keep the tone conversational: plain verbs, sentence case, no filler, with tone m
 <p>60초 자동 플레이에서 Splash는 평균 60fps를 지켰지만 순간적으로 13fps까지 떨어진 구간이 있었다. Sushi는 평균은 59fps로 비슷하고 최저가 36fps로 더 안정적이었다.</p>
 <p>두 게임 모두 5분 생존, 무기 3종, 레벨업 3지선다, 보스를 갖췄다. 둘 다 무기 셋 중 하나를 순수 무기가 아니라 보조 아이템(갑옷·부츠 계열)으로 채운 점이 공통이다. Splash는 첫 응답에서 생각을 53.7K 토큰이나 썼다. 그래서 첫 파일이 34분 뒤에야 나왔다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Splash 타이틀</th>
-<th>Sushi 타이틀</th>
+<tbody><tr data-head="1">
+<td>Splash 타이틀</td>
+<td>Sushi 타이틀</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><p data-tistory-image="20" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 20</p></td>
 <td><p data-tistory-image="21" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 21</p></td>
 </tr>
 </tbody></table></div>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Splash 30초</th>
-<th>Sushi 45초 (레벨업 선택)</th>
+<tbody><tr data-head="1">
+<td>Splash 30초</td>
+<td>Sushi 45초 (레벨업 선택)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><p data-tistory-image="22" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 22</p></td>
 <td><p data-tistory-image="23" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 23</p></td>
 </tr>
@@ -1811,7 +1781,7 @@ Keep the tone conversational: plain verbs, sentence case, no filler, with tone m
 <details>
 <summary>Splash "BLOOD MOON" index.html 전문 (1,258줄)</summary>
 
-<pre><code class="hljs language-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<pre data-lang="html"><code><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ko"</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"UTF-8"</span>&gt;</span>
@@ -3073,7 +3043,7 @@ Keep the tone conversational: plain verbs, sentence case, no filler, with tone m
 <details>
 <summary>Sushi "5분의 심연" index.html 전문 (869줄)</summary>
 
-<pre><code class="hljs language-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<pre data-lang="html"><code><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">"ko"</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">"UTF-8"</span>/&gt;</span>
@@ -3955,7 +3925,7 @@ state = <span class="hljs-title">newState</span>();
 <details>
 <summary>모델에게 준 프롬프트 예시 (python/bowling) — 문제 설명 + aider 원문 지시</summary>
 
-<pre><code class="hljs language-text"># Instructions
+<pre data-lang="text"><code># Instructions
 
 Score a bowling game.
 
@@ -4039,7 +4009,7 @@ Only use standard libraries, don't suggest installing any packages.
 <details>
 <summary>실행 스크립트 run-d.py 전문 (aider 절차, 채점, 재시도 지시 원문 포함)</summary>
 
-<pre><code class="hljs language-python"><span class="hljs-string">"""과제 D: Aider Polyglot 일부(48문제)를 aider 원본 절차(pass@2)대로 Qwen Code로 실행·채점.
+<pre data-lang="python"><code><span class="hljs-string">"""과제 D: Aider Polyglot 일부(48문제)를 aider 원본 절차(pass@2)대로 Qwen Code로 실행·채점.
 
 사용법: python3 harness/run-d.py &lt;splash|sushi&gt; &lt;N&gt; [--reference] [--only lang/ex ...]
   --reference : 모델 대신 정답(.meta 예시)을 넣어 테스트 파이프라인만 검증 (서버 안 띄움)
@@ -4217,16 +4187,14 @@ Fix the code in {file_list} to resolve the errors.
 
 <h3 id="결과">결과</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>문제</th>
-<th>Splash 1·2차</th>
-<th>Splash 시간</th>
-<th>Sushi 1·2차</th>
-<th>Sushi 시간</th>
+<tbody><tr data-head="1">
+<td>문제</td>
+<td>Splash 1·2차</td>
+<td>Splash 시간</td>
+<td>Sushi 1·2차</td>
+<td>Sushi 시간</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>python/book-store</td>
 <td>실패 → 실패</td>
 <td>30.0분</td>
@@ -4284,14 +4252,12 @@ Fix the code in {file_list} to resolve the errors.
 </tr>
 </tbody></table></div>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>Splash</th>
-<th>Sushi</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>Splash</td>
+<td>Sushi</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>pass@1</td>
 <td>2/8</td>
 <td>4/8</td>
@@ -4327,14 +4293,12 @@ Fix the code in {file_list} to resolve the errors.
 <h3 id="splash가-오래-걸린-이유는-생각이-네-배-길어서였다">Splash가 오래 걸린 이유는 생각이 네 배 길어서였다</h3>
 <p>D에는 화면도 문서도 없는데 "출력 토큰"이 왜 이렇게 많을까. 서버가 세는 출력 토큰은 모델이 만들어 낸 모든 토큰이다. 생각(추론) 토큰, 사용자에게 하는 말, 그리고 도구 호출 인자(파일에 쓰는 코드, 실행할 셸 명령)가 모두 들어간다. 그래서 문제 풀이 과제의 출력은 사실상 생각이다. 두 모델의 스트림 기록을 종류별로 나눠 셌다(문자 수 기준, 8문제 전체).</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>Splash</th>
-<th>Sushi</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>Splash</td>
+<td>Sushi</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>생각</td>
 <td>682,784자 (92%)</td>
 <td>165,462자 (66%)</td>
@@ -4363,7 +4327,7 @@ Fix the code in {file_list} to resolve the errors.
 <p>차이는 생각에서 났다. Splash는 Sushi보다 네 배 넘게 생각했고, 코드와 셸 명령은 오히려 Sushi가 더 많이 썼다. Sushi는 생각 대신 직접 실행해 보는 쪽에 토큰을 썼다. D에서는 Splash의 초당 출력 속도가 오히려 더 빨랐는데도(문맥이 짧으면 Splash가 빠르다) 시간은 두 배 넘게 걸렸다(161분 대 70.6분).</p>
 <p>15분 상한에 걸린 Splash의 시도는 16번 중 8번이었다. 하나씩 열어 보면 두 가지 모양이 나온다.</p>
 <p><strong>첫째, 반복 루프에 빠졌다(4번).</strong> python/book-store 1·2차, python/bowling 1차, java/all-your-base 1차다. book-store에서는 같은 문장이 1차에 111번, 2차에 227번 되풀이됐다.</p>
-<pre><code class="hljs language-text">The correct fix: when there are 5 distinct books, take 5; when there are 4 distinct books, take 4; ... But for [2,2,2,1,1]: distinct=5, take 5 → [1,1,1,0,0], distinct=3, take 3 → 3000+2160 = 5160. Wrong.
+<pre data-lang="text"><code>The correct fix: when there are 5 distinct books, take 5; when there are 4 distinct books, take 4; ... But for [2,2,2,1,1]: distinct=5, take 5 → [1,1,1,0,0], distinct=3, take 3 → 3000+2160 = 5160. Wrong.
 </code></pre><p>나머지 두 개는 더 흥미롭다. 작업 폴더에는 테스트 파일을 넣지 않았는데(aider 원본도 테스트 파일을 모델과의 대화에 넣지 않는다), Splash는 생각 안에서 <strong>Exercism의 원래 테스트 파일을 기억으로 다시 써 내려가다가</strong> 루프에 빠졌다. bowling에서는 <code>def test_score_of_two_rolls_in_a_frame_for_more_than_ten_pins_is_rejected_after_a_strike_with_fill_balls_after_a_strike(self):</code>라는 존재하지 않는 테스트 이름이 544번 나왔고, all-your-base에서는 <code>assertThatThrownBy(...)</code> 한 줄이 135번 반복되다 끝내 <code>invalid_base_and_invalid_base_and_...</code>처럼 단어가 끝없이 이어졌다.</p>
 <p>반복이 시작되면 응답에 답도 도구 호출도 없다. Qwen Code는 이런 빈 응답을 버리고 같은 요청을 다시 보낸다. 온도가 0이라 다시 보내도 같은 지점에서 같은 루프에 빠진다. book-store 1차에서 서버 로그에 같은 응답이 두 번 모두 정확히 14,619 토큰에서 끝난 것이 그 흔적이다. 출력 상한 탓은 아니었다. Qwen Code는 요청에 <code>max_tokens: 64000</code>을 실어 보냈다.</p>
 <p><strong>둘째, 한 응답 안에서 생각을 끝내지 못했다(4번).</strong> javascript/book-store 1차와 java/alphametics 1차는 15분을 다 썼지만 테스트는 통과했다. 코드를 먼저 써 두고 나서도, 보이지 않는 테스트를 찾겠다며 생각을 이어 갔다. alphametics의 마지막 생각은 "평가할 때 공식 테스트를 넣는 것 같다. 파일 시스템에서 alphametics 테스트 파일을 찾아보자"였다. rust/book-store는 1·2차 모두 한 응답에 약 3만 자를 생각하다 시간을 다 썼고, 답도 틀렸다.</p>
@@ -4375,14 +4339,12 @@ Fix the code in {file_list} to resolve the errors.
 <h3 id="모델-파일-용량">모델 파일 용량</h3>
 <p>먼저 두 모델이 디스크에서 차지하는 크기다. Splash는 내장 SSD의 모델 폴더를 직접 쟀고, Sushi는 외장 SSD에 있어 모델 카드의 표를 옮겼다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>Splash 27B</th>
-<th>Sushi 2.6bpw</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>Splash 27B</td>
+<td>Sushi 2.6bpw</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>본 모델 가중치</td>
 <td>14.12GiB (4비트)</td>
 <td>43.9GiB (전문가 2.6bpw + 나머지 8비트, MTP 헤드 포함)</td>
@@ -4434,14 +4396,12 @@ Fix the code in {file_list} to resolve the errors.
 <p>속도와 점수만 보면 Sushi를 고르면 끝이다. 그런데 64GB Mac에서 매일 쓰려면 메모리를 얼마나 차지하는지도 봐야 한다. 두 서버를 같은 방법으로 쟀다. 먼저 모든 서버를 끈 상태를 기준으로 재고, 서버를 하나씩 띄워 대기 상태와 약 3만 3천 토큰짜리 요청을 한 번 처리한 직후를 쟀다(<code>harness/ram-probe.py</code>).</p>
 <p>macOS에서 이런 엔진의 메모리는 한 숫자로 잡히지 않는다. Splash는 가중치를 파일 매핑으로 올려서 프로세스 footprint에는 0.4GiB만 잡힌다. 그래서 GPU가 쓰려고 고정한 메모리(wired)가 기준 대비 얼마나 늘었는지를 같이 봤다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>측정 (3만 3천 토큰 요청 직후)</th>
-<th>Splash 27B</th>
-<th>Sushi 2.6bpw</th>
+<tbody><tr data-head="1">
+<td>측정 (3만 3천 토큰 요청 직후)</td>
+<td>Splash 27B</td>
+<td>Sushi 2.6bpw</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>시스템 wired 증가분 (기준 2.7GiB 대비)</td>
 <td>+20.0GiB</td>
 <td>+45.1GiB</td>
@@ -4474,14 +4434,12 @@ Fix the code in {file_list} to resolve the errors.
 <p>결과를 보고 "2.6비트로 깎았더니 디자인 감각이 떨어졌다"고 말하고 싶어진다. 그런데 그렇게 말할 수 없다. 두 모델은 원본부터 다르다. 아래는 이번 비교를 해석하려고 모은 자료다. 각 항목에 출처를 달았고, 내 해석은 따로 표시했다.</p>
 <h3 id="원본-구조와-양자화-방식이-모두-다르다">원본 구조와 양자화 방식이 모두 다르다</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>Splash</th>
-<th>Sushi</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>Splash</td>
+<td>Sushi</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>원본 모델</td>
 <td>Qwen3.8-27B, <strong>dense</strong>, 27B 전부 활성</td>
 <td>Qwen3.8-Flash-Next, <strong>MoE</strong>, 언어 모델 125B 중 토큰당 <strong>6B 활성</strong>(전문가 512개 중 10개 + 공유 1개), n-gram 임베딩 51B, MTP 4B</td>
@@ -4526,14 +4484,12 @@ Fix the code in {file_list} to resolve the errors.
 <p>Sushi 모델 카드의 KLD 표를 보면 2.6bpw 팩의 원본 대비 차이(0.1355)는 oMLX의 4비트 팩(oQ4e, 0.1370)과 거의 같고 메모리는 25GiB 적다. 같은 원본의 3bpw(0.1036), 4bpw(0.0592) 팩도 있다. 반면 Splash 27B 4비트의 원본 대비 수치는 incoai와 mlx-community 어디에도 공개돼 있지 않다.</p>
 <h3 id="원본끼리는-flash-next가-앞선다">원본끼리는 Flash-Next가 앞선다</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>벤치마크 (Qwen 공식)</th>
-<th>Flash-Next</th>
-<th>27B</th>
+<tbody><tr data-head="1">
+<td>벤치마크 (Qwen 공식)</td>
+<td>Flash-Next</td>
+<td>27B</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>DeepSWE 1.1</td>
 <td>58.7</td>
 <td>42.2</td>
@@ -4579,15 +4535,13 @@ Fix the code in {file_list} to resolve the errors.
 <h2 id="하네스에서-걸린-함정이-모델-차이보다-먼저-결과를-흔들었다">하네스에서 걸린 함정이 모델 차이보다 먼저 결과를 흔들었다</h2>
 <p>이번에 가장 많이 시간을 쓴 곳은 모델이 아니라 하네스였다. 처음 몇 번의 실행은 무효로 버렸다. 로컬 모델로 비슷한 실험을 하려는 사람에게 가장 쓸모 있는 부분일 수도 있어 그대로 적는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>#</th>
-<th>증상</th>
-<th>원인</th>
-<th>조치</th>
+<tbody><tr data-head="1">
+<td>#</td>
+<td>증상</td>
+<td>원인</td>
+<td>조치</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>1</td>
 <td>Splash가 긴 생각 도중 끊기고 같은 요청 재시도</td>
 <td>Qwen Code의 스트림 수명 15분 기본값(<code>QWEN_STREAM_MAX_LIFETIME_MS</code>)</td>
@@ -4644,15 +4598,13 @@ Fix the code in {file_list} to resolve the errors.
 <h2 id="그래서-sushi를-고른다-디자인은-따로-보완한다">그래서 Sushi를 고른다, 디자인은 따로 보완한다</h2>
 <p>내 평소 작업은 풀스택 웹과 프로토타입이다. 그 기준에서 Sushi는 장기 과제 점수(98 대 93)와 코딩 문제(pass@2 8/8 대 5/8)에서 앞섰고, 시간도 덜 걸렸다. 다만 시간 차이는 과제마다 크게 달랐다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>과제</th>
-<th>Splash</th>
-<th>Sushi</th>
-<th>Sushi가 빠른 정도</th>
+<tbody><tr data-head="1">
+<td>과제</td>
+<td>Splash</td>
+<td>Sushi</td>
+<td>Sushi가 빠른 정도</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>A 여행 서비스 (완료 제안까지)</td>
 <td>277.6분</td>
 <td>150.6분</td>
@@ -4686,14 +4638,12 @@ Fix the code in {file_list} to resolve the errors.
 <p>한 번에 끝나는 짧은 디자인 작업에서는 거의 차이가 없다. 몇 시간짜리 작업이나 문제 풀이처럼 Splash가 생각을 길게 이어 가는 일에서 두 배 안팎으로 벌어진다. 첫 파일이 빨리 나온다는 점(A 14분 대 62분)도 실제로 기다리는 입장에서는 크다.</p>
 <p>그래서 이렇게 나눠 쓰기로 했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>이런 일에는</th>
-<th>이 모델</th>
-<th>이유</th>
+<tbody><tr data-head="1">
+<td>이런 일에는</td>
+<td>이 모델</td>
+<td>이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>몇 시간짜리 기능 개발, <code>/goal</code> 같은 장기 작업</td>
 <td>Sushi</td>
 <td>A에서 절반 시간에 더 높은 점수, 90분 시점에 이미 64/70</td>

@@ -8,13 +8,11 @@ PostgreSQL 원장에 남긴다.</p>
 <p data-tistory-image="1" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 1</p>
 <h2 id="프로젝트-한눈에-보기">프로젝트 한눈에 보기</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>내용</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>팀 구성</td>
 <td>5명</td>
 </tr>
@@ -66,13 +64,11 @@ PostgreSQL 원장에 남긴다.</p>
 <p>MVP-2에서는 선형 runner를 14개의 등록 JOB으로 나눠 옮겼다. 한 번에 걷어내지 않고 같은 원장을 함께 쓰며 점진 교체했다. JOB은 다른 JOB을 직접 호출하지 않고 PostgreSQL의 원장과
 스냅샷만 읽고 쓴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>변경</th>
-<th>운영상 얻은 것</th>
+<tbody><tr data-head="1">
+<td>변경</td>
+<td>운영상 얻은 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>선형 runner를 JOB으로 분리</td>
 <td>한 단계 실패가 전체 프로세스를 즉시 중단시키지 않음</td>
 </tr>
@@ -117,13 +113,11 @@ PostgreSQL 원장에 남긴다.</p>
 <p>Quantinue는 모든 결정을 AI에 맡기지 않았다. AI는 정성적 근거가 필요한 판단에 사용하고, 재현성과 즉시성이 필요한 정책은
 코드와 DB 제약으로 고정했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>AI가 담당</th>
-<th>코드·DB가 담당</th>
+<tbody><tr data-head="1">
+<td>AI가 담당</td>
+<td>코드·DB가 담당</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>뉴스·공시·거시 맥락 요약</td>
 <td>universe와 screening 범위</td>
 </tr>
@@ -192,13 +186,11 @@ PostgreSQL 원장에 남긴다.</p>
 <p>프로젝트 기록에는 10일 동안 281개 commit과 실행 중 발견한 결함 27건이 남아 있다. 최종 테스트는 unit·web 804개와 integration
 190개로 총 994개였지만, 위험한 문제 상당수는 실제 데이터와 재시작을 겪은 뒤 드러났다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>실행에서 드러난 문제</th>
-<th>수정하며 얻은 기준</th>
+<tbody><tr data-head="1">
+<td>실행에서 드러난 문제</td>
+<td>수정하며 얻은 기준</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>실패한 JOB 슬롯이 재시도를 계속 막음</td>
 <td>성공과 시도 중 상태를 구분하고 retry 가능한 원장으로 변경</td>
 </tr>
@@ -238,13 +230,11 @@ PostgreSQL 원장에 남긴다.</p>
 <p>관리자 관제실은 단순한 통계 dashboard가 아니다. 오늘 어떤 JOB이 성공·실패·실행 중인지, 전략가 판단이 critic을 얼마나
 통과했는지, 신규 주문과 방어선이 몇 건인지, LLM 비용이 일 상한 안에 있는지를 같은 슬롯 기준으로 읽는 운영 화면이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>관리자 화면</th>
-<th>운영 질문</th>
+<tbody><tr data-head="1">
+<td>관리자 화면</td>
+<td>운영 질문</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>관제실</td>
 <td>오늘 14개 JOB이 모두 끝났고 어디서 오래 걸렸는가</td>
 </tr>
@@ -278,13 +268,11 @@ slot filter, 실행 분모와 attempts 시각을 바로잡았다. 그래서 관�
 <h2 id="6거래일-운영-결과를-어떻게-읽었나">6거래일 운영 결과를 어떻게 읽었나</h2>
 <p data-tistory-image="3" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 3</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지표</th>
-<th>2026-07-20~27 누적</th>
+<tbody><tr data-head="1">
+<td>지표</td>
+<td>2026-07-20~27 누적</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>전체 universe</td>
 <td>2,000종목</td>
 </tr>
@@ -322,15 +310,13 @@ slot filter, 실행 분모와 attempts 시각을 바로잡았다. 그래서 관�
 발표를 위해 따로 계산한 예상 수익이 아니라 <strong>모의 계좌 원장에 실제로 기록된 평가손익</strong>이다. 다만 실제 자금을 거래한 실현
 손익은 아니며, 열린 position의 평가액까지 포함한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>시작 기준</th>
-<th>최종 기록</th>
-<th>해석</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>시작 기준</td>
+<td>최종 기록</td>
+<td>해석</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>공격형 3계좌</td>
 <td>각 계좌 초기 자본</td>
 <td>-0.55%~-0.65%</td>
@@ -362,14 +348,12 @@ slippage, 부분 체결과 시장 충격이 빠진 MockBroker 결과이므로 �
 전략인지는 알 수 없다. 최소 수개월의 동일 기간 표본, 동일한 benchmark와 체결 비용을 포함한 뒤에야 성향별 성과를 비교할 수 있다.</p>
 <h3 id="이-프로젝트에서-성과라고-부를-수-있는-것">이 프로젝트에서 성과라고 부를 수 있는 것</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>성과의 층</th>
-<th>확인한 결과</th>
-<th>주장하지 않는 것</th>
+<tbody><tr data-head="1">
+<td>성과의 층</td>
+<td>확인한 결과</td>
+<td>주장하지 않는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>제품</td>
 <td>실물 데이터에서 모의 체결까지 매일 한 흐름으로 연결</td>
 <td>실제 자금 운용이나 투자 서비스 출시</td>

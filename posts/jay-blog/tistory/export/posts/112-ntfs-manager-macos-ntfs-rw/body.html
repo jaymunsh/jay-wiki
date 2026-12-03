@@ -5,16 +5,14 @@
 <p>가장 먼저 확인한 것은 macOS의 내장 NTFS 지원이 <strong>읽기 전용</strong>이라는 사실이다. fstab으로 켜는 비공식 쓰기 모드가 있지만 데이터 손상 이력이 있어 선택지가 아니다. Paragon 같은 유료 제품도 결국 서드파티 드라이버를 얹는 방식이라 "Apple 공식 지원"이란 건 세상에 없다.</p>
 <p>Apple이 공식 제공하는 프레임워크가 하나 있긴 했다 — <strong>FSKit</strong>(macOS 15.4+ 유저스페이스 파일시스템 프레임워크). <code>xntfs</code>, <code>ntfskit</code> 같은 오픈소스가 libntfs-3g를 FSKit에 매핑해 구현하고 있다. 문제는 entitlement다. <code>com.apple.developer.fskit.fsmodule</code>은 restricted 권한이라 유료 개발자 계정 + Apple의 개별 승인이 필요하고, 승인 없이는 로컬 실행조차 AMFI가 막는다. 무료 경로로는 불가능 — 탈락.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>방식</th>
-<th>커널 확장</th>
-<th>보안 설정 변경</th>
-<th>비용</th>
-<th>비고</th>
+<tbody><tr data-head="1">
+<td>방식</td>
+<td>커널 확장</td>
+<td>보안 설정 변경</td>
+<td>비용</td>
+<td>비고</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>macFUSE + ntfs-3g</td>
 <td>필요</td>
 <td>Reduced Security 필요</td>
@@ -61,11 +59,11 @@
 <p data-tistory-image="4" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 4</p>
 <h2 id="설치는-세-줄이면-끝난다">설치는 세 줄이면 끝난다</h2>
 <p>repo를 GitHub에 올리면서 설치 경로도 단순해졌다. 이 repo 자체가 Homebrew tap이라, 클론 한 번이면 끝이다:</p>
-<pre><code class="hljs language-bash">git <span class="hljs-built_in">clone</span> https://github.com/jaymunsh/ntfs-manager &amp;&amp; <span class="hljs-built_in">cd</span> ntfs-manager
+<pre data-lang="bash"><code>git <span class="hljs-built_in">clone</span> https://github.com/jaymunsh/ntfs-manager &amp;&amp; <span class="hljs-built_in">cd</span> ntfs-manager
 ./Scripts/install-deps.sh   <span class="hljs-comment"># FUSE-T + ntfs-3g — 비밀번호 없이 설치</span>
 ./Scripts/bundle-app.sh &amp;&amp; open build/NTFSManager.app
 </code></pre><p><code>install-deps.sh</code>가 하는 일은 둘뿐이다 — FUSE-T pkg를 받아 <strong>풀기만 해서</strong> <code>~/.fuse-t</code>에 유저스페이스로 깔고(그래서 sudo가 필요 없다), 이 repo를 로컬 tap으로 등록해 <code>ntfs-3g-fuset</code> formula를 소스 빌드한다. 의존성만 미리 깔아두고 싶다면 클론 없이 원격 tap으로도 된다:</p>
-<pre><code class="hljs language-bash">brew install --cask fuse-t
+<pre data-lang="bash"><code>brew install --cask fuse-t
 brew tap jaymunsh/ntfs-manager https://github.com/jaymunsh/ntfs-manager
 brew install ntfs-3g-fuset
 </code></pre><p>주의할 점 하나 — <code>brew tap jaymunsh/ntfs-manager</code>처럼 URL 없이 짧게 쓰면 Homebrew가 <code>homebrew-ntfs-manager</code>라는 이름의 repo를 찾으러 가서 실패한다. repo 이름이 <code>homebrew-</code>로 시작하지 않으면 뒤에 URL을 명시해야 한다.</p>

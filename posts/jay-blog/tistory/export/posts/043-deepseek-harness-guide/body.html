@@ -33,14 +33,12 @@
 <h2 id="2-cli와-커뮤니티-데스크톱-앱의-실체와-차이를-짚다">2. CLI와 커뮤니티 데스크톱 앱의 실체와 차이를 짚다</h2>
 <p>DeepSeek Harness를 처음 접할 때 가장 혼란스러운 지점 중 하나가 "CLI 도구인가, 데스크톱 앱인가" 하는 부분이다. 결론부터 정리하면 <strong>공식 제품은 CLI 및 로컬 웹 서버 기반 런타임이며, 데스크톱 앱은 오픈소스 커뮤니티가 패키징한 래퍼(Wrapper)</strong> 다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>비교 항목</th>
-<th>공식 CLI (<code>dsh</code>)</th>
-<th>커뮤니티 데스크톱 앱 (<code>dsh-desktop</code> 등)</th>
+<tbody><tr data-head="1">
+<td>비교 항목</td>
+<td>공식 CLI (<code>dsh</code>)</td>
+<td>커뮤니티 데스크톱 앱 (<code>dsh-desktop</code> 등)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>배포 주체</td>
 <td>DeepSeek AI 공식 오픈소스</td>
 <td>오픈소스 커뮤니티 (서드파티)</td>
@@ -98,7 +96,7 @@
 <li><strong>로그 및 저장소</strong>: 로컬 JSONL 파일 저장소 대신 원격 PostgreSQL 또는 사내 로그 수집 파이프라인으로 전송.</li>
 </ul>
 <p>기본 프로필과 번들은 <code>cordis.yml</code>로 조합하고, 사용자 오버레이는 프로젝트 또는 Harness 홈의 <code>cordis.patch.yml</code>로 지정한다. 플러그인 이름과 설정 필드는 버전별로 바뀔 수 있으므로 <code>dsh --profile web --dump-config</code>와 공식 설정 카탈로그를 기준으로 확인한다.</p>
-<pre><code class="hljs language-yaml"><span class="hljs-comment"># cordis.patch.yml의 현재 공식 형식에 맞춘 개념 예시</span>
+<pre data-lang="yaml"><code><span class="hljs-comment"># cordis.patch.yml의 현재 공식 형식에 맞춘 개념 예시</span>
 <span class="hljs-bullet">-</span> <span class="hljs-attr">id:</span> <span class="hljs-string">llm-pi-ai</span>
   <span class="hljs-attr">name:</span> <span class="hljs-string">'@deepseek-ai/dsh-llm-pi-ai'</span>
   <span class="hljs-attr">config:</span>
@@ -148,14 +146,12 @@
 <p>하나의 컨텍스트 윈도우 안에 수십 개의 파일 내용과 긴 실행 로그를 모두 밀어넣으면 모델의 집중력이 분산되고 속도가 저하된다.</p>
 <p>DeepSeek Harness는 <strong>오케스트레이터(메인 에이전트)가 세부 작업을 전문 서브에이전트에게 위임하는 구조</strong>를 지원한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>서브에이전트 유형</th>
-<th>주 역할</th>
-<th>처리 작업 예시</th>
+<tbody><tr data-head="1">
+<td>서브에이전트 유형</td>
+<td>주 역할</td>
+<td>처리 작업 예시</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>코드베이스 조사 (Explorer)</strong></td>
 <td>읽기 전용 도구만 사용</td>
 <td>심볼 검색, 호출 관계 분석, 아키텍처 파악</td>
@@ -198,14 +194,12 @@
 <h3 id="6-3-서브에이전트별-모델-차등-배분으로-vram-한계-극복">6-3. 서브에이전트별 모델 차등 배분으로 VRAM 한계 극복</h3>
 <p>단일 모델로 모든 작업을 처리하려면 거대한 VRAM이 필요하지만, Harness의 서브에이전트 구조를 활용하면 작업 성격에 맞게 로컬 모델을 쪼갤 수 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>작업 계층</th>
-<th>추천 로컬 모델 크기</th>
-<th>모델 역할</th>
+<tbody><tr data-head="1">
+<td>작업 계층</td>
+<td>추천 로컬 모델 크기</td>
+<td>모델 역할</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>메인 오케스트레이터</strong></td>
 <td>32B급 (<code>Qwen2.5-Coder-32B</code> 등)</td>
 <td>작업 계획 수립, 아키텍처 판단, 최종 코드 리팩터링</td>
@@ -227,13 +221,13 @@
 <h2 id="7-ollama-vllm과-로컬-하네스를-10분-만에-연결하다">7. Ollama·vLLM과 로컬 하네스를 10분 만에 연결하다</h2>
 <h3 id="7-1-ollama-백엔드-연결-설정">7-1. Ollama 백엔드 연결 설정</h3>
 <p>로컬 머신에 Ollama가 설치되어 있다면 코딩 특화 모델을 내려받은 뒤 <code>cordis.patch.yml</code>에서 OpenAI 호환 엔드포인트로 연결한다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-comment"># 1) Ollama에서 코딩 모델 다운로드</span>
+<pre data-lang="bash"><code><span class="hljs-comment"># 1) Ollama에서 코딩 모델 다운로드</span>
 ollama pull qwen2.5-coder:32b
 ollama pull qwen2.5-coder:7b
 </code></pre><p>현재 공개된 설정 형식에서는 OpenAI 호환 로컬 서버를 <code>dsh-llm-pi-ai</code>의 사용자 provider로 등록한다. Ollama가 요구하는 인증 헤더를 맞추기 위해 임의의 placeholder key를 환경 변수로 둔다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> OLLAMA_API_KEY=ollama
+<pre data-lang="bash"><code><span class="hljs-built_in">export</span> OLLAMA_API_KEY=ollama
 </code></pre><p><code>$DSH_HOME/settings.yaml</code>에는 다음처럼 적는다.</p>
-<pre><code class="hljs language-yaml"><span class="hljs-attr">llm-pi-ai:</span>
+<pre data-lang="yaml"><code><span class="hljs-attr">llm-pi-ai:</span>
   <span class="hljs-attr">providers:</span>
     <span class="hljs-attr">local-ollama:</span>
       <span class="hljs-attr">apiKeyEnv:</span> <span class="hljs-string">OLLAMA_API_KEY</span>
@@ -245,15 +239,13 @@ ollama pull qwen2.5-coder:7b
 </code></pre><p>서브에이전트별 모델을 나누는 것은 이 provider 목록을 노출하는 것만으로 끝나지 않는다. agent preset과 provider/model 선택을 함께 구성해야 하므로, 먼저 위처럼 두 모델이 정상적으로 보이는지 확인한 뒤 preset별 역할을 분리하는 순서가 안전하다.</p>
 <h3 id="7-2-하드웨어-환경별-추천-조합">7-2. 하드웨어 환경별 추천 조합</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>보유 하드웨어</th>
-<th>추천 메인 모델</th>
-<th>추천 서브 모델</th>
-<th>특징 및 용도</th>
+<tbody><tr data-head="1">
+<td>보유 하드웨어</td>
+<td>추천 메인 모델</td>
+<td>추천 서브 모델</td>
+<td>특징 및 용도</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>12~16GB VRAM</strong> (RTX 4070/4080)</td>
 <td><code>Qwen2.5-Coder-14B</code> (Q4_K_M)</td>
 <td><code>Qwen2.5-Coder-7B</code> (Q4_K_M)</td>
@@ -273,7 +265,7 @@ ollama pull qwen2.5-coder:7b
 </tr>
 </tbody></table></div>
 <h3 id="7-3-공식-cli와-로컬-웹-ui를-실행하다">7-3. 공식 CLI와 로컬 웹 UI를 실행하다</h3>
-<pre><code class="hljs language-bash"><span class="hljs-comment"># npm에서 직접 로컬 웹 UI 실행</span>
+<pre data-lang="bash"><code><span class="hljs-comment"># npm에서 직접 로컬 웹 UI 실행</span>
 npx @deepseek-ai/dsh web
 
 <span class="hljs-comment"># 실행될 플러그인 구성을 확인</span>
@@ -303,14 +295,12 @@ pnpm dsh web
 </ol>
 <h3 id="9-2-주요-커뮤니티별-반응과-논의-지점">9-2. 주요 커뮤니티별 반응과 논의 지점</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>커뮤니티</th>
-<th>주요 반응 및 논점</th>
-<th>긍정 평가 / 우려 사항</th>
+<tbody><tr data-head="1">
+<td>커뮤니티</td>
+<td>주요 반응 및 논점</td>
+<td>긍정 평가 / 우려 사항</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>Reddit (r/LocalLLaMA)</strong></td>
 <td>플러그인 생태계와 로컬 LLM 결합에 집중</td>
 <td>커스텀 메모리·UI 플러그인 제작 열풍. 단, 소형 모델 연결 시 툴 호출 불안정 지적</td>

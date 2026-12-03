@@ -4,13 +4,11 @@
 <p>이 글은 후보를 조사한 기록이 아니라 실제로 포맷하고 다운로드하고 서버를 띄운 재현 기록이다. 결론부터 말하면 외장 SSD가 RAM 전체를 대신한 것은 아니다. 72.5GB 모델 중 약 37.7GiB의 가중치는 여전히 메모리에 올라가고, 약 29.8GiB의 n-gram 테이블을 SSD에서 읽는다. 이 경계를 이해해야 64GB Mac에서 무엇이 가능한지 판단할 수 있다.</p>
 <p>먼저 최종 결과만 한 표로 압축하면 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>최종 결과</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>최종 결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Mac</td>
 <td>M1 Max, 통합 메모리 64GB</td>
 </tr>
@@ -69,7 +67,7 @@
 <p>37.7GiB 상주 가중치와 런타임 버퍼까지 SSD로 밀어낸 것은 아니다. 이 부분까지 실시간으로 외장에서 읽으면 토큰마다 I/O 병목이 커져 30 tok/s를 유지하기 어렵다.</p>
 <h2 id="최종적으로-모델과-캐시를-모두-외장-ssd에-배치했다">최종적으로 모델과 캐시를 모두 외장 SSD에 배치했다</h2>
 <p>처음에는 SSD에서 계속 읽는 n-gram 테이블만 내장 SSD에 남기는 하이브리드 배치도 고려했다. 내장 SSD가 더 빠르기 때문이다. 하지만 이번 목적은 내장 512GB의 공간을 사용하지 않고 USB4 외장 장치만으로 어느 정도까지 가능한지 확인하는 것이었다. 최종 구성에서는 <strong>모델 파일과 세션 캐시를 전부 외장 SSD에 두고, 실행 중 필요한 working set만 통합 메모리에 올렸다.</strong></p>
-<pre><code class="hljs language-text">/Volumes/LocalLLM/
+<pre data-lang="text"><code>/Volumes/LocalLLM/
 └── MTPLX/
     ├── models/
     │   └── Litwein--Qwen3.8-Flash-Next-...-MTPLX/
@@ -86,13 +84,11 @@
         └── 장문 세션의 KV snapshot과 manifest
 </code></pre><p>모델 본체는 약 4.9GiB짜리 safetensors shard 일곱 개로 나뉜다. 여기에 MTP sidecar와 vision tower를 합치면 런타임이 보고한 상주 가중치 약 37.7GiB가 된다. 별도 파일인 <code>ngram-table.safetensors</code> 29.80GiB는 모델을 시작할 때 통째로 RAM에 복사하지 않는다. 이것이 디스크의 68GiB와 메모리의 37.7GiB가 다른 이유다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>외장 SSD의 파일</th>
-<th>실행 중 처리</th>
+<tbody><tr data-head="1">
+<td>외장 SSD의 파일</td>
+<td>실행 중 처리</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>model shard 7개</td>
 <td>mmap 후 계산에 필요한 working set을 통합 메모리에 상주시킴</td>
 </tr>
@@ -135,15 +131,13 @@
 <p>내장 SSD에는 MTPLX 실행 파일과 Python 환경만 남는다. 모델 본문과 증가할 수 있는 세션 캐시는 <code>/Volumes/LocalLLM</code> 아래에 있으므로 외장 SSD를 분리하면 서버를 시작할 수 없고, 실행 중 분리하면 파일 기반 페이지와 캐시가 끊긴다. 반드시 서버를 종료한 뒤 볼륨을 추출해야 한다.</p>
 <p>한눈에 보면 최종 디스크 배치는 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>저장장치</th>
-<th>배치한 것</th>
-<th>현재 사용량</th>
-<th>앞으로 늘어나는 것</th>
+<tbody><tr data-head="1">
+<td>저장장치</td>
+<td>배치한 것</td>
+<td>현재 사용량</td>
+<td>앞으로 늘어나는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>내장 SSD</td>
 <td>MTPLX Python 환경</td>
 <td>약 467MiB</td>
@@ -183,14 +177,12 @@
 <p>내장 SSD에서 이번 구성에 직접 연결되는 최대치는 공유 의존성까지 넉넉하게 잡아 약 <strong>660MiB</strong>다. 모델 68GiB와 장문 세션 캐시는 모두 외장에 있다. Homebrew의 Python과 OpenSSL을 기존에 다른 도구가 이미 사용했다면 이번 설치의 실제 추가분은 이보다 작다.</p>
 <p>RAM은 디스크처럼 고정 합계로 계산하면 안 된다. session bank와 runtime transient가 동시에 최대치까지 계속 유지되는 구조가 아니고, memory pressure가 올라가면 MTPLX가 session bank를 줄인다. 서버가 만든 64K memory plan을 기준으로 정리하면 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>통합 메모리 항목</th>
-<th>계획값</th>
-<th>성격</th>
+<tbody><tr data-head="1">
+<td>통합 메모리 항목</td>
+<td>계획값</td>
+<td>성격</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>모델 가중치</td>
 <td>37.7GiB</td>
 <td>서버가 뜬 동안 핵심 상주분</td>
@@ -234,15 +226,13 @@
 <p>64GB 전체 중 MTPLX가 최대 52GiB까지 쓰고 나머지를 macOS에 남기는 구조다. 실측 직후 시스템 전체 free percentage는 13%였고 memory pressure level 2가 발생했다. 따라서 표의 52GiB는 항상 채워야 할 목표가 아니라 넘지 않기 위한 상한이다.</p>
 <h2 id="64gb에-맞춘-혼합-정밀도-팩을-골랐다">64GB에 맞춘 혼합 정밀도 팩을 골랐다</h2>
 <p>사용한 모델은 다음 MTPLX 전용 팩이다.</p>
-<pre><code class="hljs language-text">Litwein/Qwen3.8-Flash-Next-REAP320-oQ3e-fp16-DWQ-MTP-Vision-MTPLX
+<pre data-lang="text"><code>Litwein/Qwen3.8-Flash-Next-REAP320-oQ3e-fp16-DWQ-MTP-Vision-MTPLX
 </code></pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>표기</th>
-<th>의미</th>
+<tbody><tr data-head="1">
+<td>표기</td>
+<td>의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>REAP320</td>
 <td>층마다 routed expert 512개 중 320개를 남긴 pruning</td>
 </tr>
@@ -287,18 +277,18 @@
 <p>target model의 층별 keep set은 제작자가 사용한 REAP manifest를 따른다. 쉽게 말해 calibration 입력에서 router가 각 expert를 어떻게 사용했는지 반영한 층별 선택 결과다. 사람이 "코딩 expert", "한국어 expert"처럼 의미를 붙여 골라낸 목록은 아니다. calibration에 덜 드러난 도메인이 더 손상될 가능성은 남는다.</p>
 <p>MTP drafter는 사정이 조금 다르다. target model처럼 router activation 기록을 그대로 쓸 수 없어, 같은 320개 구조에 맞추기 위해 <strong>weight-energy saliency</strong>로 MTP 쪽 expert를 정리했다. 즉 REAP 기반 target pruning과 MTP sidecar pruning은 동일한 근거를 한데 섞은 과정이 아니다. 후자는 draft 후보의 acceptance와 속도에 영향을 주지만, 최종 토큰은 여전히 target model 검증을 통과해야 확정된다.</p>
 <p>예를 들어 layer 0에서 제거된 192개 중 앞부분은 다음과 같다.</p>
-<pre><code class="hljs language-text">3, 6, 11, 13, 18, 22, 24, 25, 26, 28, 29, 40,
+<pre data-lang="text"><code>3, 6, 11, 13, 18, 22, 24, 25, 26, 28, 29, 40,
 41, 42, 43, 47, 48, 50, 51, 52, 54, 55, 56, 59,
 65, 68, 72, 75, 77, 78, 82, 85, ...
 </code></pre><p>전체 목록은 모델과 함께 받은 manifest가 정본이다. 각 layer가 정확히 320개를 남겼는지 다음처럼 확인할 수 있다.</p>
-<pre><code class="hljs language-bash">MODEL=/Volumes/LocalLLM/MTPLX/models/\
+<pre data-lang="bash"><code>MODEL=/Volumes/LocalLLM/MTPLX/models/\
 Litwein--Qwen3.8-Flash-Next-REAP320-oQ3e-fp16-DWQ-MTP-Vision-MTPLX
 
 jq <span class="hljs-string">'to_entries
   | map({layer: .key, kept: (.value | length), removed: 512-(.value | length)})'</span> \
   <span class="hljs-string">"<span class="hljs-variable">$MODEL</span>/reap_kept_experts.json"</span>
 </code></pre><p>특정 layer의 제거 목록은 0~511 전체에서 keep set의 차집합을 구하면 된다.</p>
-<pre><code class="hljs language-bash">jq --arg layer <span class="hljs-string">"0"</span> <span class="hljs-string">'
+<pre data-lang="bash"><code>jq --arg layer <span class="hljs-string">"0"</span> <span class="hljs-string">'
   .[$layer] as $kept
   | [range(0;512) as $id | select(($kept | index($id)) == null) | $id]
 '</span> <span class="hljs-string">"<span class="hljs-variable">$MODEL</span>/reap_kept_experts.json"</span>
@@ -306,14 +296,12 @@ jq <span class="hljs-string">'to_entries
 <h2 id="mtplx와-mtp는-프로그램과-추론-기법의-차이다">MTPLX와 MTP는 프로그램과 추론 기법의 차이다</h2>
 <p>이름이 비슷해서 가장 헷갈렸던 부분이다. <strong>MTPLX는 실행기이고 MTP는 모델이 다음 토큰 여러 개를 예측하는 기법</strong>이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>MTPLX</th>
-<th>MTP</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>MTPLX</td>
+<td>MTP</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>정체</td>
 <td>Apple Silicon용 추론 서버·런타임</td>
 <td>Multi-Token Prediction 추론 기법</td>
@@ -357,13 +345,11 @@ jq <span class="hljs-string">'to_entries
 <h2 id="usb4-ssd를-apfs로-다시-준비했다">USB4 SSD를 APFS로 다시 준비했다</h2>
 <p>사용한 외장 장치는 Crucial P3 Plus 1TB NVMe와 ASMedia 246x USB4 인클로저다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>확인값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>확인값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>연결 모드</td>
 <td>USB4</td>
 </tr>
@@ -385,35 +371,35 @@ jq <span class="hljs-string">'to_entries
 </tr>
 </tbody></table></div>
 <p>처음 파일시스템은 ExFAT이었다. 이 SSD는 Mac 전용 모델 저장소로 쓸 예정이라 수십 GB safetensors의 mmap과 파일 기반 페이지를 고려해 APFS로 다시 포맷했다.</p>
-<pre><code class="hljs language-bash">diskutil list external physical
+<pre data-lang="bash"><code>diskutil list external physical
 system_profiler SPThunderboltDataType SPUSBDataType SPNVMeDataType
 </code></pre><p>아래 <code>disk9</code>는 당시 이 Mac에서 확인한 값일 뿐 그대로 복사하면 안 된다. 포맷은 디스크 전체를 지운다.</p>
-<pre><code class="hljs language-bash">diskutil eraseDisk APFS LocalLLM GPT /dev/disk9
+<pre data-lang="bash"><code>diskutil eraseDisk APFS LocalLLM GPT /dev/disk9
 <span class="hljs-built_in">mkdir</span> -p /Volumes/LocalLLM/MTPLX/models
 <span class="hljs-built_in">mkdir</span> -p /Volumes/LocalLLM/MTPLX/cache
 </code></pre><p>새 볼륨을 연결하자 Spotlight와 Storage Management가 분석하면서 CPU를 사용했다. 모델 전용 볼륨에는 검색 색인이 필요하지 않아 껐다.</p>
-<pre><code class="hljs language-bash">mdutil -i off /Volumes/LocalLLM
+<pre data-lang="bash"><code>mdutil -i off /Volumes/LocalLLM
 </code></pre><h2 id="mtplx를-설치하고-모델을-외장-ssd에-받았다">MTPLX를 설치하고 모델을 외장 SSD에 받았다</h2>
-<pre><code class="hljs language-bash">brew install youssofal/mtplx/mtplx
+<pre data-lang="bash"><code>brew install youssofal/mtplx/mtplx
 mtplx doctor
 mtplx --version
 </code></pre><p>모델을 받기 전 runtime contract를 검사했다.</p>
-<pre><code class="hljs language-bash">mtplx inspect \
+<pre data-lang="bash"><code>mtplx inspect \
   Litwein/Qwen3.8-Flash-Next-REAP320-oQ3e-fp16-DWQ-MTP-Vision-MTPLX
 </code></pre><p>결과는 <code>tier: verified</code>, <code>can_run: true</code>, <code>runtime_compatibility: native</code>, <code>mtp_layers: 1</code>, <code>recommended_profile: sustained</code>였다.</p>
 <p>기본 Python 다운로더는 공개 Hugging Face에서 약 5MB/s에 머물렀다. 부분 파일은 재개할 수 있으므로 aria2로 전환했다.</p>
-<pre><code class="hljs language-bash">brew install aria2
+<pre data-lang="bash"><code>brew install aria2
 
 mtplx pull \
   Litwein/Qwen3.8-Flash-Next-REAP320-oQ3e-fp16-DWQ-MTP-Vision-MTPLX \
   --cache-dir /Volumes/LocalLLM/MTPLX/models \
   --download-backend aria2
 </code></pre><p>완료 뒤 디스크에서는 약 68GiB를 사용했다. 모델 카드의 72.5GB는 십진 단위라 같은 크기다. <code>.incomplete</code>와 <code>.aria2</code> 파일이 남지 않았고 다음 검사에서 로컬과 원격 revision도 같았다.</p>
-<pre><code class="hljs language-bash">mtplx models \
+<pre data-lang="bash"><code>mtplx models \
   --cache-dir /Volumes/LocalLLM/MTPLX/models \
   --check
 </code></pre><h2 id="64k-컨텍스트와-depth-2로-서버를-띄웠다">64K 컨텍스트와 depth 2로 서버를 띄웠다</h2>
-<pre><code class="hljs language-bash">MTPLX_MEMORY_LIMIT_BYTES=55834574848 \
+<pre data-lang="bash"><code>MTPLX_MEMORY_LIMIT_BYTES=55834574848 \
 MTPLX_WIRED_LIMIT_BYTES=45097156608 \
 mtplx serve \
   --model /Volumes/LocalLLM/MTPLX/models/Litwein--Qwen3.8-Flash-Next-REAP320-oQ3e-fp16-DWQ-MTP-Vision-MTPLX \
@@ -428,13 +414,11 @@ mtplx serve \
   --enable-thermal-poll
 </code></pre><p>서버가 출력한 메모리 계획은 다음과 같았다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Metal engine budget</td>
 <td>52.0GiB</td>
 </tr>
@@ -467,13 +451,11 @@ mtplx serve \
 <p>API는 <code>http://127.0.0.1:8001/v1</code>, 웹 UI는 <code>http://127.0.0.1:8001/</code>에서 열린다. localhost에만 묶었으므로 테스트에서는 API key를 쓰지 않았다.</p>
 <p>30 tok/s 결과를 재현할 때 사용한 조건을 한 표로 고정하면 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>설정</th>
-<th>값</th>
+<tbody><tr data-head="1">
+<td>설정</td>
+<td>값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>기기</td>
 <td>MacBook Pro, M1 Max, 통합 메모리 64GB</td>
 </tr>
@@ -543,19 +525,19 @@ mtplx serve \
 </tr>
 </tbody></table></div>
 <p>서버를 띄운 뒤 health와 모델 ID부터 확인했다.</p>
-<pre><code class="hljs language-bash">curl -s http://127.0.0.1:8001/health | jq <span class="hljs-string">'.ok, .generation_mode, .depth'</span>
+<pre data-lang="bash"><code>curl -s http://127.0.0.1:8001/health | jq <span class="hljs-string">'.ok, .generation_mode, .depth'</span>
 curl -s http://127.0.0.1:8001/v1/models | jq -r <span class="hljs-string">'.data[].id'</span>
 </code></pre><p>외장 SSD가 없으면 위 경로의 모델과 n-gram 테이블을 열 수 없으므로, 재부팅 뒤에는 먼저 볼륨이 같은 이름으로 마운트됐는지 확인하고 서버를 시작해야 한다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">test</span> -d /Volumes/LocalLLM/MTPLX/models &amp;&amp; <span class="hljs-built_in">echo</span> <span class="hljs-string">"SSD ready"</span>
+<pre data-lang="bash"><code><span class="hljs-built_in">test</span> -d /Volumes/LocalLLM/MTPLX/models &amp;&amp; <span class="hljs-built_in">echo</span> <span class="hljs-string">"SSD ready"</span>
 lsof -nP -iTCP:8001 -sTCP:LISTEN
 </code></pre><p>서버가 앞쪽 터미널에서 실행 중이면 <code>Ctrl-C</code>로 정상 종료한다. 백그라운드라면 위 <code>lsof</code> 결과에서 MTPLX의 PID를 확인한 뒤 <code>kill -TERM &lt;PID&gt;</code>로 종료하고, 8001번 포트가 닫힌 것을 확인한 다음 볼륨을 추출한다.</p>
-<pre><code class="hljs language-bash">lsof -nP -iTCP:8001 -sTCP:LISTEN
+<pre data-lang="bash"><code>lsof -nP -iTCP:8001 -sTCP:LISTEN
 diskutil eject /Volumes/LocalLLM
 </code></pre><p>실행 중 케이블을 먼저 빼면 모델의 mmap page와 SessionBank 쓰기가 끊길 수 있다. 이 구성에서 안전한 순서는 <strong>서버 종료 → 포트 종료 확인 → 볼륨 추출 → 케이블 분리</strong>다.</p>
 <h2 id="첫-실생성에서-요청-전체-29-7-tok-s를-확인했다">첫 실생성에서 요청 전체 29.7 tok/s를 확인했다</h2>
 <p>짧은 Python LRU cache 구현을 요청하고 권장 sampler인 temperature 1.0, top_p 0.95, top_k 20을 사용했다.</p>
 <p>실제 요청은 다음과 같았다. <code>model</code> 값은 <code>/v1/models</code>가 반환한 ID를 그대로 사용했다.</p>
-<pre><code class="hljs language-bash">curl -sS http://127.0.0.1:8001/v1/chat/completions \
+<pre data-lang="bash"><code>curl -sS http://127.0.0.1:8001/v1/chat/completions \
   -H <span class="hljs-string">'Content-Type: application/json'</span> \
   -d <span class="hljs-string">'{
     "model": "litwein-qwen3.8-flash-next-reap320-oq3e-fp16-dwq-mtp-vision-mtplx",
@@ -569,16 +551,14 @@ diskutil eject /Volumes/LocalLLM
     "top_k": 20
   }'</span> | jq <span class="hljs-string">'.usage, .choices[0].finish_reason, .choices[0].message.content'</span>
 </code></pre><p>클라이언트에서 잰 벽시계 시간은 8.65초였고, 서버 로그에는 다음 한 줄이 남았다.</p>
-<pre><code class="hljs language-text">prompt_tokens=76 completion_tokens=256 elapsed_s=8.615725
+<pre data-lang="text"><code>prompt_tokens=76 completion_tokens=256 elapsed_s=8.615725
 tok_s=33.304175 end_to_end_tok_s=29.713112
 </code></pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>측정값</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>측정값</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>prompt tokens</td>
 <td>76</td>
 </tr>
@@ -608,14 +588,12 @@ tok_s=33.304175 end_to_end_tok_s=29.713112
 <h2 id="prefill과-decode를-같은-tok-s로-읽지-않았다">Prefill과 decode를 같은 tok/s로 읽지 않았다</h2>
 <p><code>33.3 tok/s</code>는 이미 읽은 문맥 뒤에 새 토큰을 만드는 decode 속도다. 긴 파일이나 저장소 내용을 처음 요청에 넣으면 모델은 입력 전체를 먼저 처리해야 한다. 이 단계가 prefill 또는 prompt processing이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>하는 일</th>
-<th>체감되는 순간</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>하는 일</td>
+<td>체감되는 순간</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Prefill</td>
 <td>입력 토큰 전체를 읽고 각 층의 상태와 KV를 생성</td>
 <td>긴 요청을 보낸 뒤 첫 토큰이 나오기 전</td>
@@ -633,13 +611,11 @@ tok_s=33.304175 end_to_end_tok_s=29.713112
 </tbody></table></div>
 <p>별도 확인을 위해 4,063토큰 입력과 32토큰 출력 요청을 보냈다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>측정값</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>측정값</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>prompt</td>
 <td>4,063 tokens</td>
 </tr>
@@ -684,16 +660,14 @@ tok_s=33.304175 end_to_end_tok_s=29.713112
 </ul>
 <h2 id="외장-ssd의-열은-smart로-확인했다">외장 SSD의 열은 SMART로 확인했다</h2>
 <p>대용량 다운로드 중 인클로저가 상당히 뜨거웠다. <code>smartmontools</code>로 확인했다.</p>
-<pre><code class="hljs language-bash">brew install smartmontools
+<pre data-lang="bash"><code>brew install smartmontools
 smartctl -a /dev/disk9
 </code></pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>확인값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>확인값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>다운로드 중 온도</td>
 <td>48~50°C</td>
 </tr>
@@ -729,18 +703,16 @@ smartctl -a /dev/disk9
 <p>SSD는 모델을 맞춰 넣는 조건이고 MTP는 디코드 속도를 끌어올리는 조건이다. MTP 없이 같은 target을 한 토큰씩 생성하면 이 속도가 그대로 나오지 않는다. 반대로 MTP가 있어도 가중치와 테이블을 64GB에 무리하게 상주시키면 macOS swap 때문에 이득을 잃는다.</p>
 <h2 id="한-줄짜리-html-요청은-세-번-실패했다">한 줄짜리 HTML 요청은 세 번 실패했다</h2>
 <p>짧은 속도 측정만으로는 실제 코딩 품질을 알 수 없다. context를 98,304토큰으로 늘리고 서버 출력 상한을 30,000토큰으로 둔 뒤, OpenAI 호환 API에 다음 문장 하나만 보냈다.</p>
-<pre><code class="hljs language-text">홀드 기능이 있는 테트리스를 HTML로 만들어줘
+<pre data-lang="text"><code>홀드 기능이 있는 테트리스를 HTML로 만들어줘
 </code></pre><p>Codex나 별도 agent harness가 중간에서 요구사항을 확장하거나 코드를 고치지 않았다. <code>curl</code>이 MTPLX API를 직접 호출했고, MTPLX의 tokenizer chat template와 모델 생성 결과만 거쳤다. 첫 세 번은 모두 결과물로 사용할 수 없었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>시도</th>
-<th>생성 설정</th>
-<th>결과</th>
-<th>시간·속도</th>
+<tbody><tr data-head="1">
+<td>시도</td>
+<td>생성 설정</td>
+<td>결과</td>
+<td>시간·속도</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>1</td>
 <td>MTP, thinking off, temp 1.0, 최대 30K</td>
 <td>17,614토큰 뒤 <code>stop</code>. 여러 언어가 섞이고 JavaScript 중간에서 끝남</td>
@@ -763,7 +735,7 @@ smartctl -a /dev/disk9
 <p>두 번째와 세 번째 비교에서는 프롬프트, sampler와 seed를 고정하고 MTP와 AR만 바꿨다. MTP가 약 45% 빨랐지만 한 번의 표본에서 언어 혼선이 나타났고, AR은 영어로 시작했어도 8K 안에 코드를 닫지 못했다. MTP는 rejection sampling으로 target distribution을 유지하도록 설계됐으므로 이 한 쌍만으로 "MTP가 품질을 망쳤다"고 결론 내릴 수는 없다. 대신 장문 실생성에서 속도와 완결성을 함께 봐야 한다는 점은 분명했다.</p>
 <h2 id="작은-reasoning을-켜자-html-문서는-닫혔다">작은 reasoning을 켜자 HTML 문서는 닫혔다</h2>
 <p>네 번째에는 MTP를 다시 켜고 나머지 sampler와 seed는 유지하되, Qwen3.8 계열이 지원하는 가장 작은 <code>reasoning_effort: low</code>를 사용했다.</p>
-<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+<pre data-lang="json"><code><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">"messages"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">"role"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"user"</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">"content"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"홀드 기능이 있는 테트리스를 HTML로 만들어줘"</span>
@@ -778,13 +750,11 @@ smartctl -a /dev/disk9
   <span class="hljs-attr">"seed"</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span>
 <span class="hljs-punctuation">}</span>
 </code></pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>측정값</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>측정값</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>prompt</td>
 <td>52 tokens</td>
 </tr>
@@ -825,14 +795,12 @@ smartctl -a /dev/disk9
 <h2 id="medium-reasoning-결과는-네-줄을-고치면-플레이할-수-있었다">Medium reasoning 결과는 네 줄을 고치면 플레이할 수 있었다</h2>
 <p>같은 프롬프트와 sampler를 유지하고 <code>reasoning_effort</code>만 <code>medium</code>으로 올려 한 번 더 생성했다. 이번 결과는 I tetromino를 정확히 4칸으로 만들었고, 한 낙하에서 Hold를 한 번만 허용하는 상태도 갖췄다. 화면 구성과 코드 길이도 low 결과보다 간결했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>측정값</th>
-<th>Low reasoning</th>
-<th>Medium reasoning</th>
+<tbody><tr data-head="1">
+<td>측정값</td>
+<td>Low reasoning</td>
+<td>Medium reasoning</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>completion</td>
 <td>5,467 tokens</td>
 <td>4,400 tokens</td>
@@ -865,9 +833,9 @@ smartctl -a /dev/disk9
 </tbody></table></div>
 <p><code>medium</code>이 항상 더 많은 reasoning token을 소비하는 것은 아니었다. effort는 고정된 사고 토큰 예산이 아니라 모델에 주는 강도 힌트이므로, 이 표본에서는 오히려 35토큰만 reasoning에 썼다. 순수 decode는 더 빨랐지만 요청 전체 기준 속도는 19.61 tok/s였다. 따라서 체감 대기 시간에는 decode 수치보다 end-to-end 시간이 더 직접적이다.</p>
 <p>HTML은 정상적으로 닫혔지만 원본을 브라우저에서 실행해 Space 또는 첫 Hold를 누르면 다음 오류가 발생했다.</p>
-<pre><code class="hljs language-text">TypeError: Cannot read properties of undefined (reading 'map')
+<pre data-lang="text"><code>TypeError: Cannot read properties of undefined (reading 'map')
 </code></pre><p>원인은 명확했다. <code>nextPiece</code>는 이미 <code>{ type, shape, ... }</code> 형태의 piece 객체인데, 새 piece를 만드는 함수에는 type 문자열 대신 객체 전체를 넘겼다.</p>
-<pre><code class="hljs language-js"><span class="hljs-comment">// 모델 원본</span>
+<pre data-lang="js"><code><span class="hljs-comment">// 모델 원본</span>
 current = <span class="hljs-title">makePiece</span>(nextPiece);
 
 <span class="hljs-comment">// 최소 수정</span>
@@ -876,13 +844,11 @@ current = <span class="hljs-title">makePiece</span>(nextPiece.<span class="hljs-
 <p data-tistory-image="2" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 2</p>
 <p><a href="https://blog.leneu.cloud/assets/projects/m1max-external-ssd-qwen38-flash-next-setup/qwen-tetris-medium-fixed.html">네 줄 수정한 HTML을 브라우저에서 연다</a>. 수정본은 다음 순서로 실제 키 입력을 자동화해 확인했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>브라우저 검증</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>브라우저 검증</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>첫 Hold</td>
 <td>슬롯에 저장됨</td>
 </tr>
@@ -920,14 +886,12 @@ current = <span class="hljs-title">makePiece</span>(nextPiece.<span class="hljs-
 <p>Qwen3.8 Flash-Next가 직접 선언한 reasoning effort는 <code>low</code>, <code>medium</code>, <code>xhigh</code> 세 단계다. MTPLX의 공통 API는 <code>high</code>도 받지만 이 모델에서는 가장 가까운 상위 단계인 <code>xhigh</code>로 매핑한다. 추론을 완전히 끄는 것은 effort가 아니라 <code>enable_thinking: false</code>로 지정한다.</p>
 <p>같은 한 줄 프롬프트에서 마지막 단계인 <code>xhigh</code>도 두 번 실행했다. 첫 번째는 medium과 같은 temperature 0.2, top-p 0.9, top-k 20, seed 42를 유지했다. 두 번째는 낮은 temperature와 고정 seed가 반복을 강화했을 가능성을 확인하려고 temperature를 0.6으로 올리고 seed를 43으로 바꿨다. MTP depth 2, 98,304 context와 30,000 최대 출력은 유지했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>측정값</th>
-<th>Xhigh 1차</th>
-<th>Xhigh 2차</th>
+<tbody><tr data-head="1">
+<td>측정값</td>
+<td>Xhigh 1차</td>
+<td>Xhigh 2차</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>temperature / seed</td>
 <td>0.2 / 42</td>
 <td>0.6 / 43</td>
@@ -981,11 +945,11 @@ current = <span class="hljs-title">makePiece</span>(nextPiece.<span class="hljs-
 <p>첫 번째 응답은 API 표면에서 <code>finish_reason=stop</code>이었지만 MTPLX 내부 종료 원인은 <code>repetition_stop</code>이었다. 모델은 테트리스 구현을 시작하기 전에 SRS rotation, wall kick, lock delay, 모바일 조작, 사운드, 최고 점수, 배경음악과 멜로디까지 설계 범위를 계속 넓혔다. 결국 21,426토큰을 reasoning으로 쓰고도 최종 answer 구간으로 전환하지 못했다. 응답의 <code>content</code>에는 라우팅된 사고 과정만 남았고 실행할 HTML은 없었다.</p>
 <p>두 번째에서는 temperature를 0.6으로 올리자 반복 정지는 피했고 실제 HTML 작성으로 넘어갔다. 그러나 30,000토큰 전체 한도 가운데 19,870토큰을 reasoning에 먼저 사용했다. 남은 10,126 answer token으로 확장된 게임을 작성하다 <code>showOverlay()</code> 함수 중간에서 <code>length</code>로 종료됐다. <code>&lt;/script&gt;</code>, <code>&lt;/body&gt;</code>, <code>&lt;/html&gt;</code>이 없으므로 브라우저 테스트 대상으로 볼 수 없었다.</p>
 <p>여기서 <code>max_tokens: 30000</code>은 답변만의 예산이 아니었다. reasoning과 answer가 같은 생성 예산을 나눠 썼다.</p>
-<pre><code class="hljs language-text">Xhigh 1차: reasoning 21,426 + answer 0
+<pre data-lang="text"><code>Xhigh 1차: reasoning 21,426 + answer 0
 Xhigh 2차: reasoning 19,870 + answer 10,126 = 전체 30,000
 </code></pre><p>temperature 조정은 "추론만 하다가 반복 종료"되는 문제를 피하는 데는 도움이 됐지만 완결성까지 해결하지 못했다. 열린 요청을 xhigh가 스스로 큰 제품 요구사항으로 확장한 탓에 오히려 최종 파일에 쓸 공간이 줄었다. 단일 HTML 생성에서는 medium이 약 3분 44초 만에 닫힌 문서를 만들고 네 줄 수정으로 플레이 가능해진 반면, xhigh는 17분 40초와 28분 50초를 쓰고도 두 번 모두 산출물이 없었다.</p>
 <p>이 비교는 reasoning effort가 높을수록 결과 품질도 단조롭게 높아진다는 가정을 반박한다. xhigh는 복잡한 제약을 검토해야 하는 작업에는 도움이 될 수 있지만, 범위가 열린 생성 과제에서는 과잉 설계와 사고 예산 소진을 유발할 수 있다. xhigh를 꼭 쓴다면 다음처럼 범위와 출력 계약을 프롬프트에 명시해야 한다.</p>
-<pre><code class="hljs language-text">홀드 기능이 있는 테트리스를 하나의 HTML 파일로 만들어줘.
+<pre data-lang="text"><code>홀드 기능이 있는 테트리스를 하나의 HTML 파일로 만들어줘.
 외부 라이브러리, 사운드, 모바일 UI, 애니메이션은 제외해.
 설명 없이 완성된 HTML 코드만 출력하고 8,000토큰 안에 끝내.
 </code></pre><p>다만 이 문장은 원래 한 줄 프롬프트와 다른 과제다. 이번 실험에서는 effort만 바꿨을 때 어떤 차이가 생기는지를 보기 위해 첫 xhigh 요청까지 같은 문장을 유지했고, 두 번째는 반복 탈출을 확인하기 위해 sampler만 변경했다.</p>

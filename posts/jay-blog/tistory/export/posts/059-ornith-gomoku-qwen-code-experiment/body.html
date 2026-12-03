@@ -12,14 +12,12 @@
 </ol>
 <p>이 글에서 말하는 성공은 세 층으로 나눴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>판정 층</th>
-<th>성공 기준</th>
-<th>이번 결과</th>
+<tbody><tr data-head="1">
+<td>판정 층</td>
+<td>성공 기준</td>
+<td>이번 결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>구현</td>
 <td>계획서의 범위 안에서 앱 구조와 기능을 만든다</td>
 <td>달성</td>
@@ -45,13 +43,11 @@
     D --&gt; F[관찰: 테스트·브라우저 결과]
     D --&gt; G[관찰: 오류 복구와 사람 개입]</pre><p>결과부터 말하면, 현재 <code>qwen-test</code>에는 다음이 남아 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>최종 결과</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>최종 결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>모델</td>
 <td><code>Ornith-1.5-35B-A3B-oQ6-gs128-mtp-vision</code></td>
 </tr>
@@ -99,13 +95,11 @@
 <h2 id="실험-환경-모델보다-하네스와-실행-경로를-함께-기록하다">실험 환경: 모델보다 하네스와 실행 경로를 함께 기록하다</h2>
 <p>측정일은 2026년 9월 3일이다. 모델을 단순 채팅에 사용한 것이 아니라 Qwen Code가 파일을 읽고, 편집하고, 셸 명령을 실행하는 코딩 에이전트로 사용했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>호스트</td>
 <td>Apple Silicon M1 Max · 통합 메모리 64GB</td>
 </tr>
@@ -161,7 +155,7 @@
     A[Qwen Code&lt;br/&gt;파일·셸·Goal 도구] --&gt;|OpenAI-compatible HTTP| B[127.0.0.1:8888/v1]
     B --&gt; C[oMLX]
     C --&gt; D[Ornith 1.5 35B&lt;br/&gt;MTP · oQ6 · vision]</pre><p>API 키 값은 제외하고, 당시 Qwen Code 모델 프로필에서 확인한 설정을 줄이면 다음과 같다.</p>
-<pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+<pre data-lang="json"><code><span class="hljs-punctuation">{</span>
   <span class="hljs-attr">"id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"Ornith-1.5-35B-A3B-oQ6-gs128-mtp-vision"</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"baseUrl"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"http://127.0.0.1:8888/v1"</span><span class="hljs-punctuation">,</span>
   <span class="hljs-attr">"generationConfig"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -183,14 +177,12 @@
 <p>이 연결은 “OpenAI 호환 API를 사용했다”는 뜻이지 OpenAI 클라우드 모델을 사용했다는 뜻은 아니다. 또한 API 키가 설정되어 있더라도, 이 글의 실험 범위는 모델 요청 경로가 로컬 엔드포인트였다는 사실까지다. 하네스의 모든 텔레메트리 동작이나 운영체제 수준의 네트워크 전송까지 별도로 감사한 것은 아니다.</p>
 <p>재현 환경을 보강하기 위해 현재 같은 로컬 머신에서 확인되는 버전도 덧붙인다. 이 값들은 세션 메트릭 파일에 모두 저장되어 있던 값은 아니므로, 원래 실험의 독립적인 측정값이라기보다 재현 시 참고할 수 있는 환경 스냅샷으로 구분한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>보강 항목</th>
-<th>현재 확인값</th>
-<th>기록상의 주의점</th>
+<tbody><tr data-head="1">
+<td>보강 항목</td>
+<td>현재 확인값</td>
+<td>기록상의 주의점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>macOS</td>
 <td><code>26.6.2</code> · <code>MacBookPro18,4</code></td>
 <td>실험 당시 세션 로그에는 별도 기록되지 않음</td>
@@ -223,7 +215,7 @@
 <h2 id="시작은-코드가-아니라-implementationplan-md였다">시작은 코드가 아니라 <code>IMPLEMENTATION_PLAN.md</code>였다</h2>
 <p>처음부터 “오목 앱 만들어줘”라고 던지지 않았다. 먼저 <code>qwen-test/IMPLEMENTATION_PLAN.md</code>를 작성하고, Qwen Code에게 그 파일을 처음부터 끝까지 읽은 다음 계획에 따라 구현하라고 요청했다.</p>
 <p>계획서 마지막 절에는 세션에서 입력할 실행 지시문까지 적어 두었다. 실제로 Qwen Code에 입력한 것은 이 문장을 <code>/goal</code> 프롬프트로 다시 정리한 쪽이고, 그 원문은 아래 실행 타임라인에 그대로 옮겼다.</p>
-<pre><code class="hljs language-text">IMPLEMENTATION_PLAN.md를 처음부터 끝까지 읽고 계획에 따라 구현해줘.
+<pre data-lang="text"><code>IMPLEMENTATION_PLAN.md를 처음부터 끝까지 읽고 계획에 따라 구현해줘.
 
 먼저 현재 디렉터리 상태를 확인한 뒤, 계획에 없는 대규모 기능은 추가하지 마.
 표준 렌주룰과 양쪽 33 변형 규칙을 혼동하지 말고, 기본값은 표준 렌주룰로 구현해.
@@ -239,15 +231,13 @@
 </code></pre><h3 id="에이전트에게-일을-맡긴-방식">에이전트에게 일을 맡긴 방식</h3>
 <p>이번 작업의 재현 단위는 “모델에게 오목을 만들어 달라고 한 한 문장”이 아니라, 명세와 검증 조건을 포함한 작업 프로토콜이었다. 계획서와 Goal 지시문에 범위·순서·완료 조건을 먼저 적고, 에이전트가 각 단계의 실행 명령과 결과를 출력하도록 했다. 실제 작업은 다음 순서로 흘렀다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>에이전트가 한 일</th>
-<th>사람의 확인 또는 개입</th>
-<th>종료 조건</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>에이전트가 한 일</td>
+<td>사람의 확인 또는 개입</td>
+<td>종료 조건</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>범위 설정</td>
 <td>계획서와 파일 상태를 읽고 작업 순서 수립</td>
 <td>WebSocket 서버를 이번 범위에서 제외</td>
@@ -291,7 +281,7 @@
     G --&gt; H[멀티플레이 확장 기반]
     C -. node --test .-&gt; I[실행 증거]
     G -. 브라우저 수동 확인 .-&gt; J[렌더·이벤트 증거]</pre><p>계획된 파일 구조는 프레임워크나 번들러 없이 다음처럼 작게 잡았다.</p>
-<pre><code class="hljs language-text">qwen-test/
+<pre data-lang="text"><code>qwen-test/
 ├── index.html
 ├── styles.css
 ├── src/
@@ -315,13 +305,11 @@
 <h3 id="계획에서-실제-구현으로-내려온-규칙">계획에서 실제 구현으로 내려온 규칙</h3>
 <p><code>rules.js</code>는 보드를 <code>[y][x]</code> 2차원 배열로 관리하고, 다음을 공개한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>함수</th>
-<th>책임</th>
+<tbody><tr data-head="1">
+<td>함수</td>
+<td>책임</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>createBoard</code></td>
 <td>빈 보드 생성</td>
 </tr>
@@ -355,7 +343,7 @@
 <p>구현에서는 착수 전 빈 칸에 돌을 임시로 놓고, 네 방향의 연속 길이와 열린 끝을 분석한다. 흑의 착수가 정확히 5목이 되는 경우를 먼저 확인한 다음 장목·4-4·3-3을 검사하는 순서를 택했다. 열린 3은 연속된 3개의 돌과 양쪽의 빈 끝을 기준으로 세고, 단순한 gap 형태의 끊어진 3은 현재 구현에서 3-3으로 세지 않는다.</p>
 <p>이 부분은 “렌주룰 전체를 완벽하게 구현했다”는 표현보다 정확하게 써야 한다. 현재 코드와 테스트가 보장하는 것은 계획서에 정의한 판정 정책과 경계 조건이다. 공식 대국 규칙의 모든 복합 위협 정의와 대조한 별도의 인증기는 아니다. 대신 흑의 정확히 5목, 장목, 3-3, 4-4, 가장자리, 모서리, 4-3 우선순위를 테스트로 고정했다.</p>
 <p>핵심 판정 흐름을 줄이면 다음과 같다. 실제 소스는 방향별 줄 분석과 규칙셋별 helper로 더 나뉘어 있지만, 중요한 것은 <strong>착수 전 검증 → 5목 우선 → 색·규칙셋별 금수 판정</strong>의 순서다.</p>
-<pre><code class="hljs language-js"><span class="hljs-keyword">function</span> <span class="hljs-title">isLegalMove</span>(<span class="hljs-params">board, x, y, player, ruleSet</span>) {
+<pre data-lang="js"><code><span class="hljs-keyword">function</span> <span class="hljs-title">isLegalMove</span>(<span class="hljs-params">board, x, y, player, ruleSet</span>) {
   <span class="hljs-keyword">if</span> (!<span class="hljs-title">onBoard</span>(x, y) || board[y][x] !== <span class="hljs-variable">EMPTY</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
   <span class="hljs-keyword">if</span> (ruleSet === <span class="hljs-string">'free'</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 
@@ -375,7 +363,7 @@
 <h2 id="실제-생성-결과를-구성한-세-개의-축">실제 생성 결과를 구성한 세 개의 축</h2>
 <h3 id="1-게임-상태를-dom과-분리했다">1. 게임 상태를 DOM과 분리했다</h3>
 <p><code>state.js</code>의 <code>GameState</code>는 현재 화면이 아니라 게임 자체를 나타낸다.</p>
-<pre><code class="hljs language-js"><span class="hljs-title">GameState</span> = {
+<pre data-lang="js"><code><span class="hljs-title">GameState</span> = {
   <span class="hljs-attr">roomId</span>: <span class="hljs-literal">null</span>,
   <span class="hljs-attr">players</span>: {
     <span class="hljs-attr">black</span>: { <span class="hljs-attr">id</span>: <span class="hljs-string">'human'</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">'Player'</span> },
@@ -395,7 +383,7 @@
 }
 </code></pre><p>착수는 <code>applyMove</code> 하나를 통과한다. 이 함수는 위치 정규화, 현재 상태 확인, 규칙 엔진의 합법성 검사, 보드 반영, 수순 기록, 승리·무승부 판정, 턴 전환을 담당한다. UI 클릭 이벤트가 직접 보드 배열을 변경하지 않는 구조라서 나중에 서버가 같은 payload를 검증할 자리가 남는다.</p>
 <p>상태 변경의 중심도 다음처럼 단순한 순서로 유지했다.</p>
-<pre><code class="hljs language-js"><span class="hljs-keyword">if</span> (!<span class="hljs-title">isLegalMove</span>(state.<span class="hljs-property">board</span>, position, state.<span class="hljs-property">turn</span>, state.<span class="hljs-property">ruleSet</span>)) {
+<pre data-lang="js"><code><span class="hljs-keyword">if</span> (!<span class="hljs-title">isLegalMove</span>(state.<span class="hljs-property">board</span>, position, state.<span class="hljs-property">turn</span>, state.<span class="hljs-property">ruleSet</span>)) {
   <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title">Error</span>(<span class="hljs-string">'불법 착수'</span>);
 }
 
@@ -410,13 +398,11 @@ state.<span class="hljs-property">moveHistory</span>.<span class="hljs-title">pu
 <h3 id="2-봇은-강한-ai-가-아니라-교체-가능한-단계로-만들었다">2. 봇은 “강한 AI”가 아니라 교체 가능한 단계로 만들었다</h3>
 <p>봇 인터페이스는 <code>getBotMove(state, difficulty)</code>다. 네 단계의 차이는 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>난이도</th>
-<th>현재 전략</th>
+<tbody><tr data-head="1">
+<td>난이도</td>
+<td>현재 전략</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>하</td>
 <td>즉시 승리·방어 후 주변 패턴과 중앙 선호</td>
 </tr>
@@ -436,7 +422,7 @@ state.<span class="hljs-property">moveHistory</span>.<span class="hljs-title">pu
 <p>모든 난이도에서 먼저 빈 보드 중앙 착수, 즉시 승리, 상대의 다음 승리 수 차단을 확인한다. 그 뒤 난이도별 평가로 내려간다. 후보는 기존 돌 반경 주변의 빈 칸으로 제한한다.</p>
 <p>이 전략은 브라우저에서 바로 동작하는 작은 봇을 만들기 위한 절충이다. 최상 난이도라는 이름이 전문 오목 엔진 수준의 강도를 보장하는 것은 아니다. 탐색 깊이가 얕고 후보 공간을 제한했으며, 계산을 아직 Web Worker로 옮기지 않았기 때문이다.</p>
 <p>봇의 의사결정도 “전체 보드를 매번 완전 탐색한다”기보다 다음과 같은 우선순위 파이프라인이다.</p>
-<pre><code class="hljs language-js"><span class="hljs-keyword">function</span> <span class="hljs-title">getBotMove</span>(<span class="hljs-params">state, difficulty</span>) {
+<pre data-lang="js"><code><span class="hljs-keyword">function</span> <span class="hljs-title">getBotMove</span>(<span class="hljs-params">state, difficulty</span>) {
   <span class="hljs-keyword">if</span> (<span class="hljs-title">isEmptyBoard</span>(state.<span class="hljs-property">board</span>)) <span class="hljs-keyword">return</span> <span class="hljs-title">centerOfBoard</span>();
   <span class="hljs-keyword">const</span> winningMove = <span class="hljs-title">findImmediateWin</span>(state);
   <span class="hljs-keyword">if</span> (winningMove) <span class="hljs-keyword">return</span> winningMove;
@@ -455,7 +441,7 @@ state.<span class="hljs-property">moveHistory</span>.<span class="hljs-title">pu
 <h2 id="실행-타임라인-계획-완료-보고-빈-화면-원인-수정">실행 타임라인: 계획 → 완료 보고 → 빈 화면 → 원인 수정</h2>
 <h3 id="1-처음에는-계획서를-읽고-구현하라는-요청으로-시작했다">1. 처음에는 계획서를 읽고 구현하라는 요청으로 시작했다</h3>
 <p>처음 실제로 입력한 요청은 다음과 같다. Qwen Code의 세션 기록에 남아 있는 목표 원문을 그대로 옮겼다.</p>
-<pre><code class="hljs language-text">/goal IMPLEMENTATION_PLAN.md를 처음부터 끝까지 읽고, 문서의 계획과 완료 조건에 따라 오목 웹앱을 구현해줘.
+<pre data-lang="text"><code>/goal IMPLEMENTATION_PLAN.md를 처음부터 끝까지 읽고, 문서의 계획과 완료 조건에 따라 오목 웹앱을 구현해줘.
 
 먼저 현재 디렉터리 상태를 확인해.
 규칙 엔진과 테스트를 먼저 작성하고, 테스트가 통과한 뒤 UI와 봇을 구현해.
@@ -500,16 +486,16 @@ node --test가 통과하고, 계획서의 완료 조건을 모두 만족할 때�
 <h3 id="4-실행이-안-되는데-라고-다시-검증을-요청했다">4. “실행이 안 되는데?”라고 다시 검증을 요청했다</h3>
 <p data-tistory-image="4" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 4</p>
 <p>사용자 피드백은 짧았다.</p>
-<pre><code class="hljs language-text">실행이 안 되는데?
+<pre data-lang="text"><code>실행이 안 되는데?
 </code></pre><p>모델은 먼저 <code>curl localhost:4173</code>, <code>lsof</code>, <code>ps</code>를 이용해 정적 서버와 포트 상태를 확인했다. 캡처에는 Python <code>http.server 4173</code>과 Node 프로세스가 같은 포트 주변에서 확인된다. 서버가 응답하는지와 무엇이 포트를 잡고 있는지를 확인하는 것은 합리적인 첫 단계였지만, 이 단계의 설명은 처음에 포트 문제 쪽으로 기울었다.</p>
 <p>중요한 결론은 포트가 최종 원인이 아니었다는 것이다. <code>curl</code>이 응답하고 파일도 내려오고 있었으므로, 다음으로는 실제로 내려온 JavaScript와 브라우저 콘솔, DOM 결과를 확인해야 했다.</p>
 <h3 id="5-약-20분-뒤-실제-원인은-모듈-export-연결이었다">5. 약 20분 뒤, 실제 원인은 모듈 export 연결이었다</h3>
 <p data-tistory-image="5" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 5</p>
 <p>재검증 과정에서 드러난 오류 메시지는 다음과 같은 형태였다.</p>
-<pre><code class="hljs language-text">does not provide an export named 'RULE_SETS'
+<pre data-lang="text"><code>does not provide an export named 'RULE_SETS'
 </code></pre><p>원인은 <code>src/ui/modal.js</code>가 <code>RULE_SETS</code>를 <code>./panel.js</code>에서 import하고 있었지만, 실제 정의는 <code>src/game/rules.js</code>에 있었고 <code>panel.js</code>는 해당 이름을 re-export하지 않았던 것이다. 브라우저의 ES Module 로더가 이 import를 해결하지 못하면서 <code>main.js</code> 실행이 중단됐고, 결과적으로 패널과 보드 초기화 코드가 실행되지 않았다.</p>
 <p>수정은 모듈의 소유권에 맞춰 import 경로를 바로잡는 것이었다.</p>
-<pre><code class="hljs language-js"><span class="hljs-comment">// 수정 전 개념</span>
+<pre data-lang="js"><code><span class="hljs-comment">// 수정 전 개념</span>
 <span class="hljs-keyword">import</span> { <span class="hljs-variable">RULE_SETS</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">'./panel.js'</span>;
 
 <span class="hljs-comment">// 수정 후</span>
@@ -539,15 +525,13 @@ node --test가 통과하고, 계획서의 완료 조건을 모두 만족할 때�
     E --&gt; F[에이전트: 포트·DOM·콘솔 진단]
     F --&gt; G[에이전트: RULE_SETS import 수정]
     G --&gt; H[사람: 최종 화면 확인]</pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>주도한 쪽</th>
-<th>실제 개입</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>주도한 쪽</td>
+<td>실제 개입</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>범위 설정</td>
 <td>사람</td>
 <td>계획서와 Goal 지시문 작성</td>
@@ -588,20 +572,18 @@ node --test가 통과하고, 계획서의 완료 조건을 모두 만족할 때�
 <h2 id="구현을-기능별로-다시-뜯어보기">구현을 기능별로 다시 뜯어보기</h2>
 <h3 id="규칙-엔진-ui보다-먼저-테스트한-부분">규칙 엔진: UI보다 먼저 테스트한 부분</h3>
 <p>규칙 엔진은 DOM에 의존하지 않는 순수 모듈로 분리했다. 한 칸을 검사할 때는 네 방향을 본다.</p>
-<pre><code class="hljs language-text">가로       dx=1,  dy=0
+<pre data-lang="text"><code>가로       dx=1,  dy=0
 세로       dx=0,  dy=1
 대각선 \   dx=1,  dy=1
 대각선 /   dx=1,  dy=-1
 </code></pre><p>착수한 돌을 중심으로 앞뒤의 같은 색 돌을 세고, 양 끝이 보드 안의 빈 칸인지 확인한다. 이 공통 분석 결과로 승리 줄과 금수 판정을 모두 계산한다.</p>
 <p>테스트는 단순한 “5개가 이어지면 승리”에서 멈추지 않았다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>테스트 묶음</th>
-<th>확인한 경계</th>
+<tbody><tr data-head="1">
+<td>테스트 묶음</td>
+<td>확인한 경계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>기본 착수</td>
 <td>빈 보드 흑 선공, 점유 칸, 보드 밖 좌표</td>
 </tr>
@@ -656,13 +638,11 @@ node --test가 통과하고, 계획서의 완료 조건을 모두 만족할 때�
 <p>코딩 에이전트의 성능은 최종 tok/s 하나로 설명되지 않는다. 이번에는 사용량 JSONL, 세션 도구 기록, 실제 프로젝트 파일, 테스트 결과를 따로 모았다.</p>
 <h3 id="토큰과-시간">토큰과 시간</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>측정값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>측정값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>모델 API 요청</td>
 <td>179회</td>
 </tr>
@@ -708,18 +688,16 @@ node --test가 통과하고, 계획서의 완료 조건을 모두 만족할 때�
 </tr>
 </tbody></table></div>
 <p>캐시 비율은 다음처럼 계산된다.</p>
-<pre><code class="hljs language-text">8,327,168 / 9,705,033 × 100 ≈ 85.8%
+<pre data-lang="text"><code>8,327,168 / 9,705,033 × 100 ≈ 85.8%
 </code></pre><p>계속 같은 저장소를 읽고 수정하는 에이전트 세션에서는 이전 컨텍스트가 캐시로 잡히는 비율이 높다. 그렇다고 캐시 비율이 곧 체감 속도나 비용을 의미하지는 않는다. 캐시된 입력도 컨텍스트 관리와 요청 처리 흐름에 영향을 주고, 새로 들어오는 긴 파일과 도구 결과에는 별도의 처리 시간이 든다.</p>
 <h3 id="tok-s는-참고용-근사치였다">tok/s는 참고용 근사치였다</h3>
 <p>로그의 <code>outputTokens</code>와 <code>apiDurationMs</code>만으로 계산한 값은 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>기준</th>
-<th>근사값</th>
+<tbody><tr data-head="1">
+<td>기준</td>
+<td>근사값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>출력 토큰만 포함한 세션 평균</td>
 <td>약 22.9 tok/s</td>
 </tr>
@@ -753,13 +731,11 @@ node --test가 통과하고, 계획서의 완료 조건을 모두 만족할 때�
 <h3 id="도구-호출은-성공과-복구까지-함께-봐야-했다">도구 호출은 성공과 복구까지 함께 봐야 했다</h3>
 <p>Qwen Code 세션에서 확인한 도구 결과는 183건이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>결과</th>
-<th>건수</th>
+<tbody><tr data-head="1">
+<td>결과</td>
+<td>건수</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>성공</td>
 <td>157건</td>
 </tr>
@@ -774,14 +750,12 @@ node --test가 통과하고, 계획서의 완료 조건을 모두 만족할 때�
 </tbody></table></div>
 <p>오류 유형은 다음과 같았다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>유형</th>
-<th>건수</th>
-<th>의미</th>
+<tbody><tr data-head="1">
+<td>유형</td>
+<td>건수</td>
+<td>의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>edit_no_occurrence_found</code></td>
 <td>8</td>
 <td>수정하려는 문자열을 파일에서 찾지 못함</td>
@@ -810,13 +784,11 @@ node --test가 통과하고, 계획서의 완료 조건을 모두 만족할 때�
 <p>이 26건을 최종 앱 실패 26회로 해석하면 안 된다. 중간에 파일을 다시 읽고, 명령을 수정하고, 같은 테스트를 다시 실행해 복구한 기록이 포함되어 있다. 반대로 “오류가 있었지만 알아서 해결했다”로만 쓰는 것도 부족하다. 브라우저 import 오류처럼 테스트가 잡지 못한 문제는 사용자 피드백 이후에야 발견됐다.</p>
 <h3 id="결과물-규모와-검증-결과">결과물 규모와 검증 결과</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구성</th>
-<th>값</th>
+<tbody><tr data-head="1">
+<td>구성</td>
+<td>값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>전체 파일</td>
 <td>16개</td>
 </tr>
@@ -842,25 +814,23 @@ node --test가 통과하고, 계획서의 완료 조건을 모두 만족할 때�
 </tr>
 </tbody></table></div>
 <p>최종 실행 결과는 다음과 같다.</p>
-<pre><code class="hljs language-text">tests 72
+<pre data-lang="text"><code>tests 72
 pass 72
 fail 0
 duration_ms 99.813792
 </code></pre><p>검증 명령은 다음 두 가지였다.</p>
-<pre><code class="hljs language-bash">npm <span class="hljs-built_in">test</span>
+<pre data-lang="bash"><code>npm <span class="hljs-built_in">test</span>
 npm run check
 </code></pre><p><code>npm test</code>는 Node 기본 테스트 러너로 72개를 모두 통과했고, <code>npm run check</code>의 <code>node --check src/main.js</code>도 통과했다. 그 뒤 별도로 정적 서버를 띄워 브라우저에서 실제 DOM과 콘솔을 확인했다.</p>
 <h3 id="완료-조건별-최종-판정">완료 조건별 최종 판정</h3>
 <p>완료 보고를 한 문장으로 요약하지 않고, 계획서의 항목을 자동 검증·수동 검증·미측정으로 다시 나눴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>완료 조건</th>
-<th>판정</th>
-<th>검증 방법·근거</th>
+<tbody><tr data-head="1">
+<td>완료 조건</td>
+<td>판정</td>
+<td>검증 방법·근거</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>15×15 보드와 흑 선공</td>
 <td>통과</td>
 <td>규칙 테스트와 최종 화면</td>
@@ -935,14 +905,12 @@ npm run check
 <h2 id="오류-분석-포트가-아니라-import-문제였던-이유">오류 분석: 포트가 아니라 import 문제였던 이유</h2>
 <p>이번 오류를 원인과 증상으로 나누면 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>층</th>
-<th>관찰</th>
-<th>판정</th>
+<tbody><tr data-head="1">
+<td>층</td>
+<td>관찰</td>
+<td>판정</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>서버</td>
 <td><code>localhost:4173</code>에 curl 응답이 옴</td>
 <td>정적 파일 전달은 살아 있음</td>
@@ -998,23 +966,21 @@ npm run check
 <p><strong>봇과 렌주 판정의 범위를 명시해야 했다.</strong> “최상”이라는 UI 라벨이 전문 엔진을 암시할 수 있고, 현재 3-3 판정은 구현한 정의에 따른다. 다음 글이나 다음 버전에서는 공식 규칙 사례를 더 촘촘히 추가하고, 봇 강도와 규칙 엔진 정확도를 서로 다른 평가 항목으로 나눌 필요가 있다.</p>
 <h2 id="이-결과를-재현할-때의-최소-명령">이 결과를 재현할 때의 최소 명령</h2>
 <p>현재 프로젝트는 외부 CDN이나 번들러 없이 실행할 수 있다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> qwen-test
+<pre data-lang="bash"><code><span class="hljs-built_in">cd</span> qwen-test
 npm <span class="hljs-built_in">test</span>
 npm run check
 python3 -m http.server 4173
 </code></pre><p>그 다음 브라우저에서 <code>http://localhost:4173</code>을 열면 된다. <code>package.json</code>의 <code>start</code> 스크립트가 바로 이 명령이므로 다음과 같이 줄여도 결과는 같다.</p>
-<pre><code class="hljs language-bash">npm start
+<pre data-lang="bash"><code>npm start
 </code></pre><p>다만 정적 서버를 띄우는 것과 실제 멀티플레이 서버가 있는 것은 다르다. 현재 버전은 싱글플레이와 봇 대전까지이며, WebSocket 방 서버와 최대 5개 방 운영은 계획서에 남겨 둔 다음 단계다.</p>
 <h2 id="다음-실험에서-추가할-측정">다음 실험에서 추가할 측정</h2>
 <p>이번 수치는 에이전트 세션의 관측값으로는 충분했지만, 모델·런타임 비교용으로는 더 필요한 값이 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>추가할 항목</th>
-<th>필요한 이유</th>
+<tbody><tr data-head="1">
+<td>추가할 항목</td>
+<td>필요한 이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>순수 Decode tok/s</td>
 <td>API 전체 시간과 모델 생성 속도를 분리하기 위해</td>
 </tr>
@@ -1048,7 +1014,7 @@ python3 -m http.server 4173
 </tr>
 </tbody></table></div>
 <p>다음 모델을 비교할 때는 이름과 양자화만 적지 않고, 다음 항목을 같은 표에 기록할 생각이다.</p>
-<pre><code class="hljs language-text">모델 ID · 양자화 · MTP/DFlash 여부
+<pre data-lang="text"><code>모델 ID · 양자화 · MTP/DFlash 여부
 Mac 모델 · 메모리 · oMLX 버전
 TTFT · generation TPS · 출력 토큰
 컨텍스트 크기 · 입력 토큰 · 캐시 토큰
@@ -1057,13 +1023,11 @@ API 요청 수 · 도구 성공률 · 오류 복구 수
 </code></pre><h2 id="이번-실험으로는-말할-수-없는-것">이번 실험으로는 말할 수 없는 것</h2>
 <p>실험 결과를 과장하지 않으려면, 측정하지 않은 질문도 결론 옆에 함께 적어야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>질문</th>
-<th>현재 답할 수 없는 이유</th>
+<tbody><tr data-head="1">
+<td>질문</td>
+<td>현재 답할 수 없는 이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Ornith가 다른 모델보다 빠른가?</td>
 <td>동일 프롬프트·동일 환경의 대조군이 없음</td>
 </tr>
@@ -1096,14 +1060,12 @@ API 요청 수 · 도구 성공률 · 오류 복구 수
 <h2 id="다음-실험은-대조군을-둔다">다음 실험은 대조군을 둔다</h2>
 <p>이번 기록을 모델 벤치마크로 확장하려면 다음 실행들을 같은 초기 디렉터리, 같은 완료 조건, 같은 브라우저 검증 절차로 반복해야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>비교축</th>
-<th>실행 예시</th>
-<th>비교할 값</th>
+<tbody><tr data-head="1">
+<td>비교축</td>
+<td>실행 예시</td>
+<td>비교할 값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>반복성</td>
 <td>Ornith + 같은 프롬프트 3회</td>
 <td>완료율, 총 시간, 수정 횟수, 테스트 통과</td>
@@ -1148,14 +1110,12 @@ API 요청 수 · 도구 성공률 · 오류 복구 수
 <h2 id="이-실험을-실무에-적용한다면">이 실험을 실무에 적용한다면</h2>
 <p>이번 결과를 실제 작업 기준으로 번역하면 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>작업 유형</th>
-<th>맡겨도 좋은 범위</th>
-<th>사람이 추가로 해야 할 일</th>
+<tbody><tr data-head="1">
+<td>작업 유형</td>
+<td>맡겨도 좋은 범위</td>
+<td>사람이 추가로 해야 할 일</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>내부 도구·프로토타입</td>
 <td>초기 구조, 화면, 반복 코드, 테스트 초안</td>
 <td>요구사항 누락과 최종 동작 확인</td>
@@ -1251,7 +1211,7 @@ API 요청 수 · 도구 성공률 · 오류 복구 수
 <li>수정 파일·테스트·수동 확인·남은 한계 보고</li>
 </ul>
 <h4>실행 지시문</h4>
-<pre><code class="hljs language-text">IMPLEMENTATION_PLAN.md를 처음부터 끝까지 읽고 계획에 따라 구현해줘.
+<pre data-lang="text"><code>IMPLEMENTATION_PLAN.md를 처음부터 끝까지 읽고 계획에 따라 구현해줘.
 먼저 현재 디렉터리 상태를 확인한 뒤, 계획에 없는 대규모 기능은 추가하지 마.
 규칙 엔진을 먼저 작성하고 테스트를 먼저 추가해.
 구현 중 오류가 발생하면 원인을 분석하고 같은 테스트를 다시 실행해.

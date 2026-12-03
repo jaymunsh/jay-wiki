@@ -8,16 +8,14 @@
 <h2 id="로컬-27b의-속도-상한은-메모리-대역폭이-먼저-정한다">로컬 27B의 속도 상한은 메모리 대역폭이 먼저 정한다</h2>
 <p>LLM이 토큰 하나를 생성할 때는 모델 가중치를 메모리에서 읽고 연산한 뒤 다음 토큰을 만든다. 연산 장치가 충분히 빨라도 가중치를 읽는 속도가 느리면 한 토큰씩 생성하는 디코드 속도는 올라가지 않는다.</p>
 <p>대략적인 상한은 다음처럼 생각할 수 있다.</p>
-<pre><code class="hljs language-text">디코드 속도 ≈ 메모리 대역폭 ÷ 모델 크기(바이트)
+<pre data-lang="text"><code>디코드 속도 ≈ 메모리 대역폭 ÷ 모델 크기(바이트)
 </code></pre><p>M1 Max와 Qwen3.8-27B 4bit를 여기에 대입하면 다음 정도가 된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>M1 Max 메모리 대역폭</td>
 <td>약 400 GB/s</td>
 </tr>
@@ -50,13 +48,11 @@
 <p>기존 EAGLE 계열은 드래프트 모델도 autoregressive하게 토큰을 하나씩 제안했다. 드래프트 모델이 작아도 토큰 16개를 만들려면 여러 번 순차 실행해야 하므로 타겟 검증에서 얻는 이득이 줄었다.</p>
 <p>DFlash는 블록 확산 모델을 사용해 토큰 블록을 한 번에 제안하고, DFlash2는 블록 내부의 선택 정확도와 끝부분 유지력을 높이는 방향으로 개선했다. 공개 자료에 따르면 DFlash2는 Qwen3.8-27B에서 다음과 같은 수치를 보고한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>공개 수치</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>공개 수치</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>검증 패스당 산출량</td>
 <td>20% 이상 증가, 사이클 지연 약 1% 추가</td>
 </tr>
@@ -75,14 +71,12 @@
 </tbody></table></div>
 <p>여기서 Qwen의 MTP 헤드와 DFlash2는 같은 것이 아니다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>Qwen MTP 헤드</th>
-<th>DFlash2 드래프터</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>Qwen MTP 헤드</td>
+<td>DFlash2 드래프터</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>형태</td>
 <td>모델 체크포인트에 내장</td>
 <td>별도 모델로 추가</td>
@@ -107,22 +101,20 @@
 <h2 id="m1-max-공개-실측의-핵심은-27-12-tok-s보다-w4a32였다">M1 Max 공개 실측의 핵심은 27.12 tok/s보다 w4a32였다</h2>
 <p><code>dflash-mlx</code> Issue #60에는 macOS 26.5.2, M1 Max 64GB, Qwen3.8-27B 4bit와 DFlash2를 조합한 측정이 남아 있다. 512토큰을 EOS 없이 생성하고 반복과 cooldown을 둔 지속 평균값이다.</p>
 <p>측정 명령은 다음과 같다.</p>
-<pre><code class="hljs language-bash">dflash benchmark \
+<pre data-lang="bash"><code>dflash benchmark \
   --model mlx-community/Qwen3.8-27B-4bit \
   --draft z-lab/Qwen3.8-27B-DFlash2 \
   --draft-quant w4a32:gs64 \
   --block-tokens 5 --max-tokens 512 --repeat 2 --cooldown 45 --no-eos
 </code></pre><p>결과를 단순히 속도만 보고 읽으면 안 된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>드래프트 양자화</th>
-<th>acceptance</th>
-<th>지속 속도</th>
-<th>기본 디코드 대비</th>
+<tbody><tr data-head="1">
+<td>드래프트 양자화</td>
+<td>acceptance</td>
+<td>지속 속도</td>
+<td>기본 디코드 대비</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>w4</code> 기본값</td>
 <td>0.000</td>
 <td>8.15 tok/s</td>
@@ -150,14 +142,12 @@
 <h2 id="dflash2는-품질보다-다른-비용을-가져온다">DFlash2는 품질보다 다른 비용을 가져온다</h2>
 <p>스펙큘레이티브 디코딩을 켠다고 모델의 4bit 양자화 한계가 사라지는 것은 아니다. DFlash2가 추가하는 비용과 조건을 따로 봐야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>축</th>
-<th>실제 비용 또는 제약</th>
-<th>읽는 방법</th>
+<tbody><tr data-head="1">
+<td>축</td>
+<td>실제 비용 또는 제약</td>
+<td>읽는 방법</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>메모리</td>
 <td>드래프터 약 4GB + 캐시 추가</td>
 <td>64GB에서는 여유가 있지만 24GB는 빠듯하다</td>
@@ -202,13 +192,11 @@
 <h2 id="omlx에서는-드래프터-위치와-activation-설정이-함께-중요하다">oMLX에서는 드래프터 위치와 activation 설정이 함께 중요하다</h2>
 <p>보고서에서 정리한 M1 Max 기준의 준비물은 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>설정</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>설정</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>oMLX</td>
 <td>2026-08-18 이후 DFlash2 지원 빌드</td>
 </tr>
@@ -234,23 +222,21 @@
 </tr>
 </tbody></table></div>
 <p>드래프터는 약 4GB이므로 다음처럼 별도 경로에 둔다.</p>
-<pre><code class="hljs language-bash">hf download z-lab/Qwen3.8-27B-DFlash2 \
+<pre data-lang="bash"><code>hf download z-lab/Qwen3.8-27B-DFlash2 \
   --local-dir ~/.omlx/dflash-drafts/Qwen3.8-27B-DFlash2
 </code></pre><p>모델 디렉터리 안에 드래프터를 넣으면 oMLX가 이를 별도 서빙 모델로 인식할 수 있으므로 타겟과 분리하는 편이 안전하다. <code>dflash_max_ctx</code>를 넘으면 일반 디코드로 폴백하도록 두고, block size는 처음부터 5로 고정해 결론내리기보다 3·5·7을 비교할 계획이다.</p>
 <h2 id="로컬에서는-dflash2보다-하네스의-컨텍스트가-더-큰-병목이-될-수-있다">로컬에서는 DFlash2보다 하네스의 컨텍스트가 더 큰 병목이 될 수 있다</h2>
 <p>로컬 코딩 에이전트에 이 모델을 붙일 때는 생성 속도만 보는 것으로 부족하다. M1 Max dense 27B의 prefill을 약 59 tok/s로 놓으면, 새 prefix가 생긴 1만 토큰 컨텍스트를 읽는 데만 약 170초가 걸린다.</p>
-<pre><code class="hljs language-text">10,000 context tokens ÷ 59 prefill tok/s ≈ 169초
+<pre data-lang="text"><code>10,000 context tokens ÷ 59 prefill tok/s ≈ 169초
 </code></pre><p>DFlash2는 이 prefill을 가속하지 않는다. 따라서 모델 디코드가 27 tok/s로 빨라져도 하네스가 시스템 프롬프트, 툴 스키마, 이전 결과와 컴팩션 입력을 계속 부풀리면 체감 이득이 사라질 수 있다.</p>
 <p>이 관점에서 opencode와 Pi의 선택도 달라진다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>opencode</th>
-<th>Pi</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>opencode</td>
+<td>Pi</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>방향</td>
 <td>기능이 갖춰진 코딩 에이전트</td>
 <td>최소 도구를 조립하는 하네스</td>
@@ -275,13 +261,11 @@
 <h2 id="이-조합은-대화형-만능-모델보다-개인용-배치에-잘-맞는다">이 조합은 대화형 만능 모델보다 개인용 배치에 잘 맞는다</h2>
 <p>M1 Max 64GB에서 DFlash2 조합을 검토할 만한 작업은 속도·프라이버시·동시성의 우선순위가 맞아야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>잘 맞는 작업</th>
-<th>이유</th>
+<tbody><tr data-head="1">
+<td>잘 맞는 작업</td>
+<td>이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>프라이버시가 필요한 단일 파일 코딩 보조</td>
 <td>코드를 외부로 보내지 않고 4K 안팎 컨텍스트를 유지할 수 있다</td>
 </tr>
@@ -310,14 +294,12 @@
 <h2 id="이-글의-다음-실험은-공개-수치를-내-m1-max에서-재현하는-것이다">이 글의 다음 실험은 공개 수치를 내 M1 Max에서 재현하는 것이다</h2>
 <p>현재까지 확정된 것은 공개 자료를 읽고 세운 가설이다. 다음 순서로 직접 검증할 예정이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>확인할 것</th>
-<th>판정 기준</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>확인할 것</td>
+<td>판정 기준</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>E0</td>
 <td><code>mlx_lm.generate</code> baseline</td>
 <td>AR 15~20 tok/s 범위인지</td>

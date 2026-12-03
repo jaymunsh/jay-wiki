@@ -4,7 +4,7 @@
 <h2 id="하루에-요청-하나를-보내도록-범위를-줄였다">하루에 요청 하나를 보내도록 범위를 줄였다</h2>
 <p>계획과 UI 시안은 외부 AI의 도움으로 준비했고, 실제 앱 구현은 Ornith를 연결한 Qwen Code에 맡겼다. 채팅·무르기·재대결·재접속은 후속 설계로 남겼다. 이번 범위는 방 중복 생성과 목록 오류, 최대 세 방 제한, 빈 방 정리, 로비·대기실 표시 개선이다.</p>
 <p>실제로 전달한 요청은 다음과 같다.</p>
-<pre><code class="hljs language-text">/goal IMPLEMENTATION_PLAN_DAY6.md를 읽고 문서의 범위와 완료 조건에 따라
+<pre data-lang="text"><code>/goal IMPLEMENTATION_PLAN_DAY6.md를 읽고 문서의 범위와 완료 조건에 따라
 구현·검증·보고서 작성·git commit까지 진행해줘. push는 하지 마.
 완료한 검사를 이유 없이 반복하지 말고,
 실제 두 기기 확인이 필요하면 접속 절차와 미검증 항목을 남기고 끝내줘.
@@ -13,13 +13,11 @@
 <p data-tistory-image="1" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 1</p>
 <p>원본 세션 <code>7b1429bf…</code>의 마지막 API 응답 <code>chatcmpl-223d9043</code>에도 반복 문장이 들어 있다. 화면만 중복 렌더링됐다고 볼 수 없는 근거다. 저장된 응답 텍스트에서 해당 문단의 시작 문구는 13회 발견됐다. 이는 로그에 저장된 텍스트의 횟수이며 전체 생성 토큰에서 같은 문단이 몇 번 나왔는지까지 뜻하지 않는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>마지막 API 응답</th>
-<th>기록</th>
+<tbody><tr data-head="1">
+<td>마지막 API 응답</td>
+<td>기록</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen Code 버전</td>
 <td>0.23.3</td>
 </tr>
@@ -61,14 +59,12 @@
 <h2 id="압축-이후-요약-대신-파일-읽기-요청이-남았다">압축 이후 요약 대신 파일 읽기 요청이 남았다</h2>
 <p>마지막 두 압축 기록을 비교하면 문맥 전달이 흔들린 정황이 보인다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>시각(KST)</th>
-<th>압축 전 → 후 토큰 추정</th>
-<th>요약 위치의 내용</th>
+<tbody><tr data-head="1">
+<td>시각(KST)</td>
+<td>압축 전 → 후 토큰 추정</td>
+<td>요약 위치의 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>01:33:19</td>
 <td>67,225 → 51,071</td>
 <td>목표와 진행 상태를 담은 state_snapshot</td>
@@ -84,13 +80,11 @@
 <p>앞선 답변에서는 모델이 말한 “요약의 파일명이 틀렸다”는 설명을 원인처럼 받아들이기 쉬웠다. 하지만 확인한 마지막 요약 첫 메시지에는 <code>gomoku-core.mjs</code>가 없다. 모델의 자기 설명만으로 잘못된 파일명이 요약에서 왔다고 확정하지 않는다. 확인된 사실은 압축 산출물이 상태 요약으로 부적절했고, 그 뒤 잘못된 경로 조회와 반복 생성이 이어졌다는 순서다.</p>
 <h2 id="원인-후보와-확인된-사실을-나눠-본다">원인 후보와 확인된 사실을 나눠 본다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>판단</th>
-<th>현재 근거</th>
+<tbody><tr data-head="1">
+<td>판단</td>
+<td>현재 근거</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>한 응답 내부의 반복 생성</td>
 <td>API 응답 텍스트에 같은 문단 반복 확인</td>
 </tr>

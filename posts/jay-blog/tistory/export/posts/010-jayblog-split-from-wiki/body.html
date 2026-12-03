@@ -34,14 +34,12 @@ ingress 규칙에 같은 서비스를 가리키는 hostname을 하나 더 적었
 <p>위키는 시드 스크립트가 있고 revision을 쌓는다. 파일이 정본이고 DB는 그것을 펼쳐 놓은 것에 가깝다.
 블로그는 반대로 갔다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>위키</th>
-<th>블로그</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>위키</td>
+<td>블로그</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>정본</td>
 <td>시드 스크립트의 파일</td>
 <td>PostgreSQL</td>
@@ -81,14 +79,12 @@ MinIO에 들어가고 본문은 자산 id만 참조하는데, 로컬 MinIO와 �
 <p>블로그에는 로그인이 없다. 그러면 댓글 작성자를 무엇으로 구분하고, 방문자 수는 무엇으로 세는가.
 가장 쉬운 답은 IP를 저장하는 것이고, 그건 하지 않기로 했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>필요한 것</th>
-<th>흔한 방법</th>
-<th>이 블로그가 저장하는 것</th>
+<tbody><tr data-head="1">
+<td>필요한 것</td>
+<td>흔한 방법</td>
+<td>이 블로그가 저장하는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>댓글 작성자 표시</td>
 <td>IP 원본</td>
 <td>앞 2옥텟만(<code>ip_prefix</code>)</td>
@@ -160,14 +156,12 @@ MinIO에 들어가고 본문은 자산 id만 참조하는데, 로컬 MinIO와 �
 계정으로 이어지지 않는다.</p>
 <p>나머지 셋은 날짜별 집계다. 개별 방문자를 식별하는 값이 하나도 없다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>테이블</th>
-<th>키</th>
-<th>담는 것</th>
+<tbody><tr data-head="1">
+<td>테이블</td>
+<td>키</td>
+<td>담는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>tb_blog_daily_stat</code></td>
 <td><code>stat_date</code></td>
 <td>조회수·방문자수와 유입 세 갈래</td>
@@ -194,13 +188,11 @@ MinIO에 들어가고 본문은 자산 id만 참조하는데, 로컬 MinIO와 �
 <h2 id="응답-코드가-200이어도-화면은-깨져-있었다">응답 코드가 200이어도 화면은 깨져 있었다</h2>
 <p>이 작업에서 가장 많이 배운 부분이다. 아래는 전부 HTTP 응답만 보면 정상이었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>증상</th>
-<th>원인</th>
+<tbody><tr data-head="1">
+<td>증상</td>
+<td>원인</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>본문 이미지가 전부 안 나온다</td>
 <td><code>public/</code> 정적 파일까지 rewrite됐다</td>
 </tr>
@@ -253,7 +245,7 @@ MinIO에 들어가고 본문은 자산 id만 참조하는데, 로컬 MinIO와 �
 
 <p>태그 페이지가 부르는 엔드포인트는 "이 태그가 붙은 발행 글 목록" 하나를 돌려준다.
 전에는 이렇게 처리했다.</p>
-<pre><code class="hljs language-java">List&lt;Long&gt; ids = tagService.postIdsOf(name);
+<pre data-lang="java"><code>List&lt;Long&gt; ids = tagService.postIdsOf(name);
 <span class="hljs-keyword">return</span> postService.published().stream()
         .filter(p -&gt; ids.contains(p.id()))
         .toList();
@@ -268,7 +260,7 @@ MinIO에 들어가고 본문은 자산 id만 참조하는데, 로컬 MinIO와 �
 비교 횟수는 100배가 된다. 게다가 앞의 전체 조회는 결과에 한 편도 안 들어갈 글까지
 DTO 로 변환한다.</p>
 <p>지금은 조인 질의 하나로 바꿨다.</p>
-<pre><code class="hljs language-java"><span class="hljs-meta">@Query("""
+<pre data-lang="java"><code><span class="hljs-meta">@Query("""
     select p from BlogPost p
     where p.status = 'published'
       and exists (

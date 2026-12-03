@@ -8,14 +8,12 @@
 <h2 id="취약점마다-우리-설정이-조건을-충족하는지-확인했다">취약점마다 우리 설정이 조건을 충족하는지 확인했다</h2>
 <p>아래는 공지를 읽고 현재 소스에 대입한 판단이다. 취약한 요청을 운영에 보내는 공격 재현은 하지 않았다. 사용하지 않는 기능과 설정을 확인한 범위에서의 영향 판단이며, 서비스 전체가 안전하다는 보증은 아니다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>9월 30일 공지의 항목</th>
-<th>필요한 조건</th>
-<th>현재 서비스에서 확인한 내용</th>
+<tbody><tr data-head="1">
+<td>9월 30일 공지의 항목</td>
+<td>필요한 조건</td>
+<td>현재 서비스에서 확인한 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><a href="https://github.com/vercel/next.js/security/advisories/GHSA-cjq9-62q9-8jv4">이미지 최적화 SSRF</a> · High</td>
 <td>허용된 외부 이미지 URL을 공격자가 제어</td>
 <td><code>images.remotePatterns</code> 설정이 없다. 공식 공지의 비영향 조건에 해당한다.</td>
@@ -55,17 +53,17 @@
 <h2 id="현재-노출-근거가-약해도-15-계열-패치는-적용하기로-했다">현재 노출 근거가 약해도 15 계열 패치는 적용하기로 했다</h2>
 <p>위 대조에서 현재 구성에 직접 들어맞는 공격 조건은 확인하지 못했다. 그렇다고 15.5.25를 유지할 이유가 생긴 것은 아니다. 외부 이미지를 허용하거나 미리보기 기능을 추가하면 지금의 비영향 조건이 달라질 수 있다. 영향 판단은 이번 작업의 긴급성과 범위를 정하는 근거이고, 업데이트를 영구히 생략하는 근거로 삼지 않았다.</p>
 <p>변경은 같은 15.5 계열 안에서 진행했다. Next.js와 관련 ESLint 설정을 15.5.27로 맞추고 React는 기존 설치 버전 19.2.7을 유지했다. 16으로의 메이저 업그레이드를 보안 패치와 함께 묶지 않았다. 라우팅과 인증 동작을 바꿀 필요가 없는 작업에서 검증 범위를 불필요하게 넓히지 않기 위해서다.</p>
-<pre><code class="hljs language-sh">npm install next@15.5.27 eslint-config-next@15.5.27
+<pre data-lang="sh"><code>npm install next@15.5.27 eslint-config-next@15.5.27
 </code></pre><p><code>package.json</code>에 적힌 <code>^15.5.25</code>는 설치된 버전의 증거가 아니다. 이번에는 lockfile의 정확한 버전, 설치된 패키지, 운영 컨테이너의 <code>next/package.json</code>을 대조했다. <code>npm ci</code>와 컨테이너 이미지를 사용하는 배포에서는 lockfile과 새 이미지가 실제 변경을 전달한다.</p>
 <h2 id="npm-audit이-next-js를-보고하지-않아도-공식-공지는-따로-읽었다">npm audit이 Next.js를 보고하지 않아도 공식 공지는 따로 읽었다</h2>
 <p>패치 전 <code>npm audit</code> 결과에는 Next.js 항목이 없었다. 대신 다른 의존성 경고들이 나왔다. 공식 보안 릴리스가 존재한다는 사실과 감사 도구가 지금 보고하는 항목은 완전히 같은 자료가 아니었다. 이 관찰만으로 등록 지연이나 누락의 원인을 확정할 수는 없지만, 도구가 조용하다는 이유로 공지를 무시할 수 없다는 점은 분명했다.</p>
 <p>수정 버전이 있는 <code>brace-expansion</code>, DOMPurify, <code>fast-uri</code>는 호환 범위 안에서 lockfile을 갱신했다. 개발용 <code>react-doctor</code>도 문제가 있는 의존성 경로를 제거하는 버전으로 올렸다. 전체 결과와 운영용 결과를 따로 확인했다.</p>
-<pre><code class="hljs language-sh">npm audit --json
+<pre data-lang="sh"><code>npm audit --json
 npm audit --omit=dev --audit-level=high
 </code></pre><p>패치 후 운영용 감사 결과는 취약점 0건이었다. 전체 감사에는 개발용 Vitest의 Moderate 경고와 아직 수정 버전이 없는 <code>braces</code>의 High 경고가 남았다. 운영용 감사의 0건을 전체 개발 환경의 0건으로 바꿔 쓰지 않았다.</p>
 <h2 id="수정-버전이-없는-개발용-경고는-만료일을-두고-기록했다">수정 버전이 없는 개발용 경고는 만료일을 두고 기록했다</h2>
 <p><a href="https://github.com/advisories/GHSA-vfj7-8cjw-p6xm">braces의 CVE-2026-93687 공지</a>는 깊게 중첩된 패턴을 처리할 때 호출 스택이 고갈되는 문제를 설명한다. 10월 5일 확인 시점에 패치된 npm 버전은 없었다. 우리 lockfile에서는 다음 경로 전체가 개발용이었다.</p>
-<pre><code class="hljs language-text">eslint-config-next
+<pre data-lang="text"><code>eslint-config-next
 → @next/eslint-plugin-next
 → fast-glob
 → micromatch
@@ -82,14 +80,12 @@ npm audit --omit=dev --audit-level=high
 <p><a href="https://github.com/jaymunsh/jay-wiki/pull/13">보안 패치 PR</a>의 전체 CI와 보안 검사를 통과한 뒤, main의 전체 커밋 SHA로 <a href="https://github.com/jaymunsh/jay-wiki/actions/runs/37283556871">운영 이미지 6개를 빌드했다</a>. 각 이미지의 공개 manifest를 조회하고, 별도 운영 저장소에서 같은 SHA를 지정해 preflight와 배포를 실행했다.</p>
 <p>배포 후 확인 결과는 다음과 같다. 컨테이너의 패키지 버전과 빌드 산출물의 검증을 구분해 적었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>대상</th>
-<th>변경</th>
-<th>확인한 결과</th>
+<tbody><tr data-head="1">
+<td>대상</td>
+<td>변경</td>
+<td>확인한 결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>운영 웹의 Next.js</td>
 <td>15.5.25 → 15.5.27</td>
 <td>실행 중인 컨테이너의 <code>next/package.json</code>이 15.5.27을 반환했다.</td>

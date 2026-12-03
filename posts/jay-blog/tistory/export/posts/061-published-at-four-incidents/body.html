@@ -4,17 +4,15 @@
 <p>세 번이나 고쳤는데 왜 또 나는가. 그 질문에서 시작해서 하루를 썼고, 결국 네 번째 사고까지 겪은 뒤에야 공통점을 찾았다. <strong>매번 고친 것은 증상이었고, 원인은 「발행일의 정본이 어디인가」에 답이 넷이었다는 것이다.</strong></p>
 <h2 id="발행일을-정하는-자리가-넷이었다">발행일을 정하는 자리가 넷이었다</h2>
 <p>발행 스크립트의 날짜 선택 코드는 한 줄이다.</p>
-<pre><code class="hljs language-js"><span class="hljs-keyword">const</span> publishedAt = d.<span class="hljs-property">publishedAt</span> ?? local?.<span class="hljs-property">publishedAt</span> ?? <span class="hljs-literal">null</span>;
+<pre data-lang="js"><code><span class="hljs-keyword">const</span> publishedAt = d.<span class="hljs-property">publishedAt</span> ?? local?.<span class="hljs-property">publishedAt</span> ?? <span class="hljs-literal">null</span>;
 </code></pre><p>읽으면 이렇다. 초안 머리말에 적힌 값이 있으면 그것을 쓰고, 없으면 로컬 데이터베이스의 값을 쓰고, 그것도 없으면 아무것도 안 보낸다. 안 보내면 서버가 기존 값을 쓰고, 기존 값도 없으면 「지금」을 매긴다.</p>
 <p>폴백이 넷인데 <strong>각 단계가 서로 다른 뜻을 갖는다.</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>그 값의 의미</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>그 값의 의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>초안 머리말</td>
 <td>사람이 「이 날짜로 나가면 좋겠다」고 적은 것</td>
 </tr>
@@ -41,7 +39,7 @@
 <p>여기까지가 데이터 쪽 문제다. 그런데 그 아래에 코드 문제가 하나 더 있었다.</p>
 <h2 id="목록-질의에만-2차-정렬-기준이-없었다">목록 질의에만 2차 정렬 기준이 없었다</h2>
 <p>값이 같을 때 무엇으로 가르는가. 저장소 인터페이스를 열어 보니 답이 갈려 있었다.</p>
-<pre><code class="hljs language-java"><span class="hljs-comment">// 목록</span>
+<pre data-lang="java"><code><span class="hljs-comment">// 목록</span>
 List&lt;BlogPost&gt; <span class="hljs-title">findByStatusOrderByPublishedAtDesc</span><span class="hljs-params">(String status)</span>;
 
 <span class="hljs-comment">// 이전 글·다음 글</span>
@@ -51,16 +49,16 @@ order by p.publishedAt desc, p.id desc
 <p>증상은 순서였지만 <strong>더 위험한 것은 페이징이었다.</strong> 페이지를 나눌 때 정렬이 흔들리면 같은 글이 두 페이지에 나오거나, 어느 페이지에도 안 나올 수 있다. 눈에 안 띄었을 뿐 이미 그 상태였다.</p>
 <p>그리고 기준이 갈려 있었다는 것 자체가 또 다른 버그였다. <strong>목록의 다음 글과 글 하단의 「다음 글」이 서로 다를 수 있었다.</strong> 같은 사이트 안에서 두 화면이 다른 순서를 말하는 상태다.</p>
 <p>고친 것은 한 줄이다. 목록도 이웃 글과 같은 기준을 쓰게 했다.</p>
-<pre><code class="hljs language-java">findByStatusOrderByPublishedAtDescIdDesc(String status);
+<pre data-lang="java"><code>findByStatusOrderByPublishedAtDescIdDesc(String status);
 </code></pre><p>되돌리면 실패하는 테스트를 남겼다. 확인해 보니 기존 페이징 테스트는 이 상황을 주석으로 <strong>피하고</strong> 있었다.</p>
-<pre><code class="hljs language-java"><span class="hljs-comment">// 발행일을 하루씩 벌려 순서를 확정한다. 같은 시각이면 정렬이 id 로 흔들려 경계 검증이 흐려진다.</span>
+<pre data-lang="java"><code><span class="hljs-comment">// 발행일을 하루씩 벌려 순서를 확정한다. 같은 시각이면 정렬이 id 로 흔들려 경계 검증이 흐려진다.</span>
 </code></pre><p>테스트를 쓴 사람은 이미 이 문제를 알고 있었다. 다만 그것을 <strong>고쳐야 할 버그가 아니라 피해야 할 조건</strong>으로 봤다. 그래서 테스트는 통과했고 버그는 남았다.</p>
 <h2 id="초안을-커밋했더니-배포가-운영을-덮었다">초안을 커밋했더니 배포가 운영을 덮었다</h2>
 <p>여기까지 고치고 나서 진짜 사고가 났다.</p>
 <p>발행 스크립트는 이미지를 다룰 때 순서가 있다. 그림을 오브젝트 스토리지에 올리고, <strong>본문의 그림 주소를 그 저장소 주소로 바꿔 초안 파일에 다시 쓰고</strong>, 원본 파일을 <code>web/public</code> 밖으로 옮긴다. <code>web/public</code> 은 컨테이너 이미지에 구워지는 폴더라, 그림이 거기 남으면 글 한 편에 배포 한 판이 필요하기 때문이다.</p>
 <p>나는 그 발행보다 <strong>먼저</strong> 초안을 커밋했다. 다른 이유였다 — 본문의 내부 링크 하나가 잘못돼 있어서 그것만 고쳐 커밋했다. 그때 커밋된 초안에는 <strong>옛 그림 주소가 그대로</strong> 들어 있었다.</p>
 <p>그리고 배포가 돌았다.</p>
-<pre><code class="hljs language-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Publish</span> <span class="hljs-string">blog</span> <span class="hljs-string">drafts</span>
+<pre data-lang="yaml"><code><span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Publish</span> <span class="hljs-string">blog</span> <span class="hljs-string">drafts</span>
   <span class="hljs-attr">if:</span> <span class="hljs-string">vars.BLOG_PUBLISH_AUTO</span> <span class="hljs-string">==</span> <span class="hljs-string">'true'</span>
 </code></pre><p><strong>배포가 저장소의 초안을 운영에 자동 발행한다.</strong> 커밋된 옛 초안이 운영 본문을 덮었고, 그 안의 그림 주소는 이미 파일이 없는 경로였다. 글 하나의 이미지가 전부 깨졌다.</p>
 <p>같은 날 발행한 다른 세 편은 멀쩡했다. <strong>그 셋은 커밋을 안 한 미추적 파일이었기 때문이다.</strong> 저장소에 없으니 클러스터로 갈 것도 없었다.</p>
@@ -75,7 +73,7 @@ order by p.publishedAt desc, p.id desc
 <pre><code>↓ 내린다  ornith-gomoku-qwen-code-day2  — 운영이 더 최신이다
 </code></pre><p><strong>반대로 갔다.</strong> 로컬이 맞고 운영이 깨져 있는데, 도구는 운영을 정본으로 골라 깨진 본문을 내려받았다. 그리고 곁들여 내가 고쳐 둔 발행일까지 운영 값(자정)으로 되돌렸다.</p>
 <p>판정 규칙은 이렇다.</p>
-<pre><code class="hljs language-js"><span class="hljs-keyword">return</span> served &gt; drafted
+<pre data-lang="js"><code><span class="hljs-keyword">return</span> served &gt; drafted
   ? { <span class="hljs-attr">dir</span>: <span class="hljs-string">'pull'</span>, <span class="hljs-attr">reason</span>: <span class="hljs-string">'운영이 더 최신이다'</span> }
   : { <span class="hljs-attr">dir</span>: <span class="hljs-string">'push'</span>, <span class="hljs-attr">reason</span>: <span class="hljs-string">'초안이 더 최신이다'</span> };
 </code></pre><p>수정 시각이 더 최근인 쪽을 정본으로 본다. 사람이 관리 화면에서 고친 것을 초안이 덮지 않게 하려고 만든 규칙이고, 그 목적에서는 옳다.</p>
@@ -84,7 +82,7 @@ order by p.publishedAt desc, p.id desc
 <p>우회는 간단하다. 방향 판정을 하지 않고 무조건 올리는 명령이 따로 있다. 「운영이 틀렸고 로컬이 맞다」가 확실할 때는 그쪽을 쓴다.</p>
 <h2 id="고친-것-사람이-시각을-안-적어도-되게">고친 것 — 사람이 시각을 안 적어도 되게</h2>
 <p>증상을 네 번 고쳤으니 이번에는 원인을 고쳤다. 규칙은 하나다. <strong>발행일의 정밀도를 사람에게 요구하지 않는다.</strong></p>
-<pre><code class="hljs language-js"><span class="hljs-keyword">function</span> <span class="hljs-title">resolvePublishedAt</span>(<span class="hljs-params">fromDraft, fromLocal</span>) {
+<pre data-lang="js"><code><span class="hljs-keyword">function</span> <span class="hljs-title">resolvePublishedAt</span>(<span class="hljs-params">fromDraft, fromLocal</span>) {
   <span class="hljs-keyword">const</span> base = fromDraft ?? fromLocal ?? <span class="hljs-literal">null</span>;
   <span class="hljs-keyword">const</span> clock = <span class="hljs-keyword">new</span> <span class="hljs-title">Date</span>().<span class="hljs-title">toISOString</span>().<span class="hljs-title">slice</span>(<span class="hljs-number">11</span>);
   <span class="hljs-keyword">if</span> (!base) <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-keyword">new</span> <span class="hljs-built_in">Date</span>().toISOString().slice(<span class="hljs-number">0</span>, <span class="hljs-number">10</span>)}</span>T<span class="hljs-subst">${clock}</span>`</span>;
@@ -104,14 +102,12 @@ order by p.publishedAt desc, p.id desc
 <h2 id="관통하는-것">관통하는 것</h2>
 <p>네 번의 사고에 공통점이 있다. 전부 <strong>「정본이 어디인가」를 잘못 알아서</strong> 났다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>사고</th>
-<th>정본이라고 믿은 것</th>
-<th>실제 정본</th>
+<tbody><tr data-head="1">
+<td>사고</td>
+<td>정본이라고 믿은 것</td>
+<td>실제 정본</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>발행일이 배포 시각으로 찍힘</td>
 <td>로컬 DB</td>
 <td>저장소 머리말</td>
@@ -143,7 +139,7 @@ order by p.publishedAt desc, p.id desc
 <p>글을 여기까지 쓰고 나서 「남은 한계」로 적어 두려던 것을 다시 봤다. 동기화 도구가 반대로 가는 문제인데, 적어 놓고 보니 <strong>지금 고칠 수 있는 것을 한계라고 부르고 있었다.</strong></p>
 <p>문제는 판정에 쓸 값이 하나뿐이라는 것이었다. 초안의 수정 시각은 머리말의 <code>updatedAt</code> 인데, 그 값은 <strong>마지막으로 발행된 시각</strong>이다. 그 뒤에 내가 파일을 고쳤다는 사실을 말해 주지 못한다.</p>
 <p>그런데 그 사실을 아는 값이 이미 있다. <strong>파일 시스템의 수정 시각이다.</strong></p>
-<pre><code class="hljs language-js"><span class="hljs-keyword">const</span> drafted = <span class="hljs-title">Math</span>.<span class="hljs-title">max</span>(
+<pre data-lang="js"><code><span class="hljs-keyword">const</span> drafted = <span class="hljs-title">Math</span>.<span class="hljs-title">max</span>(
   draft.<span class="hljs-property">updatedAt</span> ? <span class="hljs-title">Date</span>.<span class="hljs-title">parse</span>(draft.<span class="hljs-property">updatedAt</span>) : <span class="hljs-number">0</span>,
   draft.<span class="hljs-property">touchedAt</span> ? <span class="hljs-title">Date</span>.<span class="hljs-title">parse</span>(draft.<span class="hljs-property">touchedAt</span>) : <span class="hljs-number">0</span>,
 );
@@ -161,14 +157,12 @@ order by p.publishedAt desc, p.id desc
 <h2 id="관통하는-것-2">관통하는 것</h2>
 <p>네 번의 사고에 공통점이 있다. 전부 <strong>「정본이 어디인가」를 잘못 알아서</strong> 났다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>사고</th>
-<th>정본이라고 믿은 것</th>
-<th>실제 정본</th>
+<tbody><tr data-head="1">
+<td>사고</td>
+<td>정본이라고 믿은 것</td>
+<td>실제 정본</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>발행일이 배포 시각으로 찍힘</td>
 <td>로컬 DB</td>
 <td>저장소 머리말</td>

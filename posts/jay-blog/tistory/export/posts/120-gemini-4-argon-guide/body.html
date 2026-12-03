@@ -8,13 +8,11 @@
 <h2 id="1-공개는-두-단계로-나뉘었다">1. 공개는 두 단계로 나뉘었다</h2>
 <p>Argon은 한 번에 풀리지 않았다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>날짜 (미국)</th>
-<th>무엇이 열렸나</th>
+<tbody><tr data-head="1">
+<td>날짜 (미국)</td>
+<td>무엇이 열렸나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>9월 30일</td>
 <td>발표. 검증된 사이버 방어 조직(Fairwind Program)에만 제공</td>
 </tr>
@@ -35,13 +33,11 @@
 <h2 id="2-1m-출력-은-입력-사고-출력이-함께-쓰는-창이다">2. '1M 출력'은 입력·사고·출력이 함께 쓰는 창이다</h2>
 <p>발표에서 가장 많이 인용된 문구는 "출력 한도가 64K에서 1M으로 늘었다"였다. 실제 동작은 조금 다르다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>실제</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>실제</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>컨텍스트 창</td>
 <td>1,048,576 토큰. 입력·사고·출력이 함께 쓴다</td>
 </tr>
@@ -69,16 +65,14 @@
 <p>즉 "한 번에 1M 토큰을 출력한다"가 아니라 "별도 실행 방식을 쓰면 남은 창만큼 길게 쓸 수 있다"에 가깝다. 사고 토큰도 같은 창과 같은 출력 한도를 쓴다. 실측에서 <code>high</code>에 <code>max_tokens</code>를 1,024로 두자 1,021 토큰을 사고에 쓰고 빈 응답을 돌려줬다.</p>
 <h2 id="3-가격은-한시적으로-경쟁-모델의-절반이다">3. 가격은 한시적으로 경쟁 모델의 절반이다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>100만 토큰당</th>
-<th>입력</th>
-<th>출력</th>
-<th>캐시 입력</th>
-<th>12월 1일 이후</th>
+<tbody><tr data-head="1">
+<td>100만 토큰당</td>
+<td>입력</td>
+<td>출력</td>
+<td>캐시 입력</td>
+<td>12월 1일 이후</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Standard</td>
 <td>$2.00</td>
 <td>$10.00</td>
@@ -110,16 +104,14 @@
 <h2 id="4-공식-표에서는-19개-중-13개-항목에서-1위다">4. 공식 표에서는 19개 중 13개 항목에서 1위다</h2>
 <p>Google의 모델 카드는 GPT-6 Astra, Claude Fable 5.1, Claude Opus 5.5와 비교했다. Argon은 가장 높은 사고 수준의 수치다. 주요 항목만 옮긴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>벤치마크</th>
-<th>Gemini 4 Argon</th>
-<th>GPT-6 Astra</th>
-<th>Claude Fable 5.1</th>
-<th>Claude Opus 5.5</th>
+<tbody><tr data-head="1">
+<td>벤치마크</td>
+<td>Gemini 4 Argon</td>
+<td>GPT-6 Astra</td>
+<td>Claude Fable 5.1</td>
+<td>Claude Opus 5.5</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Vals Index</td>
 <td><strong>68.9%</strong></td>
 <td>63.1%</td>
@@ -200,16 +192,14 @@
 <h2 id="5-출시-당일-실측-린트는-통과했지만-파드는-하나도-뜨지-않았다">5. 출시 당일 실측: 린트는 통과했지만 파드는 하나도 뜨지 않았다</h2>
 <p>ComputingForGeeks가 출시 당일에 DevOps 작업 세 가지를 모델마다 세 번씩 돌렸다. Kubernetes Deployment 작성, PostgreSQL 백업 스크립트, OpenTofu VPC 구성이다. 결과는 k3s 클러스터에 실제로 배포해서 확인했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>결과</th>
-<th>Argon (기본)</th>
-<th>Argon (high)</th>
-<th>Opus 5.5</th>
-<th>GPT-6.1 Sol</th>
+<tbody><tr data-head="1">
+<td>결과</td>
+<td>Argon (기본)</td>
+<td>Argon (high)</td>
+<td>Opus 5.5</td>
+<td>GPT-6.1 Sol</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>kubeconform·shellcheck·tofu validate</td>
 <td>9/9</td>
 <td>9/9</td>
@@ -250,13 +240,11 @@
 <p>속도는 강점이었다. 기본 설정에서 화면에 보이는 토큰이 초당 258~299개였다. 다만 <code>high</code>에서는 사고 토큰 약 1,400개가 먼저 나와 첫 글자가 12~13초 뒤에 떴다. 짧은 작업에서는 <code>low</code>, <code>medium</code>, 기본값 모두 사고 토큰이 0이었고 <code>high</code>만 실제로 사고했다.</p>
 <h2 id="6-gemini-3-1-pro에서-옮길-때-바뀌는-점">6. Gemini 3.1 Pro에서 옮길 때 바뀌는 점</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>3.1 Pro에서</th>
-<th>Argon에서</th>
+<tbody><tr data-head="1">
+<td>3.1 Pro에서</td>
+<td>Argon에서</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>thinkingBudget</code>, <code>MINIMAL</code> 수준</td>
 <td>Vertex에서 400 오류</td>
 </tr>
@@ -284,13 +272,11 @@
 <p>어려운 요청은 몇 분씩 걸릴 수 있어서 Google은 클라이언트 타임아웃을 15분 이상으로 두라고 권한다. 샘플링 파라미터가 오류 없이 무시된다는 점이 가장 위험하다. 값을 바꿔도 결과가 그대로라는 것을 알아채기 어렵다.</p>
 <h2 id="7-정리-긴-문서와-업무-자동화에는-지금-터미널-코딩에는-아직">7. 정리: 긴 문서와 업무 자동화에는 지금, 터미널 코딩에는 아직</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>이런 경우라면</th>
-<th>판단</th>
+<tbody><tr data-head="1">
+<td>이런 경우라면</td>
+<td>판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>수십만 토큰짜리 문서를 넣고 답을 찾는다</td>
 <td>1M 구간 수치가 가장 좋다. 바로 써 볼 만하다</td>
 </tr>
@@ -320,15 +306,13 @@
 <h3 id="같은-작업을-세-모델에-맡긴-실측">같은 작업을 세 모델에 맡긴 실측</h3>
 <p>일반 공개 다음 날부터 Opus 5.5, GPT-6 Astra와 같은 프롬프트로 비교한 글이 나왔다. 모두 한 번씩 돌린 결과라 편차가 크다는 점을 감안해서 읽는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>실측</th>
-<th>Argon</th>
-<th>Opus 5.5</th>
-<th>GPT-6 Astra</th>
+<tbody><tr data-head="1">
+<td>실측</td>
+<td>Argon</td>
+<td>Opus 5.5</td>
+<td>GPT-6 Astra</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>카트 게임 한 번에 만들기 (API 1회)</td>
 <td>220.6초, $0.31, 9.5/10</td>
 <td>307.6초, $0.64, 32K 토큰에서 잘려 미완성</td>

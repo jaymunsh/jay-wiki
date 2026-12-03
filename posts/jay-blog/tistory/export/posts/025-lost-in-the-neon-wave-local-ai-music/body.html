@@ -5,13 +5,13 @@
 <p>완성한 영상을 먼저 보고 싶다면 아래에서 바로 재생할 수 있다. 네트워크나 브라우저의 쿠키 설정에 따라 임베드가 막힐 수 있으므로 <a href="https://youtu.be/xuWCNbn3vk0">YouTube 원본 링크</a>도 함께 남긴다.</p>
 <div class="youtube-embed"><iframe src="https://www.youtube-nocookie.com/embed/xuWCNbn3vk0" title="YouTube 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h2 id="장르-이름만으로는-원하는-곡을-만들-수-없었다">장르 이름만으로는 원하는 곡을 만들 수 없었다</h2>
 <p>처음 입력한 방향은 다음과 같았다.</p>
-<pre><code class="hljs language-text">Modern Japanese City Pop, Fast-tempo Future Funk,
+<pre data-lang="text"><code>Modern Japanese City Pop, Fast-tempo Future Funk,
 Upbeat Groovy Slap Bass, Talk-singing,
 Deadpan laid-back female vocals, Staccato catchy hook,
 Crisp drum snare, Neon urban nostalgia, 126 BPM
 </code></pre><p>시티팝, 퓨처 펑크, 여성 보컬, 126 BPM처럼 조건을 구체적으로 적었지만 결과가 항상 이 설명을 따르지는 않았다. 시티팝을 요청했는데 일반 팝이나 소울에 가까운 곡이 나오기도 했고, 무심한 여성 보컬을 원했는데 감정이 과하거나 남성처럼 들리는 보컬이 나오기도 했다.</p>
 <p>생성형 음악 모델은 편곡 프로그램처럼 체크리스트를 순서대로 실행하지 않았다. BPM·악기·보컬 성별·창법은 강제 옵션이라기보다 생성 방향에 가까웠다. 그래서 장르 이름을 더 많이 나열하기보다 원하지 않는 결과를 같이 적는 쪽으로 프롬프트를 바꿨다.</p>
-<pre><code class="hljs language-text">dry female vocal
+<pre data-lang="text"><code>dry female vocal
 talk-singing
 restrained delivery
 short staccato phrases
@@ -23,14 +23,12 @@ no cinematic ballad
 <h2 id="minimax-music-3와-ace-step-1-5를-서로-다른-단계에-배치했다">MiniMax Music 3와 ACE-Step 1.5를 서로 다른 단계에 배치했다</h2>
 <p>처음에는 하나의 모델로 짧은 훅부터 최종 곡까지 만들 수 있을 것이라고 생각했다. 실제 결과를 확인하고 나서는 두 모델의 역할을 분리하는 편이 정확했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>사용한 도구</th>
-<th>이번 작업에서 맡긴 일</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>사용한 도구</td>
+<td>이번 작업에서 맡긴 일</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>스타일 탐색</td>
 <td>MiniMax Music 3</td>
 <td>여러 프롬프트로 15초 훅을 만들고 방향을 찾기</td>
@@ -58,20 +56,18 @@ no cinematic ballad
 <h2 id="m1-max에서는-모델을-바로-연결할-수-없었다">M1 Max에서는 모델을 바로 연결할 수 없었다</h2>
 <p>사용한 환경은 Apple Silicon M1 Max와 통합 메모리 64GB를 갖춘 Mac이다. 평소에는 oMLX를 사용했기 때문에 Music 3도 oMLX에서 내려받으면 바로 실행할 수 있을 것으로 생각했다.</p>
 <p>하지만 oMLX는 일반 LLM·VLM을 OpenAI 호환 API 형태로 실행하는 도구에 가깝고, Music 3는 음악 토큰과 RVQ, Flow Matching, 오디오 디코더를 포함한 별도의 생성 경로가 필요했다. 결국 Music 3 생성에는 <code>mlx-audio</code>를 사용했다.</p>
-<pre><code class="hljs language-text">oMLX
+<pre data-lang="text"><code>oMLX
 └─ 일반 LLM·VLM 실행
 
 mlx-audio
 └─ MiniMax Music 3 음악 생성
 </code></pre><p>MiniMax Music 3로 15초 훅을 탐색할 때 사용한 구성은 다음과 같다. 이 표는 최종 2분 음원을 만든 구성과는 구분해서 봐야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>선택</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>선택</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>실행 환경</td>
 <td>Apple Silicon M1 Max, 64GB</td>
 </tr>
@@ -96,13 +92,11 @@ mlx-audio
 <p>다만 이 숫자를 LLM 하나의 크기처럼 읽으면 안 된다. 음악 생성 모델은 언어 모델과 음악 생성부, VAE와 디코더가 함께 동작하므로 디스크 용량만으로 품질이나 실행 난이도를 판단할 수 없다.</p>
 <p>최종 2분 음원은 이 Music 3 구성에서 만든 것이 아니라, 별도로 설치한 ACE-Step 1.5에서 생성했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>최종 구성</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>최종 구성</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>실행 환경</td>
 <td>Apple Silicon M1 Max, 64GB</td>
 </tr>
@@ -127,7 +121,7 @@ mlx-audio
 <p>Lost in the neon wave / No future in sight / Green light blinking / But I'm frozen tonight</p>
 </blockquote>
 <p>처음에는 한국어 가사로 시작했다. <code>도망치고 싶어 나아가고 싶어</code>, <code>멈추고 싶어 걷고 싶어</code>처럼 주제를 직접 표현했지만, 빠른 템포에서 음절이 뭉치고 훅이 길어졌다. 이후 영어의 짧은 문장과 내부 라임을 사용해 발음과 반복성을 우선했다.</p>
-<pre><code class="hljs language-text">No map, no sign / Neon on my mind
+<pre data-lang="text"><code>No map, no sign / Neon on my mind
 Heavy shoes / City blues
 Cold night / Red light
 No reply / No clear sky
@@ -146,14 +140,12 @@ Break down / Hold on / Shine on
 <h2 id="모델-성능은-순수-추론시간보다-한-곡을-고르는-전체-반복시간으로-기록했다">모델 성능은 순수 추론시간보다 한 곡을 고르는 전체 반복시간으로 기록했다</h2>
 <p>이번 실행에서는 생성 명령 앞에 <code>time</code>을 붙이지 않아 순수 추론시간을 분리해 측정하지 못했다. 대신 파일 저장 시각과 실제 작업 흐름을 기준으로 체감 시간을 기록했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>작업</th>
-<th>이번 기록에서 확인한 시간</th>
-<th>의미</th>
+<tbody><tr data-head="1">
+<td>작업</td>
+<td>이번 기록에서 확인한 시간</td>
+<td>의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>15초 테스트 1회</td>
 <td>약 15분</td>
 <td>생성·청취·프롬프트 수정까지 포함한 반복 간격</td>
@@ -182,7 +174,7 @@ Break down / Hold on / Shine on
 <p>완전한 애니메이션 MV 대신, 곡의 분위기에 맞는 일러스트 위에 가사를 정확한 타이밍으로 보여주는 리릭 비디오를 만든다.</p>
 </blockquote>
 <p>영상의 시각적 기준은 비에 젖은 도시, 파란색과 자홍색 네온, 빨간 신호등, 뒷모습만 보이는 여성 캐릭터였다. 이 기준으로 다음 여덟 장면을 만들었다.</p>
-<pre><code class="hljs language-text">01. 빨간 신호등 앞을 걷는 장면
+<pre data-lang="text"><code>01. 빨간 신호등 앞을 걷는 장면
 02. 넓은 교차로
 03. 네온이 가득한 도심
 04. 편의점과 골목
@@ -194,7 +186,7 @@ Break down / Hold on / Shine on
 <h2 id="whisper와-ffmpeg로-가사-싱크를-다시-맞췄다">Whisper와 FFmpeg로 가사 싱크를 다시 맞췄다</h2>
 <p>처음에는 눈대중으로 자막 시간을 정해 5초와 10초짜리 테스트 영상을 만들었다. 하지만 실제 보컬과 자막이 어긋나면서 영상이 어색해졌다.</p>
 <p>최종 음원을 음성 인식 모델로 분석해 문장별 시작·종료 시간을 추출하고, 자동 인식 결과를 원래 가사와 대조해 직접 교정했다.</p>
-<pre><code class="hljs language-text">00:00.65 - 00:03.14  No map, no sign
+<pre data-lang="text"><code>00:00.65 - 00:03.14  No map, no sign
 00:03.78 - 00:07.20  Neon on my mind
 00:08.28 - 00:10.42  Heavy shoes, city blues
 ...
@@ -223,13 +215,11 @@ Break down / Hold on / Shine on
 
 <p>이번 글에서 AI 음악 결과물 전체의 권리를 단정하려는 것은 아니다. 실제 판단은 사용한 도구의 이용약관, 입력한 데이터, 사람이 한 창작·편집의 정도, 공개와 이용 방식에 따라 달라질 수 있다. 그래서 이번 작업에서는 곡 전체를 등록한다고 보기보다, 사람이 직접 창작한 부분이 가장 분명한 영어 가사를 별도 저작물로 등록하는 방안을 검토했다. 다만 최종적으로는 별도의 저작권 등록을 진행하지 않기로 했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>이번 작품에서 정리한 내용</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>이번 작품에서 정리한 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>등록 검토 대상</td>
 <td><code>Lost in the Neon Wave</code> 영어 가사</td>
 </tr>

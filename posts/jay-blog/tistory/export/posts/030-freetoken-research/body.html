@@ -24,14 +24,12 @@
 </blockquote>
 <p>그 결과:</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>하드웨어</th>
-<th>달성한 것</th>
-<th>필요한 호스트 RAM</th>
+<tbody><tr data-head="1">
+<td>하드웨어</td>
+<td>달성한 것</td>
+<td>필요한 호스트 RAM</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>8GB 노트북 GPU (RTX 4060 Laptop)</td>
 <td>35B MoE 모델 @ <strong>39.3 tok/s</strong></td>
 <td>32 GiB</td>
@@ -121,13 +119,11 @@
 <p>인접 토큰들은 라우팅이 크게 겹친다(routing locality). llama.cpp처럼 로딩 시점에 고정하지 않고, <strong>모든 MoE 레이어가 공유하는 단일 LRU 캐시가 라우터 선택을 실시간 따라간다.</strong> 대부분의 라우팅 접근이 VRAM 히트로 해결되고, 잔여 미스만 q* 정책으로 처리된다.</p>
 <p>실측(동일 캐시 용량, Qwen3.6 풀의 37%): decode 중 expert 읽기 미스율 — (DSV4-Flash 수치와 검증 조건 상세는 7-4에서 다룬다)</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>엔진</th>
-<th>미스율</th>
+<tbody><tr data-head="1">
+<td>엔진</td>
+<td>미스율</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>FreeToken (global LRU)</strong></td>
 <td><strong>16%</strong></td>
 </tr>
@@ -157,15 +153,13 @@
 <p>논문의 평가 세팅부터 정리하면: <strong>모델 3종</strong>(Qwen3.6-35B-A3B, DeepSeek-V4-Flash, GLM-5.2) × <strong>머신 6종</strong>(8GB 노트북 → RTX PRO 6000 워크스테이션) × <strong>실제 에이전틱 워크로드 4종</strong>(W1~W4), 비교 대상은 <strong>llama.cpp, Ollama, KTransformers, MoE-Infinity</strong>. 가중치 포맷까지 완전히 동일하게 맞춰 비교했다(Qwen3.6는 전 엔진 BF16, DSV4-Flash는 전 엔진이 네이티브 MXFP4 expert 블록을 bit-exactly 소비).</p>
 <h3 id="7-0-평가에-쓰인-하드웨어-매트릭스">7-0. 평가에 쓰인 하드웨어 매트릭스</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>시스템</th>
-<th>GPU</th>
-<th>호스트 RAM</th>
-<th>시연 모델</th>
+<tbody><tr data-head="1">
+<td>시스템</td>
+<td>GPU</td>
+<td>호스트 RAM</td>
+<td>시연 모델</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>노트북</td>
 <td>RTX 4060 Laptop (8GB, PCIe x8)</td>
 <td>32 GiB</td>
@@ -205,15 +199,13 @@
 <h3 id="7-1-디코드-처리량-기존-엔진-적용-전-vs-freetoken-적용-후">7-1. 디코드 처리량: 기존 엔진(적용 전) vs FreeToken(적용 후)</h3>
 <p><strong>RTX 5090에서의 절대치와 배율 (워크로드 W1~W4):</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>기존/비교 기준</th>
-<th>FreeToken</th>
-<th>변화</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>기존/비교 기준</td>
+<td>FreeToken</td>
+<td>변화</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen3.6-35B-A3B (BF16)</td>
 <td>논문은 워크로드별 baseline 절대값 대신 배율만 공개</td>
 <td><strong>77–83 tok/s</strong></td>
@@ -228,13 +220,11 @@
 </tbody></table></div>
 <p><strong>머신을 바꿔도 패턴이 동일 (W2 반복, 최강 baseline 대비):</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>머신</th>
-<th>FreeToken 우위</th>
+<tbody><tr data-head="1">
+<td>머신</td>
+<td>FreeToken 우위</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>RTX 3090</td>
 <td>1.3배</td>
 </tr>
@@ -269,14 +259,12 @@
 <h3 id="7-2-꼬리-지연-tail-ttft-사용-가능-여부-의-차이">7-2. 꼬리 지연(Tail TTFT): "사용 가능 여부"의 차이</h3>
 <p>평균보다 꼬리가 엔진을 가른다. 에이전트 클라이언트의 실제 타임아웃 기준과 겹쳐보면:</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>엔진</th>
-<th>최악 턴 TTFT (테스트 매트릭스 어딘가에서)</th>
-<th>판정</th>
+<tbody><tr data-head="1">
+<td>엔진</td>
+<td>최악 턴 TTFT (테스트 매트릭스 어딘가에서)</td>
+<td>판정</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>FreeToken</strong></td>
 <td><strong>모든 셀에서 &lt; 44초</strong></td>
 <td>사용 가능</td>
@@ -303,15 +291,13 @@
 <h3 id="7-3-에이전틱-워크로드에서의-성능-저하-폭">7-3. 에이전틱 워크로드에서의 성능 저하 폭</h3>
 <p>문맥 편집이 심해질수록(W1 단일턴 → W2/W3/W4 멀티턴 에이전틱):</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>엔진</th>
-<th>W1 단일턴 기준</th>
-<th>W2/W3/W4 멀티턴</th>
-<th>변화</th>
+<tbody><tr data-head="1">
+<td>엔진</td>
+<td>W1 단일턴 기준</td>
+<td>W2/W3/W4 멀티턴</td>
+<td>변화</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>FreeToken</strong></td>
 <td>100%</td>
 <td><strong>88% 이상</strong></td>
@@ -328,15 +314,13 @@
 <h3 id="7-4-원인-진단-expert-캐시-미스율">7-4. 원인 진단: expert 캐시 미스율</h3>
 <p>같은 VRAM, 같은 라우팅 트레이스를 재생해 캐시 정책만 비교한 결과 (RTX 5090 캐시 용량 기준):</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>엔진 (캐시 정책)</th>
-<th>Qwen3.6 미스율</th>
-<th>DSV4-Flash 미스율</th>
-<th>FreeToken 대비</th>
+<tbody><tr data-head="1">
+<td>엔진 (캐시 정책)</td>
+<td>Qwen3.6 미스율</td>
+<td>DSV4-Flash 미스율</td>
+<td>FreeToken 대비</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>FreeToken (공유 LRU)</strong></td>
 <td><strong>16%</strong></td>
 <td><strong>39%</strong></td>
@@ -359,15 +343,13 @@
 <h3 id="7-5-프론티어-티어-glm-5-2-753b">7-5. 프론티어 티어 (GLM-5.2, 753B)</h3>
 <p>RTX PRO 6000 1장 + 512 GiB 호스트:</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>FreeToken</th>
-<th>llama.cpp</th>
-<th>KTransformers</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>FreeToken</td>
+<td>llama.cpp</td>
+<td>KTransformers</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>디코드</td>
 <td><strong>14.9 tok/s</strong></td>
 <td>7.3 tok/s</td>
@@ -388,7 +370,7 @@
 <hr />
 <h2 id="8-직접-써보기-설치와-cli">8. 직접 써보기 — 설치와 CLI</h2>
 <p>요구사항: Linux x86_64 + NVIDIA GPU (RTX 30/40/50 시리즈 네이티브 지원), 드라이버 r580+ (CUDA 13). Windows/Linux GUI 앱은 flashml.ai에서.</p>
-<pre><code class="hljs language-bash"><span class="hljs-comment"># PyPI 설치 (uv 권장)</span>
+<pre data-lang="bash"><code><span class="hljs-comment"># PyPI 설치 (uv 권장)</span>
 uv pip install <span class="hljs-string">"freetoken[accel]"</span>
 
 <span class="hljs-comment"># 소스 설치</span>
@@ -396,7 +378,7 @@ git <span class="hljs-built_in">clone</span> https://github.com/FlashML-org/Free
 uv venv &amp;&amp; <span class="hljs-built_in">source</span> .venv/bin/activate
 uv pip install -e <span class="hljs-string">".[accel]"</span>
 </code></pre><p>기본 사용:</p>
-<pre><code class="hljs language-bash"><span class="hljs-comment"># 서버 기동 (OpenAI/Anthropic 호환 API, 포트 1919)</span>
+<pre data-lang="bash"><code><span class="hljs-comment"># 서버 기동 (OpenAI/Anthropic 호환 API, 포트 1919)</span>
 ft serve --model ~/models/Qwen3.6-35B-A3B
 
 <span class="hljs-comment"># 터미널 채팅</span>
@@ -406,16 +388,14 @@ ft shell
 ft launch claude
 </code></pre><p>주목할 만한 디테일: <code>ft launch</code>는 자식 프로세스에서 <code>ANTHROPIC_API_KEY</code>, <code>OPENAI_API_KEY</code> 등을 <strong>삭제</strong>해서 에이전트가 몰래 유료 클라우드 엔드포인트로 폴백하는 걸 차단한다.</p>
 <p>MoE 백엔드 선택:</p>
-<pre><code class="hljs language-bash">ft bench bw          <span class="hljs-comment"># 머신의 B_P(PCIe) vs B_H(CPU) 실측 프로파일 생성</span>
+<pre data-lang="bash"><code>ft bench bw          <span class="hljs-comment"># 머신의 B_P(PCIe) vs B_H(CPU) 실측 프로파일 생성</span>
 ft serve --model ... --moe-backend auto   <span class="hljs-comment"># 프로파일 있으면 hybrid 추천</span>
 </code></pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>백엔드</th>
-<th>동작</th>
+<tbody><tr data-head="1">
+<td>백엔드</td>
+<td>동작</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>fused</code></td>
 <td>expert 전체 GPU 상주 (VRAM 충분할 때)</td>
 </tr>
@@ -460,15 +440,13 @@ ft serve --model ... --moe-backend auto   <span class="hljs-comment"># 프로파
 <h4>사례를 먼저 한 표로 보기</h4>
 <p>FreeToken의 실사용 자료는 성공한 숫자만 모아 보면 오해하기 쉽다. 아래처럼 <strong>성공·성능 편차·실패를 한 표에 놓고</strong> 읽는 편이 낫다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>사례</th>
-<th>환경</th>
-<th>비교 전 → 후/경계</th>
-<th>이 사례가 말해 주는 것</th>
+<tbody><tr data-head="1">
+<td>사례</td>
+<td>환경</td>
+<td>비교 전 → 후/경계</td>
+<td>이 사례가 말해 주는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><a href="https://gall.dcinside.com/mgallery/board/view/?id=sff&amp;no=1710123">SFF 커뮤니티 실측</a></td>
 <td>RTX 4060 Laptop 8GB · RAM 64GB · Ornith 35B IQ3_S</td>
 <td>llama.cpp CPU <strong>11.08 → FreeToken 46.7~50.1 tok/s</strong> (<strong>4.2~4.5배</strong>)</td>
@@ -508,15 +486,13 @@ ft serve --model ... --moe-backend auto   <span class="hljs-comment"># 프로파
 <h3 id="10-2-논문-수치와-실제-사용기를-분리해서-읽기">10-2. 논문 수치와 실제 사용기를 분리해서 읽기</h3>
 <p>현재 공개 자료의 증거 수준은 다음처럼 나누는 것이 안전하다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>자료</th>
-<th>강점</th>
-<th>한계</th>
-<th>글에서의 역할</th>
+<tbody><tr data-head="1">
+<td>자료</td>
+<td>강점</td>
+<td>한계</td>
+<td>글에서의 역할</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>FreeToken 논문</td>
 <td>모델·머신·워크로드 매트릭스가 가장 넓다</td>
 <td>독립 재현 수가 아직 적다</td>
@@ -545,15 +521,13 @@ ft serve --model ... --moe-backend auto   <span class="hljs-comment"># 프로파
 <h3 id="10-3-선행-기술-ktransformers의-실전-사례는-어디까지-참고할까">10-3. 선행 기술 KTransformers의 실전 사례는 어디까지 참고할까</h3>
 <p>FreeToken과 같은 RAM 오프로딩 계열이 실전에서 보인 방향성을 확인하는 데는 KTransformers 사례가 도움 된다. 다만 서로 다른 엔진·모델·하드웨어를 비교한 자료이므로 FreeToken의 성능을 직접 증명하는 근거는 아니다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>사례</th>
-<th>구성</th>
-<th>관측된 결과</th>
-<th>주의할 점</th>
+<tbody><tr data-head="1">
+<td>사례</td>
+<td>구성</td>
+<td>관측된 결과</td>
+<td>주의할 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><a href="https://www.ahmadosman.com/blog/r1-ktransformers-inference-livestream/">Osman 라이브 실증</a></td>
 <td>14× RTX 3090 · EPYC 7713 · RAM 512GB · DeepSeek R1 671B</td>
 <td>prompt eval이 llama.cpp보다 약 15배</td>
@@ -590,14 +564,12 @@ ft serve --model ... --moe-backend auto   <span class="hljs-comment"># 프로파
 <h2 id="11-기술-계보-속에서의-freetoken">11. 기술 계보 속에서의 FreeToken</h2>
 <p>이전 글에서 정리한 계보에 대입하면:</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>세대</th>
-<th>접근</th>
-<th>한계</th>
+<tbody><tr data-head="1">
+<td>세대</td>
+<td>접근</td>
+<td>한계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>llama.cpp</td>
 <td>레이어 물리 분할 + mmap</td>
 <td>CPU 구간에서 GPU 유휴, 정적 배치</td>

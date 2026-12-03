@@ -5,7 +5,7 @@
 <p>이 글에서는 사람이 worktree를 어떻게 쓰는지부터 살펴보고, 에이전트에게 왜 worktree가 편의 기능을 넘어 격리 장치가 되는지 정리한다. 마지막에는 같은 핫픽스 상황을 사람과 에이전트가 처리하는 흐름을 나란히 비교한다.</p>
 <h2 id="worktree는-브랜치마다-작업-폴더를-하나-더-주는-기능이다">Worktree는 브랜치마다 작업 폴더를 하나 더 주는 기능이다</h2>
 <p>브랜치를 전환한다는 것은 한 벌의 작업 디렉터리를 통째로 갈아끼우는 일이다. 반면 worktree는 작업 디렉터리를 여러 벌 두고 각각에 브랜치를 배정한다. 커밋 히스토리와 오브젝트를 담은 Git 저장소는 공유하므로 전체 저장소를 다시 클론하는 것보다 가볍다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-comment"># 로그인 기능 작업 중 긴급 핫픽스 공간을 만든다</span>
+<pre data-lang="bash"><code><span class="hljs-comment"># 로그인 기능 작업 중 긴급 핫픽스 공간을 만든다</span>
 git worktree add ../myapp-hotfix -b hotfix/login main
 <span class="hljs-built_in">cd</span> ../myapp-hotfix
 
@@ -14,13 +14,11 @@ git worktree add ../myapp-hotfix -b hotfix/login main
 git worktree remove ../myapp-hotfix
 </code></pre><p>핵심 명령은 세 가지다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>명령</th>
-<th>역할</th>
+<tbody><tr data-head="1">
+<td>명령</td>
+<td>역할</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>worktree add</td>
 <td>새 작업 폴더와 브랜치 생성</td>
 </tr>
@@ -37,14 +35,12 @@ git worktree remove ../myapp-hotfix
 <h2 id="사람은-작업-맥락을-분리하기-위해-worktree를-쓴다">사람은 작업 맥락을 분리하기 위해 worktree를 쓴다</h2>
 <p>사람이 worktree를 쓰는 상황은 대체로 네 가지다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>상황</th>
-<th>worktree 없이 하면</th>
-<th>worktree로 하면</th>
+<tbody><tr data-head="1">
+<td>상황</td>
+<td>worktree 없이 하면</td>
+<td>worktree로 하면</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>기능 개발 중 긴급 핫픽스</td>
 <td>stash → 브랜치 전환 → 수정 → 복귀</td>
 <td>새 폴더에서 수정 후 원래 작업으로 복귀</td>
@@ -67,7 +63,7 @@ git worktree remove ../myapp-hotfix
 </tbody></table></div>
 <p>핵심은 <strong>작업 맥락이 폴더 단위로 분리된다</strong>는 점이다. IDE 창, 실행 중인 서버, 빌드 산출물과 브랜치가 한 작업 공간에 묶인다.</p>
 <p>worktree는 영구 보관소가 아니다. 독립적으로 테스트를 통과한 변경은 커밋하고, main에 머지하거나 PR을 만든 뒤, worktree와 브랜치를 정리해야 한다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> ../myapp-hotfix
+<pre data-lang="bash"><code><span class="hljs-built_in">cd</span> ../myapp-hotfix
 git add .
 git commit -m <span class="hljs-string">"fix: 로그인 검증 우회 수정"</span>
 
@@ -87,14 +83,12 @@ git branch -d hotfix/login
 </ul>
 <p>세션마다 worktree를 하나씩 주면 이 문제가 구조적으로 줄어든다. 브랜치, diff, 커밋, 테스트 결과가 작업별로 분리된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>특성</th>
-<th>사람</th>
-<th>에이전트</th>
+<tbody><tr data-head="1">
+<td>특성</td>
+<td>사람</td>
+<td>에이전트</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>현실적인 동시 작업 수</td>
 <td>1~2개</td>
 <td>여러 작업을 병렬로 시도</td>
@@ -124,7 +118,7 @@ git branch -d hotfix/login
     B --&gt; D["에이전트 터미널"]
     B --&gt; E["브라우저·실행 환경"]
     B --&gt; F["상태·코멘트·작업 계보"]</pre><h3 id="생성과-실행을-하나의-작업으로-묶는다">생성과 실행을 하나의 작업으로 묶는다</h3>
-<pre><code class="hljs language-bash">orca worktree create --name fix-login --no-parent \
+<pre data-lang="bash"><code>orca worktree create --name fix-login --no-parent \
   --agent codex --prompt <span class="hljs-string">"로그인 버그 수정"</span> --json
 </code></pre><p>사람이 직접 하던 다음 과정이 하나의 작업 생성 흐름으로 묶인다.</p>
 <ol>
@@ -137,14 +131,14 @@ git branch -d hotfix/login
 <h3 id="작업-사이의-계보를-기록한다">작업 사이의 계보를 기록한다</h3>
 <p>Orca는 현재 작업 위에 쌓는 stacked 작업과 독립적인 작업을 구분한다. Git만으로도 브랜치 관계는 표현할 수 있지만, 여러 에이전트가 만든 작업의 부모·자식 관계를 작업 카드에서 보여주면 사람이 전체 흐름을 파악하기 쉬워진다.</p>
 <h3 id="worktree가-상태판이-된다">worktree가 상태판이 된다</h3>
-<pre><code class="hljs language-bash">orca worktree <span class="hljs-built_in">set</span> --worktree active \
+<pre data-lang="bash"><code>orca worktree <span class="hljs-built_in">set</span> --worktree active \
   --comment <span class="hljs-string">"수정 완료; 통합 테스트 실행 중"</span>
 
 orca worktree <span class="hljs-built_in">set</span> --worktree active \
   --workspace-status in-review
 </code></pre><p>에이전트가 재현, 원인 파악, 수정, 검증, 막힘 같은 상태를 worktree에 남기면 worktree 카드는 상태 화이트보드가 된다. 사람이 각 터미널을 돌아다니며 물어보지 않아도 작업 목록에서 현재 상태를 확인할 수 있다.</p>
 <h3 id="예약-작업은-깨끗한-worktree를-반복해서-사용한다">예약 작업은 깨끗한 worktree를 반복해서 사용한다</h3>
-<pre><code class="hljs language-bash">orca automations create --name <span class="hljs-string">"매일 코드 점검"</span> \
+<pre data-lang="bash"><code>orca automations create --name <span class="hljs-string">"매일 코드 점검"</span> \
   --trigger daily --<span class="hljs-keyword">time</span> 09:00 \
   --prompt <span class="hljs-string">"열린 PR 검토"</span> --provider codex --repo <span class="hljs-built_in">id</span>:&lt;repoId&gt;
 </code></pre><p>예약 작업을 worktree와 연결하면 매 실행마다 깨끗한 작업 공간을 만들 수 있다. 사람에게는 매번 폴더를 새로 만드는 일이 번거롭지만, 에이전트에게는 이전 실행의 잔여 상태가 없는 환경이 오히려 안전하다.</p>
@@ -155,7 +149,7 @@ orca worktree <span class="hljs-built_in">set</span> --worktree active \
 </blockquote>
 <p>현재 폴더에는 아직 커밋하지 않은 리팩토링 변경이 남아 있다. 리팩토링을 버릴 수도 없고, 핫픽스를 기다리게 할 수도 없다.</p>
 <h3 id="사람은-핫픽스-폴더를-직접-만든다">사람은 핫픽스 폴더를 직접 만든다</h3>
-<pre><code class="hljs language-bash">git worktree add ../myapp-hotfix -b hotfix/payment-error main
+<pre data-lang="bash"><code>git worktree add ../myapp-hotfix -b hotfix/payment-error main
 <span class="hljs-built_in">cd</span> ../myapp-hotfix
 npm install
 npm <span class="hljs-built_in">test</span>
@@ -174,20 +168,18 @@ git rebase main
 </code></pre><p>사람의 몫은 작업 우선순위를 판단하고, 격리 공간을 만들고, 테스트가 끝난 시점을 알아보고, 머지한 뒤 기존 브랜치에 main을 반영하는 것이다. 명령 입력보다 상태와 순서를 기억하는 일이 더 중요하다.</p>
 <h3 id="에이전트는-작업-생성부터-상태-보고까지-이어-간다">에이전트는 작업 생성부터 상태 보고까지 이어 간다</h3>
 <p>이번에는 Orca를 통해 Codex에게 같은 작업을 전달한다.</p>
-<pre><code class="hljs language-bash">orca worktree create --name payment-error-fix --no-parent \
+<pre data-lang="bash"><code>orca worktree create --name payment-error-fix --no-parent \
   --agent codex \
   --prompt <span class="hljs-string">"결제 실패 시 에러 메시지가 노출되지 않는 버그 수정.
 먼저 재현 테스트를 작성하고, 수정 후 전체 테스트를 통과시켜라."</span> --json
 </code></pre><p>작업은 다음처럼 흘러간다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>시각</th>
-<th>주체</th>
-<th>일어나는 일</th>
+<tbody><tr data-head="1">
+<td>시각</td>
+<td>주체</td>
+<td>일어나는 일</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>16:05</td>
 <td>Orca</td>
 <td>main 기준 worktree와 hotfix 브랜치 생성</td>
@@ -231,14 +223,12 @@ git rebase main
 <p>사람의 진행 상황은 머릿속에 남기 쉽다. 에이전트 환경에서는 worktree 카드가 작업 상태판이 된다. 사람은 각 세션의 상세 대화를 모두 읽지 않고도 어느 작업이 막혔고 어느 작업이 리뷰 대기인지 확인할 수 있다.</p>
 <h3 id="두-방식의-차이는-작업-경계에서-드러난다">두 방식의 차이는 작업 경계에서 드러난다</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>사람 방식</th>
-<th>에이전트 방식</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>사람 방식</td>
+<td>에이전트 방식</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>격리 공간 확보</td>
 <td>git worktree add 직접 입력</td>
 <td>worktree 생성과 에이전트 실행을 함께 처리</td>
@@ -276,14 +266,12 @@ git rebase main
 <h2 id="사람의-역할은-작업보다-작업-공간-관리에-가까워진다">사람의 역할은 작업보다 작업 공간 관리에 가까워진다</h2>
 <p>에이전트 도구들이 worktree를 기본값으로 삼는다는 것은 worktree의 역할이 바뀌고 있다는 신호다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>관점</th>
-<th>사람 중심</th>
-<th>에이전트 포함</th>
+<tbody><tr data-head="1">
+<td>관점</td>
+<td>사람 중심</td>
+<td>에이전트 포함</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>용도</td>
 <td>브랜치 전환의 고통 완화</td>
 <td>에이전트 작업의 격리 단위</td>

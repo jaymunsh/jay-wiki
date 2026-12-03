@@ -32,14 +32,12 @@
     CI --&gt; R</pre><p>그림은 논리 구조다. 초기에는 큐와 실행 상태를 관리형 PostgreSQL에 저장하고 작업 워커를 붙여 운영할 수 있다.
 소비자가 늘고 이벤트 재처리·장기 보관 요구가 커지면 전용 메시지 브로커로 확장한다. 분리 비용을 감당할 이유가 생겼을 때 옮긴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구성 요소</th>
-<th>초기 선택 예시</th>
-<th>이 회사에서 필요한 이유</th>
+<tbody><tr data-head="1">
+<td>구성 요소</td>
+<td>초기 선택 예시</td>
+<td>이 회사에서 필요한 이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>고객 웹·업무 화면</td>
 <td>Next.js·TypeScript</td>
 <td>상품 페이지, 검색, 운영 화면을 공통 언어로 개발한다</td>
@@ -86,14 +84,12 @@
 <p>모드라인에는 실행 목적이 다른 하네스가 있다. 개발용은 코드와 테스트 환경을 사용하고, 직원 업무용은 상품·분석 도구를 사용한다.
 고객에게 노출되는 스타일 상담은 별도의 짧은 응답 예산과 고객 범위 권한을 갖는다. 공통 라이브러리는 공유하되 자격증명과 실행 큐는 구분한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>하네스 구성</th>
-<th>개발 업무에 적용</th>
-<th>상품·고객 업무에 적용</th>
+<tbody><tr data-head="1">
+<td>하네스 구성</td>
+<td>개발 업무에 적용</td>
+<td>상품·고객 업무에 적용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>작업 계약</td>
 <td>이슈, 완료 조건, 변경 가능 범위</td>
 <td>상품 ID, 필수 속성, 결과 형식</td>
@@ -151,14 +147,12 @@
 <p>실행 흐름은 <code>자료 수집 → 속성 추출 → 스키마 검사 → 기존 상품 대조 → 설명 초안 → 담당자 검수</code>로 고정한다.
 각 단계가 통과해야 다음으로 가며, 한 품목의 자료가 부족해도 다른 품목의 작업은 계속한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>결과 필드</th>
-<th>예시</th>
-<th>검증 방법</th>
+<tbody><tr data-head="1">
+<td>결과 필드</td>
+<td>예시</td>
+<td>검증 방법</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>상품 식별</td>
 <td><code>product_id</code>, 원본 자료 버전</td>
 <td>존재하는 상품과 정확한 버전인지 확인</td>
@@ -217,14 +211,12 @@
 <p>이 하네스는 조건 해석 후 추천 후보 도구를 호출하고, 반환된 상품 ID 안에서 결과를 구성한다. 가격은 가격 서비스에서,
 사이즈별 구매 가능 상태는 재고 서비스에서 읽는다. 모델이 제시한 상품 ID와 수치도 응답 전에 서버가 검증한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>고객 요구</th>
-<th>시스템이 사용하는 데이터</th>
-<th>답변의 범위</th>
+<tbody><tr data-head="1">
+<td>고객 요구</td>
+<td>시스템이 사용하는 데이터</td>
+<td>답변의 범위</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>출근용 셔츠를 찾는다</td>
 <td>소재·핏·두께·카테고리</td>
 <td>확인된 속성에 근거한 후보와 설명</td>
@@ -262,13 +254,11 @@
 <p>예약이 만료된 뒤 결제 성공을 확인하는 경우도 처리해야 한다. 재고를 다시 확보할 수 있으면 정책에 따라 주문을 이어가고,
 확보할 수 없으면 취소·환불 절차를 실행한다. 외부 결제와 내부 재고를 하나의 DB 트랜잭션으로 묶을 수 없기 때문에 필요한 보상 처리다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>회사가 지켜야 할 조건</th>
-<th>시스템에서 강제하는 방식</th>
+<tbody><tr data-head="1">
+<td>회사가 지켜야 할 조건</td>
+<td>시스템에서 강제하는 방식</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>같은 구매 요청이 중복 주문을 만들지 않는다</td>
 <td>사용자 범위의 멱등 키, 요청 내용 비교, 유일 제약</td>
 </tr>
@@ -313,7 +303,7 @@
 수정할 범위가 함께 전달된다. 업무 요청 ID와 실행 ID를 연결해 두면 나중에 검토자가 변경 이유를 거슬러 올라갈 수 있다.</p>
 <p>아래는 모드라인이 설계한 작업 계약 예시다. 특정 프레임워크에서 그대로 실행하는 설정 파일은 아니며, 이 필드를 읽고 강제하는
 실행기를 구현한다는 전제다. 비용과 시간 한도는 실험을 시작하기 위한 가정이다.</p>
-<pre><code class="hljs language-yaml"><span class="hljs-attr">task_id:</span> <span class="hljs-string">H-F26-012</span>
+<pre data-lang="yaml"><code><span class="hljs-attr">task_id:</span> <span class="hljs-string">H-F26-012</span>
 <span class="hljs-attr">request_id:</span> <span class="hljs-string">DEV-F26-012</span>
 <span class="hljs-attr">owner:</span> <span class="hljs-string">storefront-team</span>
 <span class="hljs-attr">goal:</span> <span class="hljs-string">사이즈별</span> <span class="hljs-string">구매</span> <span class="hljs-string">가능</span> <span class="hljs-string">상태와</span> <span class="hljs-string">실측을</span> <span class="hljs-string">표시한다</span>
@@ -374,13 +364,11 @@
     I --&gt; J[결과 확인과 실행 종료]</pre><p>작업 테이블에는 입력 버전, 정책 버전, 상태와 예산 사용량을 저장한다. 각 시도는 별도 ID를 가지며, 워커는 임대 시간과
 heartbeat로 살아 있음을 알린다. 워커가 사라지면 다른 워커가 작업을 인계하되 이미 끝난 외부 변경을 재실행하지 않게 확인한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>저장하는 정보</th>
-<th>필요한 이유</th>
+<tbody><tr data-head="1">
+<td>저장하는 정보</td>
+<td>필요한 이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>실행·작업·시도 ID</td>
 <td>동일 업무의 재실행과 서로 다른 업무를 구분한다</td>
 </tr>
@@ -420,14 +408,12 @@ heartbeat로 살아 있음을 알린다. 워커가 사라지면 다른 워커가
 <p>처음에는 구현 에이전트 하나와 검증 도구를 연결한다. 병렬 에이전트를 추가하는 조건은 독립된 변경 범위가 있고 검토와 통합이
 그 속도를 받아줄 수 있다는 것이다. 같은 파일을 여러 에이전트가 함께 고치게 하면 충돌 정리에 사람이 더 오래 걸릴 수 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>개발 업무</th>
-<th>에이전트의 결과</th>
-<th>사람이 확인할 판단</th>
+<tbody><tr data-head="1">
+<td>개발 업무</td>
+<td>에이전트의 결과</td>
+<td>사람이 확인할 판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>요구사항 정리</td>
 <td>영향받는 화면·API·데이터 목록</td>
 <td>고객 가치, 제외 범위, 정책 충돌</td>
@@ -469,14 +455,12 @@ heartbeat로 살아 있음을 알린다. 워커가 사라지면 다른 워커가
 모드라인에서는 다음처럼 실제 업무 결과에 대응시킨다.
 <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Demystifying evals for AI agents</a></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>대상</th>
-<th>자동으로 검사할 조건</th>
-<th>추가로 확인할 항목</th>
+<tbody><tr data-head="1">
+<td>대상</td>
+<td>자동으로 검사할 조건</td>
+<td>추가로 확인할 항목</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>상품 설명</td>
 <td>필수값·단위·상품 ID, 근거 없는 수치</td>
 <td>표현의 정확성, 브랜드 톤</td>
@@ -519,14 +503,12 @@ heartbeat로 살아 있음을 알린다. 워커가 사라지면 다른 워커가
 <p>검증을 통과한 변경은 테스트 환경에서 실제 여정을 확인하고, 담당자가 승인한 산출물로 배포한다. 이후 일부 고객에게 먼저
 노출해 오류율과 지연 시간을 확인하며 범위를 늘린다. 실험 그룹과 점진 배포 그룹을 구분해 분석이 섞이지 않게 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>문제가 생긴 위치</th>
-<th>고객 서비스의 동작</th>
-<th>개발팀의 대응</th>
+<tbody><tr data-head="1">
+<td>문제가 생긴 위치</td>
+<td>고객 서비스의 동작</td>
+<td>개발팀의 대응</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>상품 초안 생성 지연</td>
 <td>기존 판매 상품은 계속 노출</td>
 <td>큐와 실패 품목을 확인하고 재처리</td>
@@ -566,7 +548,7 @@ heartbeat로 살아 있음을 알린다. 워커가 사라지면 다른 워커가
 <p>이 중 AI를 사용하는 작업의 비용은 별도로 아래처럼 계산할 수 있다. 전체 업무 효율과 모델 실행 비용을 같은 지표로 취급하지 않는다.</p>
 <p>하네스 도입 비용에는 모델 사용료, 격리 환경, CI, 저장·관측, 사람 검토와 재작업 시간이 들어간다.
 개발 총괄은 모델 단가를 낮추는 일과 회사가 쓸 수 있는 결과를 싸게 만드는 일을 함께 봐야 한다.</p>
-<pre><code class="hljs language-text">채택 결과당 비용 =
+<pre data-lang="text"><code>채택 결과당 비용 =
   (모델 + 실행 환경 + CI + 검토 인건비 + 재작업 비용)
   / 실제로 채택한 결과 수
 </code></pre><p>가령 100건을 실행해 80건을 채택했다고 가정한다. 모델 비용 200달러, 실행·CI 비용 80달러, 검토 10시간과 재작업 4시간에
@@ -574,13 +556,11 @@ heartbeat로 살아 있음을 알린다. 워커가 사라지면 다른 워커가
 <p>이때 모델 호출 비용만 100달러 줄이는 것보다 검토가 오래 걸리는 이유를 찾는 편이 유리할 수 있다. 근거가 없는 PR 설명,
 너무 큰 변경 단위, 잘못된 요구사항이 반복된다면 맥락과 작업 계약부터 고친다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>절감 방법</th>
-<th>모드라인에 적용하는 방식</th>
+<tbody><tr data-head="1">
+<td>절감 방법</td>
+<td>모드라인에 적용하는 방식</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>중복 처리 줄이기</td>
 <td>상품 자료 해시와 정책 버전이 같으면 기존 결과 재사용</td>
 </tr>

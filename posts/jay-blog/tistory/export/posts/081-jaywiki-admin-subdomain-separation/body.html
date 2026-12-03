@@ -9,15 +9,13 @@
 <p>이번 분리는 새 애플리케이션을 하나 더 만든 것은 아니다. Next.js, Spring Boot, PostgreSQL과 MinIO는 그대로 공유한다. 같은 Next.js 프로세스가 요청의 정확한 호스트를 보고 공개 위키, 블로그, 관리자 셸을 나눈다. 데이터 이관이나 계정 재생성도 하지 않았다.</p>
 <p>구현 전에 세 경계를 비교했다. <code>/admin</code>을 유지하면 변경량은 적지만 공개 사이트와 관리 공간이 계속 같은 주소 체계에 남는다. 관리자 앱을 별도 저장소와 배포로 떼면 장애 범위까지 나눌 수 있지만, 현재 규모에서는 인증·API 클라이언트·디자인 시스템을 두 벌로 관리해야 한다. 별도 서브도메인은 그 중간에 있었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>선택지</th>
-<th>장점</th>
-<th>부담과 한계</th>
-<th>판단</th>
+<tbody><tr data-head="1">
+<td>선택지</td>
+<td>장점</td>
+<td>부담과 한계</td>
+<td>판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>공개 위키의 <code>/admin</code> 유지</td>
 <td>변경이 가장 적고 기존 쿠키·경로를 그대로 사용</td>
 <td>공개·관리 UI와 호스트 경계가 계속 섞임</td>
@@ -38,15 +36,13 @@
 </tbody></table></div>
 <p>따라서 이번 목표는 완전한 물리적 격리가 아니라 <strong>공개 요청과 관리 요청의 신뢰 경계를 분명하게 만드는 것</strong>으로 정했다. 별도 앱을 만들지 않은 사실과 별도 관리자 호스트를 둔 사실을 함께 적어야 분리 수준을 과장하지 않게 된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>공개 위키</th>
-<th>블로그</th>
-<th>관리자</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>공개 위키</td>
+<td>블로그</td>
+<td>관리자</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>운영 주소</td>
 <td><code>portfolio.leneu.cloud</code></td>
 <td><code>blog.leneu.cloud</code></td>
@@ -82,14 +78,12 @@
 <p>처음 막혔던 이유는 관리 API가 <code>/api/admin/**</code>에만 있지 않았기 때문이다. 위키 글 저장은 <code>/api/articles</code>, 탭 변경은 <code>/api/tabs</code>, 대표 문서는 <code>/api/wiki/featured</code>, 이미지는 <code>/api/wiki-assets</code>를 사용한다. 문서의 과거 판을 읽는 revision API도 URL에 <code>admin</code>이라는 단어가 없다.</p>
 <p><code>/api/admin/**</code>만 새 호스트에서 허용했다면 관리 화면 일부는 고장 나거나, 반대로 공개 호스트에 쓰기 우회 경로가 남을 수 있었다. 그래서 경로 이름이 아니라 요청의 의미와 HTTP 메서드로 분류했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>요청</th>
-<th>공개 호스트</th>
-<th>관리자 호스트</th>
+<tbody><tr data-head="1">
+<td>요청</td>
+<td>공개 호스트</td>
+<td>관리자 호스트</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>발행된 위키·블로그 글 조회</td>
 <td>허용</td>
 <td>필요한 화면에서 조회</td>
@@ -127,7 +121,7 @@
 </tbody></table></div>
 <p>Next.js BFF는 정확한 관리자 호스트인지 먼저 확인한다. <code>admin.leneu.cloud.evil</code>처럼 접두사만 비슷한 호스트는 관리자로 보지 않는다. BFF를 통과한 뒤에도 Spring Security가 역할과 메서드별 권한을 다시 검사한다. 화면에서 버튼을 숨긴 사실을 권한 검사로 간주하지 않았다.</p>
 <p>호스트 판별은 접두사나 <code>endsWith</code> 대신 정규화한 값과 고정 목록을 비교한다. 실제 <code>siteHost.ts</code>의 핵심은 다음과 같다.</p>
-<pre><code class="hljs language-typescript"><span class="hljs-keyword">const</span> <span class="hljs-variable">ADMIN_HOSTS</span> = <span class="hljs-keyword">new</span> <span class="hljs-title">Set</span>([<span class="hljs-string">'admin.localhost'</span>, <span class="hljs-string">'admin.leneu.cloud'</span>]);
+<pre data-lang="typescript"><code><span class="hljs-keyword">const</span> <span class="hljs-variable">ADMIN_HOSTS</span> = <span class="hljs-keyword">new</span> <span class="hljs-title">Set</span>([<span class="hljs-string">'admin.localhost'</span>, <span class="hljs-string">'admin.leneu.cloud'</span>]);
 
 <span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title">hostnameOf</span>(<span class="hljs-params"><span class="hljs-attr">host</span>: <span class="hljs-built_in">string</span> | <span class="hljs-literal">null</span> | <span class="hljs-literal">undefined</span></span>): <span class="hljs-built_in">string</span> {
   <span class="hljs-keyword">if</span> (!host) <span class="hljs-keyword">return</span> <span class="hljs-string">''</span>;
@@ -142,10 +136,10 @@
 <h2 id="관리자-jwt를-공개-로그인-토큰과-같은-용도로-쓰지-않게-했다">관리자 JWT를 공개 로그인 토큰과 같은 용도로 쓰지 않게 했다</h2>
 <p>서브도메인이 달라지면 쿠키도 달라진다. 기존 <code>jw_token</code>은 <code>Domain</code>을 지정하지 않은 host-only 쿠키라서 공개 위키에서 로그인한 쿠키가 관리자 도메인으로 자동 전달되지 않는다. 쿠키 범위를 <code>.leneu.cloud</code> 전체로 넓히면 편해지지만 공개 호스트까지 관리자 토큰을 보내게 된다.</p>
 <p>쿠키 범위는 그대로 두고 관리자 도메인에서 다시 로그인하도록 했다. 공개 로그인은 일반 USER 기능을 유지하고, 관리자는 별도 <code>/api/auth/admin-login</code>에서 비밀번호와 OTP를 확인한다. JWT에도 용도를 구분하는 audience를 넣었다.</p>
-<pre><code class="hljs language-text">ADMIN  -&gt; audience: jaywiki-admin  -&gt; 1시간
+<pre data-lang="text"><code>ADMIN  -&gt; audience: jaywiki-admin  -&gt; 1시간
 USER   -&gt; audience: jaywiki-public -&gt; 6시간
 </code></pre><p>서버는 서명과 만료가 유효하다는 이유만으로 토큰을 받지 않는다. role과 audience의 조합까지 맞는지 검사한다. 아래는 <code>JwtService</code>의 검증 부분을 줄여 옮긴 것이다.</p>
-<pre><code class="hljs language-java"><span class="hljs-type">String</span> <span class="hljs-variable">role</span> <span class="hljs-operator">=</span> claims.get(<span class="hljs-string">"role"</span>, String.class);
+<pre data-lang="java"><code><span class="hljs-type">String</span> <span class="hljs-variable">role</span> <span class="hljs-operator">=</span> claims.get(<span class="hljs-string">"role"</span>, String.class);
 <span class="hljs-type">var</span> <span class="hljs-variable">audiences</span> <span class="hljs-operator">=</span> claims.getAudience();
 
 <span class="hljs-keyword">if</span> (<span class="hljs-string">"ADMIN"</span>.equals(role)

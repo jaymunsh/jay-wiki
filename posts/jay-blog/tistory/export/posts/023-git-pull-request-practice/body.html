@@ -8,13 +8,11 @@
 <p>Pull Request(PR)는 <strong>"내 브랜치의 변경 사항을 main에 합쳐달라"는 요청</strong>이다. 정확히 말하면 Git 자체 기능이 아니라 GitHub, GitLab 같은 호스팅 서비스의 협업 기능이다. Git은 브랜치를 만들고 커밋하고 머지하는 것까지만 알 뿐, "검토 후 합치자"라는 절차 자체는 모른다. 그 절차를 올려준 것이 PR이다.</p>
 <p>하지만 단순한 머지 요청이라면 PR이 이렇게 중심이 되지 않았을 것이다. PR의 진짜 역할은 <strong>합치기 전에 벌어지는 모든 검토 활동을 한 화면에 묶는 문</strong>이라는 데 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>PR이 묶어주는 것</th>
-<th>하는 주체</th>
+<tbody><tr data-head="1">
+<td>PR이 묶어주는 것</td>
+<td>하는 주체</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>diff(변경 내역) 열람과 코멘트</td>
 <td>사람</td>
 </tr>
@@ -37,13 +35,11 @@
 <p>기술적으로는 맞다. Git은 로컬에서 브랜치를 머지하고 푸시하는 것까지 전혀 막지 않고, 1인 프로젝트에서 실제로 PR을 건너뛰고 바로 머지·배포하는 개발자도 많다. 문제없이 굴러간다.</p>
 <p>그럼에도 PR이 거의 모든 팀의 기본값이 된 이유, 그리고 혼자일 때도 쓰는 이유는 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>상황</th>
-<th>PR이 주는 것</th>
+<tbody><tr data-head="1">
+<td>상황</td>
+<td>PR이 주는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>여럿이 함께 개발할 때</td>
 <td>내 변경을 다른 사람이 <strong>먼저 검토한 뒤</strong> main에 반영한다. 실수와 충돌이 main에 도달하기 전에 걸린다</td>
 </tr>
@@ -69,13 +65,11 @@
 <h2 id="작성자-편-리뷰어가-읽을-수-있는-pr-만들기">작성자 편 - 리뷰어가 읽을 수 있는 PR 만들기</h2>
 <p>원칙은 하나로 수렴한다. <strong>PR은 기능 단위가 아니라 리뷰 단위로 쪼갠다.</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>나쁜 패턴</th>
-<th>대안</th>
+<tbody><tr data-head="1">
+<td>나쁜 패턴</td>
+<td>대안</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>기능 완성 후 PR 하나로 몰아서 올린다</td>
 <td>기능을 여러 머지 가능한 조각으로 쪼개 순차적으로 올린다</td>
 </tr>
@@ -93,7 +87,7 @@
 </tr>
 </tbody></table></div>
 <p>설명 템플릿은 거창할 필요가 없다. 세 칸이면 충분하다.</p>
-<pre><code class="hljs language-markdown"><span class="hljs-section">## 무엇을</span>
+<pre data-lang="markdown"><code><span class="hljs-section">## 무엇을</span>
 결제 실패 시 사용자에게 에러 메시지를 노출
 
 <span class="hljs-section">## 왜</span>
@@ -106,13 +100,11 @@
 <h2 id="리뷰어-편-리뷰를-계속-가능하게-만들기">리뷰어 편 - 리뷰를 계속 가능하게 만들기</h2>
 <p>리뷰어 쪽 원칙의 핵심도 한 문장이다. <strong>완벽한 리뷰보다 시의적절한 리뷰다.</strong></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>나쁜 패턴</th>
-<th>대안</th>
+<tbody><tr data-head="1">
+<td>나쁜 패턴</td>
+<td>대안</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>"시간 나면 봐야지" 하다가 며칠 방치</td>
 <td>리뷰 SLA를 정한다. 예: 영업일 1일 내 첫 응답</td>
 </tr>
@@ -134,14 +126,12 @@
 <h2 id="약속을-기계가-대신-지키게-한다-저장소-설정">약속을 기계가 대신 지키게 한다 - 저장소 설정</h2>
 <p>지금까지 나온 원칙(PR을 작게, 첫 응답 SLA, 차단/취향 구분)은 전부 <strong>사람끼리의 약속</strong>이다. 약속의 약점은 이미 알려져 있듯 바쁜 날 깨진다는 것이다. 그래서 실무에서는 이 약속들을 저장소 설정에 심어서, 기계가 매 PR마다 대신 집행하게 만든다. GitHub 기준으로 흔히 거는 설정은 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>설정</th>
-<th>역할</th>
-<th>막아주는 것</th>
+<tbody><tr data-head="1">
+<td>설정</td>
+<td>역할</td>
+<td>막아주는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>필수 리뷰 1~2명 (Required reviewers)</td>
 <td>승인 없이 머지 불가</td>
 <td>아무도 안 읽고 머지되는 일</td>
@@ -168,14 +158,12 @@
 <p>여기까지의 이야기는 사람이 PR을 쓴다는 전제였다. 그런데 앞선 worktree 글에서 봤듯, 에이전트 도구들은 작업 하나당 worktree 하나를 만들고 그 결과를 브랜치와 PR로 남긴다. 즉 에이전트에게 일을 맡기기 시작하면 <strong>PR의 작성자 자리에 사람이 아닌 프로그램이 앉게 된다.</strong></p>
 <p>재미있는 점은, 지금까지 정리한 원칙들이 사라지지 않고 오히려 더 중요해진다는 것이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>원칙</th>
-<th>사람 작성자일 때</th>
-<th>에이전트 작성자일 때</th>
+<tbody><tr data-head="1">
+<td>원칙</td>
+<td>사람 작성자일 때</td>
+<td>에이전트 작성자일 때</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>PR은 리뷰 단위로 쪼갠다</td>
 <td>습관과 규율의 문제</td>
 <td>프롬프트와 도구 설정으로 강제할 수 있다. 오히려 지키기 쉬워진다</td>

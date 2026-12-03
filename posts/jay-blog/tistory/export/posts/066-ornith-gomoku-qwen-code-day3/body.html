@@ -19,7 +19,7 @@
   RESULT --&gt; LOBBY
   ROOM --&gt; LOBBY
   LOBBY --&gt; HOME</pre><p>잠들기 전에 실제로 입력한 <code>/goal</code> 프롬프트는 다음과 같다. Qwen Code의 세션 기록에 남아 있는 목표 원문을 그대로 옮겼다.</p>
-<pre><code class="hljs language-text">/goal
+<pre data-lang="text"><code>/goal
 
 IMPLEMENTATION_PLAN_DAY3.md를 처음부터 끝까지 읽고 모든 범위와 완료 조건을 진행해줘.
 
@@ -41,13 +41,11 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 </code></pre><p>이번 프롬프트에서 계획서 이행만큼 비중을 둔 것은 두 가지였다. 하나는 <code>qwen-test</code> 안에 전용 Git 저장소를 두고 단계마다 커밋을 남기게 해서, 밤사이 작업이 어디까지 갔는지 나중에 되짚을 수 있게 하는 것이다. 다른 하나는 같은 오류가 두 번 반복되면 세 번째 재시도 대신 원인을 기록하고 다음 작업으로 넘어가라는 조건이다. 사람이 자는 동안 한 지점에서 재시도만 반복하며 시간을 소진하는 상황을 막으려는 장치였다.</p>
 <p>이번 단계에서 실제 WebSocket 서버는 구현 대상이 아니었다. 먼저 로컬 메모리에서 방 생성·입장·준비·시작 상태를 흉내 내는 mock을 만들고, 이후 네트워크로 이벤트를 전달하는 부분을 붙일 수 있도록 코드를 나누는 계획이었다. 따라서 Day 3의 완료 여부도 그 로컬 흐름과 계획서에 적힌 조건을 기준으로 봐야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>계획한 범위</th>
-<th>확인된 결과</th>
+<tbody><tr data-head="1">
+<td>계획한 범위</td>
+<td>확인된 결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>홈</td>
 <td>봇 대국·온라인 대기방 진입 버튼 구현</td>
 </tr>
@@ -80,14 +78,12 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 <p data-tistory-image="3" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 3</p>
 <p>Phase 3 테스트의 중심은 홈에서 대기방으로 이동하는지, 방을 만들 수 있는지, 대기실에서 나올 수 있는지였다. 화면 ID와 버튼, 이벤트 뒤의 상태를 확인하는 검증이다. 이것은 필요한 검사지만, 통과했다는 사실만으로 보드 크기나 화면 배치까지 판단할 수는 없다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>대상</th>
-<th>테스트가 확인한 것</th>
-<th>별도로 확인해야 할 것</th>
+<tbody><tr data-head="1">
+<td>대상</td>
+<td>테스트가 확인한 것</td>
+<td>별도로 확인해야 할 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>홈</td>
 <td>버튼·기본 설정·초기 상태</td>
 <td>타이틀 중복과 과도한 여백</td>
@@ -124,13 +120,11 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 <h2 id="goal의-1시간-28분은-세션-전체-시간이-아니었다">Goal의 1시간 28분은 세션 전체 시간이 아니었다</h2>
 <p>화면 하단에는 <code>/goal paused (1h 28m used)</code>가 남아 있었다. 그런데 그 뒤에도 파일 읽기와 테스트 응답이 이어졌다. Goal 표시만 보면 작업이 멈춘 것처럼 보였지만, 세션 기록은 계속 늘어났다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>기록</th>
-<th>시각 또는 시간</th>
+<tbody><tr data-head="1">
+<td>기록</td>
+<td>시각 또는 시간</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Qwen 세션 시작</td>
 <td>2026-09-05 00:52:25 KST</td>
 </tr>
@@ -170,13 +164,11 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 
 <p>Provider 이름은 <code>openai</code>지만 실제 연결 대상은 로컬 oMLX 서버였다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>호스트</td>
 <td>Apple Silicon M1 Max · 통합 메모리 64GB</td>
 </tr>
@@ -232,13 +224,11 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 <summary>API 사용량과 도구 오류 집계</summary>
 
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지표</th>
-<th>Day 3 세션 집계</th>
+<tbody><tr data-head="1">
+<td>지표</td>
+<td>Day 3 세션 집계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>모델 API 요청</td>
 <td>339회</td>
 </tr>
@@ -269,13 +259,11 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 </tbody></table></div>
 <p>도구 결과는 성공 157건, 오류 26건으로 총 183건이었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>오류 분류</th>
-<th>건수</th>
+<tbody><tr data-head="1">
+<td>오류 분류</td>
+<td>건수</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>edit_no_occurrence_found</code></td>
 <td>8</td>
 </tr>
@@ -303,13 +291,11 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 <summary>추가·수정한 주요 모듈</summary>
 
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모듈</th>
-<th>역할</th>
+<tbody><tr data-head="1">
+<td>모듈</td>
+<td>역할</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>src/ui/home.mjs</code></td>
 <td>봇 대국과 온라인 대기방 진입</td>
 </tr>
@@ -344,14 +330,12 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 <p>먼저 Day 3의 코드와 캡처를 기준선으로 남기고, 홈·봇 대국·대기방·대기실을 직접 순서대로 열어 본다. 화면마다 보이는 문제와 조작 중 생기는 문제를 구분해 적는다. 과거 테스트가 통과했다는 기록만 가져오지 않고, 현재 코드에서도 기존 테스트가 실행되는지 다시 확인한다.</p>
 <p>이 점검은 전체적인 개선을 위한 목록을 만드는 과정이다. 발견한 문제를 모두 Day 4의 필수 작업으로 넣지는 않는다. 보드가 작게 보이는 문제, 홈의 중복 제목과 여백, 화면을 이동했을 때 상태가 꼬이는 문제처럼 사용에 직접 영향을 주는 항목을 먼저 처리한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>우선순위</th>
-<th>Day 4에서 할 일</th>
-<th>완료를 확인할 방법</th>
+<tbody><tr data-head="1">
+<td>우선순위</td>
+<td>Day 4에서 할 일</td>
+<td>완료를 확인할 방법</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>필수 1</td>
 <td>게임 화면의 보드 크기와 배치 복구</td>
 <td>같은 화면 크기의 전후 캡처와 실제 착수 확인</td>
@@ -392,14 +376,12 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 <h3 id="기술-실험은-계획의-크기와-검증-방식에-집중한다">기술 실험은 계획의 크기와 검증 방식에 집중한다</h3>
 <p>이번에 확인할 질문은 “로컬 모델이 온라인 게임 전체를 하루에 완성하는가”보다 “작은 UI 수정과 구체적인 완료 조건을 주면 결과를 제대로 복구하는가”가 적절하다. 기본 실행에서는 Ornith와 Qwen Code, 모델 설정을 유지하고 작업을 맡기는 방식을 바꾸겠다. 모델과 하네스까지 한꺼번에 교체하면 개선의 이유를 설명하기 어려워진다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>실험 선택지</th>
-<th>확인할 내용</th>
-<th>Day 4에서의 위치</th>
+<tbody><tr data-head="1">
+<td>실험 선택지</td>
+<td>확인할 내용</td>
+<td>Day 4에서의 위치</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>GPT 계획을 작은 수정 단위로 나눠 로컬 모델이 구현</td>
 <td>계획의 범위와 검증 기준을 좁히면 완료 품질이 나아지는가</td>
 <td>기본 경로</td>
@@ -431,14 +413,12 @@ UI 완료, 로컬 mock 멀티플레이 완료, 최종 QA 시점에도 단계별 
 <h3 id="온라인-구현은-복구된-기준선-위에서-별도-단계로-이어간다">온라인 구현은 복구된 기준선 위에서 별도 단계로 이어간다</h3>
 <p>UI를 복구한 뒤에는 기존 코드에서 방 상태와 게임 규칙이 화면에 얼마나 묶여 있는지 확인하고 온라인 구현 계획을 세우려 한다. Day 3의 <code>RoomManager</code> 이벤트는 출발점이 될 수 있지만, 실제 서버로 쉽게 옮길 수 있는지는 코드를 확인해야 한다. 먼저 분리해야 할 부분과 재사용할 부분을 정하고 통신 방식을 선택한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>이후 단계</th>
-<th>집중할 목표</th>
-<th>완료를 판단할 증거</th>
+<tbody><tr data-head="1">
+<td>이후 단계</td>
+<td>집중할 목표</td>
+<td>완료를 판단할 증거</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>연결</td>
 <td>실제 서버를 통해 두 사용자가 같은 방에 입장하고 준비</td>
 <td>독립된 두 세션의 방·참가자 상태 일치</td>

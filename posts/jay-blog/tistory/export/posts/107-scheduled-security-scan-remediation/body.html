@@ -5,13 +5,11 @@
 <h2 id="요청한-적-없는-실행의-출발점을-이벤트에서-확인했다">요청한 적 없는 실행의 출발점을 이벤트에서 확인했다</h2>
 <p>메일 화면만 보면 누가 무엇을 눌렀는지 알기 어렵다. GitHub CLI로 실행 메타데이터를 조회하니 다음 값이 나왔다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>확인한 값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>확인한 값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>실행</td>
 <td><a href="https://github.com/jaymunsh/jay-wiki/actions/runs/35544304175">Security run 35544304175</a></td>
 </tr>
@@ -37,7 +35,7 @@
 </tr>
 </tbody></table></div>
 <p>workflow에는 다음 예약이 들어 있었다.</p>
-<pre><code class="hljs language-yaml"><span class="hljs-attr">on:</span>
+<pre data-lang="yaml"><code><span class="hljs-attr">on:</span>
   <span class="hljs-attr">pull_request:</span>
   <span class="hljs-attr">workflow_dispatch:</span>
   <span class="hljs-attr">schedule:</span>
@@ -58,14 +56,12 @@
     F --&gt; J[pip-audit]
     H --&gt; I</pre><p>이번 실행 결과를 기능 단위로 다시 묶으면 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>검사</th>
-<th>결과</th>
-<th>의미</th>
+<tbody><tr data-head="1">
+<td>검사</td>
+<td>결과</td>
+<td>의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>검사 범위 선택</td>
 <td>통과</td>
 <td>예약 실행에서 필요한 검사 대상을 정상 선택했다</td>
@@ -120,15 +116,13 @@
 <h2 id="java-검사는-minio가-끌어온-bouncy-castle을-찾았다">Java 검사는 MinIO가 끌어온 Bouncy Castle을 찾았다</h2>
 <p>Java job은 <code>bootJar</code>를 만든 뒤 소스 manifest만 보는 대신 <strong>실제 산출된 JAR</strong>을 Trivy로 검사한다. 여기서 <code>org.bouncycastle:bcprov-jdk18on:1.84</code>가 걸렸다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>식별자</th>
-<th>등급</th>
-<th>내용</th>
-<th>최초 수정 버전</th>
+<tbody><tr data-head="1">
+<td>식별자</td>
+<td>등급</td>
+<td>내용</td>
+<td>최초 수정 버전</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>CVE-2026-8763</code></td>
 <td>Critical</td>
 <td>인증서 Name Constraints 처리에서 <code>rfc822Name</code>·URI 끝의 점을 이용한 우회 가능성</td>
@@ -142,27 +136,25 @@
 </tr>
 </tbody></table></div>
 <p>의존성 경로도 확인했다.</p>
-<pre><code class="hljs language-text">io.minio:minio:9.0.1
+<pre data-lang="text"><code>io.minio:minio:9.0.1
 └── org.bouncycastle:bcprov-jdk18on:1.84
 </code></pre><p>애플리케이션은 <code>MinioWikiAssetStorage</code>에서 MinIO 클라이언트를 실제로 사용한다. 따라서 “코드에서 직접 Bouncy Castle을 선언하지 않았다”는 이유로 제외할 수 없다. 패키지는 운영 JAR과 Spring Docker 이미지 안에 모두 들어 있었다.</p>
 <p>그렇다고 Critical이라는 표지만 보고 현재 공격이 성공했다고 결론 내릴 수도 없다. 첫 취약점은 해당 라이브러리를 사용한 인증서 경로 검증과 공격자가 조작한 조건이 함께 필요하고, 두 번째는 취약한 ASN.1 처리 경로에 공격자가 영향을 줄 수 있어야 한다. 이번 로그는 <strong>취약한 구성 요소의 존재</strong>를 증명했지만 <strong>실제 악용 경로와 침해</strong>를 증명하지는 않았다.</p>
 <p>수정은 MinIO 전체를 한꺼번에 바꾸는 대신 Gradle constraint로 Bouncy Castle만 <code>1.85.2</code>로 올렸다. MinIO 9.0.3의 POM도 아직 1.84를 요청하고 있어 MinIO patch 업그레이드만으로는 해결되지 않았다.</p>
-<pre><code class="hljs language-groovy">implementation('org.bouncycastle:bcprov-jdk18on:1.85.2') {
+<pre data-lang="groovy"><code>implementation('org.bouncycastle:bcprov-jdk18on:1.85.2') {
     because 'CVE-2026-8763 and CVE-2026-13506 fixes; MinIO 9.0.1 requests 1.84'
 }
 </code></pre><p><code>dependencyInsight</code>에서 MinIO가 요청한 1.84가 constraint에 의해 1.85.2로 선택되는 것도 확인했다.</p>
 <h2 id="python-검사는-payment-api의-잠긴-anyio-버전을-찾았다">Python 검사는 payment-api의 잠긴 AnyIO 버전을 찾았다</h2>
 <p>payment-api job은 <code>uv.lock</code>에서 운영 의존성만 내보낸 뒤 <code>pip-audit</code>를 실행한다. <code>anyio 4.14.1</code>에서 다음 세 항목이 나왔다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>식별자</th>
-<th>등급</th>
-<th>조건</th>
-<th>수정 버전</th>
+<tbody><tr data-head="1">
+<td>식별자</td>
+<td>등급</td>
+<td>조건</td>
+<td>수정 버전</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>CVE-2026-63374</code></td>
 <td>Critical</td>
 <td>국제화 도메인을 대상으로 AnyIO TLS 연결을 사용할 때 IDNA 2003 처리 차이로 인증서 검증이 우회될 가능성</td>
@@ -192,7 +184,7 @@
 <p>그래서 Bouncy Castle 한 묶음이 <code>java</code>와 <code>Runtime image (spring)</code>에서 각각 실패했고, AnyIO 한 묶음이 <code>python (payment-api)</code>와 <code>Runtime image (services/payment-api)</code>에서 각각 실패했다. 중복 검사는 낭비가 아니었다. <strong>선언한 의존성에서 발견한 문제가 실제 배포 산출물에도 들어갔다는 교차 확인</strong>이 됐다.</p>
 <h2 id="무조건-최신으로-올린-첫-시도는-회귀-테스트에서-멈췄다">무조건 최신으로 올린 첫 시도는 회귀 테스트에서 멈췄다</h2>
 <p>AnyIO를 특정하지 않고 업데이트하자 resolver는 당시 최신인 <code>4.15.1</code>을 골랐다. 보안 취약 범위에서는 벗어났지만 payment-api 테스트가 시작되기도 전에 실패했다.</p>
-<pre><code class="hljs language-text">DeprecationWarning:
+<pre data-lang="text"><code>DeprecationWarning:
 The anyio.abc.BlockingPortal alias is deprecated,
 use anyio.from_thread.BlockingPortal instead.
 </code></pre><p>현재 FastAPI 테스트 클라이언트가 거치는 Starlette 코드가 해당 별칭을 사용하고 있었고, 이 프로젝트는 warning을 error로 처리한다. 경고를 숨기면 테스트는 진행될 수 있지만 의존성 호환 문제를 묻어 두게 된다.</p>
@@ -200,14 +192,12 @@ use anyio.from_thread.BlockingPortal instead.
 <h2 id="소스-검사와-실제-이미지-검사를-같은-기준으로-다시-돌렸다">소스 검사와 실제 이미지 검사를 같은 기준으로 다시 돌렸다</h2>
 <p>수정 뒤 확인은 세 층으로 나눴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>층</th>
-<th>수행한 검사</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>층</td>
+<td>수행한 검사</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>의존성 해석</td>
 <td>Gradle <code>dependencyInsight</code>, <code>uv lock</code></td>
 <td>Bouncy Castle 1.85.2, AnyIO 4.14.2 선택</td>

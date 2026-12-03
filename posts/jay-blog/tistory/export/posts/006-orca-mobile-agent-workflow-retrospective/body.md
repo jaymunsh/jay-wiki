@@ -93,7 +93,7 @@ UI 작업에서 “위쪽 카드의 오른쪽 시간이 잘린다”는 설명�
 
 | 계층 | 도구 | 맡긴 책임 |
 |---|---|---|
-| 실행 지속 | [donts3p](https://blog.leneu.cloud/4/donts3p-macos-sleep-assertion-app) | Mac의 사용자 유휴 잠자기를 막고 에이전트 프로세스가 계속 돌아갈 수 있게 함 |
+| 실행 지속 | [donts3p](https://jaymunsh.tistory.com/60) | Mac의 사용자 유휴 잠자기를 막고 에이전트 프로세스가 계속 돌아갈 수 있게 함 |
 | 사설 네트워크 | Tailscale | 휴대폰과 Mac을 같은 tailnet에 두고 공개 포트 없이 접근 경로를 유지 |
 | 작업 조정 | Orca Desktop | 저장소, worktree, 에이전트 터미널, 파일과 브라우저 상태를 소유 |
 | 모바일 제어 | Orca Mobile | 에이전트 상태를 확인하고 대기 질문에 답하며 작은 후속 작업을 진행 |

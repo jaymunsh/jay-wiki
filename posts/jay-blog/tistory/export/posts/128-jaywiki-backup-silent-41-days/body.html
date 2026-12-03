@@ -8,19 +8,17 @@
 <p>설정하던 9월 10일에는 터미널에서 손으로 네 번 돌렸고 네 번 모두 성공했다. 마지막 사본은 약 22MB 였다. 복원도 해 봤다. "첫 실행을 확인했다"는 문장은 이 네 번을 가리킨다.</p>
 <h2 id="자동-실행은-41번-모두-스크립트를-열지도-못했다">자동 실행은 41번 모두 스크립트를 열지도 못했다</h2>
 <p>오류 로그에는 같은 줄이 날마다 쌓여 있었다.</p>
-<pre><code class="hljs language-text">/bin/bash: .../scripts/run-offsite-backup.sh: Operation not permitted
+<pre data-lang="text"><code>/bin/bash: .../scripts/run-offsite-backup.sh: Operation not permitted
 </code></pre><p>원인은 macOS 의 개인정보 보호 장치(TCC)였다. 저장소가 <code>~/Documents</code> 아래에 있는데, launchd 가 띄운 <code>/bin/bash</code> 에는 그 폴더를 읽을 권한이 없다. 그래서 스크립트 파일을 여는 단계에서 막혔다. 종료 코드 126 은 "실행할 수 없다"는 뜻이다.</p>
 <p>손으로는 왜 됐을까. 손으로 돌릴 때 bash 를 띄운 것은 터미널 앱이고, 터미널에는 <code>~/Documents</code> 접근 권한이 있다. <strong>같은 스크립트, 같은 bash 라도 누가 부르느냐에 따라 권한이 달랐다.</strong> 9월 10일에 확인한 것은 "스크립트가 돈다"였지 "launchd 가 부르면 돈다"가 아니었다.</p>
 <h2 id="실패-알림은-실패한-스크립트-안에-있었다">실패 알림은 실패한 스크립트 안에 있었다</h2>
 <p>41일 동안 아무 알림도 없었던 이유가 이 사고의 핵심이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>믿은 것</th>
-<th>실제</th>
+<tbody><tr data-head="1">
+<td>믿은 것</td>
+<td>실제</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>실패하면 macOS 알림이 뜬다</td>
 <td>알림을 띄우는 코드가 스크립트 안에 있다. 스크립트가 열리지 않으니 알림도 없다</td>
 </tr>
@@ -38,13 +36,11 @@
 <h2 id="권한을-주는-대신-백업이-도는-위치를-옮겼다">권한을 주는 대신 백업이 도는 위치를 옮겼다</h2>
 <p>고치는 방법은 몇 가지가 있었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>방법</th>
-<th>판단</th>
+<tbody><tr data-head="1">
+<td>방법</td>
+<td>판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>/bin/bash</code> 에 전체 디스크 접근 권한 주기</td>
 <td>기각. 앞으로 launchd 가 부르는 모든 bash 스크립트가 디스크 전체를 읽는다. 그리고 맥이 꺼져 있거나 덮여 있으면 여전히 안 돈다</td>
 </tr>
@@ -80,7 +76,7 @@
     DRIVE --&gt; PING[성공하면 healthchecks 에 ping]
     PING --&gt; HC[하루 2시간 넘게 ping 이 없으면 메일과 텔레그램]</pre><p>miniPC 의 systemd 타이머가 매일 05:00 에 스크립트를 부른다. 스크립트는 03:17 에 CronJob 이 만든 덤프 셋을 찾아 체크섬을 대조하고, MinIO 볼륨과 클러스터 설정을 함께 묶어 Google Drive 에 올린다. 내용은 rclone crypt 로 암호화하고, 매일 사본은 3일, 매달 1일 사본은 계속 둔다.</p>
 <p>핵심은 마지막 몇 줄이다. 읽기 쉽게 줄만 나눠 옮겼다.</p>
-<pre><code class="hljs language-bash">rclone copyto <span class="hljs-string">"<span class="hljs-variable">$file</span>"</span> <span class="hljs-string">"backup:jaywiki/daily/<span class="hljs-variable">$name</span>"</span> &amp;&amp;
+<pre data-lang="bash"><code>rclone copyto <span class="hljs-string">"<span class="hljs-variable">$file</span>"</span> <span class="hljs-string">"backup:jaywiki/daily/<span class="hljs-variable">$name</span>"</span> &amp;&amp;
   { [[ <span class="hljs-variable">${day:6:2}</span> != 01 ]] ||
       rclone copyto <span class="hljs-string">"<span class="hljs-variable">$file</span>"</span> <span class="hljs-string">"backup:jaywiki/monthly/jaywiki-<span class="hljs-variable">${day:0:6}</span>.tar.gz"</span>; } &amp;&amp;
   rclone delete <span class="hljs-string">"backup:jaywiki/daily"</span> --min-age 3d &amp;&amp;
@@ -99,13 +95,11 @@
 <h2 id="사본에서-다시-되살아나는지까지-대조했다">사본에서 다시 되살아나는지까지 대조했다</h2>
 <p>업로드가 됐다는 것만으로 끝내지 않았다. Drive 에서 다시 받아 풀고 확인했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>확인</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>확인</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>덤프 셋의 sha256</td>
 <td>CronJob 이 남긴 원본 해시와 셋 다 일치</td>
 </tr>

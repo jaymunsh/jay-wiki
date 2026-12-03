@@ -4,18 +4,16 @@
 <p>이번 실험의 역할 분담도 다시 적어 둔다. 지금까지의 IMPLEMENTATION_PLAN 문서는 GPT luna-xhigh의 도움으로 작성했고, 실제 구현과 검증은 Ornith 1.5 35B를 연결한 Qwen Code에서 진행했다. Day 4 세션의 직접 작업은 이미 작업 트리에 존재하던 Phase 1·2 앱 변경을 확인하고, 회귀 시나리오 4개를 새 테스트로 이관해 검증하는 일이었다. 계획을 만든 모델과 코드를 실행한 로컬 모델을 같은 주체처럼 기록하지 않기 위해 이 구분을 계속 유지한다.</p>
 <h2 id="이번에는-한-문장으로-계획서-전체를-맡겼다">이번에는 한 문장으로 계획서 전체를 맡겼다</h2>
 <p>Day 3에서는 Git 보존, 반복 오류 처리, 구현 범위와 제외 항목을 긴 Goal 프롬프트에 직접 적었다. Day 4에서는 그 조건을 IMPLEMENTATION_PLAN_DAY4.md로 옮긴 뒤, Qwen Code에는 계획서 전체를 수행하라는 짧은 요청만 보냈다. 오전 6시 44분 39초에 실제로 입력한 원문은 다음 한 문장이다.</p>
-<pre><code class="hljs language-text">/goal
+<pre data-lang="text"><code>/goal
 
 IMPLEMENTATION_PLAN_DAY4.md를 처음부터 끝까지 읽고 모든 범위와 완료 조건을 진행해줘.
 </code></pre><p>문장은 짧지만 실제 작업 범위까지 작았던 것은 아니다. 계획서는 240×240으로 고정된 canvas의 측정부터 홈·대기방 UI, R1~R10 회귀 시나리오, 전후 캡처와 보고서 작성까지 요구했다. 반면 실제 WebSocket 서버, 두 사용자 네트워크 대국, 인증·랭킹·외부 배포는 제외했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>계획서가 이번에 요구한 것</th>
-<th>다음 단계로 미룬 것</th>
+<tbody><tr data-head="1">
+<td>계획서가 이번에 요구한 것</td>
+<td>다음 단계로 미룬 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>canvas 크기·DPR·클릭 좌표 복구</td>
 <td>실제 WebSocket 또는 Socket.IO 서버</td>
 </tr>
@@ -39,13 +37,11 @@ IMPLEMENTATION_PLAN_DAY4.md를 처음부터 끝까지 읽고 모든 범위와 �
 <p>계획에는 “2~3시간은 선택 가능한 실행 예산이지 완성 예상 시간이 아니다”라는 문장도 있었다. 결과적으로 Goal 활성 시간은 4시간 26분까지 늘어났다. 짧은 요청으로 상세 계획을 실행시키는 방식은 입력을 단순하게 만들었지만, “계획서 전체”라는 하나의 Goal 안에 UI 수정·브라우저 자동화·시각 증거·보고서까지 묶었다. 이 범위가 뒤에서 확인할 evidence catalog 한도와도 연결됐다.</p>
 <h2 id="day-4의-결과를-수치로-먼저-정리했다">Day 4의 결과를 수치로 먼저 정리했다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>결과</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>결과</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Goal 활성 시간</td>
 <td>4시간 26분 6.330초</td>
 </tr>
@@ -127,13 +123,11 @@ IMPLEMENTATION_PLAN_DAY4.md를 처음부터 끝까지 읽고 모든 범위와 �
 <p>DAY4_REPORT에는 API 처리 시간과 Goal 활성 시간을 측정하지 않았다고 적혀 있다. 보고서만 보면 여기서 더 나아갈 수 없다. 하지만 Qwen Code의 세션 JSONL과 runtime 기록, oMLX 서버 로그는 남아 있었다. 글을 쓰면서 세 자료의 시각과 토큰 수를 다시 맞춰 보니 Day 4의 수행 시간을 사후 복원할 수 있었다.</p>
 <p>Qwen Code 프로세스는 오전 6시 44분 14초에 시작했고, 6시 44분 39초에 IMPLEMENTATION_PLAN_DAY4 전체 수행을 목표로 하는 Goal이 생성됐다. Goal은 오전 11시 10분 46초에 usage_limited 상태가 됐다. Goal 자체가 기록한 활성 시간은 15,966,330ms, 즉 4시간 26분 6.330초다. 이후 정리 응답이 조금 더 이어져 세션의 마지막 기록은 오전 11시 14분 20초에 남았다. 프로세스 시작부터 마지막 기록까지는 4시간 30분 5.165초다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>시각</th>
-<th>기록에서 확인한 작업</th>
+<tbody><tr data-head="1">
+<td>시각</td>
+<td>기록에서 확인한 작업</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>06:44:14</td>
 <td>Qwen Code 0.23.0 세션 시작</td>
 </tr>
@@ -173,14 +167,12 @@ IMPLEMENTATION_PLAN_DAY4.md를 처음부터 끝까지 읽고 모든 범위와 �
 <p>oMLX가 각 요청에 기록한 순수 생성 속도는 29.2~50.6 tok/s에 분포했다. 요청별 중앙값은 38.5 tok/s였고, 출력 토큰 수로 가중한 값은 37.2 tok/s다. MTP가 활성화된 실제 Day 4 세션의 decode 속도로는 이 수치가 가장 가깝다.</p>
 <p>그렇다고 사용자가 체감한 에이전트 속도가 37.2 tok/s였다는 뜻은 아니다. 305개 요청의 처리시간을 모두 더하면 9,313.640초, 2시간 35분 13.640초다. 출력 156,297개를 이 시간으로 나누면 요청 전체 기준 처리량은 16.8 tok/s로 내려간다. oMLX의 37.2 tok/s는 토큰을 생성하는 구간을 보고, 16.8 tok/s는 긴 문맥의 prefill, 첫 토큰 대기, 캐시 처리와 요청 종료까지 포함한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지표</th>
-<th>값</th>
-<th>포함 범위</th>
+<tbody><tr data-head="1">
+<td>지표</td>
+<td>값</td>
+<td>포함 범위</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>oMLX 가중 생성 속도</td>
 <td>37.2 tok/s</td>
 <td>decode 구간</td>
@@ -234,13 +226,11 @@ IMPLEMENTATION_PLAN_DAY4.md를 처음부터 끝까지 읽고 모든 범위와 �
 <p>단위 테스트는 규칙 판정, 게임 상태, 봇, RoomManager를 합쳐 90개가 모두 통과했다. 브라우저 테스트는 실제 정적 서버와 시스템 Chrome을 띄워 24개를 순차 실행했다. 보드 클릭도 단순히 함수를 호출하지 않고, padding과 cellSize로 교점 좌표를 계산해 canvas에 실제 click 이벤트를 보냈다. 이관한 수순 테스트는 사람과 봇 턴이 번갈아 오므로 클릭마다 80ms를 기다렸다.</p>
 <p>기존 legacy 테스트를 지워 통과율을 올리지는 않았다. 오래된 선택자와 경로를 쓰는 suite는 현재 활성 목록에서 제외하되, 회귀 가치가 높은 네 시나리오만 현재 DOM과 경로에 맞춰 playwright-day4-regression.test.mjs로 옮겼다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>이관한 시나리오</th>
-<th>확인한 조건</th>
+<tbody><tr data-head="1">
+<td>이관한 시나리오</td>
+<td>확인한 조건</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>R2-1</td>
 <td>첫 수 직후 재시작하면 이전 봇 착수가 새 판에 나타나지 않음</td>
 </tr>
@@ -268,13 +258,11 @@ IMPLEMENTATION_PLAN_DAY4.md를 처음부터 끝까지 읽고 모든 범위와 �
 <p>따라서 Day 4의 답은 두 문장으로 정리할 수 있다. <strong>Ornith 1.5 35B는 깨진 canvas 좌표계를 추적하고 UI를 복구하며 회귀 테스트를 확장할 수 있었다. 동시에 UI 수정부터 증거 수집과 최종 판정까지 하나의 Goal에 넣으면, 토큰 예산이 남아 있어도 긴 근거 목록과 자동 continuation 때문에 스스로 작업을 닫지 못했다.</strong></p>
 <p>다음 실행에서 바꿔야 할 것은 모델보다 작업 단위다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Day 4에서 아쉬웠던 점</th>
-<th>다음 실행에서 바꿀 방식</th>
+<tbody><tr data-head="1">
+<td>Day 4에서 아쉬웠던 점</td>
+<td>다음 실행에서 바꿀 방식</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>계획서 전체를 하나의 Goal로 실행</td>
 <td>보드 복구, 회귀 부채, 서버 연결을 별도 Goal로 분리</td>
 </tr>

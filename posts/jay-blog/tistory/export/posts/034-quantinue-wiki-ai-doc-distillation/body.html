@@ -1,7 +1,7 @@
 <p class="post-summary">팀원 다섯이 각자 다른 AI로 만든 설계 문서가 형식도 내용도 어긋나기 시작했다. 작성 습관을 바꾸는 대신 원본을 그대로 두고, AI 하네스가 주장 단위로 대조하고 정적 점검기가 산출물을 검사하는 파이프라인을 만들었다. 결정 16건과 회의록 8편이 그렇게 쌓였다.</p>
 <p>팀 프로젝트에서 설계 문서가 어긋나는 건 흔한 일이다. 다만 이번에는 어긋나는 속도가 이상하게 빨랐다.</p>
 <p>Quantinue는 5인 팀으로 만든 모의 자동매매 시스템이다. 시스템 자체에 대해서는
-<a href="https://blog.leneu.cloud/2/quantinue-ai-mock-trading-team-project-retrospective">따로 정리한 글</a>이 있다. 이 글은 그 프로젝트에서
+<a href="https://jaymunsh.tistory.com/79">따로 정리한 글</a>이 있다. 이 글은 그 프로젝트에서
 <strong>문서를 관리하려고 따로 만든 시스템</strong>에 대한 것이고, 이건 팀 작업이 아니라 내가 혼자 만들어 혼자 운영했다.</p>
 <p>기간부터 적어 둔다. 설계 회의는 2026년 6월 30일부터 7월 10일까지 이어졌고 회의록으로 남은 것이 8편이다.
 위키 저장소는 7월 4일에 만들어 8월 23일까지 손봤다. 아래 숫자들은 전부 그 사이의 기록이다.</p>
@@ -50,7 +50,7 @@
 나머지는 전부 자동으로 돈다. 오른쪽 아래로 들어가는 두 화살표를 눈여겨볼 만한데, <strong>일반 문서든 회의 전사든
 확정 사실에 닿으려면 반드시 병입 명령을 거친다.</strong> 회의에서 합의된 것처럼 보이는 내용도 예외가 아니다.</p>
 <p>이 흐름이 폴더 구조에 그대로 드러나게 뒀다. 어느 폴더에 있느냐가 곧 그 파일의 처리 단계다.</p>
-<pre><code class="hljs language-text">quantinue-wiki/
+<pre data-lang="text"><code>quantinue-wiki/
 ├─ raw/
 │  ├─ 나/
 │  ├─ 팀원A/
@@ -88,14 +88,12 @@
 파이프라인은 수집에서 판단을 거쳐 회고로 이어지는 한 줄인데, 그 구간마다 담당자가 달랐고
 담당자가 바뀌는 지점이 전부 계약이다. 누가 어떤 테이블을 소유하는지도 그 경계로 정해졌다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>폴더</th>
-<th>맡은 구간</th>
-<th>소유한 원장</th>
+<tbody><tr data-head="1">
+<td>폴더</td>
+<td>맡은 구간</td>
+<td>소유한 원장</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>팀원A</code></td>
 <td>파이프라인 명세·거시 지표</td>
 <td>종목 후보·기술 지표·거시·주문·체결</td>
@@ -133,14 +131,12 @@
 이 이야기는 마지막에서 다시 한다.</p>
 <p>각각의 역할과, 무엇보다 <strong>누가 쓸 수 있는지</strong>가 이 구조의 요점이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>경로</th>
-<th>무엇이 있나</th>
-<th>쓰는 주체</th>
+<tbody><tr data-head="1">
+<td>경로</td>
+<td>무엇이 있나</td>
+<td>쓰는 주체</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>raw/&lt;작성자&gt;/</code></td>
 <td>그 사람이 낸 원본 문서</td>
 <td>사람이 넣기만 한다. 엔진은 읽기만</td>
@@ -208,7 +204,7 @@
 <p>같은 파일을 두 번 넣는 것도 막아야 했다. 팀원이 문서를 조금 고쳐 다시 올릴 때마다 전체를 다시 읽으면
 LLM 호출이 낭비되고, 이미 정리된 안건이 중복으로 다시 생긴다.</p>
 <p>해결은 파일 내용의 SHA-256 해시를 상태 파일에 기억하는 것이었다.</p>
-<pre><code class="hljs language-python"><span class="hljs-keyword">def</span> <span class="hljs-title">file_hash</span>(<span class="hljs-params">p: Path</span>) -&gt; <span class="hljs-built_in">str</span>:
+<pre data-lang="python"><code><span class="hljs-keyword">def</span> <span class="hljs-title">file_hash</span>(<span class="hljs-params">p: Path</span>) -&gt; <span class="hljs-built_in">str</span>:
     <span class="hljs-keyword">return</span> hashlib.sha256(p.read_bytes()).hexdigest()[:<span class="hljs-number">16</span>]
 
 <span class="hljs-keyword">def</span> <span class="hljs-title">find_new_files</span>(<span class="hljs-params">state: <span class="hljs-built_in">dict</span></span>) -&gt; <span class="hljs-built_in">list</span>[Path]:
@@ -228,13 +224,11 @@ NFC라, 같은 파일인데도 상태 키가 달라져서 이미 처리한 문�
 반대로 아키텍처 전체가 주장 하나로 뭉뚱그려지기도 했다.</p>
 <p>고친 방법은 코드 수정이 아니라 지시서에 굵기 기준을 예시로 못박는 것이었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>판정</th>
-<th>예시</th>
+<tbody><tr data-head="1">
+<td>판정</td>
+<td>예시</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>좋은 굵기</td>
 <td><code>DB는 Postgres + TimescaleDB로 한다</code> · <code>후보는 5~10개로 제한</code></td>
 </tr>
@@ -259,13 +253,11 @@ NFC라, 같은 파일인데도 상태 키가 달라져서 이미 처리한 문�
 자주 하는 작업이 거기 적혀 있다. 실질적으로는 <strong>이 저장소의 운영 헌법</strong>이다.</p>
 <p>그 위에 자주 하는 작업 넷을 슬래시 명령으로 고정했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>명령</th>
-<th>하는 일</th>
+<tbody><tr data-head="1">
+<td>명령</td>
+<td>하는 일</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>/증류</code></td>
 <td>새 원본을 읽어 주장을 뽑고 대조한 뒤 현황판과 안건을 갱신한다</td>
 </tr>
@@ -318,14 +310,12 @@ NFC라, 같은 파일인데도 상태 키가 달라져서 이미 처리한 문�
 #10을 새로 쓰고 거기에 <code>[#8 변경]</code>을 붙였다.</p>
 <p>이건 나중에 실제로 여러 번 쓰였다. 확정 16건 중 넷이 앞선 결정을 뒤집은 것이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>처음 결정</th>
-<th>뒤집은 결정</th>
-<th>왜</th>
+<tbody><tr data-head="1">
+<td>처음 결정</td>
+<td>뒤집은 결정</td>
+<td>왜</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>모든 테이블에 <code>created_at</code> + <code>updated_at</code></td>
 <td>상태가 바뀌는 두 테이블만 <code>updated_at</code></td>
 <td>나머지는 덮어쓰지 않는 테이블이라 <code>updated_at</code>이 항상 <code>created_at</code>과 같은 죽은 컬럼이 된다</td>
@@ -376,16 +366,14 @@ NFC라, 같은 파일인데도 상태 키가 달라져서 이미 처리한 문�
 앞뒤 차이는 그 사람이 고치면 되지만, 두 사람 사이의 차이는 회의에서만 풀리기 때문이다.</p>
 <p>첫 두 회차의 현황판 사본이 남아 있어서 실제 건수를 볼 수 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>회차</th>
-<th>처리한 원본</th>
-<th>확정후보</th>
-<th>미정</th>
-<th>충돌</th>
+<tbody><tr data-head="1">
+<td>회차</td>
+<td>처리한 원본</td>
+<td>확정후보</td>
+<td>미정</td>
+<td>충돌</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>1회차 (07-04)</td>
 <td>9개</td>
 <td>15</td>
@@ -405,14 +393,12 @@ NFC라, 같은 파일인데도 상태 키가 달라져서 이미 처리한 문�
 추상적인 설계 문장끼리는 충돌하지 않는다. 필드 이름과 타입이 적히기 시작해야 충돌한다.</p>
 <p>2회차의 충돌 여덟 건은 성격이 이랬다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>충돌</th>
-<th>무엇이 어긋났나</th>
-<th>어떻게 닫혔나</th>
+<tbody><tr data-head="1">
+<td>충돌</td>
+<td>무엇이 어긋났나</td>
+<td>어떻게 닫혔나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>투자 유형</td>
 <td>세 문서가 각각 공격형·안정형 둘·균형형이라고 적음</td>
 <td>결정 #2로 공격형 단일 확정 (나중에 #13에서 2종으로 뒤집힘)</td>
@@ -462,14 +448,12 @@ NFC라, 같은 파일인데도 상태 키가 달라져서 이미 처리한 문�
 다른 팀원의 판단 로직 문서가 그 필드를 여전히 소비하고 있었다. 2회차에 잡혔던 교차 확인 필드 문제가
 형태를 바꿔 돌아온 것이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>필드</th>
-<th>한쪽의 최종안</th>
-<th>다른 쪽이 아직 쓰던 것</th>
+<tbody><tr data-head="1">
+<td>필드</td>
+<td>한쪽의 최종안</td>
+<td>다른 쪽이 아직 쓰던 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>신뢰 점수</td>
 <td>삭제 확정</td>
 <td>게이트 문턱값으로 사용 중</td>
@@ -507,14 +491,12 @@ NFC라, 같은 파일인데도 상태 키가 달라져서 이미 처리한 문�
 실제로 갈아탈 가능성이 있었기 때문이다. 문서량이 늘면 API 비용이 오르고, 그러면 로컬 모델로 내려야 한다.</p>
 <p>핵심은 백엔드 종류를 <strong>두 개로만</strong> 나눈 것이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>종류</th>
-<th>예</th>
-<th>파일 입출력을 누가 하나</th>
+<tbody><tr data-head="1">
+<td>종류</td>
+<td>예</td>
+<td>파일 입출력을 누가 하나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>에이전트형</td>
 <td>Claude Code, Codex</td>
 <td>CLI 에이전트가 지시서를 읽고 스스로 파일을 읽고 쓴다</td>
@@ -539,13 +521,11 @@ NFC라, 같은 파일인데도 상태 키가 달라져서 이미 처리한 문�
 피하려던 일이었다. 그렇다고 LLM에게 검사를 다시 시키면 같은 종류의 실수를 같은 방식으로 놓칠 수 있다.</p>
 <p>그래서 LLM 없이 몇 초 안에 끝나는 결정적 검사를 파이썬으로 따로 만들었다. <code>tools/lint.py</code>가 아홉 가지를 본다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>검사</th>
-<th>무엇을 잡나</th>
+<tbody><tr data-head="1">
+<td>검사</td>
+<td>무엇을 잡나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>nav 대상 실존</td>
 <td>목차에 등록했는데 파일이 없는 경우</td>
 </tr>
@@ -630,14 +610,12 @@ NFC라, 같은 파일인데도 상태 키가 달라져서 이미 처리한 문�
 <h2 id="두-달-뒤에-남은-것">두 달 뒤에 남은 것</h2>
 <p>프로젝트가 끝나고 위키에 남은 것은 이렇다. 아래는 저장소와 상태 파일에서 직접 센 값이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>수</th>
-<th>어디서 셌나</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>수</td>
+<td>어디서 셌나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>확정 결정 (뒤집힌 것 넷 포함)</td>
 <td>16건</td>
 <td>결정로그 표의 행 수</td>
@@ -685,13 +663,11 @@ NFC라, 같은 파일인데도 상태 키가 달라져서 이미 처리한 문�
 회차 기록은 어긋난다. 지시서에 대화형으로 처리한 경우에도 상태를 반영하라고 적어 뒀는데 지켜지지 않았다.</p>
 <p>처리 기록이 남은 21개를 폴더별로 나눠 보면 이 시스템의 실제 사용 양상이 드러난다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>폴더</th>
-<th>개수</th>
+<tbody><tr data-head="1">
+<td>폴더</td>
+<td>개수</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>회의 전사</td>
 <td>7 (여덟 번째는 위에 적은 그 파일)</td>
 </tr>
@@ -788,7 +764,7 @@ NFC라, 같은 파일인데도 상태 키가 달라져서 이미 처리한 문�
 넣는 창구가 나 하나여도 확인은 당사자가 하게 된다. 지금 구조에서는 그 정보가 전부 현황판 한 장으로만 나온다.</p>
 <h2 id="관련-자료">관련 자료</h2>
 <ul>
-<li><a href="https://blog.leneu.cloud/2/quantinue-ai-mock-trading-team-project-retrospective">Quantinue: AI 판단과 규칙 기반 통제로 운영한 모의 자동매매 시스템</a></li>
+<li><a href="https://jaymunsh.tistory.com/79">Quantinue: AI 판단과 규칙 기반 통제로 운영한 모의 자동매매 시스템</a></li>
 <li><a href="https://jaymunsh.github.io/quantinue-wiki/">배포된 위키</a> · <a href="https://github.com/jaymunsh/quantinue-wiki">저장소</a></li>
 <li><a href="https://jaymunsh.github.io/quantinue-wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%84%A4%EB%AA%85%EC%84%9C/">DocStill 시스템 설명서</a></li>
 </ul>

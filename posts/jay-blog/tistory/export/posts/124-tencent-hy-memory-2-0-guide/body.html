@@ -10,14 +10,12 @@
 <p>문제는 이 쓰기가 대화마다, 작업마다 일어난다는 점이다. 큰 모델로 돌리면 비싸고, 작은 범용 모델로 돌리면 엉뚱한 것을 기억한다. Hy Memory 2.0의 답은 <strong>쓰기만 전담하는 작은 모델을 따로 학습시키는 것</strong>이다.</p>
 <h2 id="2-공개된-것은-모델-sdk-앱-세-가지다">2. 공개된 것은 모델, SDK, 앱 세 가지다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구성 요소</th>
-<th>무엇인가</th>
-<th>라이선스</th>
+<tbody><tr data-head="1">
+<td>구성 요소</td>
+<td>무엇인가</td>
+<td>라이선스</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Hy-Memory-30B-A3B</td>
 <td>장기 기억 작성 모델. 전체 30B, 활성 약 3B의 MoE</td>
 <td>Apache 2.0</td>
@@ -35,13 +33,11 @@
 </tbody></table></div>
 <p>다루는 기억은 세 종류다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>종류</th>
-<th>무엇을 남기나</th>
+<tbody><tr data-head="1">
+<td>종류</td>
+<td>무엇을 남기나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>대화 기억</td>
 <td>사실을 시간·장소·인물이 있는 사건으로 묶고, 중복을 합치고, 충돌을 정리한다</td>
 </tr>
@@ -54,16 +50,14 @@
 <td>같은 방식을 소프트웨어 개발 작업에 적용한다</td>
 </tr>
 </tbody></table></div>
-<p>MemHub가 흥미롭다. Claude Code, Cursor, Codex, OpenCode, Qwen Code, DeepSeek Harness 같은 도구의 대화 기록과 작업 흔적을 사용자 허락 아래 로컬 디렉터리로 모은다. 그러면 한 도구에서 한 일을 다른 도구가 참조할 수 있다. 중국 보도에 따르면 지원 도구는 10개다. 세션이 끊기면 맥락이 사라지는 문제를 플러그인으로 풀었던 <a href="https://blog.leneu.cloud/14/jay-session-claude-code-plugin">jay-session</a>과 같은 문제를, 도구 사이의 경계에서 푸는 시도다.</p>
+<p>MemHub가 흥미롭다. Claude Code, Cursor, Codex, OpenCode, Qwen Code, DeepSeek Harness 같은 도구의 대화 기록과 작업 흔적을 사용자 허락 아래 로컬 디렉터리로 모은다. 그러면 한 도구에서 한 일을 다른 도구가 참조할 수 있다. 중국 보도에 따르면 지원 도구는 10개다. 세션이 끊기면 맥락이 사라지는 문제를 플러그인으로 풀었던 <a href="https://jaymunsh.tistory.com/67">jay-session</a>과 같은 문제를, 도구 사이의 경계에서 푸는 시도다.</p>
 <h2 id="3-작은-모델은-두-단계로-기억-쓰는-법-을-배웠다">3. 작은 모델은 두 단계로 '기억 쓰는 법'을 배웠다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>내용</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Memory On-Policy Distillation</td>
 <td>학생 모델이 직접 쓴 기억 상태의 흐름에 교사 모델이 촘촘하게 지도 신호를 준다</td>
 </tr>
@@ -76,17 +70,15 @@
 <h2 id="4-평균은-opus-5를-0-87점-앞섰다">4. 평균은 Opus 5를 0.87점 앞섰다</h2>
 <p>모델 카드의 종합 표다. 같은 답변 모델, 같은 판정 모델, 같은 검색 설정을 두고 <strong>기억을 쓰는 모델만 바꿔</strong> 비교했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>기억 작성 모델</th>
-<th>Mem0</th>
-<th>Hy-Memory</th>
-<th>MemOS</th>
-<th>EverMemOS (학습 제외)</th>
-<th>평균</th>
+<tbody><tr data-head="1">
+<td>기억 작성 모델</td>
+<td>Mem0</td>
+<td>Hy-Memory</td>
+<td>MemOS</td>
+<td>EverMemOS (학습 제외)</td>
+<td>평균</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>Hy-Memory-30B-A3B</strong></td>
 <td><strong>54.02</strong></td>
 <td><strong>60.55</strong></td>
@@ -149,13 +141,11 @@
 <h2 id="6-로컬에서-띄우는-길은-넓다">6. 로컬에서 띄우는 길은 넓다</h2>
 <p>3B 활성이라 개인 장비에서도 현실적인 크기다. 모델 카드가 안내하는 경로는 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>방법</th>
-<th>내용</th>
+<tbody><tr data-head="1">
+<td>방법</td>
+<td>내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>vLLM</td>
 <td>v0.31.0으로 시험. OpenAI 호환 API로 띄우고 <code>reasoning_effort: "no_think"</code>로 부른다</td>
 </tr>
@@ -175,13 +165,11 @@
 <p>기존 Mem0이나 MemOS를 쓰고 있다면, 기억을 쓰는 LLM 호출의 대상만 이 모델로 바꾸면 된다. 프레임워크를 갈아엎을 필요가 없다는 점이 도입 장벽을 낮춘다. 하드웨어 요구 사항은 모델 카드에 적혀 있지 않다.</p>
 <h2 id="7-정리-기억-쓰기-비용을-줄이려는-팀에게-먼저-맞는다">7. 정리: 기억 쓰기 비용을 줄이려는 팀에게 먼저 맞는다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>이런 경우라면</th>
-<th>판단</th>
+<tbody><tr data-head="1">
+<td>이런 경우라면</td>
+<td>판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Mem0·MemOS의 기억 쓰기에 큰 모델을 부르고 있다</td>
 <td>바꿔 볼 가치가 크다. 대상 모델만 교체하면 된다</td>
 </tr>
@@ -209,16 +197,14 @@
 <h3 id="다른-메모리-시스템과-어디가-다른가">다른 메모리 시스템과 어디가 다른가</h3>
 <p>Hy Memory 2.0은 Mem0이나 Zep을 대체하는 프레임워크이기도 하고, 그 안에 넣는 기억 작성 모델이기도 하다. 많이 비교되는 시스템과 나란히 놓으면 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>Hy Memory 2.0</th>
-<th>Mem0</th>
-<th>Zep</th>
-<th>Letta</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>Hy Memory 2.0</td>
+<td>Mem0</td>
+<td>Zep</td>
+<td>Letta</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>형태</td>
 <td>프레임워크 + 전용 기억 모델 + 데스크톱 앱</td>
 <td>기존 에이전트에 붙이는 메모리 API</td>

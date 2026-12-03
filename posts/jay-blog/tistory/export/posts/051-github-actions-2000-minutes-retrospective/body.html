@@ -18,7 +18,7 @@
 <li>실패하면 배포 전 이미지로 돌아가고, PostgreSQL 백업과 콘텐츠 반영 상태를 확인했다.</li>
 </ul>
 <p>저장소의 배포 흐름은 대략 이렇다.</p>
-<pre><code class="hljs language-text">git push
+<pre data-lang="text"><code>git push
   → GitHub Actions 검증
   → 컨테이너 이미지 빌드·GHCR push
   → miniPC self-hosted runner에서 k3s rollout
@@ -32,15 +32,13 @@
 <p>그래서 job을 병렬로 실행해 화면상 10분 만에 끝내더라도, 10분짜리 job 세 개가 동시에 돌았다면 사용량은 대략 30분으로 잡힌다. 각 job의 분 단위 사용량은 올림 처리되고, 실패한 job도 실패할 때까지 사용한 시간은 포함된다.</p>
 <p>현재 GitHub 공식 사용량 표를 기준으로 하면 포함량은 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>플랜</th>
-<th>Actions 분/월</th>
-<th>Actions·Packages 공유 저장공간</th>
-<th>비고</th>
+<tbody><tr data-head="1">
+<td>플랜</td>
+<td>Actions 분/월</td>
+<td>Actions·Packages 공유 저장공간</td>
+<td>비고</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>GitHub Free</td>
 <td>2,000분</td>
 <td>500MB</td>
@@ -75,14 +73,12 @@
 <p>또 하나 중요한 예외가 있다. 공개 저장소의 표준 GitHub-hosted runner는 무료이고, self-hosted runner도 GitHub Actions 실행 분 과금 대상이 아니다. 반대로 비공개 저장소에서 표준 GitHub-hosted runner를 쓰면 포함량을 먼저 사용하고, 초과분은 과금 대상이 된다. 큰 사양의 larger runner는 공개 저장소라도 별도 과금될 수 있다.</p>
 <p>이 저장소는 두 종류의 runner를 모두 쓴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구간</th>
-<th>현재 runner</th>
-<th>Actions 포함량과의 관계</th>
+<tbody><tr data-head="1">
+<td>구간</td>
+<td>현재 runner</td>
+<td>Actions 포함량과의 관계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>PR의 문서·Spring·웹·Python 검증</td>
 <td><code>ubuntu-latest</code></td>
 <td>저장소 공개 여부와 플랜에 따라 GitHub-hosted 사용량에 반영</td>
@@ -107,13 +103,11 @@
 <h2 id="무료를-넘으면-얼마인가">무료를 넘으면 얼마인가</h2>
 <p>포함량을 넘겼을 때의 기본 runner 단가는 운영체제마다 다르다. 2026년 9월 1일 GitHub 공식 문서에 공개된 표준 단가는 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>표준 GitHub-hosted runner</th>
-<th>분당 단가</th>
+<tbody><tr data-head="1">
+<td>표준 GitHub-hosted runner</td>
+<td>분당 단가</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Linux 1-core x64 (<code>ubuntu-slim</code>)</td>
 <td>$0.002</td>
 </tr>
@@ -159,16 +153,14 @@
     B --&gt; D["③ Deploy to miniPC k3s&lt;br/&gt;+ public curl smoke&lt;br/&gt;4분 19초 · wall-clock 22%&lt;br/&gt;self-hosted · GitHub 0분"]
     D --&gt; S["④ Production browser smoke&lt;br/&gt;1분 27초 · wall-clock 7%&lt;br/&gt;GitHub-hosted · 2분"]</pre><p>이 한 번의 workflow는 14:47:03에 시작해 15:06:44에 끝났으므로 전체 wall-clock은 19분 41초였다. job 사이의 runner 준비·전환 시간 약 15초를 제외하면 실제 네 단계가 19분 26초를 차지했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>단계</th>
-<th>실제 실행시간</th>
-<th>전체 wall-clock 비중</th>
-<th>실행 위치</th>
-<th>Actions 사용량</th>
+<tbody><tr data-head="1">
+<td>단계</td>
+<td>실제 실행시간</td>
+<td>전체 wall-clock 비중</td>
+<td>실행 위치</td>
+<td>Actions 사용량</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Verify application</td>
 <td>7분 17초</td>
 <td>37%</td>
@@ -215,15 +207,13 @@
 <p>그래서 “이번 달에 몇 번 배포했나”가 아니라, GitHub Actions 실행 이력에서 각 job의 <code>started_at</code>과 <code>completed_at</code>을 모아 다시 계산했다. 대상은 2026년 8월 1일부터 9월 1일 사이의 이 저장소 workflow다. GitHub-hosted job은 실제 시간을 분 단위로 올림했고, miniPC self-hosted job은 GitHub minute과 장비 사용시간을 분리해서 기록했다.</p>
 <h3 id="이-프로젝트에서-실제로-사용한-양">이 프로젝트에서 실제로 사용한 양</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구간</th>
-<th>workflow 실행</th>
-<th>GitHub-hosted 사용량</th>
-<th>전체 비중</th>
+<tbody><tr data-head="1">
+<td>구간</td>
+<td>workflow 실행</td>
+<td>GitHub-hosted 사용량</td>
+<td>전체 비중</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>PR CI</td>
 <td>126회</td>
 <td>1,289분</td>
@@ -252,15 +242,13 @@
 <p><code>main</code> 배포 workflow에는 GitHub-hosted job뿐 아니라 miniPC self-hosted job도 있다. self-hosted 배포는 52회 동안 실제로 약 182분 실행됐지만, GitHub-hosted runner minute에는 포함되지 않았다. 대신 이 시간은 miniPC의 전력·장비·운영 부담으로 남는다. “무료”라기보다 비용의 위치가 다른 셈이다.</p>
 <h3 id="어떤-job이-시간을-가져갔나">어떤 job이 시간을 가져갔나</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Job</th>
-<th>GitHub-hosted 사용량</th>
-<th>전체 비중</th>
-<th>처음 봤을 때의 판단</th>
+<tbody><tr data-head="1">
+<td>Job</td>
+<td>GitHub-hosted 사용량</td>
+<td>전체 비중</td>
+<td>처음 봤을 때의 판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>CI Spring tests</td>
 <td>613분</td>
 <td>30.9%</td>
@@ -331,15 +319,13 @@
 <h3 id="먼저-줄일-수-있는-항목을-목록으로-만든다">먼저 줄일 수 있는 항목을 목록으로 만든다</h3>
 <p>현재 workflow를 기준으로 보면 모든 검사를 같은 강도로 줄일 필요는 없다. “없애도 되는가”, “조건부로 돌리면 되는가”, “비용이 있어도 남겨야 하는가”를 먼저 나누면 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>우선순위</th>
-<th>줄일 수 있는 항목</th>
-<th>현재 상태</th>
-<th>줄이는 방법</th>
+<tbody><tr data-head="1">
+<td>우선순위</td>
+<td>줄일 수 있는 항목</td>
+<td>현재 상태</td>
+<td>줄이는 방법</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>가장 먼저</td>
 <td>오래된 PR 실행</td>
 <td>짧은 시간 안에 여러 번 push하면 이전 커밋도 끝까지 검사할 수 있음</td>
@@ -400,14 +386,12 @@
 <p>Actions 사용량을 줄이려면 첫 주에는 설정을 바꾸기보다 측정부터 해야 한다. 화면에서 workflow 하나가 10분 걸렸다고 보여도, 그 안에서 병렬로 실행된 job들의 시간을 합산하면 포함량에서 빠지는 시간은 더 클 수 있다. 반대로 병렬화는 사용자의 대기 시간을 줄여 주지만, 총 runner minute를 자동으로 줄여 주지는 않는다.</p>
 <p>다음 항목을 run마다 남겨 두면 어디부터 손댈지 비교적 빨리 보인다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>기록할 항목</th>
-<th>확인할 질문</th>
-<th>다음 판단</th>
+<tbody><tr data-head="1">
+<td>기록할 항목</td>
+<td>확인할 질문</td>
+<td>다음 판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>이벤트와 브랜치</td>
 <td>PR push인가, <code>main</code> 배포인가, 수동 실행인가</td>
 <td>같은 커밋의 중복 실행을 줄일 수 있는가</td>
@@ -443,14 +427,12 @@
 </ul>
 <p>이 저장소에 적용한다면 대략 아래처럼 보수적인 영향 범위를 잡을 수 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>변경 범위</th>
-<th>기본으로 깨울 검사</th>
-<th>전체 검사를 다시 깨울 예외</th>
+<tbody><tr data-head="1">
+<td>변경 범위</td>
+<td>기본으로 깨울 검사</td>
+<td>전체 검사를 다시 깨울 예외</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>posts/</code>, 문서, README</td>
 <td>docs consistency, 링크 검사</td>
 <td>공용 검사 스크립트 변경</td>
@@ -492,14 +474,12 @@
 <p>현재 PR CI와 <code>main</code> 배포의 <code>verify</code>는 의도적으로 비슷한 검사를 다시 수행한다. PR이 통과했더라도 merge 뒤의 커밋, 실제 배포에 사용될 파일, 배포 직전의 환경이 달라질 수 있으므로 이 중복 자체가 잘못은 아니다. 다만 모든 단계에서 같은 강도의 검사를 반복하면 사용량이 빠르게 늘어난다.</p>
 <p>내가 가져가고 싶은 경계는 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구간</th>
-<th>남길 검사</th>
-<th>줄일 부분</th>
+<tbody><tr data-head="1">
+<td>구간</td>
+<td>남길 검사</td>
+<td>줄일 부분</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>PR의 매 push</td>
 <td>변경된 영역의 lint·type-check·unit test</td>
 <td>무관한 서비스, 배포용 production smoke</td>
@@ -535,7 +515,7 @@
 <p>실제 주문 생성처럼 상태를 바꾸는 smoke가 있다면 비용보다 먼저 데이터 오염과 부작용을 점검해야 한다. 반복 실행해도 안전한 idempotency key와 테스트 데이터 정리 정책이 없다면, 단순 GET smoke보다 운영 리스크가 커질 수 있다. 가장 가벼운 구성은 “배포 전 테스트는 코드 안전성, 배포 직후 GET smoke는 공개 접근성, 브라우저 E2E는 필요할 때만”으로 역할을 분리하는 것이다.</p>
 <h3 id="4-빠르게-연속-push할-때는-최신-커밋만-검사한다">4. 빠르게 연속 push할 때는 최신 커밋만 검사한다</h3>
 <p>코드를 고치며 짧은 시간 안에 여러 번 push하면 같은 PR의 이전 커밋들이 차례로 검사될 수 있다. 현재 <code>ci.yml</code>에는 concurrency 설정이 없으므로, 이미 폐기된 커밋을 끝까지 검사하는 상황이 생길 수 있다. PR workflow에는 다음과 같은 정책을 둘 만하다.</p>
-<pre><code class="hljs language-yaml"><span class="hljs-attr">concurrency:</span>
+<pre data-lang="yaml"><code><span class="hljs-attr">concurrency:</span>
   <span class="hljs-attr">group:</span> <span class="hljs-string">ci-${{</span> <span class="hljs-string">github.workflow</span> <span class="hljs-string">}}-${{</span> <span class="hljs-string">github.event.pull_request.number</span> <span class="hljs-string">||</span> <span class="hljs-string">github.ref</span> <span class="hljs-string">}}</span>
   <span class="hljs-attr">cancel-in-progress:</span> <span class="hljs-string">${{</span> <span class="hljs-string">github.event_name</span> <span class="hljs-string">==</span> <span class="hljs-string">'pull_request'</span> <span class="hljs-string">}}</span>
 </code></pre><p>이 정책은 같은 PR에서 새 push가 오면 이전 PR 검사를 취소하고 최신 커밋을 검사한다. GitHub의 <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency">concurrency 공식 문서</a>처럼 그룹을 PR 번호 기준으로 잡아야 서로 다른 PR의 검사를 잘못 취소하지 않는다.</p>
@@ -570,15 +550,13 @@
 <h3 id="9-내-저장소에-적용할-순서">9. 내 저장소에 적용할 순서</h3>
 <p>한 번에 workflow를 크게 뜯어고치기보다 다음 순서로 바꾸면 절약 효과와 안전성을 함께 확인할 수 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>순서</th>
-<th>바꿀 것</th>
-<th>기대 효과</th>
-<th>주의할 점</th>
+<tbody><tr data-head="1">
+<td>순서</td>
+<td>바꿀 것</td>
+<td>기대 효과</td>
+<td>주의할 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>1</td>
 <td>PR CI에 concurrency 추가</td>
 <td>연속 push에서 폐기된 커밋의 검사 중단</td>

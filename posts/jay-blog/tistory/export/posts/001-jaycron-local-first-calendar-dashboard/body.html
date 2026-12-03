@@ -11,14 +11,12 @@ Google Calendar는 일정이 필요할 때 연결하며, 여러 기기 사이의
 <p>처음부터 캘린더, Notion과 Todo 앱을 모두 대체하려고 하면 기능보다 동기화와 예외 처리의 범위가 더 빨리 커진다. 그래서
 Jaycron이 직접 소유할 데이터와 외부 서비스에 맡길 데이터를 구분했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>영역</th>
-<th>저장 위치</th>
-<th>선택한 이유</th>
+<tbody><tr data-head="1">
+<td>영역</td>
+<td>저장 위치</td>
+<td>선택한 이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>칸반 카드</td>
 <td>브라우저 localStorage</td>
 <td>연결 없이 즉시 쓰고 오프라인에서도 관리</td>
@@ -76,13 +74,11 @@ Jaycron이 직접 소유할 데이터와 외부 서비스에 맡길 데이터를
 <p>일정 편집기는 제목만 추가하는 작은 폼에서 시작해 시간 일정, 하루 종일 일정, 여러 날짜 일정, 색상과 알림을 다루도록
 확장했다. 가능한 한 별도 Jaycron 일정 모델을 만들지 않고 Google Calendar 이벤트의 의미를 화면에 직접 반영했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Calendar 정보</th>
-<th>Jaycron 표현</th>
+<tbody><tr data-head="1">
+<td>Calendar 정보</td>
+<td>Jaycron 표현</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>start.dateTime / end.dateTime</td>
 <td>24시간제 날짜·시간 선택기</td>
 </tr>
@@ -113,7 +109,7 @@ Jaycron이 직접 소유할 데이터와 외부 서비스에 맡길 데이터를
 <h2 id="하나의-oauth-토큰으로-calendar와-drive를-연결했다">하나의 OAuth 토큰으로 Calendar와 Drive를 연결했다</h2>
 <p>초기에는 Calendar와 Drive를 서로 다른 연결처럼 보이게 만들었다. 실제로는 두 API가 하나의 Google OAuth Access Token과 승인
 흐름을 공유한다. 버튼은 기능별 진입점으로 분리하되 인증 상태는 하나로 관리하는 쪽으로 정리했다.</p>
-<pre><code class="hljs language-text">https://www.googleapis.com/auth/calendar
+<pre data-lang="text"><code>https://www.googleapis.com/auth/calendar
 https://www.googleapis.com/auth/drive.appdata
 </code></pre><p>브라우저는 Google Identity Services에서 받은 Access Token을 Calendar와 Drive API에 직접 보낸다. Jaycron 서버를 거치지 않고,
 Client Secret과 장기 Refresh Token도 사용하지 않는다. OAuth Client ID는 앱을 식별하는 공개 값이므로 배포 환경별 설정으로
@@ -137,13 +133,11 @@ Client Secret과 장기 Refresh Token도 사용하지 않는다. OAuth Client ID
 <p>칸반은 백로그, 진행중, 완료됨, 보류됨의 네 단계로 구성한다. 카드에는 제목, 개인·프로젝트 속성, 우선순위, 상세 내용, 마감일,
 생성일과 최근 수정일을 저장하지만 메인 화면에는 판단에 필요한 정보만 남긴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>열</th>
-<th>기본 정렬 기준</th>
+<tbody><tr data-head="1">
+<td>열</td>
+<td>기본 정렬 기준</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>백로그</td>
 <td>생성일 최신순</td>
 </tr>
@@ -192,13 +186,11 @@ Client Secret과 장기 Refresh Token도 사용하지 않는다. OAuth Client ID
 주간 보기를 각각 접을 수 있게 하고, 상태를 localStorage에 저장해 앱을 다시 열어도 유지한다.</p>
 <p>설정에는 개별 토글을 반복해서 누르지 않도록 네 가지 화면 모드를 추가했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>화면 모드</th>
-<th>펼쳐 두는 핵심 영역</th>
+<tbody><tr data-head="1">
+<td>화면 모드</td>
+<td>펼쳐 두는 핵심 영역</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>달력보기</td>
 <td>확대 달력</td>
 </tr>

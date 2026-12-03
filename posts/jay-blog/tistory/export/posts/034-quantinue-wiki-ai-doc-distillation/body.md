@@ -3,7 +3,7 @@
 팀 프로젝트에서 설계 문서가 어긋나는 건 흔한 일이다. 다만 이번에는 어긋나는 속도가 이상하게 빨랐다.
 
 Quantinue는 5인 팀으로 만든 모의 자동매매 시스템이다. 시스템 자체에 대해서는
-[따로 정리한 글](https://blog.leneu.cloud/2/quantinue-ai-mock-trading-team-project-retrospective)이 있다. 이 글은 그 프로젝트에서
+[따로 정리한 글](https://jaymunsh.tistory.com/79)이 있다. 이 글은 그 프로젝트에서
 **문서를 관리하려고 따로 만든 시스템**에 대한 것이고, 이건 팀 작업이 아니라 내가 혼자 만들어 혼자 운영했다.
 
 기간부터 적어 둔다. 설계 회의는 2026년 6월 30일부터 7월 10일까지 이어졌고 회의록으로 남은 것이 8편이다.
@@ -607,7 +607,7 @@ flowchart TB
 
 ## 관련 자료
 
-- [Quantinue: AI 판단과 규칙 기반 통제로 운영한 모의 자동매매 시스템](https://blog.leneu.cloud/2/quantinue-ai-mock-trading-team-project-retrospective)
+- [Quantinue: AI 판단과 규칙 기반 통제로 운영한 모의 자동매매 시스템](https://jaymunsh.tistory.com/79)
 - [배포된 위키](https://jaymunsh.github.io/quantinue-wiki/) · [저장소](https://github.com/jaymunsh/quantinue-wiki)
 - [DocStill 시스템 설명서](https://jaymunsh.github.io/quantinue-wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%84%A4%EB%AA%85%EC%84%9C/)
 

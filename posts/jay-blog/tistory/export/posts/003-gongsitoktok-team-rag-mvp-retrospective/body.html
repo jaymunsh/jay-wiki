@@ -9,13 +9,11 @@
 <p>사용자는 기업을 선택하고 공시 내용을 질문한다. 시스템은 DART 원문, 정형 재무 데이터와 검색 근거를 조합해 답변하고,
 출처와 신뢰도 정보를 함께 반환한다. 첫 질문 뒤에는 같은 채팅방에서 후속 질문을 이어갈 수 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>MVP 범위</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>MVP 범위</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>사용자 화면</td>
 <td>기업 선택, 로그인, 채팅, 멀티턴, 마이페이지</td>
 </tr>
@@ -41,13 +39,11 @@ MVP에서 구현하고 확인한 범위만 다룬다.</p>
 <h2 id="역할-분담은-계획대로만-가지-않았다">역할 분담은 계획대로만 가지 않았다</h2>
 <p>초기 역할은 다음과 같이 나눴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>초기 담당</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>초기 담당</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>나</td>
 <td>Spring 백엔드</td>
 </tr>
@@ -126,13 +122,11 @@ CPU 작업이 carrier thread를 오래 점유하지 않게 해야 한다. BCrypt
 <p>채팅방은 단순 CRUD가 아니라 활성 세션으로 모델링했다. 마지막 질문 시간을 기준으로 30분 동안 활성이고, 만료되면 isActive를
 false로 바꾸고 closedAt을 기록한다. 만료 확인은 한 경로에만 의존하지 않았다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>확인 시점</th>
-<th>처리</th>
+<tbody><tr data-head="1">
+<td>확인 시점</td>
+<td>처리</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>이어하기 요청</td>
 <td>즉시 만료를 검사하고 410 CHAT_ROOM_EXPIRED 반환</td>
 </tr>
@@ -158,14 +152,12 @@ span에 연결해 router, 검색, writer와 verifier 단계를 한 요청으로 
 <p>초기 화면 이후의 주요 화면 구성과 API 연동을 맡았다. React 19, TypeScript와 Vite를 사용하고 상태의 성격에 따라 zustand와
 React Query의 책임을 나눴다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>상태</th>
-<th>도구</th>
-<th>이유</th>
+<tbody><tr data-head="1">
+<td>상태</td>
+<td>도구</td>
+<td>이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>인증 사용자·Access Token·복원 완료</td>
 <td>zustand</td>
 <td>현재 브라우저 세션의 클라이언트 상태</td>
@@ -194,13 +186,11 @@ React Query의 책임을 나눴다.</p>
 <p>CrewAI 자체가 나쁘다기보다 이 프로젝트에서 프레임워크의 역할극 추상화를 충분히 활용하지 못하고 있었다. 반면 이미 단계 사이의
 데이터를 Pydantic 모델로 전달하고 있었으므로, 구조화 출력과 검증을 중심에 둔 PydanticAI가 더 직접적인 선택이었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>변경</th>
-<th>의도</th>
+<tbody><tr data-head="1">
+<td>변경</td>
+<td>의도</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Pydantic output type</td>
 <td>LLM 결과를 문자열 추측이 아니라 검증된 객체로 전달</td>
 </tr>
@@ -227,14 +217,12 @@ React Query의 책임을 나눴다.</p>
 <p>PydanticAI 서비스는 프레임워크가 전체 workflow를 자율적으로 결정하게 두지 않았다. 단계의 순서는 Python application code가
 소유하고, LLM이 필요한 지점만 typed agent로 분리했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>역할</th>
-<th>입력과 출력</th>
-<th>책임</th>
+<tbody><tr data-head="1">
+<td>역할</td>
+<td>입력과 출력</td>
+<td>책임</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>router</td>
 <td>질문·회사·history → RouterResult</td>
 <td>intent, 검색어, 기간, 재무·거시 사용 여부와 scope 판단</td>
@@ -304,14 +292,12 @@ top 5 밖으로 밀리는 사례가 있어 동등 가중에 가깝게 조정했�
 <h2 id="통합-과정에서-해결한-대표-문제">통합 과정에서 해결한 대표 문제</h2>
 <p>두 종합 보고서에는 완성 기능뿐 아니라 통합 중 발견한 문제가 기록돼 있다. 그중 시스템 경계를 설명하는 사례를 추렸다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>증상</th>
-<th>원인</th>
-<th>조치와 교훈</th>
+<tbody><tr data-head="1">
+<td>증상</td>
+<td>원인</td>
+<td>조치와 교훈</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>새로고침하면 로그인 화면으로 이동</td>
 <td>인증 복원 전에 ProtectedRoute가 초기 false를 확정값으로 사용</td>
 <td>isAuthChecked 완료 신호와 query gate 추가</td>
@@ -367,14 +353,12 @@ top 5 밖으로 밀리는 사례가 있어 동등 가중에 가깝게 조정했�
 평가를 받은 이유도 이 간극과 연결된다.</p>
 <h3 id="실제-시연에서-보여준-장면">실제 시연에서 보여준 장면</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>장면</th>
-<th>보여주려던 것</th>
-<th>당시 검증 수준</th>
+<tbody><tr data-head="1">
+<td>장면</td>
+<td>보여주려던 것</td>
+<td>당시 검증 수준</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>영업이익 뒤 매출 후속 질문</td>
 <td>채팅방 history와 지시어 멀티턴</td>
 <td>로컬 화면 시연 + 일부 행동 평가</td>

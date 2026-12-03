@@ -22,14 +22,12 @@
 <h2 id="3-opus-4-6급이라는-말은-swe-bench-live-12-25에서-나왔다">3. Opus 4.6급이라는 말은 SWE-bench-Live 12/25에서 나왔다</h2>
 <p>"Opus 4.6급"이라는 표현의 출처는 모델 카드의 실측 표다. 조건을 떼고 점만 옮기면 의미가 어긋나므로 표 그대로 읽는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가</th>
-<th>Tiel Coder</th>
-<th>비교군의 같은 조건 값</th>
+<tbody><tr data-head="1">
+<td>평가</td>
+<td>Tiel Coder</td>
+<td>비교군의 같은 조건 값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>SWE-bench-Live 25문제</td>
 <td>12개 해결</td>
 <td>Opus 4.6 medium 12개, Ornith-1.5 자체 8개, Nail 9개, Sonnet 5 medium 8개</td>
@@ -59,15 +57,13 @@
 <h2 id="4-베이스와-비교하면-이득과-대가가-따로-보인다">4. 베이스와 비교하면 이득과 대가가 따로 보인다</h2>
 <p>Tiel은 파인튜닝이 아니라 양자화와 템플릿을 다듬은 빌드다. 그럼에도 코딩·대화 축에서는 베이스를 앞선다. 통상 양자화하면 점수가 깎이는데, 여기서는 코드 가중 imatrix와 Sharp 템플릿이 그 손해를 뒤집은 셈이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>축</th>
-<th>Ornith-1.5</th>
-<th>Tiel Coder 4비트</th>
-<th>차이의 읽기</th>
+<tbody><tr data-head="1">
+<td>축</td>
+<td>Ornith-1.5</td>
+<td>Tiel Coder 4비트</td>
+<td>차이의 읽기</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>SWE-bench-Live 25문제</td>
 <td>8개 해결</td>
 <td>12개 해결</td>
@@ -98,14 +94,12 @@
 <h2 id="5-모델이-다양한-것이-아니라-배포판이-다양한-것이다">5. 모델이 다양한 것이 아니라 배포판이 다양한 것이다</h2>
 <p>Tiel Coder가 여러 개인 이유는 학습 계열이 많아서가 아니다. 같은 가중치를 실행 환경과 가속 방식에 맞게 담은 배포판이 여러 개다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>배포판</th>
-<th>용도</th>
-<th>확인된 저장소</th>
+<tbody><tr data-head="1">
+<td>배포판</td>
+<td>용도</td>
+<td>확인된 저장소</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>GGUF</td>
 <td>llama.cpp·LM Studio·Ollama·vLLM 등 범용</td>
 <td><a href="https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF">Tiel-Coder-35B-A3B-GGUF</a></td>
@@ -140,15 +134,13 @@
 <p>시각 입력도 같은 맥락이다. Ornith-1.5의 vision tower를 계승하므로 실패 테스트 캡처나 설계 목업을 볼 수 있다. 프로젝터는 903MB짜리 <code>mmproj-BF16.gguf</code> 하나이며 양자화 등급과 무관하게 BF16 그대로 쓴다.</p>
 <p>양자화 사다리는 35B 관심 지점에서 이렇게 읽는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>파일</th>
-<th>크기</th>
-<th>들어가는 환경의 감각</th>
-<th>제작자의 메모</th>
+<tbody><tr data-head="1">
+<td>파일</td>
+<td>크기</td>
+<td>들어가는 환경의 감각</td>
+<td>제작자의 메모</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>UD-Q2_K_XL</td>
 <td>12.3GB</td>
 <td>최후 수단</td>
@@ -205,26 +197,24 @@
 </tbody></table></div>
 <p>여기서 "fits"는 VRAM만이 아니라 RAM과 VRAM을 합친 가용량이다. OS와 다른 프로세스가 가져간 뒤 남은 값으로 판단한다. 제작자는 VRAM에 억지로 다 올리려고 Q4 아래로 내리는 것을 권하지 않는다. 모델과 KV를 RAM과 VRAM에 나눠 올리더라도 Q4 이상에서 컨텍스트를 길게 잡는 쪽이 에이전트 코딩에 낫다.</p>
 <p>실행은 llama.cpp 계열이면 한 줄이다.</p>
-<pre><code class="hljs language-bash">hf download peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF \
+<pre data-lang="bash"><code>hf download peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF \
   Tiel-Coder-35B-A3B-UD-Q4_K_XL.gguf --local-dir Tiel
 llama-server -m Tiel/Tiel-Coder-35B-A3B-UD-Q4_K_XL.gguf -ngl 99 --jinja
 </code></pre><p>Ollama와 Docker 경로도 같은 파일을 가리킨다.</p>
-<pre><code class="hljs language-bash">ollama run hf.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF:UD-Q4_K_XL
+<pre data-lang="bash"><code>ollama run hf.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF:UD-Q4_K_XL
 docker model run hf.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF:UD-Q4_K_S
 </code></pre><p>에이전트 코딩용 샘플링은 제작자가 쓴 값부터 시작한다. 일반 대화는 <code>temperature 1.0</code>, <code>top_p 0.95</code>, <code>top_k 20</code>이며, 에이전트 코딩 평가는 <code>temperature 0.6</code>에서 돌렸다.</p>
 <h2 id="6-35b를-고른다면-메모리와-속도부터-재고-결정했다">6. 35B를 고른다면 메모리와 속도부터 재고 결정했다</h2>
 <p>독립 집계인 llm-bench.io 값은 실험실 점수와 다른 축을 준다. 같은 35B라도 하드웨어와 양자화에 따라 체감이 갈린다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>빌드</th>
-<th>최고·평균 속도</th>
-<th>최소 메모리</th>
-<th>품질 평균</th>
-<th>확인된 환경</th>
+<tbody><tr data-head="1">
+<td>빌드</td>
+<td>최고·평균 속도</td>
+<td>최소 메모리</td>
+<td>품질 평균</td>
+<td>확인된 환경</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Q4_K_S llama.cpp</td>
 <td>최고 166.6 tok/s·평균 165.0 tok/s</td>
 <td>17.1GB</td>
@@ -255,15 +245,13 @@ docker model run hf.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF:UD-Q4_K_S
 <p>속도만 보면 Tiel로 바꿔야 할 근거는 아직 없다. RukaRat 카드의 속도 비교는 M2 Max 64GB와 oMLX 0.6.2에서 Qwen3.6 oQ6 모델을 상대로 6회 교차 측정한 결과이고, 평균 차이 -3.1%, 표준편차 8.7%, 세 번씩 앞선 결과라 통계적으로 구분할 수 없다고 적혀 있다. 이것은 RukaRat와 Tiel의 직접 대결은 아니지만, 같은 Apple Silicon에서 짧은 몇 회의 tok/s 차이를 성능 우열로 읽기 어렵다는 근거가 된다.</p>
 <p>Tiel 카드도 같은 방향의 주의를 준다. 자체 Apple Silicon 측정에서 MTP는 1.6~1.8토큰을 받아들였지만, 4비트 빌드의 draft depth 1~3에서는 MTP를 켠 속도가 끈 속도의 0.82~0.93배였다. 그 수치는 oQ6에서 다시 측정한 것이 아니므로 현재 모델에 그대로 적용할 수는 없다. 다만 35B-A3B는 활성 파라미터가 약 3.4B라서 이미 디코드가 충분히 가벼울 수 있고, MTP 검증 비용이 예측 이득을 상쇄할 수 있다는 설명은 Tiel이 자동으로 더 빠르다는 주장을 막는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>비교할 축</th>
-<th>현재 RukaRat Ornith oQ6</th>
-<th>Tiel oQ6e-MTP</th>
-<th>지금 내릴 수 있는 판단</th>
+<tbody><tr data-head="1">
+<td>비교할 축</td>
+<td>현재 RukaRat Ornith oQ6</td>
+<td>Tiel oQ6e-MTP</td>
+<td>지금 내릴 수 있는 판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>모델 계열</td>
 <td>Ornith-1.5 기반</td>
 <td>Ornith-1.5 기반</td>
@@ -313,14 +301,12 @@ docker model run hf.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF:UD-Q4_K_S
 <h2 id="8-커뮤니티는-환호와-검증-요구를-함께-보냈다">8. 커뮤니티는 환호와 검증 요구를 함께 보냈다</h2>
 <p>출시글은 <a href="https://www.reddit.com/r/LocalLLaMA/comments/1vx33zj/tielcoders_22_gb_4bit_quant_matches_opus46_medium/">r/LocalLLaMA</a>에서 249개 추천을 받았다. 다만 최상위 댓글(117개 추천)은 기준선 누락을 지적했고, 제작자는 Qwen3.8-27B 수치를 보태고 6배 빠르지만 적게 푼다는 교환을 인정했다. 같은 스레드에서는 "별도 파인튜닝이 아니라 Ornith의 imatrix 퀀트와 템플릿 교체"라는 정정도 따라붙었다. 제작자의 반박은 SWE-Bench Live의 격차가 그 손질의 결과라는 점이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>커뮤니티 출처</th>
-<th>환경과 방법</th>
-<th>Tiel에 대한 평가</th>
+<tbody><tr data-head="1">
+<td>커뮤니티 출처</td>
+<td>환경과 방법</td>
+<td>Tiel에 대한 평가</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><a href="https://huggingface.co/peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP/discussions/5">HF MTP 논의 5번</a> MojoManagement</td>
 <td>RTX 5060 Ti 16GB 2장·BeeLlama·32K 컨텍스트·3시드</td>
 <td>코딩 3개 중 3개로 Shisa·ICE 상회, 토큰 효율 2배 이상. 제작자도 "남의 환경에서 버틴다"고 답했다</td>

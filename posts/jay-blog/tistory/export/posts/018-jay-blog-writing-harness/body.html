@@ -32,13 +32,11 @@
 <h2 id="초안은-파일-하나로-완결되게-했다">초안은 파일 하나로 완결되게 했다</h2>
 <p><code>posts/jay-blog/drafts/&lt;slug&gt;.md</code> 에 쓴다. 첫 <code>---</code> 위가 머리말이고 아래가 본문이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>머리말 항목</th>
-<th>무엇을 적나</th>
+<tbody><tr data-head="1">
+<td>머리말 항목</td>
+<td>무엇을 적나</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>title</td>
 <td>화면에 그려지는 제목. 본문에서 <code>#</code> 으로 다시 적지 않는다</td>
 </tr>
@@ -86,14 +84,12 @@
 <p>그래서 이 마지막 단계는 자동화하지 않았다. blog-writing 스킬에도 발행은 사람이 친다고 적혀 있다. 발행 뒤에는 글 주소와 공유 카드 주소를 curl 로 두 번 확인한다.</p>
 <p>여기서 위키와 갈린다. 같은 저장소에 사는 두 사이트인데 마지막 단계가 정반대다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>위키</th>
-<th>블로그</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>위키</td>
+<td>블로그</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>무엇이 정본인가</td>
 <td><code>scripts/seed-portfolio-wiki.mjs</code></td>
 <td>운영 PostgreSQL</td>

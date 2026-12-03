@@ -11,14 +11,12 @@
 <h2 id="1-프리필이란-무엇인가">1. 프리필이란 무엇인가</h2>
 <p>LLM 추론은 성격이 정반대인 두 단계로 나뉜다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구분</th>
-<th>프리필 (Prefill)</th>
-<th>디코딩 (Decode)</th>
+<tbody><tr data-head="1">
+<td>구분</td>
+<td>프리필 (Prefill)</td>
+<td>디코딩 (Decode)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>하는 일</td>
 <td>입력 프롬프트 전체를 한 번에 읽고 KV 캐시를 채움</td>
 <td>토큰을 한 개씩 자기회귀적으로 생성</td>
@@ -74,16 +72,14 @@
 <p><strong>④ DGX Spark가 증명하는 트레이드오프</strong></p>
 <p>DGX Spark(GB10)는 흥미로운 반례다. FP4 연산 1 PFLOP(프리필용)를 갖추는 대신 메모리 대역폭이 273GB/s에 불과하다. 그래서 Spark는 프리필은 맥을 이기지만 디코딩은 진다. 결국 소비자 가격대의 단일 기기로는 <strong>용량 · 대역폭 · 연산량 세 가지를 다 잡는 조합이 존재하지 않으며</strong>, 각 제품은 어느 축에 배팅할지 골랐을 뿐이다:</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>기기</th>
-<th>용량</th>
-<th>대역폭</th>
-<th>연산(FLOPS)</th>
-<th>강점 단계</th>
+<tbody><tr data-head="1">
+<td>기기</td>
+<td>용량</td>
+<td>대역폭</td>
+<td>연산(FLOPS)</td>
+<td>강점 단계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>RTX 4090/5090</td>
 <td>✗ (24–32GB)</td>
 <td>◎</td>
@@ -126,13 +122,11 @@
 <p>Ollama조차 2026년 3월, 자신의 뿌리였던 llama.cpp를 Apple Silicon에서는 MLX로 교체했다. 프리필 +57%, 디코딩 +93%라는 수치였다. 단, 32GB 이상 통합 메모리 요건이 있다.</p>
 <h3 id="런타임-선택-가이드-2026년-기준">런타임 선택 가이드 (2026년 기준)</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>상황</th>
-<th>추천</th>
+<tbody><tr data-head="1">
+<td>상황</td>
+<td>추천</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>짧은 프롬프트 + 긴 생성 (채팅)</td>
 <td>MLX (14B 이상에서 디코딩 10~87% 우위)</td>
 </tr>
@@ -159,14 +153,12 @@
 <p><strong>디코딩을 중심으로 보면 대체로 유리하다.</strong> Apple Silicon의 강점은 큰 통합 메모리와 메모리 대역폭인데, 디코딩에서는 토큰 하나를 만들 때마다 가중치를 메모리에서 읽는다. MoE는 전체 파라미터가 35B여도 토큰마다 활성화되는 전문가가 3B라면, Dense 35B보다 적은 가중치만 계산·이동한다. 이 구조가 맥의 디코딩 병목과 잘 맞는다.</p>
 <p>다만 “MoE = 맥에 최적”이라고 단정하면 안 된다. 단계별로 보면 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구간</th>
-<th>MoE가 주는 이점</th>
-<th>남는 제약</th>
+<tbody><tr data-head="1">
+<td>구간</td>
+<td>MoE가 주는 이점</td>
+<td>남는 제약</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>디코딩</td>
 <td>토큰당 활성 파라미터가 작아 생성 속도가 좋아지기 쉽다.</td>
 <td>실제 속도는 양자화 비트와 런타임 커널에 크게 좌우된다.</td>
@@ -198,15 +190,13 @@
 <p>Dense 모델은 디코딩에서도 전체 파라미터를 매번 스트리밍해야 하니, 맥의 대역폭 한계가 그대로 노출된다. 프리필+디코딩 양쪽에서 아픈 셈이다.</p>
 <h3 id="모델별-체감-정리">모델별 체감 정리</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델 유형</th>
-<th>디코딩</th>
-<th>프리필/TTFT</th>
-<th>맥에서의 총평</th>
+<tbody><tr data-head="1">
+<td>모델 유형</td>
+<td>디코딩</td>
+<td>프리필/TTFT</td>
+<td>맥에서의 총평</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>소형 Dense (7~8B)</td>
 <td>양호</td>
 <td>양호</td>
@@ -236,15 +226,13 @@
 <p>"맥이 프리필에서 아프다"는 말을 감상으로 끝내지 말고 숫자로 확인해 보자.</p>
 <h3 id="8b급-모델-기준-프리필과-디코딩의-격차">8B급 모델 기준, 프리필과 디코딩의 격차</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>기기</th>
-<th>프리필 (tok/s)</th>
-<th>디코딩 (tok/s)</th>
-<th>프리필:디코딩 비율</th>
+<tbody><tr data-head="1">
+<td>기기</td>
+<td>프리필 (tok/s)</td>
+<td>디코딩 (tok/s)</td>
+<td>프리필:디코딩 비율</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>RTX 5090</td>
 <td>~7,200</td>
 <td>142–178</td>
@@ -266,15 +254,13 @@
 <p>주목할 점은 두 가지다. 첫째, <strong>디코딩에서는 세 기기가 1.5배 안쪽</strong>이다. 스펙표만 보면 "비슷한 급"으로 보인다. 둘째, <strong>프리필에서는 최대 18배 차이</strong>가 난다. 토큰/초 하나만 인용하는 벤치마크가 왜 위험한지 보여주는 대목이다.</p>
 <h3 id="같은-프롬프트를-읽는-데-걸리는-시간-ttft">같은 프롬프트를 읽는 데 걸리는 시간 (TTFT)</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>프롬프트 길이</th>
-<th>RTX 5090</th>
-<th>DGX Spark</th>
-<th>Mac Studio M5 Max</th>
+<tbody><tr data-head="1">
+<td>프롬프트 길이</td>
+<td>RTX 5090</td>
+<td>DGX Spark</td>
+<td>Mac Studio M5 Max</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>2,000 tokens</td>
 <td>~0.3초</td>
 <td>~1.7초</td>
@@ -308,15 +294,13 @@
 </ul>
 <p>llama.cpp 공식 벤치마크(gpt-oss-120B 등) 기준 실측:</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>워크로드</th>
-<th>DGX Spark</th>
-<th>M2 Ultra</th>
-<th>우위</th>
+<tbody><tr data-head="1">
+<td>워크로드</td>
+<td>DGX Spark</td>
+<td>M2 Ultra</td>
+<td>우위</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>gpt-oss-120B 프리필 @ 2k ctx</td>
 <td>2,444 t/s</td>
 <td>1,649 t/s</td>
@@ -345,15 +329,13 @@
 <h3 id="데스크탑-gpu와의-격차는-더-크다">데스크탑 GPU와의 격차는 더 크다</h3>
 <p>RTX 4090 vs M3 Max(128GB), Qwen2.5-Coder 32B Q4_K_M 기준:</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지표</th>
-<th>RTX 4090</th>
-<th>M3 Max</th>
-<th>격차</th>
+<tbody><tr data-head="1">
+<td>지표</td>
+<td>RTX 4090</td>
+<td>M3 Max</td>
+<td>격차</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>생성 속도</td>
 <td>~42 tok/s</td>
 <td>~18 tok/s</td>
@@ -377,13 +359,11 @@
 <p>AMD의 Strix Halo(라이젠 AI Max, Beelink 미니PC 등)도 같은 논문에 있다. 4B급 모델로 백만 토큰을 찍어내는 스웜 테스트에서 맥스튜디오(M3 Ultra) 26분, Strix Halo 34분, DGX Spark 6.7분. 프리필 단측정에서는 Spark 2,817 tok/s vs Strix Halo 1,090 tok/s였다. 통합 메모리 진영 전반이 프리필에서 CUDA에 밀리는 구도는 동일하다.</p>
 <h3 id="소결">소결</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>당신의 워크로드</th>
-<th>유리한 기기</th>
+<tbody><tr data-head="1">
+<td>당신의 워크로드</td>
+<td>유리한 기기</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>짧은 프롬프트 + 긴 대화 (채팅)</td>
 <td>맥 (대역폭 덕에 충분히 경쟁력)</td>
 </tr>
@@ -435,13 +415,11 @@
 <h3 id="투기적-디코딩-speculative-decoding-mtp-은-편식이-심하다">② 투기적 디코딩(Speculative Decoding / MTP)은 편식이 심하다</h3>
 <p>작은 draft 모델이 여러 토큰을 먼저 제안하고 큰 모델이 한 번에 검증하는 기법으로, 최근 GGUF에 MTP 형태로 포함되는 추세다. 단, 효과는 모델 구조에 따라 극단적으로 갈린다:</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델 유형</th>
-<th>MTP 효과 (실측)</th>
+<tbody><tr data-head="1">
+<td>모델 유형</td>
+<td>MTP 효과 (실측)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Dense 27B</td>
 <td>+75% (17 → 32 tok/s)</td>
 </tr>

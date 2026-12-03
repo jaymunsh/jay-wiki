@@ -13,7 +13,7 @@
 <p><code>외부 API 오류</code>는 봇 코드의 최상위 핸들러가 찍는다. <code>HTTPStatusError</code>가 파이프라인 어디서든 올라오면 저 한 줄을 출력하고 exit 1로 끝낸다.</p>
 <p>수집 실패는 여기 안 온다. 피드가 죽으면 <code>건너뜀: &lt;피드&gt;: 네트워크 오류</code> 경고로 쌓이고 회차는 계속 간다. 치명적인 건 Gemini와 텔레그램뿐이고, 어느 쪽이든 같은 한 줄로 끝난다.</p>
 <p>Gemini 호출부는 이미 재시도가 있다.</p>
-<pre><code class="hljs language-python">RETRY_STATUSES: Final = <span class="hljs-built_in">frozenset</span>({<span class="hljs-number">429</span>, <span class="hljs-number">500</span>, <span class="hljs-number">502</span>, <span class="hljs-number">503</span>, <span class="hljs-number">504</span>})
+<pre data-lang="python"><code>RETRY_STATUSES: Final = <span class="hljs-built_in">frozenset</span>({<span class="hljs-number">429</span>, <span class="hljs-number">500</span>, <span class="hljs-number">502</span>, <span class="hljs-number">503</span>, <span class="hljs-number">504</span>})
 RETRY_DELAYS: Final = (<span class="hljs-number">5.0</span>, <span class="hljs-number">20.0</span>, <span class="hljs-number">60.0</span>)
 </code></pre><p>503이 와도 최대 네 번까지 다시 묻는다. 그걸 전부 소진하고 <code>raise_for_status()</code>가 올라갔다는 건 <strong>구글 쪽 장애가 적어도 수 분은 지속됐다</strong>는 뜻이다. 로그에 다른 줄이 없는 것도 그래서다 — 경고는 회차 말미에 한꺼번에 찍는데, 치명적 실패는 그 전에 회차를 죽인다.</p>
 <h2 id="복구됐는지는-드라이런이-답했다">복구됐는지는 드라이런이 답했다</h2>
@@ -51,16 +51,14 @@ RETRY_DELAYS: Final = (<span class="hljs-number">5.0</span>, <span class="hljs-n
 <p>trap에서는 <code>$?</code>와 <code>$BASH_COMMAND</code>를 첫 줄에서 잡아야 실패한 명령과 종료 코드가 산다. 그리고 알림 발송 자체는 <code>|| true</code>로 감싼다 — 알림이 스크립트를 다시 죽이는 재귀는 없어야 한다.</p>
 <h2 id="장치마다-잡는-것이-다르다">장치마다 잡는 것이 다르다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>봇 실패(API·버그)</th>
-<th>cron 정지</th>
-<th>miniPC 다운</th>
-<th>텔레그램 장애</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>봇 실패(API·버그)</td>
+<td>cron 정지</td>
+<td>miniPC 다운</td>
+<td>텔레그램 장애</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>백업 cron</td>
 <td>✅ 40분 뒤 자동 복구</td>
 <td>❌</td>

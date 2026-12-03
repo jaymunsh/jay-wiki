@@ -9,13 +9,11 @@
 <p>Google이 2026년 9월 1일 공개한 <strong>Agentic Video Understanding</strong>은 별도의 영상 전용 모델 이름이 아니다. Gemini가 영상 전체를 정해진 FPS로 한 번에 읽는 대신, 질문을 바탕으로 시간축을 탐색하고 필요한 자막·오디오·프레임을 선택적으로 불러오는 <strong>API 처리 모드</strong>다.</p>
 <p>현재 공식 문서에 명시된 지원 모델은 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>내용</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>지원 모델</td>
 <td>Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash Lite</td>
 </tr>
@@ -56,14 +54,12 @@
 </ul>
 <p>따라서 대략적인 입력 토큰은 저해상도에서 초당 100토큰, 고해상도에서 초당 300토큰으로 볼 수 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>영상 길이</th>
-<th>저해상도 정적 처리</th>
-<th>고해상도 정적 처리</th>
+<tbody><tr data-head="1">
+<td>영상 길이</td>
+<td>저해상도 정적 처리</td>
+<td>고해상도 정적 처리</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>1분</td>
 <td>약 6,000토큰</td>
 <td>약 18,000토큰</td>
@@ -102,14 +98,12 @@
 <h2 id="3-무엇이-실제로-좋아지는가">3. 무엇이 실제로 좋아지는가</h2>
 <p>Google은 Agentic Video의 주요 활용 사례로 다음을 제시한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>활용 사례</th>
-<th>정적 1 FPS의 약점</th>
-<th>Agentic 모드의 접근</th>
+<tbody><tr data-head="1">
+<td>활용 사례</td>
+<td>정적 1 FPS의 약점</td>
+<td>Agentic 모드의 접근</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>찰나의 순간 찾기</td>
 <td>중요한 상태 변화가 프레임 사이에 있을 수 있음</td>
 <td>관심 구간을 다시 탐색해 sub-second moment retrieval 시도</td>
@@ -146,7 +140,7 @@
     N --&gt; W[영상·질문·모델·해상도에 따라 결과는 달라짐]</pre><p>이는 Google이 자체 평가한 결과다. “모든 영상에서 88% 절감”이나 “정적 모드보다 언제나 정확”이라는 보증이 아니다. 특히 프레임 하나하나의 픽셀을 빠짐없이 검사해야 하는 작업은 선택적 탐색보다 정적 처리와 별도 비전 파이프라인이 더 적합할 수 있다.</p>
 <h2 id="4-실제-api에서-켜는-방법">4. 실제 API에서 켜는 방법</h2>
 <p>Agentic Video는 영상 입력의 <code>processing</code> 필드를 <code>"agentic"</code>으로 지정한다. 다음 예시는 Google 공식 Gemini API 문서의 Python 흐름을 간소화한 것이다.</p>
-<pre><code class="hljs language-python"><span class="hljs-keyword">import</span> time
+<pre data-lang="python"><code><span class="hljs-keyword">import</span> time
 <span class="hljs-keyword">from</span> google <span class="hljs-keyword">import</span> genai
 
 client = genai.Client()
@@ -179,7 +173,7 @@ interaction = client.interactions.create(
 </code></pre><p>YouTube URL을 입력으로 사용할 수도 있지만, 공식 문서의 제한상 공개 영상만 대상으로 해야 한다. 로컬 파일이나 100MB 이상인 큰 파일은 일반적으로 Files API가 적합하다. 문서 기준 File API의 최대 파일 크기는 유료 사용량에서 20GB, 무료 사용량에서 2GB이며, 실제 계정·제품별 제한은 호출 전에 다시 확인해야 한다.</p>
 <h3 id="정적-처리와-비교할-때-바뀌는-부분">정적 처리와 비교할 때 바뀌는 부분</h3>
 <p>정적 모드에서는 구간과 FPS를 개발자가 직접 지정할 수 있다.</p>
-<pre><code class="hljs language-python">interaction = client.interactions.create(
+<pre data-lang="python"><code>interaction = client.interactions.create(
     model=<span class="hljs-string">"gemini-3.7-flash"</span>,
     <span class="hljs-built_in">input</span>=[
         {
@@ -219,15 +213,13 @@ interaction = client.interactions.create(
     A --&gt; R{정밀 근거가 필요한가?}
     R -- 예 --&gt; C[후보 구간만 Static 재검증]
     R -- 아니오 --&gt; O[Agentic 결과 사용·로그 저장]</pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>실제 업무</th>
-<th>질문의 형태</th>
-<th>권장 시작점</th>
-<th>최종 처리</th>
+<tbody><tr data-head="1">
+<td>실제 업무</td>
+<td>질문의 형태</td>
+<td>권장 시작점</td>
+<td>최종 처리</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>90분 강의에서 “탄소 배출량을 언급한 시점” 찾기</td>
 <td>특정 발언의 위치·근거 검색</td>
 <td>Agentic</td>
@@ -271,7 +263,7 @@ interaction = client.interactions.create(
 <p>Google 문서도 짧은 영상에서는 Agentic 탐색 과정의 내부 라운드 때문에 첫 토큰까지 시간이 조금 늘어날 수 있다고 설명한다. 따라서 “토큰을 아끼는 모드 = 항상 더 빠른 모드”는 아니다.</p>
 <h2 id="6-실전-프롬프트는-무엇을-볼지-보다-어떤-증거를-남길지-까지-지정한다">6. 실전 프롬프트는 ‘무엇을 볼지’보다 ‘어떤 증거를 남길지’까지 지정한다</h2>
 <p>Agentic Video가 질문에 맞춰 관찰하도록 만들려면, 단순히 “요약해줘”라고 요청하는 것보다 검색 대상과 검증 형식을 함께 지정하는 편이 낫다.</p>
-<pre><code class="hljs language-text">다음 규칙으로 영상을 분석해줘.
+<pre data-lang="text"><code>다음 규칙으로 영상을 분석해줘.
 
 1. 먼저 전체 영상에서 질문과 관련된 후보 구간을 찾는다.
 2. 후보 구간은 MM:SS 형식의 시작·끝 타임스탬프로 제시한다.
@@ -284,13 +276,11 @@ interaction = client.interactions.create(
 <h2 id="7-비용과-품질을-함께-측정하는-방법">7. 비용과 품질을 함께 측정하는 방법</h2>
 <p>Agentic 모드를 도입할 때는 “응답이 좋아 보인다”보다 다음 지표를 같은 평가셋에서 비교하는 것이 좋다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>기록할 지표</th>
-<th>확인할 질문</th>
+<tbody><tr data-head="1">
+<td>기록할 지표</td>
+<td>확인할 질문</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>정답률·근거 정확도</td>
 <td>핵심 사건을 맞혔고 타임스탬프가 실제 근거를 가리키는가?</td>
 </tr>
@@ -327,14 +317,12 @@ interaction = client.interactions.create(
 <p>Google이 제시한 “최대 88% 적은 토큰”이 이 영상과 질문에 그대로 재현된다는 가정에서는 약 6.48만 토큰, 약 0.049달러까지 내려간다.</p>
 <p>하지만 이것은 <strong>이해를 위한 상한 시나리오</strong>다. Agentic 모드에서는 탐색에 사용한 사고 토큰과 필요할 때 불러온 프레임·오디오·트랜스크립트 토큰도 집계되고, 최종 출력 비용도 따로 발생한다. 실제 청구액은 <code>interaction.usage</code>를 기록해 계산해야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>조건</th>
-<th>입력 토큰 예시</th>
-<th>Gemini 3.7 Flash 입력 단가만 적용한 계산</th>
+<tbody><tr data-head="1">
+<td>조건</td>
+<td>입력 토큰 예시</td>
+<td>Gemini 3.7 Flash 입력 단가만 적용한 계산</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>90분 정적·저해상도</td>
 <td>약 540,000</td>
 <td>약 $0.405</td>

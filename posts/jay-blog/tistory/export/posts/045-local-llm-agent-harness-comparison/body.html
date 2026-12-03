@@ -27,15 +27,13 @@
 <h2 id="2-다섯-하네스의-설계-철학과-로컬-연결성">2. 다섯 하네스의 설계 철학과 로컬 연결성</h2>
 <p>아래 표는 기능의 우열이 아니라 공식 문서에서 확인되는 설계 방향을 비교한 것이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>하네스</th>
-<th>설계 방향</th>
-<th>상태·확장 방식</th>
-<th>로컬 모델 연결을 읽는 법</th>
+<tbody><tr data-head="1">
+<td>하네스</td>
+<td>설계 방향</td>
+<td>상태·확장 방식</td>
+<td>로컬 모델 연결을 읽는 법</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>Pi (<code>pi-coding-agent</code>)</strong></td>
 <td>최소한의 터미널 코딩 하네스</td>
 <td>TypeScript 확장, Skills, Prompt Templates, Packages, 세션 브랜치·압축</td>
@@ -105,14 +103,12 @@
 <p>Qwen Code가 OpenAI 호환 로컬 서버를 연결할 수 있다는 것은 연결 경로의 장점이지, Qwen의 학습 포맷을 모든 하네스가 그대로 쓴다는 뜻은 아니다. JSON·XML·특수 태그 중 어느 쪽이 안정적인지는 모델 체크포인트, 서버 템플릿, 하네스 어댑터를 함께 시험해야 한다.</p>
 <h3 id="3-3-파일과-규칙을-넣는-방식이-컨텍스트를-결정한다">3-3. 파일과 규칙을 넣는 방식이 컨텍스트를 결정한다</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>방식</th>
-<th>장점</th>
-<th>로컬에서 생기는 trade-off</th>
+<tbody><tr data-head="1">
+<td>방식</td>
+<td>장점</td>
+<td>로컬에서 생기는 trade-off</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>전체 파일 주입</td>
 <td>모델이 바로 내용을 본다</td>
 <td>긴 파일과 반복 프리픽스가 문맥과 프리필 시간을 잠식한다</td>
@@ -136,14 +132,12 @@
 <p>Pi의 <code>AGENTS.md</code>와 Skills, OpenCode의 <code>AGENTS.md</code>와 명령 파일, Claude Code의 <code>CLAUDE.md</code>·Skills·Subagents, Qwen Code의 설정·Skills는 이름이 비슷해도 로드 시점과 범위가 다르다. 이 차이를 기록하지 않고 하네스만 비교하면 문맥 전략의 차이를 하네스 성능으로 잘못 해석하게 된다.</p>
 <h3 id="3-4-실패-복구는-기능표보다-운영-부담을-바꾼다">3-4. 실패 복구는 기능표보다 운영 부담을 바꾼다</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>하네스</th>
-<th>공식 문서에서 확인되는 복구·확장 장치</th>
-<th>운영상 의미</th>
+<tbody><tr data-head="1">
+<td>하네스</td>
+<td>공식 문서에서 확인되는 복구·확장 장치</td>
+<td>운영상 의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Pi</td>
 <td>세션 브랜치·압축, TypeScript 확장; 기본 권한 격리는 제공하지 않음</td>
 <td>가볍고 자유롭지만 컨테이너·외부 샌드박스와 승인 정책을 별도로 준비해야 함</td>
@@ -173,14 +167,12 @@
 <p>원고에 있던 하네스별 초기 토큰·툴콜 성공률·리팩터링 완료율 표는 동일한 태스크, 요청 로그, 버전, seed, 실행 예산이 공개되지 않으면 재현할 수 없다. 그런 숫자를 그대로 순위표로 게시하면 측정 결과가 아니라 정밀해 보이는 추정이 된다.</p>
 <p>대신 하네스 효과를 직접 다룬 공개 연구가 있다. <a href="https://arxiv.org/abs/2607.22585">The Scaffold Effect in Coding Agents</a>는 Qwen 3.6 Plus와 MiniMax M2.5를 Goose·OpenCode·OpenHands-SDK에 연결해 Terminal-Bench Pro 50개 태스크에서 비교했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>공개 연구에서 확인된 결과</th>
-<th>수치 또는 관찰</th>
-<th>해석</th>
+<tbody><tr data-head="1">
+<td>공개 연구에서 확인된 결과</td>
+<td>수치 또는 관찰</td>
+<td>해석</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>같은 모델 안에서 하네스별 pass rate 차이</td>
 <td><strong>2~8%p 범위</strong></td>
 <td>하네스가 결과에 영향을 주지만 한 번의 pass rate만으로 우열을 확정하기는 어려움</td>
@@ -201,17 +193,15 @@
 <h3 id="4-1-현재-공개-자료로-만들-수-있는-비교표">4-1. 현재 공개 자료로 만들 수 있는 비교표</h3>
 <p>아래 표는 점수표가 아니라 공식 문서에서 확인한 기능·운영 특성 표다. <code>○</code>는 문서상 경로가 있고, <code>△</code>는 구성이나 별도 확장·프록시에 의존한다는 뜻이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>비교 항목</th>
-<th>Pi</th>
-<th>OpenCode</th>
-<th>DeepSeek Harness</th>
-<th>Claude Code</th>
-<th>Qwen Code</th>
+<tbody><tr data-head="1">
+<td>비교 항목</td>
+<td>Pi</td>
+<td>OpenCode</td>
+<td>DeepSeek Harness</td>
+<td>Claude Code</td>
+<td>Qwen Code</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>로컬 OpenAI 호환 서버 연결</td>
 <td>○</td>
 <td>○</td>
@@ -283,15 +273,13 @@
 <h2 id="5-목적별로-고르는-하네스">5. 목적별로 고르는 하네스</h2>
 <p>“최고의 하네스” 대신 현재 작업의 제약에 맞춰 고르는 편이 현실적이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>우선순위</th>
-<th>먼저 볼 선택지</th>
-<th>이유</th>
-<th>주의할 점</th>
+<tbody><tr data-head="1">
+<td>우선순위</td>
+<td>먼저 볼 선택지</td>
+<td>이유</td>
+<td>주의할 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>최소 문맥과 직접 확장</td>
 <td><strong>Pi</strong></td>
 <td>기본 루프가 작고 TypeScript 확장·Skills·패키지로 직접 바꿀 수 있음</td>

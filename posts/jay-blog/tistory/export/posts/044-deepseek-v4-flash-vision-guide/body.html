@@ -20,14 +20,12 @@
     E --&gt; F</pre><h2 id="2-공식-사양을-다시-고정하면-305b가-아니라-285b급이다">2. 공식 사양을 다시 고정하면 305B가 아니라 285B급이다</h2>
 <p>원문은 모델을 305B로 소개했지만, DeepSeek의 공식 V4 모델 카드와 V4 기술 문서는 Flash를 <strong>총 285B 파라미터, 토큰당 13B 활성 파라미터</strong>로 설명한다. 저장소의 <code>config.json</code>에는 256개의 라우팅 전문가와 토큰당 6개 전문가 선택이 명시되어 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>공식 확인값</th>
-<th>의미</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>공식 확인값</td>
+<td>의미</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>모델</td>
 <td><code>DeepSeek-V4-Flash-Vision-Exp</code></td>
 <td>V4-Flash 기반 실험용 멀티모달 모델</td>
@@ -83,16 +81,14 @@
 <h2 id="3-공식-벤치마크에서-실제로-opus-4-8과-얼마나-가까운가">3. 공식 벤치마크에서 실제로 Opus-4.8과 얼마나 가까운가</h2>
 <p>아래는 공식 모델 카드에 함께 제시된 수치다. 괄호 안의 차이는 <code>Flash-Vision-Exp - Opus-4.8</code>이다. 현재 공개된 유사급 모델을 뒤에서 함께 언급하되, 동일한 조건의 공식 표가 없는 모델에 임의의 점수를 붙이지는 않는다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>영역</th>
-<th>벤치마크</th>
-<th>Flash-Vision-Exp</th>
-<th>Opus-4.8</th>
-<th>차이</th>
+<tbody><tr data-head="1">
+<td>영역</td>
+<td>벤치마크</td>
+<td>Flash-Vision-Exp</td>
+<td>Opus-4.8</td>
+<td>차이</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>텍스트 에이전트</td>
 <td>Terminal Bench 2.1</td>
 <td>83.9</td>
@@ -183,17 +179,15 @@
 <h3 id="3-1-이름이-아니라-점수로-본-현재-프론티어-모델-지도">3-1. 이름이 아니라 점수로 본 현재 프론티어 모델 지도</h3>
 <p>DeepSeek의 공식 표가 Opus-4.8을 기준으로 삼았다고 해서, 이 모델을 오늘의 상용 모델 전체와 이미 동일 선상에서 검증했다는 뜻은 아니다. 그래서 2026년 8월 31일 확인한 <strong>Artificial Analysis Intelligence Index v4.1.1</strong>의 공통 점수를 함께 보자. 이 지수는 에이전트·코딩·과학적 추론·일반 지식 영역의 9개 평가를 가중합하며, 점수가 높을수록 좋다. 다만 주로 텍스트 기반 지수라서 Vision-Exp의 이미지 이해력을 단독으로 측정하는 표는 아니다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델(평가 설정)</th>
-<th>Intelligence Index</th>
-<th>출력 속도</th>
-<th>지수 산출 비용/작업</th>
-<th>이미지 입력</th>
-<th>가중치</th>
+<tbody><tr data-head="1">
+<td>모델(평가 설정)</td>
+<td>Intelligence Index</td>
+<td>출력 속도</td>
+<td>지수 산출 비용/작업</td>
+<td>이미지 입력</td>
+<td>가중치</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>Claude Opus 5 (max)</strong></td>
 <td><strong>63</strong></td>
 <td>52.7 tok/s</td>
@@ -295,13 +289,11 @@ xychart-beta
 <p>이제 이름만 보고 “Opus급”이라고 부를 이유는 줄어든다. <strong>Claude Opus 5와 GPT-5.6 Sol은 종합 지수 상단, Gemini 3.7 Flash는 약간 낮은 종합 점수 대신 압도적인 출력 속도, DeepSeek-V4-Pro는 공개 가중치 모델 중 같은 계열의 상위선, Vision-Exp는 그보다 2점 낮지만 이미지 입력을 추가한 실험 모델</strong>로 읽을 수 있다. DeepSeek의 공식 표에 있는 시각 에이전트 강점과 Artificial Analysis의 종합 점수를 함께 보면, Vision-Exp의 정확한 포지션은 “상용 최상위 모델 전체를 대체하는 모델”이 아니라 <strong>일부 시각·도구 과제에서 경쟁력을 보이는 공개 가중치 모델</strong>이다.</p>
 <p>비교 질문별로 답할 수 있는 범위도 나눠야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>비교 질문</th>
-<th>현재 말할 수 있는 것</th>
+<tbody><tr data-head="1">
+<td>비교 질문</td>
+<td>현재 말할 수 있는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>DeepSeek 공식 표에서 Opus-4.8과 비교하면?</td>
 <td>위의 11개 벤치마크 수치로 직접 비교 가능</td>
 </tr>
@@ -343,7 +335,7 @@ xychart-beta
 <li>TXT 태그 방식 또는 OpenAI 스타일 JSON 메시지로 이미지를 포함한다.</li>
 </ol>
 <p>공식 예시는 <code>MP=4</code>인 4-way 모델 병렬을 사용한다.</p>
-<pre><code class="hljs language-bash">python -m pip install -r inference/requirements.txt
+<pre data-lang="bash"><code>python -m pip install -r inference/requirements.txt
 
 <span class="hljs-built_in">export</span> HF_CKPT_PATH=/path/to/DeepSeek-V4-Flash-Vision-Exp-HF
 <span class="hljs-built_in">export</span> SAVE_PATH=/path/to/DeepSeek-V4-Flash-Vision-Exp-TP4
@@ -362,21 +354,19 @@ INPUT_FILE=examples/example_vl.txt MP=4 inference/run.sh
 <p>커뮤니티의 llama.cpp·MLX 포트가 생기더라도 그것은 별도의 변환·커널·비전 어댑터 검증 문제다. 텍스트 전용 V4-Flash용 포트가 있다고 해서 <code>Flash-Vision-Exp</code>의 이미지 입력까지 자동으로 지원하는 것은 아니다.</p>
 <h2 id="6-로컬-메모리-요구량을-숫자로-계산해보자">6. 로컬 메모리 요구량을 숫자로 계산해보자</h2>
 <p>우선 다운로드 파일만 보자.</p>
-<pre><code class="hljs language-text">공식 safetensors total_size = 167,811,372,792 bytes
+<pre data-lang="text"><code>공식 safetensors total_size = 167,811,372,792 bytes
                      ≈ 167.8 GB (decimal)
                      ≈ 156.3 GiB
 </code></pre><p>이 값은 모델 가중치 파일 크기다. 실제 실행에는 런타임 버퍼, 활성화, 토크나이저, 이미지 전처리, KV 캐시, 운영체제 메모리가 추가된다. 특히 변환 단계에서는 원본 체크포인트와 변환 결과가 동시에 존재할 수 있으므로, 저장장치는 168GB만 비워서는 부족하다. 다운로드와 변환까지 한 번에 진행한다면 <strong>최소 350GB 이상, 가능하면 500GB급 여유 공간</strong>을 잡는 편이 안전하다. 정확한 peak는 MP와 런타임 구현에 따라 달라진다.</p>
 <h3 id="메모리-티어별-판단">메모리 티어별 판단</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>구성</th>
-<th>모델 메모리 합계</th>
-<th>167.8GB 가중치 대비 여유</th>
-<th>현실적인 판단</th>
+<tbody><tr data-head="1">
+<td>구성</td>
+<td>모델 메모리 합계</td>
+<td>167.8GB 가중치 대비 여유</td>
+<td>현실적인 판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>64GB Mac / 48GB 단일 GPU</td>
 <td>48~64GB</td>
 <td>부족</td>
@@ -426,14 +416,12 @@ INPUT_FILE=examples/example_vl.txt MP=4 inference/run.sh
 <h3 id="7-3-가격을-api와-비교하면-결론이-달라진다">7-3. 가격을 API와 비교하면 결론이 달라진다</h3>
 <p>이미지 입력이 가끔 필요한 개인 개발자라면 하드웨어를 사는 것보다 공식 API가 훨씬 싸다. DeepSeek 공식 가격표에서 <code>deepseek-v4-flash-vision-exp</code>는 V4-Flash와 같은 가격으로 안내된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>과금 항목</th>
-<th>Off-peak</th>
-<th>Peak</th>
+<tbody><tr data-head="1">
+<td>과금 항목</td>
+<td>Off-peak</td>
+<td>Peak</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>입력 · cache hit / 1M tokens</td>
 <td>$0.007</td>
 <td>$0.014</td>
@@ -453,7 +441,7 @@ INPUT_FILE=examples/example_vl.txt MP=4 inference/run.sh
 <p>물론 API에는 네트워크와 데이터 반출이라는 대가가 있다. 반대로 로컬은 초기 하드웨어 비용과 전력·소음·업데이트 비용을 먼저 낸다. 가끔 쓰는 비전 에이전트라면 API, 매일 대량으로 처리하거나 데이터 반출이 불가능한 조직이라면 로컬을 검토하는 식으로 계산하는 것이 맞다.</p>
 <h2 id="8-api로-먼저-확인하는-최소-호출">8. API로 먼저 확인하는 최소 호출</h2>
 <p>공식 API는 OpenAI 호환 Chat Completions, Anthropic 호환 Messages, Responses API를 지원한다. 이미지 입력은 <code>user</code> 메시지에 섞어 보내며 JPEG·PNG·GIF·WebP를 지원한다.</p>
-<pre><code class="hljs language-python"><span class="hljs-keyword">import</span> base64
+<pre data-lang="python"><code><span class="hljs-keyword">import</span> base64
 <span class="hljs-keyword">from</span> openai <span class="hljs-keyword">import</span> OpenAI
 
 client = OpenAI(
@@ -481,14 +469,12 @@ response = client.chat.completions.create(
 </code></pre><p>큰 이미지를 반복해서 사용할 때는 Files API로 한 번 업로드하고 <code>file_id</code>를 참조할 수 있다. 공식 문서의 제한은 base64·외부 URL 기준 요청 본문 48MiB, 단일 이미지 32MiB, Files API의 <code>file_id</code> 이미지 64MiB, 요청당 최대 600장이다. 이 제한은 로컬 모델의 VRAM 요구량과는 별개의 API 입력 제한이다.</p>
 <h2 id="9-로컬-도입을-결정할-때의-선택표">9. 로컬 도입을 결정할 때의 선택표</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>상황</th>
-<th>추천</th>
-<th>이유</th>
+<tbody><tr data-head="1">
+<td>상황</td>
+<td>추천</td>
+<td>이유</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>M1/M2/M3/M4 64GB 맥에서 이미지·코딩을 가끔 사용</td>
 <td>API</td>
 <td>공식 체크포인트가 메모리에 들어가지 않음</td>
@@ -528,13 +514,11 @@ response = client.chat.completions.create(
 <p>셋 중 첫 번째만 만족하는 하드웨어를 보고 “지원한다”고 쓰면 안 된다. 특히 Apple Silicon은 unified memory가 크다는 장점이 있지만, CUDA 전용 레퍼런스와 Apple용 커널은 별개의 문제다.</p>
 <h2 id="10-원문에서-고친-팩트체크-목록">10. 원문에서 고친 팩트체크 목록</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>원문 표현</th>
-<th>보완한 판단</th>
+<tbody><tr data-head="1">
+<td>원문 표현</td>
+<td>보완한 판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>305B 모델</td>
 <td>공식 V4 자료 기준 Flash는 약 285B total / 13B active</td>
 </tr>

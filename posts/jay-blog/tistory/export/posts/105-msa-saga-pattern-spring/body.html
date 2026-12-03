@@ -21,14 +21,12 @@
 <li><strong>코레오그래피(choreography)</strong> — 지휘자 없는 안무다. 각 서비스가 "이 이벤트가 오면 나는 이걸 한다"는 동작만 알고, 중심 없이 서로의 이벤트에 반응해 전체가 진행된다.</li>
 </ul>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th></th>
-<th>코레오그래피</th>
-<th>오케스트레이션</th>
+<tbody><tr data-head="1">
+<td></td>
+<td>코레오그래피</td>
+<td>오케스트레이션</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>진행 방식</td>
 <td>각 서비스가 이벤트를 받아 다음 이벤트를 발행</td>
 <td>중앙 오케스트레이터가 순서대로 호출</td>
@@ -78,7 +76,7 @@
     O-&gt;&gt;O: 주문 확정 (로컬 커밋)
     Note over O,B: 실패 시 역방향 — payment.failed → stock.released → order.cancelled</pre><p>어느 서비스도 전체 그림을 모른다. 재고 서비스는 "order.created가 오면 차감하고 stock.reserved를 발행한다"만 안다.</p>
 <p><strong>재고 서비스</strong> — 주문 생성 이벤트를 받아 차감하고 결과를 발행한다.</p>
-<pre><code class="hljs language-java"><span class="hljs-meta">@KafkaListener(topics = "order.created")</span>
+<pre data-lang="java"><code><span class="hljs-meta">@KafkaListener(topics = "order.created")</span>
 <span class="hljs-meta">@Transactional</span>
 <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">onOrderCreated</span><span class="hljs-params">(OrderCreatedEvent e)</span> {
     <span class="hljs-keyword">try</span> {
@@ -91,7 +89,7 @@
     }
 }
 </code></pre><p><strong>주문 서비스</strong> — 실패 이벤트를 받아 보상한다.</p>
-<pre><code class="hljs language-java"><span class="hljs-meta">@KafkaListener(topics = "stock.reserve-failed")</span>
+<pre data-lang="java"><code><span class="hljs-meta">@KafkaListener(topics = "stock.reserve-failed")</span>
 <span class="hljs-meta">@Transactional</span>
 <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">onReserveFailed</span><span class="hljs-params">(StockReserveFailedEvent e)</span> {
     orderRepository.findById(e.orderId())
@@ -117,11 +115,11 @@
     Note over Or: 실패 → 완료된 단계를 역순으로 보상
     Or-&gt;&gt;S: 보상: 재고 복구
     Or-&gt;&gt;Or: 주문 취소 기록
-    Or--&gt;&gt;C: 실패 응답</pre><pre><code class="hljs language-java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">SagaStep</span> {
+    Or--&gt;&gt;C: 실패 응답</pre><pre data-lang="java"><code><span class="hljs-keyword">public</span> <span class="hljs-keyword">interface</span> <span class="hljs-title">SagaStep</span> {
     <span class="hljs-keyword">void</span> <span class="hljs-title">execute</span><span class="hljs-params">(SagaContext ctx)</span>;
     <span class="hljs-keyword">void</span> <span class="hljs-title">compensate</span><span class="hljs-params">(SagaContext ctx)</span>;
 }
-</code></pre><pre><code class="hljs language-java"><span class="hljs-meta">@Service</span>
+</code></pre><pre data-lang="java"><code><span class="hljs-meta">@Service</span>
 <span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">OrderSagaOrchestrator</span> {
 
     <span class="hljs-comment">// 실행 순서 = 선언 순서. 보상은 역순으로 간다.</span>
@@ -162,7 +160,7 @@
     }
 }
 </code></pre><p>각 스텝은 외부 서비스 호출 + 자기 상태 기록을 한다.</p>
-<pre><code class="hljs language-java"><span class="hljs-meta">@Component</span>
+<pre data-lang="java"><code><span class="hljs-meta">@Component</span>
 <span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title">PaymentStep</span> <span class="hljs-keyword">implements</span> <span class="hljs-title">SagaStep</span> {
     <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">execute</span><span class="hljs-params">(SagaContext ctx)</span> {
         paymentClient.approve(ctx.orderId(), ctx.amount());   <span class="hljs-comment">// REST/messaging 호출</span>
@@ -179,7 +177,7 @@
 <p>방식과 무관하게 SAGA를 굴리려면 아래 셋이 필요하다.</p>
 <h3 id="1-아웃박스-db-쓰기와-이벤트-발행을-한-트랜잭션으로">1. 아웃박스 — DB 쓰기와 이벤트 발행을 한 트랜잭션으로</h3>
 <p>로컬 트랜잭션에서 DB에 쓰고 이벤트를 브로커에 직접 보내면, 커밋 직후 브로커 발행이 실패해 "DB는 바뀌었는데 이벤트는 없는" 상태가 생긴다. 아웃박스 패턴은 이벤트를 <strong>같은 DB의 outbox 테이블에 로컬 트랜잭션으로 함께</strong> 쓰고, 별도 릴레이가 테이블을 읽어 브로커에 옮긴다.</p>
-<pre><code class="hljs language-java"><span class="hljs-meta">@Transactional</span>
+<pre data-lang="java"><code><span class="hljs-meta">@Transactional</span>
 <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">createOrder</span><span class="hljs-params">(OrderRequest req)</span> {
     <span class="hljs-type">Order</span> <span class="hljs-variable">order</span> <span class="hljs-operator">=</span> orderRepository.save(Order.pending(req));
     <span class="hljs-comment">// 같은 트랜잭션 — 둘 다 되거나 둘 다 안 된다</span>
@@ -188,7 +186,7 @@
 </code></pre><p>릴레이는 폴링이든 CDC(Debezium)든 된다. "이벤트가 적어도 한 번 나간다"가 보장되어야 사슬이 끊기지 않는다.</p>
 <h3 id="2-멱등-소비자-같은-이벤트를-두-번-받아도-한-번만-처리">2. 멱등 소비자 — 같은 이벤트를 두 번 받아도 한 번만 처리</h3>
 <p>브로커는 at-least-once라 중복이 온다. 재고 차감을 두 번 하면 재고가 빠진다. 소비자 쪽에서 처리 기록을 남긴다.</p>
-<pre><code class="hljs language-java"><span class="hljs-meta">@KafkaListener(topics = "order.created")</span>
+<pre data-lang="java"><code><span class="hljs-meta">@KafkaListener(topics = "order.created")</span>
 <span class="hljs-meta">@Transactional</span>
 <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title">onOrderCreated</span><span class="hljs-params">(OrderCreatedEvent e)</span> {
     <span class="hljs-keyword">if</span> (processedRepository.existsByEventId(e.eventId())) <span class="hljs-keyword">return</span>;  <span class="hljs-comment">// 멱등</span>
@@ -222,13 +220,11 @@
    ↓ 실패 시               ↓ 실패 시           ↓ 실패 시          ↓ 실패 시
    (없음)                 주문 취소          재고 복구+주문 취소  결제 취소+재고 복구+주문 취소
 </code></pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>실패 지점</th>
-<th>보상 순서</th>
+<tbody><tr data-head="1">
+<td>실패 지점</td>
+<td>보상 순서</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>재고 부족</td>
 <td>(앞 단계 없음) — 주문만 <code>CANCELLED</code></td>
 </tr>

@@ -19,14 +19,12 @@
     end</pre><p>Google은 이번 모델을 “<strong>가장 지능적인 Flash 워크호스</strong>”로 소개하며, 코딩·에이전트·복합 지식 작업을 Flash 가격대에서 처리하는 모델로 포지셔닝했다. 이는 Google의 제품 설명이지, 모든 작업에서 다른 모델을 대체한다는 독립적인 결론은 아니다.</p>
 <h3 id="먼저-확인할-사실">먼저 확인할 사실</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>확인 항목</th>
-<th>현재 확인된 사실</th>
-<th>해석할 때의 주의점</th>
+<tbody><tr data-head="1">
+<td>확인 항목</td>
+<td>현재 확인된 사실</td>
+<td>해석할 때의 주의점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>공식 모델 ID</td>
 <td><code>gemini-3.8-flash</code></td>
 <td>별칭이나 앱의 표시 이름이 아니라 API 요청에서는 모델 ID를 고정한다.</td>
@@ -65,15 +63,13 @@
     end</pre><h3 id="2-1-gemini-3-7-flash와의-비교표">2-1. Gemini 3.7 Flash와의 비교표</h3>
 <p>아래 값은 Google Cloud 개발자 문서, Google DeepMind 공식 발표·모델 카드, 그리고 DeepSWE 공개 리더보드에 표시된 결과를 옮긴 것이다. DeepSWE는 113개 장기 소프트웨어 엔지니어링 과제의 리더보드 값이고, 나머지 평가는 각기 다른 데이터셋과 실행 조건을 사용하므로 점수를 합산하거나 하나의 종합 순위로 만들면 안 된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가 항목</th>
-<th>Gemini 3.7 Flash</th>
-<th>Gemini 3.8 Flash</th>
-<th>변화</th>
+<tbody><tr data-head="1">
+<td>평가 항목</td>
+<td>Gemini 3.7 Flash</td>
+<td>Gemini 3.8 Flash</td>
+<td>변화</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>DeepSWE v1.1</td>
 <td>65%±2</td>
 <td><strong>74%±1</strong></td>
@@ -138,18 +134,16 @@
 <p>네트워크에서 공유된 표는 Reddit의 자체 제작 자료가 아니라, Google DeepMind가 공개한 <strong>Gemini 3.8 Flash 모델 카드의 평가 결과 표</strong>를 캡처한 것이다. 한 장에서 가격, 장기 코딩, 지식 업무, 멀티모달, 영상, 컴퓨터 사용, 과학·바이오 연구 평가를 함께 보여주기 때문에 이번 글의 종합 비교표로 사용하기에 적합하다. <a href="https://deepmind.google/models/model-cards/gemini-3-8-flash/">Gemini 3.8 Flash 공식 모델 카드</a></p>
 <p>아래는 모델 카드의 2026년 9월 표를 블로그에서 읽기 쉬운 Markdown 표로 재구성한 것이다. 별표가 붙은 가격은 2026년 12월 31일까지의 도입 가격이며, 그 이후에는 표준 가격이 적용된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>평가 항목</th>
-<th>Gemini 3.8 Flash</th>
-<th>Gemini 3.7 Flash</th>
-<th>Claude Opus 5</th>
-<th>Claude Sonnet 5</th>
-<th>GPT-5.6 Sol</th>
-<th>GPT-5.6 Terra</th>
+<tbody><tr data-head="1">
+<td>평가 항목</td>
+<td>Gemini 3.8 Flash</td>
+<td>Gemini 3.7 Flash</td>
+<td>Claude Opus 5</td>
+<td>Claude Sonnet 5</td>
+<td>GPT-5.6 Sol</td>
+<td>GPT-5.6 Terra</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>입력 가격 / 1M 토큰</td>
 <td><strong>$0.75</strong>*</td>
 <td>$0.75*</td>
@@ -298,14 +292,12 @@
 <p>또 하나 주의할 점은 같은 이름의 평가라도 출처에 따라 값이 다를 수 있다는 것이다. 예를 들어 모델 카드 표는 DeepSWE를 3.8 71.0%·3.7 65.3%, Terminal-Bench 2.1을 89.4%·85.8%로 제시하지만, Google Cloud 개발자 가이드와 DeepSWE 공개 리더보드는 다른 실행 조건에서 3.8 90.8%·74%±1, 3.7 81.6%·65%±2를 표시한다. 모델 카드 표는 Google이 정리한 특정 평가 스냅샷이고, 공개 리더보드는 별도 하네스·시점의 결과이므로 두 수치를 평균 내거나 하나의 순위로 합치지 않았다.</p>
 <h4>벤치마크의 역할을 나눠서 보기</h4>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>자료</th>
-<th>주로 측정하는 것</th>
-<th>이 글에서의 용도</th>
+<tbody><tr data-head="1">
+<td>자료</td>
+<td>주로 측정하는 것</td>
+<td>이 글에서의 용도</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Google 모델 카드</td>
 <td>코딩·지식 업무·멀티모달·컴퓨터 사용·과학 등 여러 평가의 공식 스냅샷</td>
 <td>모델이 어떤 영역을 강점으로 내세우는지 확인</td>
@@ -340,17 +332,15 @@
 <h3 id="2-4-다른-모델들과-비교하면-deepswe-v1-1">2-4. 다른 모델들과 비교하면: DeepSWE v1.1</h3>
 <p>3.7과 3.8의 변화만 보면 3.8의 세대 상승 폭을 알 수 있지만, “다른 모델보다 어느 정도인가”를 보려면 같은 벤치마크와 실행 하네스를 사용한 표가 필요하다. 아래는 <strong>DeepSWE v1.1의 2026년 9월 2일 스냅샷</strong>에서 대표 모델을 옮긴 것이다. 리더보드는 모든 모델을 <code>mini-swe-agent</code>로 실행한다고 밝히며, 점수 외에 평균 실행 비용·출력 토큰·에이전트 단계도 함께 공개한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>실행 설정</th>
-<th>DeepSWE v1.1</th>
-<th>평균 비용</th>
-<th>출력 토큰</th>
-<th>단계</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>실행 설정</td>
+<td>DeepSWE v1.1</td>
+<td>평균 비용</td>
+<td>출력 토큰</td>
+<td>단계</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Claude Opus 5</td>
 <td><code>max</code></td>
 <td><strong>74%±4</strong></td>
@@ -450,14 +440,12 @@
 <p>DeepSWE가 코딩 에이전트에 초점을 둔 평가라면, <strong>Artificial Analysis Intelligence Index</strong>는 여러 평가를 하나의 지수로 묶어 전체적인 위치를 비교할 때 참고할 수 있다. 현재 공개된 v4.1.1은 GDPval-AA v2, τ³-Banking, Terminal-Bench v2.1, SciCode, Humanity's Last Exam, GPQA Diamond, CritPt, AA-Omniscience, AA-LCR 등 9개 평가를 사용한다. Artificial Analysis가 직접 측정한 외부 지표이지만, 모든 모델의 능력을 완벽하게 대표하는 공식 표준 점수는 아니다. <a href="https://artificialanalysis.ai/models/gemini-3-8-flash/">Artificial Analysis 지수 설명</a></p>
 <p>아래는 출시 직후 Artificial Analysis 모델 페이지와 모델 릴리스 페이지에 표시된 대표 점수다. 같은 모델이라도 <code>LOW</code>·<code>MEDIUM</code>·<code>HIGH</code>·<code>MAX</code> 등 추론 설정에 따라 점수가 달라지므로, 설정을 함께 적었다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>평가 설정</th>
-<th>Intelligence Index</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>평가 설정</td>
+<td>Intelligence Index</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Claude Fable 5.1</td>
 <td><code>max</code></td>
 <td><strong>66</strong></td>
@@ -550,13 +538,11 @@
 <h3 id="3-1-api-마이그레이션에서-놓치기-쉬운-부분">3-1. API 마이그레이션에서 놓치기 쉬운 부분</h3>
 <p>3.8은 모델 ID만 바꾸면 끝나는 교체가 아니다. Google Cloud 개발자 가이드에는 3.7 계열에서 넘어올 때 요청 형식도 함께 점검하라고 적혀 있다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>이전 코드·습관</th>
-<th>3.8에서의 처리</th>
+<tbody><tr data-head="1">
+<td>이전 코드·습관</td>
+<td>3.8에서의 처리</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>thinking_budget</code> 정수값</td>
 <td><code>thinking_level</code>의 <code>LOW</code>·<code>MEDIUM</code>·<code>HIGH</code> 중 하나로 바꾼다. 기본값은 <code>MEDIUM</code>이다.</td>
 </tr>
@@ -596,13 +582,11 @@
 <h3 id="4-1-cwe-bench에서도-다른-모델과-비교하면">4-1. CWE-Bench에서도 다른 모델과 비교하면</h3>
 <p>보안 패치 영역만 따로 보면 Gemini 3.8 Flash Cyber의 위치를 더 구체적으로 볼 수 있다. 아래는 CWE-Bench 공개 리더보드의 Pass@1 값이다. 일반 Flash 모델과 Cyber 특화 모델이 섞여 있으므로, 이 표를 전체 코딩 능력의 순위로 해석해서는 안 된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>CWE-Bench Pass@1</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>CWE-Bench Pass@1</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Claude Fable 5</td>
 <td>47.8%</td>
 </tr>
@@ -649,7 +633,7 @@
 </ul>
 <h3 id="5-1-요청-하나의-비용을-직접-계산해보기">5-1. 요청 하나의 비용을 직접 계산해보기</h3>
 <p>예를 들어 도입 가격 기준으로 입력 10만 토큰과 출력 2만 토큰을 사용했다고 하자. 출력에는 보이지 않는 사고 토큰도 포함될 수 있으므로 실제 청구량은 usage 응답을 확인해야 하지만, 단순한 상한 감각은 다음처럼 잡을 수 있다.</p>
-<pre><code class="hljs language-text">입력: 0.1M × $0.75 = $0.075
+<pre data-lang="text"><code>입력: 0.1M × $0.75 = $0.075
 출력: 0.02M × $3.75 = $0.075
 합계: 약 $0.15
 </code></pre><p>같은 토큰량을 2027년 1월 1일 이후 표준 가격으로 계산하면 약 $0.30이다. 실제 비용에는 캐시 적중·캐시 저장, Batch/Flex/Priority 선택, Google Search·Maps grounding 요청, 반복적인 에이전트 턴이 추가로 영향을 준다. 그러므로 “1회 호출 단가”보다 <strong>작업 하나를 성공적으로 끝내는 데 든 총 토큰과 재시도 비용</strong>을 기록하는 편이 운영 판단에 가깝다.</p>
@@ -673,15 +657,13 @@
     START -- "복잡한 장기 에이전트·코딩·전문 분석" --&gt; A["Gemini 3.8 Flash&lt;br/&gt;MEDIUM → 필요 시 HIGH"]
     START -- "짧은 반복 작업·효율 우선" --&gt; B["Gemini 3.7 Flash&lt;br/&gt;LOW/MEDIUM"]
     START -- "기존 파이프라인" --&gt; C["3.7에서 회귀 테스트&lt;br/&gt;후 3.8로 단계적 전환"]</pre><div class="table-scroll"><table>
-<thead>
-<tr>
-<th>작업 유형</th>
-<th>우선 선택</th>
-<th>권장 설정</th>
-<th>판단 기준</th>
+<tbody><tr data-head="1">
+<td>작업 유형</td>
+<td>우선 선택</td>
+<td>권장 설정</td>
+<td>판단 기준</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>대화형 코딩·도구 호출·장기 에이전트</td>
 <td>Gemini 3.8 Flash</td>
 <td><code>LOW</code> 또는 <code>MEDIUM</code></td>

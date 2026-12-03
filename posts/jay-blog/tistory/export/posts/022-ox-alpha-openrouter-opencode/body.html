@@ -13,13 +13,11 @@
 <p>따라서 지금의 Ox Alpha를 내 컴퓨터에 내려받아 실행하는 오픈소스 모델이라고 부르면 안 된다. 우리가 무료로 쓰는 것은 모델 파일이 아니라, 익명 제공자가 운영하는 추론 엔드포인트의 preview 접근권이다.</p>
 <p>현재 카탈로그에서 확인되는 사양은 이렇다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>확인된 값</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>확인된 값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>공식 모델 ID</td>
 <td><code>stealth/ox-alpha</code></td>
 </tr>
@@ -62,13 +60,11 @@
 <p>OpenRouter의 API 메타데이터에는 최대 출력이 131,072토큰으로 표시된다. 이것은 한 번의 응답이 그만큼 길어질 수 있다는 뜻이지, 모든 요청이 1M 컨텍스트와 131K 출력을 실제로 안정적으로 사용할 수 있다는 뜻은 아니다. 제공자의 순간적인 용량, OpenRouter의 무료 한도, OpenCode가 요청을 구성하는 방식이 모두 영향을 준다.</p>
 <p>코드베이스 전체를 넣는 실험을 한다면 다음을 따로 재야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>따로 볼 것</th>
-<th>왜 필요한가</th>
+<tbody><tr data-head="1">
+<td>따로 볼 것</td>
+<td>왜 필요한가</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>첫 토큰까지의 시간</td>
 <td>강제 추론과 큐 대기 시간이 섞인다</td>
 </tr>
@@ -95,15 +91,13 @@
 <h3 id="10개-실무-저장소-작업-비교">10개 실무 저장소 작업 비교</h3>
 <p><a href="https://oxalpha.com/ox-alpha-benchmarks">Ox Alpha 벤치마크 상세 페이지</a>의 10개 작업 결과다. 비교 모델은 과제마다 네 번 시도했고, Ox Alpha는 과제별 한 번의 pass/fail로 기록되어 조건이 완전히 같지는 않다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>평균 통과율</th>
-<th>Ox Alpha 대비</th>
-<th>측정 방식</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>평균 통과율</td>
+<td>Ox Alpha 대비</td>
+<td>측정 방식</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>Ox Alpha</strong></td>
 <td><strong>80% (8/10)</strong></td>
 <td>기준</td>
@@ -138,14 +132,12 @@
 <h3 id="더-큰-deepswe-재실행-비교">더 큰 DeepSWE 재실행 비교</h3>
 <p>같은 계열의 평가를 더 큰 표본으로 다시 실행했다는 <a href="https://www.ai-primer.com/engineer/stories/ox-alpha-deepswe-retest">커뮤니티 재실행 정리</a>에서는 순서가 달라진다. 이 자료는 2차 정리이므로 확정적인 공식 점수로 보기는 어렵다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델·계열</th>
-<th>보고된 점수</th>
-<th>Ox Alpha 대비</th>
+<tbody><tr data-head="1">
+<td>모델·계열</td>
+<td>보고된 점수</td>
+<td>Ox Alpha 대비</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Sol·Opus 계열</td>
 <td>약 71~74%</td>
 <td>+8~11%p</td>
@@ -165,14 +157,12 @@
 <h3 id="kingbench-커스텀-평가-비교">Kingbench 커스텀 평가 비교</h3>
 <p><a href="https://thegeekinsights.com/ox-alpha-ai-explained/">Kingbench 평가 정리</a>에서는 Ox Alpha가 80점 만점 중 70점을 얻었다. 다만 비공개·비표준 하니스라서 공식 순위표가 아니라 참고용 비교로만 봐야 한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>모델</th>
-<th>점수</th>
-<th>Ox Alpha 대비</th>
+<tbody><tr data-head="1">
+<td>모델</td>
+<td>점수</td>
+<td>Ox Alpha 대비</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>GLM-5.3</td>
 <td>91.25%</td>
 <td>+3.75%p</td>
@@ -203,14 +193,12 @@
 <h2 id="성능만-놓고-내리는-결론">성능만 놓고 내리는 결론</h2>
 <p>현재 공개 수치로 판단하면 Ox Alpha의 위치는 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>사용 상황</th>
-<th>판단</th>
-<th>근거</th>
+<tbody><tr data-head="1">
+<td>사용 상황</td>
+<td>판단</td>
+<td>근거</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>저장소를 넓게 읽고 여러 단계로 수정하는 에이전트 작업</td>
 <td><strong>시험해볼 가치가 있다</strong></td>
 <td>작은 실무형 비교에서 80%, 더 큰 재실행에서 약 63%</td>
@@ -235,13 +223,11 @@
 <h3 id="실제로-무엇을-테스트했는가">실제로 무엇을 테스트했는가</h3>
 <p>이 비교는 알고리즘 문제를 새로 풀게 한 표가 아니다. 원문 방법론에 따르면 오픈소스 저장소에서 가져온 10개의 실제 코드 변경 작업을 대상으로 했고, 각 작업은 프로젝트 이름과 변경 요구를 조합한 식별자로 공개되어 있다. 다만 공개 페이지에서 확인할 수 있는 것은 아래 작업명과 모델별 통과 수까지다. 전체 프롬프트, 기준 커밋, 패치 평가 스크립트가 모두 공개된 표준 리더보드로 읽어서는 안 된다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>테스트 작업</th>
-<th>작업명에서 확인되는 대상</th>
+<tbody><tr data-head="1">
+<td>테스트 작업</td>
+<td>작업명에서 확인되는 대상</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>anko-typed-variable-bindings</code></td>
 <td>Anko의 typed variable bindings</td>
 </tr>
@@ -284,17 +270,15 @@
 </tbody></table></div>
 <p>작업별 결과까지 펼치면 비교의 모양이 조금 달라진다. <code>4/4</code>는 비교 모델이 네 번 시도해서 네 번 통과했다는 뜻이고, <code>✓</code>와 <code>✕</code>는 Ox Alpha의 단일 pass/fail 기록이다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>작업</th>
-<th>Fable 5</th>
-<th>GLM-5.3</th>
-<th>GPT-5.6 Sol</th>
-<th>Grok 4.6</th>
-<th>Ox Alpha</th>
+<tbody><tr data-head="1">
+<td>작업</td>
+<td>Fable 5</td>
+<td>GLM-5.3</td>
+<td>GPT-5.6 Sol</td>
+<td>Grok 4.6</td>
+<td>Ox Alpha</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>anko</code></td>
 <td>4/4</td>
 <td>4/4</td>
@@ -379,13 +363,11 @@
 <p>두 결과는 모순이라기보다 측정 대상이 다르다. 첫 번째는 실무에 가까운 작은 과제 묶음이고, 두 번째는 정해진 코딩 문제를 한 번 생성해 맞혔는지를 보는 시험이다. 에이전트가 파일을 읽고 테스트를 돌리며 여러 번 수정하는 능력과, 도구 없이 한 번에 정답 코드를 내는 능력은 같은 축의 성능이 아니다. 따라서 이 숫자만으로 "Ox Alpha가 최고다" 또는 "코딩에 약하다"고 결론내리기 어렵다.</p>
 <p>실제 사용에서 체감되는 성능은 품질 점수 하나보다 다음 항목의 조합에 가깝다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>확인할 항목</th>
-<th>기록할 값</th>
+<tbody><tr data-head="1">
+<td>확인할 항목</td>
+<td>기록할 값</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>응답 지연</td>
 <td>첫 토큰까지의 시간, 전체 완료 시간</td>
 </tr>
@@ -406,13 +388,11 @@
 <h2 id="ox-alpha의-핵심-사양과-무료-기간">Ox Alpha의 핵심 사양과 무료 기간</h2>
 <p>Ox Alpha를 OpenRouter와 OpenCode에서 시험할 때 기억할 내용은 모델 자체의 다음 정보면 충분하다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>확인된 내용</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>확인된 내용</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>모델 ID</td>
 <td><code>stealth/ox-alpha</code></td>
 </tr>
@@ -464,13 +444,11 @@
 <h2 id="정체를-맞히는-일보다-확인된-경계를-기록하는-편이-낫다">정체를 맞히는 일보다 확인된 경계를 기록하는 편이 낫다</h2>
 <p>Ox Alpha를 두고 특정 연구소나 기존 모델의 변형이라는 추측이 돌고 있지만, 현재 공개된 공식 자료만으로는 확인할 수 없다. 이 글에서 안전하게 말할 수 있는 범위는 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>말할 수 있는 것</th>
-<th>아직 말할 수 없는 것</th>
+<tbody><tr data-head="1">
+<td>말할 수 있는 것</td>
+<td>아직 말할 수 없는 것</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>익명 제3자가 운영하는 stealth preview다</td>
 <td>어느 회사가 만들었는지</td>
 </tr>

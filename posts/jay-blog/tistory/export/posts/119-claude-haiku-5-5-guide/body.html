@@ -10,14 +10,12 @@
 <p>Haiku 5.5는 이 자리를 노린 모델이다. Anthropic은 "지금까지 낸 작은 모델 중 가장 싸고, 빠르고, 유능하다"고 소개했다. 100K 토큰 이하 요청의 입력 가격은 100만 토큰당 $0.10이다. Haiku 4.5의 $1.00과 비교하면 10분의 1이다.</p>
 <h2 id="2-스펙은-4-5에서-한-세대를-건너뛰었다">2. 스펙은 4.5에서 한 세대를 건너뛰었다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>Haiku 5.5</th>
-<th>Haiku 4.5</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>Haiku 5.5</td>
+<td>Haiku 4.5</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>모델 ID</td>
 <td><code>claude-haiku-5-5</code></td>
 <td><code>claude-haiku-4-5-20251001</code></td>
@@ -56,16 +54,14 @@
 <p>가장 큰 변화는 effort 설정이다. Haiku 계열에서는 처음으로, 같은 모델 안에서 비용과 지능을 저울질할 수 있게 됐다. 다만 이 선택은 결과에 크게 영향을 준다. 공식 수치를 보면, GDPval-AA 점수가 max에서 1620인데 기본값인 medium에서는 1277로 내려간다.</p>
 <h2 id="3-가격표는-100k-토큰에서-두-개로-갈린다">3. 가격표는 100K 토큰에서 두 개로 갈린다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>100만 토큰당</th>
-<th>Haiku 5.5 (100K 이하)</th>
-<th>Haiku 5.5 (100K 초과)</th>
-<th>Haiku 4.5</th>
-<th>Sonnet 5.5</th>
+<tbody><tr data-head="1">
+<td>100만 토큰당</td>
+<td>Haiku 5.5 (100K 이하)</td>
+<td>Haiku 5.5 (100K 초과)</td>
+<td>Haiku 4.5</td>
+<td>Sonnet 5.5</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>입력</td>
 <td>$0.10</td>
 <td>$0.50</td>
@@ -110,13 +106,11 @@
 <h2 id="4-75-저렴-은-토큰이-30-늘어난-것까지-반영한-평균이다">4. "75% 저렴"은 토큰이 30% 늘어난 것까지 반영한 평균이다</h2>
 <p>문서에 따르면 새 토크나이저는 같은 텍스트를 Haiku 4.5보다 <strong>약 30% 많은 토큰</strong>으로 센다. ComputingForGeeks가 2만 자짜리 샘플 여섯 개로 잰 값은 다음과 같다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>텍스트 종류</th>
-<th>토큰 수 비율 (5.5 ÷ 4.5)</th>
+<tbody><tr data-head="1">
+<td>텍스트 종류</td>
+<td>토큰 수 비율 (5.5 ÷ 4.5)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>영어 산문</td>
 <td>1.36배</td>
 </tr>
@@ -141,16 +135,14 @@
 <h2 id="5-공식-벤치마크에서는-gpt-6-luna를-모든-항목에서-앞섰다">5. 공식 벤치마크에서는 GPT-6 Luna를 모든 항목에서 앞섰다</h2>
 <p>Anthropic이 비교 상대로 고른 것은 같은 가격대의 GPT-6 Luna다. Luna의 API 가격도 입력 $0.10, 출력 $0.50으로 Haiku 5.5와 같다. 아래는 Haiku 5.5의 max effort 기준 공식 수치다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>벤치마크</th>
-<th>Haiku 5.5</th>
-<th>Haiku 4.5</th>
-<th>GPT-6 Luna</th>
-<th>Sonnet 5.5 (참고)</th>
+<tbody><tr data-head="1">
+<td>벤치마크</td>
+<td>Haiku 5.5</td>
+<td>Haiku 4.5</td>
+<td>GPT-6 Luna</td>
+<td>Sonnet 5.5 (참고)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>GDPval-AA v2.1 (Elo)</td>
 <td>1620</td>
 <td>735</td>
@@ -213,13 +205,11 @@
 <h2 id="7-haiku-4-5에서-옮길-때-바로-깨지는-요청이-있다">7. Haiku 4.5에서 옮길 때 바로 깨지는 요청이 있다</h2>
 <p>모델 ID만 바꾸면 400 오류가 나는 경우가 여럿 있다. ComputingForGeeks가 정리한 변경점 중 실무에서 자주 걸릴 것을 추렸다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>4.5에서 되던 것</th>
-<th>5.5에서</th>
+<tbody><tr data-head="1">
+<td>4.5에서 되던 것</td>
+<td>5.5에서</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><code>temperature</code>를 1이 아닌 값으로 지정</td>
 <td>400 오류</td>
 </tr>
@@ -243,13 +233,11 @@
 <p>또 하나, 사고 토큰도 <code>max_tokens</code>에 포함된다. <code>max_tokens</code>를 4.5 때처럼 빠듯하게 두면 사고만 하다가 <code>stop_reason: max_tokens</code>로 끝나고 본문이 비어 돌아올 수 있다. 같은 리뷰에서 기본 medium의 첫 글자 지연이 2.66초로, thinking을 끈 low의 0.59초보다 길었다. 실시간 응답에 쓸 때는 effort와 thinking 설정을 함께 정해야 한다.</p>
 <h2 id="8-정리-짧은-요청을-많이-보내는-쪽이-가장-크게-이긴다">8. 정리: 짧은 요청을 많이 보내는 쪽이 가장 크게 이긴다</h2>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>이런 경우라면</th>
-<th>판단</th>
+<tbody><tr data-head="1">
+<td>이런 경우라면</td>
+<td>판단</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>100K 이하의 요약·분류·추출을 대량으로 돌린다</td>
 <td>가장 큰 수혜자다. 바로 옮길 가치가 있다</td>
 </tr>
@@ -280,16 +268,14 @@
 <h3 id="같은-급-모델과-나란히-놓으면">같은 급 모델과 나란히 놓으면</h3>
 <p>Artificial Analysis가 같은 조건으로 잰 값이다. 발표 다음 날 <a href="https://www.latent.space/p/ainews-claude-haiku-55-better-than">Latent Space AINews</a>가 표로 정리했다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>지표</th>
-<th>Haiku 5.5</th>
-<th>GPT-6 Luna</th>
-<th>Gemini 3.8 Flash</th>
-<th>GLM-5.3 Flash</th>
+<tbody><tr data-head="1">
+<td>지표</td>
+<td>Haiku 5.5</td>
+<td>GPT-6 Luna</td>
+<td>Gemini 3.8 Flash</td>
+<td>GLM-5.3 Flash</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>Intelligence Index (최고 설정)</td>
 <td><strong>43</strong></td>
 <td>38</td>

@@ -4,14 +4,12 @@
 <h2 id="27b의-짧은-요청은-첫-m1-포트에서-크게-빨라졌다">27B의 짧은 요청은 첫 M1 포트에서 크게 빨라졌다</h2>
 <p>Reddit 1편의 비교가 27B 속도 변화의 출발점이다. 작성자는 <strong>같은 M1 Max, 같은 27B 4비트 모델, 같은 다섯 프롬프트</strong>에서 기존 Splash 커널 평균 18.9 tok/s, M1 전용 커널 평균 39.1 tok/s를 보고했다. 이는 약 2.1배다. M1이 기본 Splash의 BF16 연산 경로에 맞지 않아 발생한 비용을 전용 행렬 커널로 줄인 결과라고 설명한다. <a href="https://www.reddit.com/r/LocalLLM/comments/1woq7cd/you_can_now_run_qwen3827b_on_a_2021_m1_max_at_39/">Reddit 1편의 조건과 결과</a></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>27B 조건</th>
-<th>측정된 생성 속도</th>
-<th>측정의 뜻</th>
+<tbody><tr data-head="1">
+<td>27B 조건</td>
+<td>측정된 생성 속도</td>
+<td>측정의 뜻</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><a href="https://www.reddit.com/r/LocalLLM/comments/1woq7cd/you_can_now_run_qwen3827b_on_a_2021_m1_max_at_39/">기존 Splash 커널, Reddit 1편</a></td>
 <td>18.9 tok/s</td>
 <td>짧은 프롬프트 5개, 서버 측 지표</td>
@@ -36,14 +34,12 @@
 <h2 id="내가-실행한-27b의-본-모델은-q4-그룹-크기-64다">내가 실행한 27B의 본 모델은 Q4, 그룹 크기 64다</h2>
 <p>내가 내려받은 <code>incoai/Qwen3.8-27B-Splash</code>는 원본 Qwen의 BF16 전체 가중치를 그대로 올린 구성이 아니다. 패키지 모델 카드에는 <strong>4비트 본 모델</strong>이라고 적혀 있다. 실제 다운로드의 <code>manifest.json</code>에는 형식이 <code>splash-packed-q4</code>, <code>q4_bits=4</code>, <code>q4_group_size=64</code>로 기록돼 있고, 본 모델의 출처가 <code>mlx-community/Qwen3.8-27B-4bit</code>의 특정 커밋으로 고정돼 있다. 그 <a href="https://huggingface.co/mlx-community/Qwen3.8-27B-4bit/blob/3e6447f082e89cc7f0bc6e5441afd38dfce760ff/config.json">고정된 원본 <code>config.json</code></a>도 <code>bits=4</code>, <code>group_size=64</code>, <code>mode=affine</code>을 가리킨다. 즉 주요 양자화 가중치는 <strong>64개 값씩 묶는 4비트 affine/Q4</strong>이며, Splash가 이를 자체 바이너리 배치로 다시 묶어 읽는다. 이것을 GGUF의 임의의 <code>Q4_K</code> 변형과 동일한 파일 형식이라고 부르지는 않는다. <a href="https://huggingface.co/incoai/Qwen3.8-27B-Splash">Splash 27B 패키지와 원본 커밋</a></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>내 Splash 패키지의 부분</th>
-<th>저장 형식 또는 역할</th>
-<th>크기·설정</th>
+<tbody><tr data-head="1">
+<td>내 Splash 패키지의 부분</td>
+<td>저장 형식 또는 역할</td>
+<td>크기·설정</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>27B 본 모델 <code>target/</code></td>
 <td>Q4로 포장한 4비트 본체. 임베딩·출력 헤드 등까지 모든 텐서가 4비트라는 뜻은 아님</td>
 <td>약 14.1GiB</td>
@@ -68,15 +64,13 @@
 <h2 id="splash-omlx-mtplx는-모두-모델을-실행하는-엔진이다">Splash·oMLX·MTPLX는 모두 모델을 실행하는 엔진이다</h2>
 <p>처음에는 Splash가 모델을 빌드하는 도구인지 헷갈렸다. 셋 다 Mac에서 모델을 로드하고 토큰을 생성하며 API 서버로 제공하는 <strong>추론 엔진</strong>이다. 코딩 에이전트는 이 서버에 연결된다. 모델 가중치, 초안 모델, KV 캐시, 요청 처리 방식을 엔진마다 다르게 묶는다. <a href="https://github.com/incoai/splash">Splash</a>, <a href="https://github.com/jundot/omlx">oMLX</a>, <a href="https://github.com/youssofal/MTPLX">MTPLX</a></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>항목</th>
-<th>Splash</th>
-<th>oMLX</th>
-<th>MTPLX</th>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>Splash</td>
+<td>oMLX</td>
+<td>MTPLX</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>중심 가속 방식</td>
 <td>DFlash 2 초안 모델 + 맞춤 Metal 커널</td>
 <td>MLX 기반 서버. 모델별 DFlash 2 또는 MTP 경로 선택 가능</td>
@@ -118,15 +112,13 @@
 <h2 id="reddit의-41-5-대-25-9-대-19-8은-같은-mac의-엔진-구성-비교다">Reddit의 41.5 대 25.9 대 19.8은 같은 Mac의 엔진 구성 비교다</h2>
 <p>Reddit 작성자는 M1 Max 64GB에서 엔진을 하나씩 실행했다. Qwen3.8-27B로 같은 다섯 프롬프트를 5분간 반복했고, 각 요청의 출력 상한은 250토큰, 추론 강도는 <code>xhigh</code>였다. 속도는 서버 내부 값이 아니라 <strong>클라이언트가 받은 스트림</strong>에서 계산했다. 각 엔진에는 작성자가 고른 빠른 모델 패키지와 설정이 적용됐다. 그러므로 이 결과는 사용자 입장에서 각 구성의 비교이지, 같은 가중치·같은 양자화에서 엔진 코드 한 요소만 바꾼 실험은 아니다. <a href="https://www.reddit.com/r/LocalLLM/comments/1wqngu9/splash_on_m1_part_2_35ba3b_at_144_toks_on_a_2021/">측정 방법과 결과</a></p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Reddit 작성자의 27B 측정</th>
-<th>Splash</th>
-<th>MTPLX</th>
-<th>oMLX</th>
+<tbody><tr data-head="1">
+<td>Reddit 작성자의 27B 측정</td>
+<td>Splash</td>
+<td>MTPLX</td>
+<td>oMLX</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>5분 반복 생성</td>
 <td><strong>41.5 tok/s</strong></td>
 <td>25.9 tok/s</td>
@@ -175,7 +167,7 @@
 <p data-tistory-image="1" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 1</p>
 <h2 id="긴-에이전트-세션에서는-metal-오류로-엔진이-멈췄다">긴 에이전트 세션에서는 Metal 오류로 엔진이 멈췄다</h2>
 <p>속도보다 먼저 실사용에서 걸린 것은 안정성이었다. leneu-benchmark의 <code>RUN_PROMPT</code>를 OpenCode에서 길게 돌리는 동안 Splash의 Metal GPU 명령이 이틀에 걸쳐 반복해서 실패했다.</p>
-<pre><code class="hljs language-text">Metal backend is unhealthy: Metal command 69680 failed (sparse event 0):
+<pre data-lang="text"><code>Metal backend is unhealthy: Metal command 69680 failed (sparse event 0):
 Impacting Interactivity (0000000e:kIOGPUCommandBufferCallbackErrorImpactingInteractivity)
 
 engine is recovering; retry shortly

@@ -94,15 +94,13 @@
 <h2 id="4-m3-ultra-32k-벤치마크로-실측-성능-차이를-확인하다">4. M3 Ultra 32K 벤치마크로 실측 성능 차이를 확인하다</h2>
 <p>공식 릴리스에서 공개된 Apple M3 Ultra (512GB 통합 메모리) 벤치마크는 4K·16K·32K 문맥에서 0.6.4 버전의 개선 폭을 보여준다. 대상 모델은 <code>Qwen3.8-Flash-Next-oQ4e-mtp</code>이며, PP는 프리필 속도, TG는 디코드 속도를 뜻한다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>문맥 길이</th>
-<th>Prefill(PP) 0.6.3 → 0.6.4</th>
-<th>Decode(TG) 0.6.3 → 0.6.4</th>
-<th>전체 요청 시간 0.6.3 → 0.6.4</th>
+<tbody><tr data-head="1">
+<td>문맥 길이</td>
+<td>Prefill(PP) 0.6.3 → 0.6.4</td>
+<td>Decode(TG) 0.6.3 → 0.6.4</td>
+<td>전체 요청 시간 0.6.3 → 0.6.4</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td>4K</td>
 <td>999.61 → 1,061.34 tok/s (+6.2%)</td>
 <td>48.65 → 53.59 tok/s (+10.2%)</td>
@@ -126,15 +124,13 @@
 <h2 id="5-기존-mlx-lm-및-ollama와의-차이점을-비교하다">5. 기존 mlx-lm 및 Ollama와의 차이점을 비교하다</h2>
 <p>Apple Silicon 환경에서 로컬 LLM을 구동할 때 자주 쓰이는 도구들과 oMLX를 비교하면 목적과 강점이 명확히 갈린다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>비교 항목</th>
-<th>oMLX 0.6.4</th>
-<th>mlx-lm (순수 라이브러리)</th>
-<th>Ollama (Metal 백엔드)</th>
+<tbody><tr data-head="1">
+<td>비교 항목</td>
+<td>oMLX 0.6.4</td>
+<td>mlx-lm (순수 라이브러리)</td>
+<td>Ollama (Metal 백엔드)</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>기반 프레임워크</strong></td>
 <td>Apple MLX</td>
 <td>Apple MLX</td>
@@ -176,17 +172,17 @@
 <h2 id="6-설치와-코딩-에이전트-연동-설정을-5분-만에-끝내다">6. 설치와 코딩 에이전트 연동 설정을 5분 만에 끝내다</h2>
 <h3 id="6-1-설치-및-서버-실행">6-1. 설치 및 서버 실행</h3>
 <p>oMLX 공식 저장소 기준으로 Homebrew tap을 등록한 뒤 설치한다. 설치 후에는 백그라운드 서버를 시작하거나, 모델 디렉터리를 지정해 직접 서빙할 수 있다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-comment"># 공식 Homebrew tap 등록 및 설치</span>
+<pre data-lang="bash"><code><span class="hljs-comment"># 공식 Homebrew tap 등록 및 설치</span>
 brew tap jundot/omlx https://github.com/jundot/omlx
 brew install jundot/omlx/omlx
 
 <span class="hljs-comment"># 백그라운드 서버 시작 (기본 포트 8000)</span>
 omlx start
 </code></pre><p>MLX 형식 모델을 <code>~/models</code> 아래에 준비했다면 다음처럼 모델 디렉터리를 지정한다.</p>
-<pre><code class="hljs language-bash">omlx serve --model-dir ~/models
+<pre data-lang="bash"><code>omlx serve --model-dir ~/models
 </code></pre><h3 id="6-2-코딩-에이전트-claude-code-cursor-deepseek-harness-연동">6-2. 코딩 에이전트(Claude Code / Cursor / DeepSeek Harness) 연동</h3>
 <p>oMLX는 OpenAI 및 Anthropic 호환 API 엔드포인트를 동시에 노출하므로, 기존 에이전트 도구의 환경 변수 설정만으로 바로 연결할 수 있다.</p>
-<pre><code class="hljs language-bash"><span class="hljs-comment"># OpenAI 호환 클라이언트 설정 (예: DeepSeek Harness 연동)</span>
+<pre data-lang="bash"><code><span class="hljs-comment"># OpenAI 호환 클라이언트 설정 (예: DeepSeek Harness 연동)</span>
 <span class="hljs-built_in">export</span> OPENAI_BASE_URL=<span class="hljs-string">"http://localhost:8000/v1"</span>
 <span class="hljs-built_in">export</span> OPENAI_API_KEY=<span class="hljs-string">"omlx-local"</span>
 
@@ -216,14 +212,12 @@ omlx start
 <h3 id="8-2-칩셋별-시작점과-벤치마크-대시보드">8-2. 칩셋별 시작점과 벤치마크 대시보드</h3>
 <p>사용자마다 M1부터 M5까지 칩셋과 메모리 대역폭이 다르다. <a href="https://omlx.ai/benchmarks/performance">oMLX 공식 사용자 제출 벤치마크</a>는 다양한 모델·메모리·설정의 결과를 모아 보여주지만, 동일 조건 통제 실험은 아니므로 내 환경의 기준선을 잡는 참고 자료로 보는 편이 맞다.</p>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>칩셋·메모리 예시</th>
-<th>현실적인 시작점</th>
-<th>확인할 항목</th>
+<tbody><tr data-head="1">
+<td>칩셋·메모리 예시</td>
+<td>현실적인 시작점</td>
+<td>확인할 항목</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>M1/M2 기본형, 8~16GB</strong></td>
 <td>7B~8B Q4 모델과 짧은 문맥부터 시작</td>
 <td>메모리 압박, 스왑, 캐시 적중 후 응답 시간</td>
@@ -242,14 +236,12 @@ omlx start
 <p>이 표는 성능 보장표가 아니라 테스트 순서를 정하기 위한 시작점이다. 같은 모델을 같은 프롬프트로 4K·16K·32K에서 측정하고, 프리필·디코드·전체 요청 시간을 함께 남겨야 비교가 가능하다.</p>
 <h3 id="8-3-공개-자료별로-확인할-수-있는-것">8-3. 공개 자료별로 확인할 수 있는 것</h3>
 <div class="table-scroll"><table>
-<thead>
-<tr>
-<th>자료</th>
-<th>확인 가능한 내용</th>
-<th>주의할 점</th>
+<tbody><tr data-head="1">
+<td>자료</td>
+<td>확인 가능한 내용</td>
+<td>주의할 점</td>
 </tr>
-</thead>
-<tbody><tr>
+<tr>
 <td><strong>oMLX 0.6.4 릴리스 노트</strong></td>
 <td>Qwen3.8-Flash-Next 대상 QSA·Lightning MTP 개선과 버전별 공식 수치</td>
 <td>M3 Ultra 512GB의 단일 요청 조건이며 전체 모델의 평균값이 아님</td>
