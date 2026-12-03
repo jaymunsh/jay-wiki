@@ -545,7 +545,7 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
 }
 .blog-art-nav a:hover { border-color: var(--accent); }
 .blog-art-nav span {
-  display: block; font-family: var(--font); font-variant-numeric: tabular-nums; font-size: var(--fs-2xs);
+  display: block; font-family: var(--font); font-variant-numeric: tabular-nums; font-size: var(--fs-xs);
   color: var(--text-mute); margin-bottom: 4px;
 }
 .blog-art-nav b { font-size: var(--fs-sm); font-weight: 600; line-height: 1.45; }
@@ -1243,3 +1243,17 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
 }
 .blog-art-body.prose .table-cap { margin: 1.4em 0 6px; font-size: var(--fs-xs); font-weight: 700; color: var(--text-dim); }
 .blog-art-body.prose .table-cap + .table-scroll { margin-top: 0; }
+
+/* ---- 글꼴 하나로: 티스토리가 끼워 넣는 위젯(공감·공유 단추, 댓글 입력, 관련 글, 구독 단추…)은
+   자체 글꼴(Pretendard-Regular 754KB, Tahoma)을 쓴다. 코드(pre·code·kbd)와 mermaid 그림만 빼고 모두 스킨 글꼴로 맞춘다 */
+body :where(:not(pre, pre *, code, code *, kbd, samp, .mermaid, .mermaid *)),
+body button, body input, body textarea, body select {
+  font-family: var(--font) !important;
+}
+/* 티스토리 위젯 CSS 는 「.container_postbtn .btn_post { font-family: Pretendard-Regular … !important }」처럼
+   클래스 두 개로 건다. 위 규칙(구체성 낮음)이 지므로 id 를 하나 더 얹어 이긴다. #_ 은 없는 id 다 */
+body:not(#_) :is(.container_postbtn, .container_postbtn *, [class^="layer_"], [class^="layer_"] *,
+  .tt_box_namecard, .tt_box_namecard *, .another_category, .another_category *,
+  button, input, textarea, select) {
+  font-family: var(--font) !important;
+}
