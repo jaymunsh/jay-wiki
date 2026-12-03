@@ -1128,6 +1128,14 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
 }
 .blog-rail-brand .blog-visits b { display: inline; font-family: var(--mono); font-size: var(--fs-xs); font-weight: 600; color: var(--text-dim); letter-spacing: 0; }
 
+/* ---- 카테고리 목록 끝의 「→ 작업물」 바로가기 (예전 메뉴 블록 모양) ---- */
+.blog-works-link {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 10px 4px 6px;
+  border-top: 1px solid var(--border); font-size: var(--fs-sm); font-weight: 600; color: var(--text);
+}
+.blog-works-link::before { content: '→'; font-family: var(--mono); color: var(--accent); font-weight: 400; }
+.blog-works-link:hover { color: var(--accent); }
+
 /* ---- 사이드바 바닥 고정 링크 ---- */
 .blog-rail-foot { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 
