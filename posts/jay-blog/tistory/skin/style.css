@@ -1181,3 +1181,14 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
 
 /* 페이지(작업물·개인정보 처리방침)에는 카테고리가 없다. 빈 칩을 숨긴다 */
 .blog-chip:empty { display: none; }
+
+/* ---- 구름 포인트 (jay-wiki·jay-blog 로고) ----
+   흰 구름이 다크에서 튀지 않게 다크는 더 흐리게 둔다 */
+.blog-works-card b { display: inline-flex; align-items: center; gap: 7px; }
+.blog-works-card .wc-cloud { width: 16px; height: auto; flex: none; }
+.blog-endmark { display: flex; align-items: center; gap: 14px; margin: 36px 0 22px; }
+.blog-endmark::before, .blog-endmark::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.blog-endmark img { width: 22px; height: auto; }
+.blog-works-card .wc-cloud, .blog-endmark img { opacity: .6; }
+:root[data-theme='light'] .blog-works-card .wc-cloud { opacity: .9; }
+:root[data-theme='light'] .blog-endmark img { opacity: .75; }

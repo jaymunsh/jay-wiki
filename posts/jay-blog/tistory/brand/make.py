@@ -39,3 +39,27 @@ sheet.save(HERE / 'circle-check.png', optimize=True)
 for name in ('favicon.ico', 'favicon-32x32.png', 'apple-touch-icon.png'):
     shutil.copyfile(PUB / name, HERE / name)
 print('ok', sorted(p.name for p in HERE.iterdir()))
+
+# ---- 스킨에 넣는 그림 ----
+from PIL import ImageFont
+SKIN = HERE.parent / 'skin' / 'images'
+# 작업물 카드·글 끝 표시용 작은 구름(투명, 2배 해상도)
+mark = cloud.resize((64, round(cloud.height * 64 / cloud.width)), Image.LANCZOS)
+mark.save(SKIN / 'cloud.png', optimize=True)
+shutil.copyfile(PUB / 'apple-touch-icon.png', SKIN / 'apple-touch-icon.png')
+
+# ---- 홈 og:image (= 티스토리 블로그 이미지) ----
+# 구름을 정중앙에 둔다. 구독 피드·댓글 프로필이 가운데 정사각형으로 잘라도 구름이 온전하다.
+W, H = 1200, 630
+og = Image.new('RGBA', (W, H), BG['light'])
+cw = 300
+c = cloud.resize((cw, round(cloud.height * cw / cloud.width)), Image.LANCZOS)
+og.alpha_composite(c, ((W - c.width) // 2, (H - c.height) // 2))
+d = ImageDraw.Draw(og)
+FONT = '/System/Library/Fonts/AppleSDGothicNeo.ttc'
+bold = ImageFont.truetype(FONT, 52, index=6)   # Bold
+reg = ImageFont.truetype(FONT, 30, index=0)    # Regular
+y = (H + c.height) // 2 + 34
+d.text((W // 2, y), 'dev_leneu', font=bold, fill='#171a21', anchor='mt')
+d.text((W // 2, y + 72), '만들고 운영하며 배운 것들', font=reg, fill='#5a6072', anchor='mt')
+og.convert('RGB').save(HERE / 'og-1200x630.png', optimize=True)

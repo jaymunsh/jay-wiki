@@ -25,6 +25,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="./style.css">
+  <!-- 파비콘 치환자는 없다. 블로그 설정에 올린 파비콘(구름, brand/favicon.ico 와 같은 파일) 주소를 그대로 건다 -->
+  <link rel="icon" href="https://tistory1.daumcdn.net/tistory/2904664/2d5b1111c4824a84bb3f92f8fda76199" sizes="any">
+  <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
 </head>
 <body id="[##_body_id_##]">
 <s_t3>
@@ -33,7 +36,7 @@
   <!-- 820px 아래에서만 보이는 상단 바 -->
   <div class="blog-mtop">
     <button type="button" class="blog-burger" aria-label="메뉴 열기" aria-expanded="false" data-burger><span></span></button>
-    <a class="blog-mtitle" href="[##_blog_link_##]"><img class="blog-avatar" src="[##_image_##]" alt="" width="22" height="22">[##_title_##]</a>
+    <a class="blog-mtitle" href="[##_blog_link_##]"><img class="blog-avatar" src="./images/avatar.png" alt="" width="22" height="22">[##_title_##]</a>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="테마 바꾸기"></button>
   </div>
 
@@ -42,7 +45,7 @@
     <div class="blog-rail-brand">
       <div class="row">
         <a class="brand-home" href="[##_blog_link_##]">
-          <img class="blog-avatar" src="[##_image_##]" alt="">
+          <img class="blog-avatar" src="./images/avatar.png" alt="">
           <span class="brand-text">
             <b>[##_title_##]</b>
             <span class="brand-sub">[##_var_tagline_##]</span>
@@ -66,7 +69,7 @@
       <section class="blog-rail-sec blog-cattree">
         [##_category_list_##]
         <!-- 작업물 페이지는 카테고리가 아니다. 목록 끝에 작은 카드로 두어 「작업물 모음」으로 구분한다 -->
-        <a class="blog-works-card" href="/pages/works"><b>작업물</b><span class="wc-arrow" aria-hidden="true">→</span></a>
+        <a class="blog-works-card" href="/pages/works"><b><img class="wc-cloud" src="./images/cloud.png" alt="" width="16" height="12">작업물</b><span class="wc-arrow" aria-hidden="true">→</span></a>
       </section>
 
       <s_sidebar>
@@ -177,6 +180,9 @@
 
             <!-- 본문 아래 광고 자리 -->
             <div class="ad-slot ad-slot--bottom"></div>
+
+            <!-- 글 끝 표시: 가는 선 사이의 작은 구름 -->
+            <div class="blog-endmark" aria-hidden="true"><img src="./images/cloud.png" alt="" width="22" height="16"></div>
 
             <s_tag_label>
               <div class="blog-art-tags"><span aria-hidden="true">#</span>[##_tag_label_rep_##]</div>

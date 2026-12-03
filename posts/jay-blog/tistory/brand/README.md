@@ -13,13 +13,14 @@ SVG 원본은 저장소에 없어서 이 PNG 를 원본으로 썼다. 아직 업
 
 다시 만들 때: `python3 posts/jay-blog/tistory/brand/make.py`
 
-## 스킨에 넣을 자리 (미리보기만, 스킨은 바꾸지 않았다)
+| `og-1200x630.png` | 홈 og:image 용 블로그 이미지. 구름이 정중앙이라 가운데 정사각형으로 잘려도 온전하다 |
 
-1. **사이드바 블로그 이름 옆** — 스킨이 이미 `[##_image_##]`(블로그 이미지)를 보여 준다. 블로그 이미지를 `logo-light-512.png` 로 바꾸면 스킨 수정 없이 구름이 나온다.
-   `preview-sidebar-light.png`, `preview-sidebar-dark.png`
-2. **작업물 카드** — 「작업물」 글자 앞에 18px 구름. 카테고리 목록 끝의 카드가 블로그 고유 자리로 읽힌다.
-   같은 캡처의 카드 부분
-3. **글 끝 표시** — 본문과 태그 사이에 가는 선 + 28px 구름. 글이 끝났다는 표시이자 블로그 서명이다.
-   `preview-post-endmark.png`
+## 스킨에 넣은 것 (2026-12-03 적용, `skin/`)
 
-2·3번은 `skin.html` 에 `<img>` 한 줄과 `style.css` 몇 줄이면 된다. 그림은 스킨 `images/` 에 넣어 `./images/…` 로 부른다.
+- **파비콘** — 파비콘 치환자가 없어 블로그 설정에 올린 파비콘 주소를 `<link rel="icon">` 으로 건다. `apple-touch-icon` 은 `skin/images/apple-touch-icon.png`.
+- **프로필** — 사이드바 프로필은 `[##_image_##]`(블로그 이미지) 대신 `skin/images/avatar.png`(기존 일러스트). 블로그 이미지는 홈 og:image 가 되므로 `og-1200x630.png` 로 바꾼다.
+- **작업물 카드** — 「작업물」 앞 16px 구름 (`skin/images/cloud.png`).
+- **글 끝 표시** — 본문 아래 광고 자리 다음, 태그 앞에 가는 선 + 22px 구름. 티스토리 공감 버튼은 본문 안 끝에 붙으므로 그 아래다.
+- 흰 구름이 다크에서 튀지 않게 다크는 불투명도 0.6, 라이트는 0.75~0.9.
+
+미리보기: `preview-sidebar-light.png`, `preview-sidebar-dark.png`, `preview-post-endmark-light.png`, `preview-post-endmark-dark.png`
