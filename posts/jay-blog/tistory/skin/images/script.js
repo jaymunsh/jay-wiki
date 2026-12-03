@@ -243,11 +243,12 @@
     wrap.appendChild(table);
   });
 
-  /* ---- 코드 글꼴: 코드 블록이 있는 글에서만 JetBrains Mono 를 불러온다 ---- */
-  if (body && $('pre:not(.mermaid)', body)) {
+  /* ---- 코드 글꼴: 코드(블록·인라인)가 있는 글에서만 D2Coding 을 불러온다 ----
+     npm d2coding@1.3.2 의 한글 서브셋(woff2 약 350KB, font-display: swap). 글꼴 이름은 'D2Coding' */
+  if (body && $('pre:not(.mermaid), code', body)) {
     var mono = document.createElement('link');
     mono.rel = 'stylesheet';
-    mono.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap';
+    mono.href = 'https://cdn.jsdelivr.net/npm/d2coding@1.3.2/d2coding-subset.css';
     document.head.appendChild(mono);
   }
 
