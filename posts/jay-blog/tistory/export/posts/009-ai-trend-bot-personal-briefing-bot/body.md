@@ -392,3 +392,5 @@ Hacker News도 과거 인기 글 위주의 조회에서 최근 48시간의 최�
 메시지별 전송 성공 뒤에만 기록한다. 일부 메시지만 전달됐다면 그 부분의 URL은 다음 회차에서 제외한다. 월별 분리는 파일을 읽고 관리하기 위한 변경이며, 전체 기록 용량을 줄이거나 오래된 기록을 지우는 기능은 아니다.
 
 이 내용은 [2026년 10월 5일 기준 README](https://github.com/jaymunsh/ai-trend-bot/blob/771c193613cf2b62570ada588714c8a45f5c9c4f/README.md), [10월 4일 개편](https://github.com/jaymunsh/ai-trend-bot/commit/4c3b7e5), [10월 5일 요청 쿼터 조정](https://github.com/jaymunsh/ai-trend-bot/commit/771c193613cf2b62570ada588714c8a45f5c9c4f)을 확인해 정리했다. 운영 스크립트 사본과 cron 갱신이 필요한 변경도 있으므로, 저장소 변경만으로 미니PC 설정까지 반영됐다고 단정하지는 않는다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-04 · 최종 수정: 2026-10-05 · blog.leneu.cloud에서 옮김</p>

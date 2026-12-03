@@ -101,3 +101,5 @@
 정원 화면에 사용한 외부 모델에는 [Realistic Tree — Daniel](https://sketchfab.com/3d-models/realistic-tree-d989c0f801d847b9a74992ec4ddcfdfc), [Garden Urn — Lyskilde](https://sketchfab.com/3d-models/garden-urn-c0c7f5fa24704a23b0f3cbdd689b8176), [Tartan skirt and boots — Its.-.hannah](https://sketchfab.com/3d-models/tartan-skirt-and-boots-0f1ecd172d5b47af87594562f20b7533)가 있다. 나무와 장식 화분 모델은 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)이며, 화면에서는 크기·배치·재질을 조정했다. 인물 모델은 별도 라이선스 조건을 따른다.
 
 </details>
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-10 · 최종 수정: 2026-09-10 · blog.leneu.cloud에서 옮김</p>

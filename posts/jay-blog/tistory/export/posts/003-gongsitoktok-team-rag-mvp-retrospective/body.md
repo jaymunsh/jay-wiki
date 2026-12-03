@@ -350,3 +350,5 @@ Superpowers 같은 spec·plan 중심 작업 방식을 당시 알았다면 다음
 - [React 저장소](https://github.com/jaymunsh/sesac-gongsitoktok-react)
 - [Spring 저장소](https://github.com/jaymunsh/sesac-gongsitoktok-spring)
 - [PydanticAI 저장소](https://github.com/jaymunsh/sesac-gongsitoktok-pydantic)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-07-20 · 최종 수정: 2026-08-16 · blog.leneu.cloud에서 옮김</p>

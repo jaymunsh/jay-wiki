@@ -300,3 +300,5 @@ Quantinue에서 가장 의미 있었던 결과는 AI가 종목을 맞혔다는 �
 - [Quantinue 하루 실행 해부](https://jaymunsh.github.io/quantinue/quantinue-day-anatomy.html)
 - [Quantinue GitHub 저장소](https://github.com/jaymunsh/quantinue)
 - 본문의 아키텍처·운영 퍼널·계좌 성과 이미지는 팀 최종 발표 자료, 관제실 이미지는 최종 시연 영상에서 가져왔다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-03 · 최종 수정: 2026-08-16 · blog.leneu.cloud에서 옮김</p>

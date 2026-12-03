@@ -689,3 +689,5 @@ temperature 조정은 "추론만 하다가 반복 종료"되는 문제를 피하
 64GB라는 숫자만 보고 Qwen3.8 Flash-Next를 포기할 필요는 없었다. 대신 외장 SSD에 모델을 옮기는 것만으로 해결되는 문제도 아니었다. **상주 가중치를 줄인 팩, SSD로 분리 가능한 테이블, M1용 precision, MTP를 실행할 런타임과 제한된 컨텍스트**가 하나의 구성으로 맞아야 했다.
 
 참고한 자료는 [Litwein MTPLX 모델 카드](https://huggingface.co/Litwein/Qwen3.8-Flash-Next-REAP320-oQ3e-fp16-DWQ-MTP-Vision-MTPLX), [MTPLX 저장소](https://github.com/youssofal/MTPLX), [oMLX 저장소](https://github.com/jundot/omlx)와 실행 가능성을 처음 확인한 [LocalLLM Reddit 토론](https://www.reddit.com/r/LocalLLM/comments/1wij7pz/is_qwen_38_flash_next_usable_on_m1_ultra_64gb/)이다. 모델은 Qwen Community License 1.0을 따르므로 상용 서비스나 AI Work Assistant 사업에 적용하기 전 라이선스 조건을 별도로 확인해야 한다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-20 · 최종 수정: 2026-09-30 · blog.leneu.cloud에서 옮김</p>

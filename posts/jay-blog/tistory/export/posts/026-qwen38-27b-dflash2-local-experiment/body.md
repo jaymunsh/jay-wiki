@@ -240,3 +240,5 @@ M1 Max 64GB에서 DFlash2 조합을 검토할 만한 작업은 속도·프라이
 - [Qwen3.8-27B 하드웨어 가이드](https://www.contextstudios.ai/blog/qwen-3-8-27b-hardware-guide)
 - [Pi Coding Agent](https://pi.dev/)
 - [opencode 설정 문서](https://opencode.ai/docs/config)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-25 · 최종 수정: 2026-09-01 · blog.leneu.cloud에서 옮김</p>

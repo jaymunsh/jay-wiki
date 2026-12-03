@@ -168,3 +168,5 @@ open PortManager.app
 PortManager를 만든 계기는 작았다. 세션을 많이 열어 두는 작업 환경에서, 무엇이 아직 살아 있고 무엇을 정리해도 되는지
 빠르게 확인하고 싶었다. 그 요구에 외장 SSD와 연결 장치의 상태 확인을 더하면서, 내 맥의 포트와 장치를 살펴보는
 작은 관리 창이 되었다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-10-01 · 최종 수정: 2026-10-05 · blog.leneu.cloud에서 옮김</p>

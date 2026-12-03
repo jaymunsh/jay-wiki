@@ -405,3 +405,5 @@ Q4·Q6·Q8을 비교할 때는 모델만 바꾸고 나머지는 고정해야 한
 - [MLX-LM 공식 cache 구현](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/models/cache.py): KV cache 양자화 경로
 - [MLX-LM 공식 유틸리티](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/utils.py): group size와 BPW 계산 관련 구현
 - [llama.cpp 양자화 타입 논의](https://github.com/ggml-org/llama.cpp/discussions/17393): IQ·비선형 양자화와 importance matrix 개념
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-31 · 최종 수정: 2026-08-31 · blog.leneu.cloud에서 옮김</p>

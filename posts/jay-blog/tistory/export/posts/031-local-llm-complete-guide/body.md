@@ -389,3 +389,5 @@ curl http://localhost:11434/api/generate \
 3. **문맥은 공짜가 아니다.** KV Cache가 불어나는 속도를 이해하면 "왜 긴 대화에서 갑자기 느려지는지"가 설명된다.
 
 더 깊게 파고 싶다면 키워드로 검색해볼 만한 주제들: **CPU/GPU 오프로딩**, **KV 캐시 오프로딩(LMCache)**, **KTransformers**, **FreeToken**, **유니파이드 메모리(Apple MLX, AMD Strix Halo)**, **CXL 메모리 티어링**.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-26 · 최종 수정: 2026-08-31 · blog.leneu.cloud에서 옮김</p>

@@ -228,3 +228,5 @@ uvx mlx_lm.generate --model mlx-community/gpt-oss-120b-MXFP4 --prompt "..."
 - [Hypernova 60B (QAH 적용 공개 모델)](https://huggingface.co/MultiverseComputingCAI/Hypernova-60B-2605)
 - [gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b)
 - [동반 논문: Making Knowledge Distillation Cheap Enough to Run at Scale](https://huggingface.co/blog/MultiverseComputingCAI/efficient-knowledge-distillation)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-26 · 최종 수정: 2026-08-27 · blog.leneu.cloud에서 옮김</p>

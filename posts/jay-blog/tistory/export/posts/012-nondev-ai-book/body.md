@@ -167,3 +167,5 @@ ISBN을 받아 국립중앙도서관에 납본하는 것, 서점에 걸 썸네�
 > [예스24에서 보기](https://www.yes24.com/product/goods/193453753)
 > · [부크크에서 보기](https://bookk.co.kr/bookStore/6a4925cc6e27bea12068a9b6)
 > · [알라딘에서 보기](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=398452643)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-06 · 최종 수정: 2026-08-30 · blog.leneu.cloud에서 옮김</p>

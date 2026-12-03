@@ -135,3 +135,5 @@ IPC로 XPC 대신 UNIX 소켓을 택한 이유는 XPC/NSXPC가 Mach 서비스라
 - 코드: [github.com/jaymunsh/ntfs-manager](https://github.com/jaymunsh/ntfs-manager) (MIT) — 앱·CLI·헬퍼·formula 전부
 - 백엔드: FUSE-T + ntfs-3g, 전부 유저스페이스 — kext도 Reduced Security도 없다
 - 검증: macOS 26(M1 Max)에서 2TB 실물 드라이브로 마운트 라이프사이클 + 간단한 파일 이동 확인. 성능·파일명·내구성은 위 목록대로 아직 시험할 게 남아 있다
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-23 · 최종 수정: 2026-09-30 · blog.leneu.cloud에서 옮김</p>

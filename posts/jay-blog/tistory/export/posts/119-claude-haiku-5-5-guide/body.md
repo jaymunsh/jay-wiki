@@ -147,3 +147,5 @@ Artificial Analysis가 같은 조건으로 잰 값이다. 발표 다음 날 [Lat
 - "Opus가 비쌀 때는 Sonnet이 말이 됐다"는 반응도 있었다(@altryne). Haiku가 올라오면서 중간 등급의 자리가 애매해졌다는 지적이다.
 
 다만 이 반응들은 대부분 짧은 시연 한두 개에 근거한다. 위 표에서 보듯 사실 회상과 업무 자동화에서는 경쟁 모델이 앞서고, 토큰 사용량까지 넣으면 과제당 비용은 Luna가 싸다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-10-08 · 최종 수정: 2026-10-22 · blog.leneu.cloud에서 옮김</p>

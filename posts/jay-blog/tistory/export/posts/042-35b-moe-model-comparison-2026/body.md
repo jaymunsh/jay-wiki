@@ -201,3 +201,5 @@ MIT 라이선스도 장점이다. 다만 “35B MoE”라는 모델 크기만 �
 - [Ornith-1.0 공식 글](https://ornith.ai/ornith_1_0.html)
 - [Ornith-1.5 공식 글](https://ornith.ai/ornith_1_5.html)
 - [Mach-Mind-4-Flash 기술보고서](https://arxiv.org/abs/2607.09375)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-30 · 최종 수정: 2026-08-30 · blog.leneu.cloud에서 옮김</p>

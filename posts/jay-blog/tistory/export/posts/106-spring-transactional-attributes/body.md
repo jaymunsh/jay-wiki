@@ -245,3 +245,5 @@ public void sendWelcomeMail(Member m) { ... }
 - checked 예외를 던지는 메서드 → `rollbackFor` 확인
 
 속성을 늘리기 전에 트랜잭션의 범위가 맞는지 먼저 본다. 속성보다 "트랜잭션이 어디서 열리고 닫히는가"가 더 큰 문제인 경우가 많다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-17 · 최종 수정: 2026-09-17 · blog.leneu.cloud에서 옮김</p>

@@ -179,3 +179,5 @@ donts3p는 구현 가능 여부보다 사용자에게 약속한 동작을 실제
 - [GitHub 저장소](https://github.com/jaymunsh/donts3p)
 - [v1.1.0 Release](https://github.com/jaymunsh/donts3p/releases/tag/v1.1.0)
 - License: MIT
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-07-20 · 최종 수정: 2026-08-16 · blog.leneu.cloud에서 옮김</p>

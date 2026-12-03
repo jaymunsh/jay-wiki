@@ -129,3 +129,5 @@ MLX 포트 모델 카드는 세 가지 변형을 제공한다. 아래의 오류�
 - [보컬·장르·품질에 대한 엇갈린 초기 반응](https://www.reddit.com/r/StableDiffusion/comments/1wl3klw/seriously_yue2_is_something_else/)
 - [긴 곡의 왜곡·가사 누락을 언급한 사용 사례](https://www.reddit.com/r/StableDiffusion/comments/1whx7kp/ive_been_playing_around_with_yue2_and_i_must_say/)
 - [Mac 로컬 실행에 관한 LocalLLM 커뮤니티 대화](https://www.reddit.com/r/LocalLLM/comments/1wfk03n/introducing_yuestudio_local_music_inference_for/)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-21 · 최종 수정: 2026-09-21 · blog.leneu.cloud에서 옮김</p>

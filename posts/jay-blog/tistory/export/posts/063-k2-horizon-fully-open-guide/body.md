@@ -361,3 +361,5 @@ Hacker News에서는 완전 공개 방향을 환영하는 반응과 함께, 작�
 - [Reddit r/LocalLLaMA: K2 Horizon 36B-A4B 초기 실사용 토론](https://www.reddit.com/r/LocalLLaMA/comments/1w6t0a9/has_anyone_already_tried_ifms_new/)
 - [Reddit r/LocalLLaMA: K2 Horizon 공개 스레드](https://www.reddit.com/r/LocalLLaMA/comments/1w68rj6/introducing_k2_horizon_frontier_performance/)
 - [Reddit r/LocalLLaMA: K2 Horizon 36B GGUF 토론](https://www.reddit.com/r/LocalLLaMA/comments/1w67wso/ifmk2horizonmova36ba4bgguf_hugging_face/)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-05 · 최종 수정: 2026-09-05 · blog.leneu.cloud에서 옮김</p>

@@ -286,3 +286,5 @@ GPT-6 Astra는 105만 토큰 컨텍스트, 128K 최대 출력, 다섯 단계의 
 - [OpenAI 공식 모델 목록 — Astra와 GPT-5.6 계열 비교](https://developers.openai.com/api/docs/models)
 - [OpenAI 모델 비교 페이지](https://developers.openai.com/api/docs/models/compare)
 - [Artificial Analysis — GPT-6 Astra 벤치마크와 비용 분석](https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-04 · 최종 수정: 2026-09-04 · blog.leneu.cloud에서 옮김</p>

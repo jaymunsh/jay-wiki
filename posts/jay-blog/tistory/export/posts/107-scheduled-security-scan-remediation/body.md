@@ -181,3 +181,5 @@ Spring은 전체 테스트와 JAR 생성을 함께 수행했다. payment-api는 
 - [GHSA-5p39-cfhj-2xmp · AnyIO process-pool stderr 교착](https://github.com/advisories/GHSA-5p39-cfhj-2xmp)
 - [Trivy 공식 저장소](https://github.com/aquasecurity/trivy)
 - [pip-audit 공식 저장소](https://github.com/pypa/pip-audit)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-21 · 최종 수정: 2026-09-21 · blog.leneu.cloud에서 옮김</p>

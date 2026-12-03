@@ -265,3 +265,5 @@ tok/s 하나만 기록하면 모델 선택이 다시 흔들린다. 같은 모델
 - [mlx-community/Qwen3.8-27B-4bit](https://huggingface.co/mlx-community/Qwen3.8-27B-4bit) · [z-lab/Qwen3.8-27B-DFlash2](https://huggingface.co/z-lab/Qwen3.8-27B-DFlash2)
 - [RukaRat/Ornith-1.5-35B-A3B-oQ6-gs128-mtp-vision](https://huggingface.co/RukaRat/Ornith-1.5-35B-A3B-oQ6-gs128-mtp-vision) · [Ornith MTP 개인 실험 기록](https://blog.leneu.cloud/48/ornith-15-35b-mtp-m1max-benchmark)
 - 이전 글: [DFlash2의 조건](https://blog.leneu.cloud/26/qwen38-27b-dflash2-local-experiment), [로컬 실험 업데이트](https://blog.leneu.cloud/38/qwen38-27b-dflash2-local-experiment-update)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-02 · 최종 수정: 2026-09-03 · blog.leneu.cloud에서 옮김</p>

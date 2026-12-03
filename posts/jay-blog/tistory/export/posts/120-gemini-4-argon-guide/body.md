@@ -142,3 +142,5 @@ ComputingForGeeks가 출시 당일에 DevOps 작업 세 가지를 모델마다 �
 
 - **"벤치마크 맞춤"이라는 의심**: 종합 점수는 최상위인데 실제 빌드 작업에서는 못 미친다는 반응이 여러 테스터에게서 나왔다. MindStudio는 이것을 업계 전반의 우려로 정리했다.
 - **접근 혼선**: Hacker News에는 $20 요금제인데 아직 Gemini 3.1 Pro만 제공된다는 댓글이 있었다([eesel.ai 정리](https://www.eesel.ai/de/blog/gemini-4-argon-test)).
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-10-13 · 최종 수정: 2026-10-22 · blog.leneu.cloud에서 옮김</p>

@@ -212,3 +212,5 @@ node scripts/benchmark-local-llm.mjs --engine both --iterations 3 \
 - [SGLang](https://docs.sglang.io/)
 - [MLPerf Client](https://mlcommons.org/benchmarks/client/)
 - [NVIDIA GenAI-Perf](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/perf_analyzer/genai-perf/README.html)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-07-21 · 최종 수정: 2026-08-16 · blog.leneu.cloud에서 옮김</p>

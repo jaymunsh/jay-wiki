@@ -75,3 +75,5 @@
 1.1.0에서는 주석을 잡아 옮기는 이동 도구와 멀티라인 텍스트, 히스토리 파일을 휴지통으로 보내는 옵션이 들어갔다. 설치와 전체 단축키는 [사용 설명서](https://jaymunsh.github.io/hold-img/manual.html)에, 소스는 [GitHub 저장소](https://github.com/jaymunsh/hold-img)에 있다. MIT 라이선스다.
 
 스크린샷을 "찍어서 보내는 것"에서 "붙여두고 참조하는 것"으로 바꾼 것만으로 생각보다 손이 덜 간다. 시안 옆에 두고 코딩할 때, 숫자 두 개를 다른 화면에서 대조할 때, 이제 ⌘Tab을 안 누른다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-21 · 최종 수정: 2026-09-23 · blog.leneu.cloud에서 옮김</p>

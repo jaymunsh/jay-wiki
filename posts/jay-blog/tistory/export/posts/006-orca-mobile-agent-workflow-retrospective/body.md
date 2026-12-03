@@ -194,3 +194,5 @@ donts3p와 Tailscale을 함께 사용한 모바일 흐름도 유용했다. 다�
 - [Orca GitHub 저장소](https://github.com/stablyai/orca)
 - [Tailscale 공식 문서](https://tailscale.com/docs/concepts/what-is-tailscale)
 - Orca 아이콘과 화면 이미지는 공식 GitHub 저장소의 공개 자산을 사용했으며, 저장소는 MIT License로 배포된다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-07-21 · 최종 수정: 2026-08-16 · blog.leneu.cloud에서 옮김</p>

@@ -292,3 +292,5 @@ Claude Code 모범 사례 문서는 대부분의 권장 사항이 **제약 하�
 특히 CLAUDE.md에 압축 지침을 박는 건 `/compact`의 손실을 줄이는 방향이라 내 방식과 목적이 겹친다. 진작 알았으면 이 플러그인을 만들기 전에 먼저 시도해 봤을 것 같다.
 
 출처: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Using Claude Code: session management and 1M context](https://claude.com/blog/using-claude-code-session-management-and-1m-context)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-08 · 최종 수정: 2026-08-16 · blog.leneu.cloud에서 옮김</p>

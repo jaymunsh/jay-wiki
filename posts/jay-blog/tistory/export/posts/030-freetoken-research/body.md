@@ -445,3 +445,5 @@ FreeToken의 본질적 신선함은 두 가지로 요약된다.
 - AI Trends 한국어 정리: https://aitrends.kr/articles/99620
 - alphaXiv: https://www.alphaxiv.org/abs/2608.16157
 - (계보 맥락) KTransformers: https://github.com/kvcache-ai/ktransformers / PowerInfer: https://arxiv.org/pdf/2312.12456
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-26 · 최종 수정: 2026-08-27 · blog.leneu.cloud에서 옮김</p>

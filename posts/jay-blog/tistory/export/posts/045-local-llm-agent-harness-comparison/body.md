@@ -227,3 +227,5 @@ Pi의 `AGENTS.md`와 Skills, OpenCode의 `AGENTS.md`와 명령 파일, Claude Co
 - [Terminal-Bench 공식 저장소](https://github.com/harbor-framework/terminal-bench)
 - [The Scaffold Effect in Coding Agents](https://arxiv.org/abs/2607.22585)
 - [Harness-Bench](https://arxiv.org/abs/2605.27922)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-31 · 최종 수정: 2026-08-31 · blog.leneu.cloud에서 옮김</p>

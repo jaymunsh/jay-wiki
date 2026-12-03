@@ -314,3 +314,5 @@ SAGA가 주는 것은 원자성뿐이고 **격리(isolation)는 없다.** 재고
 - Chris Richardson, *Microservices Patterns* — SAGA 정의와 격리 대책(semantic lock·commutative updates·pessimistic view·reread value·version file)의 원전
 - Spring StateMachine — 사가 상태 전이를 선언적으로 둘 때 후보
 - Debezium / Transactional Outbox — 아웃박스 릴레이의 표준 구현
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-17 · 최종 수정: 2026-09-17 · blog.leneu.cloud에서 옮김</p>

@@ -261,3 +261,5 @@ M1 Max 64GB에서 당장 하나를 남겨야 한다면 이번 측정 기준으�
 - [scottlowry Qwen3.8-27B-oQ4e-mtp 모델 카드](https://huggingface.co/scottlowry/Qwen3.8-27B-oQ4e-mtp)
 - [oMLX 0.6.4 성능 개선 가이드](https://blog.leneu.cloud/44/omlx-064-performance-guide)
 - [로컬 LLM 양자화 심화 가이드](https://blog.leneu.cloud/47/local-llm-quantization-deep-dive)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-31 · 최종 수정: 2026-08-31 · blog.leneu.cloud에서 옮김</p>

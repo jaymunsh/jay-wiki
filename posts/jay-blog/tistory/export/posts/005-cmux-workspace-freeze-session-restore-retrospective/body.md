@@ -174,3 +174,5 @@ Ghostty로 돌아왔다. 지금의 Session Restore가 더 명시적인 계약과
 - [Ghostty 공식 사이트](https://ghostty.org/)
 - [tmux 공식 GitHub 저장소](https://github.com/tmux/tmux)
 - 아이콘과 화면 이미지는 cmux 공식 GitHub 저장소의 공개 자산을 사용했다. cmux 소스는 GPL-3.0 License로 배포된다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-07-21 · 최종 수정: 2026-08-16 · blog.leneu.cloud에서 옮김</p>

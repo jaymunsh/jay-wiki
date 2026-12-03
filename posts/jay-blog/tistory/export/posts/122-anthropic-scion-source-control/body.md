@@ -184,3 +184,5 @@ Scion이 처음 나온 형태는 아니다. 대형 단일 저장소를 가진 �
 - **오프라인을 버린 이유**: Hacker News에서 Scion 엔지니어가 "Scion의 가장 큰 사용자는 Claude이고, Claude는 원래 온라인이라 오프라인 지원은 중요하지 않았다"고 답했다는 보도가 있다([pasqualepillitteri.it](https://pasqualepillitteri.it/en/news/23527/anthropic-unveils-scion-source-control-replaces-git)). Subversion 같은 중앙형 시스템으로 돌아간 것이라는 평도 함께 나왔다. 원 댓글은 직접 확인하지 못했다.
 - **대부분의 팀에는 필요 없다**: [Arize의 Laurie Voss](https://arize.com/blog/anthropic-scion-vs-git/)는 Scion이 "그만큼 큰 단일 저장소가 있을 때만 필요하다"고 정리했다. 리뷰가 병목인 팀은 리뷰부터 고치고, 푸시가 많은 팀은 Git 호스팅을 손보면 된다는 것이다. 이미 GitHub도 에이전트 규모의 푸시에 맞춰 Git 인프라를 다시 짓고 있다고 적었다.
 - **제목이 과장됐다는 지적**: "AI가 코드를 너무 많이 써서 Git을 버렸다"는 식의 제목에 대해, 일반 팀의 Git은 여전히 잘 동작하고 Anthropic도 모든 저장소를 옮겼다고 하지 않았다는 반박이 나왔다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-10-14 · 최종 수정: 2026-10-22 · blog.leneu.cloud에서 옮김</p>

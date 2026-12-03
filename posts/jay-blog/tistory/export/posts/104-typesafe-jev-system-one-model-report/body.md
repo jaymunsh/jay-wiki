@@ -200,3 +200,5 @@ early access라는 사실이 가장 크다. waitlist로 풀고 있고 일반 제
 정리하면 판단 기준은 하나다. 선택지가 고정돼 있고 호출이 많으며 지연이 곧 비용인 분기라면, 지금 스키마와 임계값 설계를 잡아 두고 early access가 풀릴 때 바로 붙여 볼 후보다. 문자열이 아니라 결정을 반환한다는 전제가 유지되는 한 파싱·검증 코드를 들어내는 이득은 구조적이다. 반대로 생성·요약·대화가 목적이라면 이 모델의 자리가 아니다.
 
 공식은 [TypeSafe AI 홈페이지](https://typesafe.ai/)와 [System One 모델과 Jev 소개 글](https://typesafe.ai/blog/introducing-system-one-models-and-jev), [워크플로 evals](https://evals.typesafe.ai/)다. 자금과 설립 사실은 [Business Wire 보도자료](https://www.businesswire.com/news/home/20260915525333/en/)를, 독립 보도는 [The Register](https://www.theregister.com/ai-and-ml/2026/09/16/typesafe-ai-debuts-model-for-machines-that-plays-doom/5296711)를 대조했다. 활용 구조는 [공식 문서 입문서](https://docs.typesafe.ai/introduction)와 [Vercel AI Gateway 평가 문서](https://vercel.com/docs/ai-gateway/modalities/evaluation), 커뮤니티 정리는 [explainx의 활용처 10선](https://explainx.ai/blog/top-10-jev-typesafe-ai-use-cases-2026)을 참고했다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-17 · 최종 수정: 2026-09-18 · blog.leneu.cloud에서 옮김</p>

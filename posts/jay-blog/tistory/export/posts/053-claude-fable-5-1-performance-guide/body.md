@@ -288,3 +288,5 @@ Claude Fable 5.1을 한 문장으로 정리하면 **장기 실행 에이전트�
 - [Project Glasswing — Claude Mythos의 제한 접근 프로그램](https://www.anthropic.com/glasswing)
 - [Fable 5.1 and Mythos 5.1 Release Discussion Hub — Reddit 실사용 논의](https://www.reddit.com/r/ClaudeAI/comments/1w4qgue/fable_51_and_mythos_51_release_discussion_hub/)
 - [Introducing Claude Fable 5.1 and Claude Mythos 5.1 — Reddit 출시 스레드](https://www.reddit.com/r/ClaudeAI/comments/1w4juuz/introducing_claude_fable_51_and_claude_mythos_51/)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-02 · 최종 수정: 2026-09-02 · blog.leneu.cloud에서 옮김</p>

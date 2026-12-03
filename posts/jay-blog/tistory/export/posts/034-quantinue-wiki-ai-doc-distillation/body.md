@@ -610,3 +610,5 @@ flowchart TB
 - [Quantinue: AI 판단과 규칙 기반 통제로 운영한 모의 자동매매 시스템](https://blog.leneu.cloud/2/quantinue-ai-mock-trading-team-project-retrospective)
 - [배포된 위키](https://jaymunsh.github.io/quantinue-wiki/) · [저장소](https://github.com/jaymunsh/quantinue-wiki)
 - [DocStill 시스템 설명서](https://jaymunsh.github.io/quantinue-wiki/%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%84%A4%EB%AA%85%EC%84%9C/)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-26 · 최종 수정: 2026-08-29 · blog.leneu.cloud에서 옮김</p>

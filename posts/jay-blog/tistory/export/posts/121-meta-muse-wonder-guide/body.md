@@ -137,3 +137,5 @@ Matthew Berman이 Wonder Full로 시연한 결과를 [Stork.ai](https://www.stor
 - **같은 날 [MindStudio](https://www.mindstudio.ai/blog/gemini-4-argon-vs-opus-5-5)의 야구 게임 시험**에서도 동작은 맞았지만 그림은 Argon이나 Opus 5.5보다 확연히 약했다.
 
 벤치마크 표에서는 Opus 5.5와 비등했지만, 시각 결과물을 만드는 작업에서는 아직 한 단계 아래라는 평가가 모인다. 업무형 에이전트 작업에서는 좋은 평가도 있어서, 작업 종류에 따라 갈린다고 보는 편이 맞다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-10-13 · 최종 수정: 2026-10-22 · blog.leneu.cloud에서 옮김</p>

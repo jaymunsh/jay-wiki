@@ -434,3 +434,5 @@ MTP[...] accept=...
 - [mlx-community/Qwen3.8-27B-mxfp4](https://huggingface.co/mlx-community/Qwen3.8-27B-mxfp4)
 - [mlx-community/Qwen3.8-27B-MTP-mxfp4](https://huggingface.co/mlx-community/Qwen3.8-27B-MTP-mxfp4)
 - [gcoli/Qwen3.8-27B-oQ4e-mtp](https://huggingface.co/gcoli/Qwen3.8-27B-oQ4e-mtp)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-29 · 최종 수정: 2026-09-01 · blog.leneu.cloud에서 옮김</p>

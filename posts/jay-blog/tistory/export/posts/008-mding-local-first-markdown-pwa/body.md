@@ -175,3 +175,5 @@ mding은 Markdown 앱을 하나 더 만드는 것보다 **실제로 계속 사�
 
 - [GitHub 저장소](https://github.com/jaymunsh/mding-app)
 - License: MIT
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-07-20 · 최종 수정: 2026-08-16 · blog.leneu.cloud에서 옮김</p>

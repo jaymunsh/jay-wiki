@@ -117,3 +117,5 @@ Opus 5와 비교하면 4개 항목에서 앞서고 7개 항목에서 뒤진다. 
 - **조용한 출시에 대한 반응**: 금요일에 행사나 시연 없이 패치 번호로 나온 것이 오히려 화제가 됐다. 한편 SNS에 돈 "Opus 5를 이겼다"는 비교는 11개 중 4개 항목만 앞선 것을 부풀렸다는 비판이 나왔다([DEV Community](https://dev.to/dishant0406/deepseek-v41-flash-1017-the-hype-vs-what-shipped-friday-3gn6)).
 - **용도에 대한 평가**: 가격과 MIT 라이선스 때문에 대량의 에이전트 코딩에 권하고, 사실 회상(상식 문답)에는 권하지 않는다는 평이 있었다.
 - Hacker News와 Reddit에서는 1017 자체를 다룬 큰 토론을 찾지 못했다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-10-19 · 최종 수정: 2026-10-22 · blog.leneu.cloud에서 옮김</p>

@@ -375,3 +375,5 @@ DeepSeek-V4-Flash-Vision-Exp의 진짜 뉴스는 305B라는 숫자가 아니다.
 - [Apple Korea Mac Studio 출시 가격 안내](https://www.apple.com/kr/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/)
 - [NVIDIA RTX PRO 6000 Blackwell 공식 사양](https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/rtx-pro-6000-blackwell-workstation-edition/workstation-blackwell-rtx-pro-6000-workstation-edition-nvidia-us-3519208-web.pdf)
 - [RTX PRO 6000 Blackwell 국내 가격 비교](https://prod.danawa.com/info/?pcode=108418646)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-31 · 최종 수정: 2026-08-31 · blog.leneu.cloud에서 옮김</p>

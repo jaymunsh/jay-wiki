@@ -532,3 +532,5 @@ rollback이 새 이미지를 급히 다시 빌드하는 작업이어서는 안 �
 - [저장소에 self-hosted runner 추가하기](https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/add-runners)
 - [GitHub Actions 안전하게 사용하기](https://docs.github.com/en/actions/reference/security/secure-use)
 - [저장소 공개 범위 변경하기](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-15 · 최종 수정: 2026-09-17 · blog.leneu.cloud에서 옮김</p>

@@ -334,3 +334,5 @@ AI가 어느 입력으로 무엇을 만들었는지와 담당자가 무엇을 �
 구체적인 설계는 [기술 01 — 업무를 연결하는 아키텍처와 AI 실행 기반](https://blog.leneu.cloud/86/scenario-ecommerce-tech-01-architecture-ai-runtime)에서 이어진다. 고객 웹·커머스 코어·데이터 워커의 경계, 상품·추천·주문의 연결, AI 작업 계약과 격리 실행, 평가·복구·총비용을 다룬다. 기존의 다이어그램·설정·계산 예시도 그 글에서 읽을 수 있다.
 
 회사 업무부터 익히려면 [02편 제품·디자인팀](https://blog.leneu.cloud/87/scenario-modeline-02-product-planning)으로 진행하면 된다. 기술편을 건너뛰어도 부서별 책임·일과·KPI와 앞뒤 인계는 이해할 수 있다. 각 업무편 마지막에는 해당 부서에 필요한 개발·AI 활용 구역을 계속 둔다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-12 · 최종 수정: 2026-09-15 · blog.leneu.cloud에서 옮김</p>

@@ -128,3 +128,5 @@ i-SCOOP의 해설은 이렇게 요약했다. "모델은 빌려 쓰고, 맥락은
 - **판정 모델이 Vertex에 묶여 있다**: 실행기는 이식 가능하지만 판정은 Vertex를 거친다는 지적과 함께, 다른 업체를 지원하는 PR을 받을지 묻는 댓글이 있었다.
 
 경쟁 방법과의 비교는 아직 논문 자체 수치뿐이다. 논문은 k=5의 Harness²가 WorkBuddy-Bench에서 가장 강한 기준선인 Meta-Harness를 더 적은 계산으로 넘었다고 적었다. 반면 ACE와 직접 비교한 결과는 없다. Hacker News와 Reddit에서 큰 토론은 찾지 못했다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-10-20 · 최종 수정: 2026-10-22 · blog.leneu.cloud에서 옮김</p>

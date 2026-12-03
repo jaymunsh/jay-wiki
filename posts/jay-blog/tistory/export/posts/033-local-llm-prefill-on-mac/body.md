@@ -364,3 +364,5 @@ M-Pro 32GB보다 M-Max 64GB가, Max 64GB보다 Ultra 128GB가 같은 모델에�
 - 노동1호(sigco.tistory.com) — 「macOS에서 로컬 코딩 에이전트 설정하는 방법 — Gemma 4 + MTP로 72 tok/s」 (2026)
 - PromptQuorum — 「Apple Silicon 2026: 로컬 LLM용 M5 Pro vs M5 Max」
 - blog.notepads.cc — 「M3 Ultra 맥 스튜디오 로컬 LLM 후기」 (2026)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-26 · 최종 수정: 2026-08-27 · blog.leneu.cloud에서 옮김</p>

@@ -97,6 +97,12 @@ function imageFile(src, assetMap) {
 const marker = (n) =>
   `<p data-tistory-image="${n}" style="padding:12px 14px;border:2px dashed #d97706;border-radius:8px;background:#fff7ed;color:#7c2d12">📷 여기 그림 ${n}</p>`;
 
+// 원래 날짜는 본문 맨 아래에 둔다. 맨 위에 두면 티스토리가 첫 문장을 검색 설명과 목록 요약으로 쓴다.
+// size14 는 티스토리 에디터의 작은 본문 크기다.
+const kstDay = (iso) => kst(iso).slice(0, 10);
+const originLine = (post) =>
+  `<p data-ke-size="size14" class="post-origin">최초 작성: ${kstDay(post.publishedAt)} · 최종 수정: ${kstDay(post.updatedAt ?? post.publishedAt)} · blog.leneu.cloud에서 옮김</p>`;
+
 /** 블로그 화면용 HTML → 티스토리 HTML 모드용. */
 function toHtml(post, assetMap) {
   const images = [];
@@ -121,7 +127,7 @@ function toHtml(post, assetMap) {
 
   // 요약을 본문 첫 문단으로 둔다. 티스토리는 요약 칸이 없어 목록 요약과 검색 설명을 본문 앞에서 뽑는다.
   const lede = post.summary ? `<p class="post-summary">${esc(post.summary)}</p>\n` : '';
-  return { html: lede + html, images, links };
+  return { html: `${lede}${html}\n${originLine(post)}`, images, links };
 }
 
 /** 마크다운 모드용. 코드 펜스 밖의 그림만 표시로 바꾼다 — HTML 쪽 번호와 같은 순서다. */
@@ -137,7 +143,7 @@ function toMarkdown(post) {
       .replace(/\]\(\/(?!\/)([^)\s]*)/g, (_, path) => `](${absolute(path)}`);
   });
   const lede = post.summary ? `<p class="post-summary">${esc(post.summary)}</p>\n\n` : '';
-  return { md: `${lede}${lines.join('\n').trim()}\n`, count: n };
+  return { md: `${lede}${lines.join('\n').trim()}\n\n${originLine(post)}\n`, count: n };
 }
 
 async function copyImages(dir, images) {
@@ -217,7 +223,7 @@ if (PER_POST) {
       join(dir, 'meta.json'),
       `${JSON.stringify({
         title: r.title, category: r.categoryName, tistory_category: r.tistoryCategory, tags: r.tags, summary: r.summary ?? '',
-        old_id: r.id, slug: r.slug, old_url: r.oldUrl, published_at: r.publishedAt,
+        old_id: r.id, slug: r.slug, old_url: r.oldUrl, published_at: r.publishedAt, updated_at: kst(r.updatedAt ?? r.publishedAt),
         images: r.images.map((i) => ({ n: i.n, file: `images/${readdirSync(join(dir, 'images')).find((f) => f.startsWith(`${i.n}.`)) ?? ''}`, source: i.file ?? i.downloaded ?? i.src, alt: i.alt })),
         cover, old_links: r.links, source: `${API}/posts/${r.id}`,
       }, null, 2)}\n`

@@ -168,3 +168,5 @@ RSS만 보면 21GB 모델을 2GB도 안 쓰는 것처럼 기록하게 된다. �
 `runs.jsonl`에는 private fixture의 원문과 모델 출력이 들어갈 수 있으므로 git에 커밋하지 않는다. 이 도구의 근거는 `README.md`, `bench/prompts.yaml`, `bench/thresholds.yaml`, `docs/superpowers/specs/2026-08-22-local-llm-bench-design.md`에 남긴다.
 
 당장은 이 결과를 최종 모델 선정표로 고정하기보다, 현재 프로젝트를 점검할 때 필요한 프롬프트를 돌려 보는 용도로 가볍게 활용해볼 예정이다. 실제로 자주 하는 일을 매번 같은 조건으로 확인할 수 있다는 것 자체가 이 실험 도구의 첫 번째 성과다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-23 · 최종 수정: 2026-08-23 · blog.leneu.cloud에서 옮김</p>

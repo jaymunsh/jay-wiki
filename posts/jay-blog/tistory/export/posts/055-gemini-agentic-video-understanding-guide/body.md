@@ -364,3 +364,5 @@ Agentic Video Understanding의 핵심은 “Gemini가 영상을 통째로 더 �
 - [Gemini Developer API pricing — 모델별 토큰 가격과 Agentic 비용 집계](https://ai.google.dev/gemini-api/docs/pricing)
 - [LensWalk: Agentic Video Understanding by Planning How You See in Videos — 관련 연구](https://arxiv.org/abs/2603.24558)
 - [Active Video Perception: Iterative Evidence Seeking for Agentic Long Video Understanding — 관련 연구](https://arxiv.org/abs/2512.05774)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-02 · 최종 수정: 2026-09-02 · blog.leneu.cloud에서 옮김</p>

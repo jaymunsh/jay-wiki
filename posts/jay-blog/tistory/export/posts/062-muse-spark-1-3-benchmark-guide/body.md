@@ -201,3 +201,5 @@ Standard 요금은 1.2와 같지만, 작업당 비용은 1.2의 0.40달러에서
 - [Artificial Analysis: Muse Spark 1.3 모델 페이지](https://artificialanalysis.ai/models/muse-spark-1-3-xhigh)
 - [VentureBeat: Muse Spark 1.3 보도와 max·xhigh 구분](https://venturebeat.com/technology/meta-says-muse-spark-1-3-has-frontier-performance-but-its-best-results-come-from-a-model-developers-cant-broadly-use-yet)
 - [heise: Muse Spark 1.3 정리와 가격 구조](https://www.heise.de/en/news/Muse-Spark-1-3-Meta-catches-up-to-top-models-11440367.html)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-05 · 최종 수정: 2026-09-07 · blog.leneu.cloud에서 옮김</p>

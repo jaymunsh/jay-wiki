@@ -242,3 +242,5 @@ Ox Alpha는 도구 호출을 지원하는 것으로 표시되어 있어 OpenCode
 - [OpenCode Zen 문서](https://opencode.ai/docs/zen/)
 - [OpenCode 모델 사용량 페이지](https://opencode.ai/data/unknown/ox-alpha)
 - [OpenCode 무료 기간 관련 보도](https://siliconangle.com/2026/08/23/nobody-knows-who-built-ai-coding-model-ox-alpha-or-where-the-code-goes)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-29 · 최종 수정: 2026-09-01 · blog.leneu.cloud에서 옮김</p>

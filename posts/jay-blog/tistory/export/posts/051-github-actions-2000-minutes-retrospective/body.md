@@ -389,3 +389,5 @@ GitHub Actions 2,000분을 다 썼다는 알림을 보고 처음에는 사용량
 - [Remove workflow artifacts — artifact와 로그 보관 기간](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts)
 - [List jobs for a workflow run — job별 실행시간 확인 API](https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run)
 - [GitHub 요금제](https://github.com/pricing)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-09-01 · 최종 수정: 2026-09-02 · blog.leneu.cloud에서 옮김</p>

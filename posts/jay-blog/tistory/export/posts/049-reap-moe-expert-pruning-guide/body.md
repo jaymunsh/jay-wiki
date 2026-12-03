@@ -341,3 +341,5 @@ REAP은 특정 모델을 자동으로 “Mac에 맞는 크기”로 만들어주
 - [DeepSeek-V4-Flash REAP K128 Q2 GGUF — 커뮤니티 체크포인트](https://huggingface.co/sleepyeldrazi/deepseek-v4-flash-reap-k128-Q2-GGUF)
 - [DeepSeek-V4-Flash REAP128 FP4/FP8 — 커뮤니티 체크포인트](https://huggingface.co/noooop/DeepSeek-V4-Flash-REAP128-FP4)
 - [reap-mlx: MLX용 커뮤니티 구현](https://github.com/egesabanci/reap-mlx)
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-31 · 최종 수정: 2026-08-31 · blog.leneu.cloud에서 옮김</p>

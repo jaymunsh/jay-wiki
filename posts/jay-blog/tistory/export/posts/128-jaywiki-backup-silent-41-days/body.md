@@ -145,3 +145,5 @@ rclone copyto "$file" "backup:jaywiki/daily/$name" &&
 - 마지막 판정자는 healthchecks.io 무료 플랜 하나다. 그 서비스가 멈추면 이 구조도 말이 없다
 
 그래도 9월과 지금의 차이는 분명하다. 그때는 백업이 멈춰도 아무도 몰랐다. 지금은 하루 두 시간이 지나면 바깥에서 먼저 알려 준다.
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-10-21 · 최종 수정: 2026-10-21 · blog.leneu.cloud에서 옮김</p>
