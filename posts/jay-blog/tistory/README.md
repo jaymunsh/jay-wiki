@@ -73,7 +73,7 @@ cd posts/jay-blog/tistory/skin && zip -qrX ../jay-blog-tistory-skin.zip index.xm
 
 1. 스킨 등록에 새 `jay-blog-tistory-skin.zip` 을 올리고 적용한다(썸네일 20개 포함 1.2MB)
 2. 작업물 페이지 수정 → HTML 모드 → 본문을 `export/pages/works.html` 로 통째로 바꾸고 저장한다
-3. (선택) 제목 아래 한 줄 소개는 스킨 옵션 「제목 아래 한 줄 소개」(기본 「개발 블로그입니다.」)로 바꾼다. 꾸미기 → 스킨 편집의 옵션 칸이다
+3. (선택) 제목 아래 한 줄 소개는 스킨 옵션 「제목 아래 한 줄 소개」(기본 「만들고 운영하며 배운 것들」)로 바꾼다. 꾸미기 → 스킨 편집의 옵션 칸이다
 
 ## 티스토리에서 확인하지 못한 점
 

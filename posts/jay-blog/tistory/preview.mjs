@@ -68,7 +68,7 @@ const common = (bodyId, active) => ({
   s_t3: true, s_sidebar: true, s_sidebar_element: true, s_search: true,
   title: 'dev_leneu', blog_link: 'home.html', image: asset('web/public/icon-master-transparent.png'), // 실제로는 티스토리 프로필 사진(로컬 파일에서는 CDN 이 막혀 대신 쓴다)
   // var_tagline = 스킨 옵션 「제목 아래 한 줄 소개」의 기본값
-  blogger: 'leneu', desc: '', var_tagline: '개발 블로그입니다.', count_today: '9', count_total: '45,253',
+  blogger: 'leneu', desc: '', var_tagline: '만들고 운영하며 배운 것들', count_today: '9', count_total: '45,253',
   body_id: bodyId, category_list: categoryList(active), search_name: 'search', taglog_link: '#', rss_url: '#',
   revenue_list_upper: AD, revenue_list_lower: '',
   s_rctps_popular_rep: posts.slice(3, 8).map((p) => ({
