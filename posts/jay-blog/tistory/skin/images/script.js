@@ -112,7 +112,7 @@
      그림 칸에는 스킨 images/ 의 파일 이름(work-*.png)을 적거나, 에디터로 그림을 올린다. */
   var WORK_HEAD = '그림|이름|분류|설명|작업물|소개 글';
   var skinImages = (function () {
-    var me = document.querySelector('script[src*="script.js"]');
+    var me = document.querySelector('script[src*="/skin/images/script.js"]');
     return me ? me.src.replace(/script\.js.*$/, '') : './images/';
   })();
   $$('table', body || document).forEach(function (table) {
