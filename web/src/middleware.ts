@@ -17,8 +17,16 @@ import { adminExternalPath, adminOriginFor, adminRewritePath, isAdminHost, isSha
  * matcher 를 전 경로로 넓혔으므로 정적 자산은 matcher 에서 제외한다.
  */
 export function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl;
   const host = req.headers.get('host') ?? req.nextUrl.host;
+  const res = route(req, host);
+  // 블로그 글은 티스토리로 옮겨 가는 중이다. 같은 글이 두 곳에서 검색되지 않게 옛 블로그는
+  // 응답 전부를 색인에서 뺀다. robots.txt 로 막지 않는 이유: 크롤러가 이 헤더를 못 보게 된다.
+  if (isBlogHost(host)) res.headers.set('X-Robots-Tag', 'noindex');
+  return res;
+}
+
+function route(req: NextRequest, host: string): NextResponse {
+  const { pathname } = req.nextUrl;
 
   if (isAdminHost(host)) {
     if (isSharedPublicAsset(pathname)) return NextResponse.next();
