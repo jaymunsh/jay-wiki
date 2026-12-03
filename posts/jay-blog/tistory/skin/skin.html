@@ -21,10 +21,26 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <!-- JetBrains Mono 는 본문 코드 블록(pre·code)에만 쓴다. UI 숫자는 Pretendard tabular-nums -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+  <!-- 글꼴 CSS 는 렌더를 막지 않게 늦게 붙인다(font-display: swap, 그 사이에는 --font 의 시스템 글꼴).
+       JetBrains Mono 는 코드 블록이 있는 글에서만 script.js 가 불러온다 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+  <script>
+    /* 목록 썸네일: 티스토리는 R750x0 원본을 준다. 표시 크기(2배)에 맞춘 썸네일 주소로 바꿔 src 에 넣는다.
+       src 없이 data-thumb 로 받아 두고 바로 뒤 인라인 호출이 채우므로 원본은 받지 않는다 */
+    window.__thumbs = function () {
+      var imgs = document.querySelectorAll('img[data-thumb]');
+      for (var i = 0; i < imgs.length; i++) {
+        var im = imgs[i], u = im.getAttribute('data-thumb'), w = im.getAttribute('data-w') || '320';
+        if (!u) continue;
+        u = /\/thumb\/[A-Z]\d+x\d+\//.test(u) ? u.replace(/\/thumb\/[A-Z]\d+x\d+\//, '/thumb/R' + w + 'x0/')
+          : 'https://img1.daumcdn.net/thumb/R' + w + 'x0/?fname=' + encodeURIComponent(u);
+        im.removeAttribute('data-thumb');
+        im.src = u;
+      }
+    };
+  </script>
   <link rel="stylesheet" href="./style.css">
   <!-- 파비콘 치환자는 없다. 블로그 설정에 올린 파비콘(구름, brand/favicon.ico 와 같은 파일) 주소를 그대로 건다 -->
   <link rel="icon" href="https://tistory1.daumcdn.net/tistory/2904664/2d5b1111c4824a84bb3f92f8fda76199" sizes="any">
@@ -82,11 +98,12 @@
               <s_rctps_popular_rep>
                 <li>
                   <a href="[##_rctps_rep_link_##]">
-                    <s_rctps_rep_thumbnail><span class="th"><img src="[##_rctps_rep_thumbnail_##]" alt="" loading="lazy"></span></s_rctps_rep_thumbnail>
+                    <s_rctps_rep_thumbnail><span class="th"><img data-thumb="[##_rctps_rep_thumbnail_##]" data-w="120" alt="" width="52" height="39" loading="lazy"><noscript><img src="[##_rctps_rep_thumbnail_##]" alt=""></noscript></span></s_rctps_rep_thumbnail>
                     <span class="t"><span>[##_rctps_rep_title_##]</span><time>[##_rctps_rep_simple_date_##]</time></span>
                   </a>
                 </li>
               </s_rctps_popular_rep>
+              <script>__thumbs()</script>
             </ul>
           </section>
         </s_sidebar_element>
@@ -135,13 +152,14 @@
         <div class="blog-posts">
           <s_list_rep>
             <a class="blog-post" href="[##_list_rep_link_##]">
-              <s_list_rep_thumbnail><span class="blog-post-thumb"><img src="[##_list_rep_thumbnail_##]" alt="" loading="lazy"></span></s_list_rep_thumbnail>
+              <s_list_rep_thumbnail><span class="blog-post-thumb"><img data-thumb="[##_list_rep_thumbnail_##]" data-w="320" alt="" width="156" height="117" loading="lazy"><noscript><img src="[##_list_rep_thumbnail_##]" alt=""></noscript></span></s_list_rep_thumbnail>
               <span class="blog-post-cat">[##_list_rep_category_##]</span>
               <span class="blog-post-title">[##_list_rep_title_text_##]</span>
               <span class="blog-post-date blog-dates"><span class="blog-date"><span class="lb">발행</span><time>[##_list_rep_regdate_##]</time></span></span>
               <span class="blog-post-sum">[##_list_rep_summary_##]</span>
             </a>
           </s_list_rep>
+          <script>__thumbs()</script>
         </div>
         <s_list_empty><p class="blog-empty">아직 글이 없습니다.</p></s_list_empty>
       </s_list>
@@ -178,6 +196,8 @@
             <div class="prose blog-art-body" id="article-body">
               [##_article_rep_desc_##]
             </div>
+            <!-- 본문 첫 그림은 LCP 후보다. 에디터가 붙인 loading=lazy 를 풀고 먼저 받게 한다 -->
+            <script>(function(){var b=document.getElementById("article-body"),i=b&&b.querySelector("img");if(i){i.removeAttribute("loading");i.setAttribute("fetchpriority","high");}})()</script>
 
             <!-- 본문 아래 광고 자리 -->
             <div class="ad-slot ad-slot--bottom"></div>

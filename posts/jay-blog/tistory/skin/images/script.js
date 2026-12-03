@@ -182,7 +182,7 @@
       startOnLoad: false,
       securityLevel: 'strict',
       theme: root.getAttribute('data-theme') === 'dark' ? 'dark' : 'default',
-      fontFamily: 'Pretendard Variable, Pretendard, sans-serif',
+      fontFamily: 'Pretendard Variable, sans-serif',
     });
     window.mermaid.run({ nodes: diagrams }).catch(function () {});
   }
@@ -242,6 +242,14 @@
     table.parentNode.insertBefore(wrap, table);
     wrap.appendChild(table);
   });
+
+  /* ---- 코드 글꼴: 코드 블록이 있는 글에서만 JetBrains Mono 를 불러온다 ---- */
+  if (body && $('pre:not(.mermaid)', body)) {
+    var mono = document.createElement('link');
+    mono.rel = 'stylesheet';
+    mono.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap';
+    document.head.appendChild(mono);
+  }
 
   /* ---- 코드 블록 문법 색 (highlight.js) ----
      티스토리가 pre 에 붙이는 class(routeros·ruby…)는 에디터의 추정이라 믿지 않는다.
