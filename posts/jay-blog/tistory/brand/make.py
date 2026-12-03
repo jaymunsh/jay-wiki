@@ -13,9 +13,9 @@ cloud = src.crop(src.getchannel('A').getbbox())
 BG = {'light': '#f4f5f8', 'dark': '#13141b', 'accent': '#5b3df5'}
 SIZE, SCALE = 512, 0.66  # 구름 폭 = 66%. 원형으로 잘려도 모서리가 안 닿는다(반대각선 약 0.4 < 0.5)
 
-def logo(bg):
+def logo(bg, scale=SCALE):
     im = Image.new('RGBA', (SIZE, SIZE), bg)
-    w = round(SIZE * SCALE)
+    w = round(SIZE * scale)
     c = cloud.resize((w, round(cloud.height * w / cloud.width)), Image.LANCZOS)
     im.alpha_composite(c, ((SIZE - c.width) // 2, (SIZE - c.height) // 2 + 8))
     return im.convert('RGB')
@@ -49,17 +49,27 @@ mark.save(SKIN / 'cloud.png', optimize=True)
 shutil.copyfile(PUB / 'apple-touch-icon.png', SKIN / 'apple-touch-icon.png')
 
 # ---- 홈 og:image (= 티스토리 블로그 이미지) ----
-# 구름을 정중앙에 둔다. 구독 피드·댓글 프로필이 가운데 정사각형으로 잘라도 구름이 온전하다.
+# 구름·이름·소개를 한 묶음으로 보고 위아래 여백이 같게 가운데에 둔다.
+# 구름은 가로 정중앙이라 구독 피드·댓글 프로필이 가운데 정사각형(630)으로 잘라도 온전하다.
 W, H = 1200, 630
 og = Image.new('RGBA', (W, H), BG['light'])
 cw = 300
 c = cloud.resize((cw, round(cloud.height * cw / cloud.width)), Image.LANCZOS)
-og.alpha_composite(c, ((W - c.width) // 2, (H - c.height) // 2))
-d = ImageDraw.Draw(og)
 FONT = '/System/Library/Fonts/AppleSDGothicNeo.ttc'
 bold = ImageFont.truetype(FONT, 52, index=6)   # Bold
-reg = ImageFont.truetype(FONT, 30, index=0)    # Regular
-y = (H + c.height) // 2 + 34
+sub = ImageFont.truetype(FONT, 32, index=4)    # SemiBold
+d = ImageDraw.Draw(og)
+GAP1, GAP2 = 30, 20
+h1 = d.textbbox((0, 0), 'dev_leneu', font=bold, anchor='lt')[3]
+h2 = d.textbbox((0, 0), '만들고 운영하며 배운 것들', font=sub, anchor='lt')[3]
+top = (H - (c.height + GAP1 + h1 + GAP2 + h2)) // 2
+og.alpha_composite(c, ((W - c.width) // 2, top))
+y = top + c.height + GAP1
 d.text((W // 2, y), 'dev_leneu', font=bold, fill='#171a21', anchor='mt')
-d.text((W // 2, y + 72), '만들고 운영하며 배운 것들', font=reg, fill='#5a6072', anchor='mt')
+d.text((W // 2, y + h1 + GAP2), '만들고 운영하며 배운 것들', font=sub, fill='#343a48', anchor='mt')
 og.convert('RGB').save(HERE / 'og-1200x630.png', optimize=True)
+
+# ---- 글 끝 블로그 소개 상자(티스토리 Namecard)의 로고 ----
+for k in ('light', 'dark'):
+    # 60px 원 안에서 잘 보이게 구름을 더 크게(폭 78%, 반대각선 약 0.48 < 0.5)
+    logo(BG[k], 0.78).resize((128, 128), Image.LANCZOS).save(SKIN / f'logo-{k}.png', optimize=True)

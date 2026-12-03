@@ -23,4 +23,7 @@ SVG 원본은 저장소에 없어서 이 PNG 를 원본으로 썼다. 아직 업
 - **글 끝 표시** — 본문 아래 광고 자리 다음, 태그 앞에 가는 선 + 22px 구름. 티스토리 공감 버튼은 본문 안 끝에 붙으므로 그 아래다.
 - 흰 구름이 다크에서 튀지 않게 다크는 불투명도 0.6, 라이트는 0.75~0.9.
 
-미리보기: `preview-sidebar-light.png`, `preview-sidebar-dark.png`, `preview-post-endmark-light.png`, `preview-post-endmark-dark.png`
+- **글 끝 블로그 소개 상자** — 티스토리 Namecard 가 블로그 이미지(가로 OG 그림)를 56px 썸네일로 넣어 찌그러진다. CSS 로 덮어 60px 원형의 `skin/images/logo-light.png` / `logo-dark.png`(구름 폭 78%)를 쓴다.
+- **목록 날짜** — 티스토리는 오늘 글을 시각(13:45:43)으로 준다. `images/script.js` 가 다른 글 목록·사이드바·글 목록 날짜를 한국 시간 기준 `2026.12.03` 형식으로 맞춘다.
+
+미리보기: `preview-namecard-light.png`, `preview-namecard-dark.png`, `preview-samecat-dates.png`(실사이트에 새 CSS·스크립트를 브라우저에서만 주입해 찍었다), `preview-sidebar-light.png`, `preview-sidebar-dark.png`, `preview-post-endmark-light.png`, `preview-post-endmark-dark.png`

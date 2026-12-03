@@ -1192,3 +1192,16 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
 .blog-works-card .wc-cloud, .blog-endmark img { opacity: .6; }
 :root[data-theme='light'] .blog-works-card .wc-cloud { opacity: .9; }
 :root[data-theme='light'] .blog-endmark img { opacity: .75; }
+
+/* 글 끝 블로그 소개 상자: 티스토리는 블로그 이미지(가로 OG 그림)를 56px 썸네일로 넣어 구름이 찌그러진다.
+   스킨의 정사각형 구름 로고로 덮는다 */
+#blog-shell .tt_box_namecard .tt_wrap_thumb {
+  flex: none; width: 60px !important; height: 60px !important;
+  border-radius: 50% !important; overflow: hidden; background: none !important;
+}
+#blog-shell .tt_box_namecard .tt_thumb_g {
+  display: block; width: 60px !important; height: 60px !important; border-radius: 50% !important;
+  background: url("./images/logo-dark.png") center / cover no-repeat !important;
+  border: 1px solid var(--border);
+}
+:root[data-theme='light'] #blog-shell .tt_box_namecard .tt_thumb_g { background-image: url("./images/logo-light.png") !important; }

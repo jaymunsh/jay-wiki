@@ -199,4 +199,20 @@
     s.onload = function () { renderMermaid(false); };
     document.head.appendChild(s);
   }
+
+  /* ---- 목록 날짜를 2026.12.03 한 형식으로 ----
+     티스토리는 오늘 글을 시각(13:45:43)으로, 다른 목록은 「2026. 10. 10.」처럼 준다. 오늘은 한국 시간 기준 */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var kst = new Date(Date.now() + 9 * 3600e3);
+  var TODAY = kst.getUTCFullYear() + '.' + pad(kst.getUTCMonth() + 1) + '.' + pad(kst.getUTCDate());
+  function normDate(t) {
+    t = t.trim();
+    if (/^\d{1,2}:\d{2}(:\d{2})?$/.test(t)) return TODAY;
+    var m = t.match(/^(\d{4})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})\.?(\s+\d{1,2}:\d{2}(:\d{2})?)?$/);
+    return m ? m[1] + '.' + pad(+m[2]) + '.' + pad(+m[3]) : t;
+  }
+  $$('.blog-samecat .d, .blog-rail time, .blog-post-date time').forEach(function (el) {
+    var v = normDate(el.textContent);
+    if (v !== el.textContent) el.textContent = v;
+  });
 })();
