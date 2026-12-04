@@ -30,16 +30,26 @@
   /* ---- 모바일 드로어 ---- */
   var shell = $('#blog-shell');
   var burger = $('[data-burger]');
-  function setOpen(open) {
+  var rail = $('.blog-rail');
+  // 열면 서랍으로 포커스를 옮긴다. 검색 칸이 아니라 서랍 자체로 — 모바일에서 키보드가 튀어나오지 않는다.
+  // 닫으면 버튼으로 돌려준다. 서랍 안 링크를 눌러 닫을 때는 페이지가 바뀌므로 돌려주지 않는다.
+  rail.setAttribute('tabindex', '-1');
+  function setOpen(open, back) {
     shell.classList.toggle('open', open);
+    root.classList.toggle('drawer-open', open); // 열린 동안 뒤 본문 스크롤을 막는다(style.css)
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
     $('[data-scrim]').tabIndex = open ? 0 : -1;
+    if (open) rail.focus({ preventScroll: true });
+    else if (back) burger.focus();
   }
-  burger.addEventListener('click', function () { setOpen(!shell.classList.contains('open')); });
-  $('[data-scrim]').addEventListener('click', function () { setOpen(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
-  $('.blog-rail').addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  var isOpen = function () { return shell.classList.contains('open'); };
+  burger.addEventListener('click', function () { setOpen(!isOpen(), true); });
+  $('[data-scrim]').addEventListener('click', function () { setOpen(false, true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) setOpen(false, true); });
+  rail.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  // 서랍이 열린 채 화면이 넓어지면(가로 회전) 데스크톱 레일로 돌아가므로 상태를 푼다
+  window.matchMedia('(max-width: 820px)').addEventListener('change', function (m) { if (!m.matches && isOpen()) setOpen(false); });
 
   /* ---- 스크롤하면 나타나는 상단 바 ---- */
   var bar = $('[data-stickybar]');
