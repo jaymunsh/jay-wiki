@@ -1,0 +1,25 @@
+{
+  "title": "에이전트에게 코드를 맡긴다면 테스트는 선택이 아니다",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "ai-agent",
+    "ci",
+    "code-review",
+    "coding-agent",
+    "practice",
+    "tdd",
+    "testing",
+    "workflow"
+  ],
+  "summary": "코딩 에이전트가 코드를 잘 짜준다는 시대에 테스트 코드는 오히려 덜 중요해졌다고들 한다. 반대로 보면 에이전트의 산물을 검증할 수단이 사라진다. 타입 체크부터 모니터링까지의 검증 장치 스펙트럼 안에서 테스트와 하네스가 어디에 서는지, 그리고 그 주장에 대한 정당한 반론들까지 함께 정리한다.",
+  "old_id": 28,
+  "slug": "test-code-for-agent-era",
+  "old_url": "https://blog.leneu.cloud/28/test-code-for-agent-era",
+  "published_at": "2026-08-24T04:20:53+09:00",
+  "updated_at": "2026-08-24T04:20:53+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/28"
+}

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 홈에서는 page_title 이 블로그 이름이라 「이름 :: 이름」이 된다. 홈 여부를 가르는 치환자가 없어서
+       태그는 page_title 만 두고, 홈이 아닐 때만 스크립트로 블로그 이름을 붙인다 -->
+  <title>[##_page_title_##]</title>
+  <script>
+    (function () {
+      var blog = document.createElement('textarea');
+      blog.innerHTML = '[##_title_##]';
+      if (document.title !== blog.value) document.title += ' :: ' + blog.value;
+    })();
+  </script>
+  <!-- 테마는 그리기 전에 정한다. 기본은 라이트, 고른 값은 localStorage 의 theme 키 (jay-blog 와 같은 키) -->
+  <script>
+    (function () {
+      var t = 'light';
+      try { t = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <!-- 글꼴 CSS 는 렌더를 막지 않게 늦게 붙인다(font-display: swap, 그 사이에는 --font 의 시스템 글꼴).
+       코드 글꼴 D2Coding 은 코드가 있는 글에서만 script.js 가 불러온다 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="style" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+  <script>
+    /* 목록 썸네일: 티스토리는 R750x0 원본을 준다. 표시 크기(2배)에 맞춘 썸네일 주소로 바꿔 src 에 넣는다.
+       src 없이 data-thumb 로 받아 두고 바로 뒤 인라인 호출이 채우므로 원본은 받지 않는다 */
+    window.__thumbs = function () {
+      var imgs = document.querySelectorAll('img[data-thumb]');
+      for (var i = 0; i < imgs.length; i++) {
+        var im = imgs[i], u = im.getAttribute('data-thumb'), w = im.getAttribute('data-w') || '320';
+        if (!u) continue;
+        u = /\/thumb\/[A-Z]\d+x\d+\//.test(u) ? u.replace(/\/thumb\/[A-Z]\d+x\d+\//, '/thumb/R' + w + 'x0/')
+          : 'https://img1.daumcdn.net/thumb/R' + w + 'x0/?fname=' + encodeURIComponent(u);
+        im.removeAttribute('data-thumb');
+        im.src = u;
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <!-- 파비콘 치환자는 없다. 블로그 설정에 올린 파비콘(구름, brand/favicon.ico 와 같은 파일) 주소를 그대로 건다 -->
+  <link rel="icon" href="https://tistory1.daumcdn.net/tistory/2904664/2d5b1111c4824a84bb3f92f8fda76199" sizes="any">
+  <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
+</head>
+<body id="[##_body_id_##]">
+<s_t3>
+<div class="blog-grid" id="blog-shell">
+
+  <!-- 820px 아래에서만 보이는 상단 바 -->
+  <div class="blog-mtop">
+    <button type="button" class="blog-burger" aria-label="메뉴 열기" aria-expanded="false" data-burger><span></span></button>
+    <a class="blog-mtitle" href="[##_blog_link_##]"><img class="blog-avatar" src="./images/avatar.png" alt="" width="22" height="22">[##_title_##]</a>
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="테마 바꾸기"></button>
+  </div>
+
+  <aside class="blog-rail blog-hush">
+    <!-- 블로그 머리: 프로필 사진 · 블로그 제목 · 짧은 소개(스킨 옵션 tagline, 기본 「만들고 운영하며 배운 것들」) · 다크 모드 · 방문자 수 -->
+    <div class="blog-rail-brand">
+      <div class="row">
+        <a class="brand-home" href="[##_blog_link_##]">
+          <img class="blog-avatar" src="./images/avatar.png" alt="">
+          <span class="brand-text">
+            <b>[##_title_##]</b>
+            <span class="brand-sub">[##_var_tagline_##]</span>
+          </span>
+        </a>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="테마 바꾸기"></button>
+      </div>
+      <p class="blog-visits">오늘 <b>[##_count_today_##]</b><span aria-hidden="true">·</span>누적 <b>[##_count_total_##]</b></p>
+    </div>
+
+    <div class="blog-rail-body">
+      <s_search>
+        <form class="blog-search" role="search" onsubmit="[##_search_onclick_submit_##]; return false;">
+          <input type="search" name="[##_search_name_##]" value="[##_search_text_##]" placeholder="글 검색" aria-label="글 검색">
+          <button type="submit" aria-label="검색">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+        </form>
+      </s_search>
+
+      <section class="blog-rail-sec blog-cattree">
+        [##_category_list_##]
+        <!-- 작업물 페이지는 카테고리가 아니다. 목록 끝에 작은 카드로 두어 「작업물 모음」으로 구분한다 -->
+        <a class="blog-works-card" href="/pages/works"><b><img class="wc-cloud" src="./images/cloud.png" alt="" width="16" height="12">작업물</b><span class="wc-arrow" aria-hidden="true">→</span></a>
+      </section>
+
+      <s_sidebar>
+        <s_sidebar_element>
+          <!-- 인기 글 -->
+          <section class="blog-rail-sec">
+            <h4>인기 글</h4>
+            <ul class="blog-pop">
+              <s_rctps_popular_rep>
+                <li>
+                  <a href="[##_rctps_rep_link_##]">
+                    <s_rctps_rep_thumbnail><span class="th"><img data-thumb="[##_rctps_rep_thumbnail_##]" data-w="120" alt="" width="52" height="39" loading="lazy"><noscript><img src="[##_rctps_rep_thumbnail_##]" alt=""></noscript></span></s_rctps_rep_thumbnail>
+                    <span class="t"><span>[##_rctps_rep_title_##]</span><time>[##_rctps_rep_simple_date_##]</time></span>
+                  </a>
+                </li>
+              </s_rctps_popular_rep>
+              <script>__thumbs()</script>
+            </ul>
+          </section>
+        </s_sidebar_element>
+        <s_sidebar_element>
+          <!-- 태그 -->
+          <section class="blog-rail-sec">
+            <h4>태그</h4>
+            <ul class="blog-taglist">
+              <s_random_tags>
+                <li><a href="[##_tag_link_##]" class="[##_tag_class_##]"><span>[##_tag_name_##]</span></a></li>
+              </s_random_tags>
+            </ul>
+          </section>
+        </s_sidebar_element>
+      </s_sidebar>
+
+      <!-- 고정 링크. 티스토리 메뉴(꾸미기 → 메뉴)는 쓰지 않고 방명록도 여기에 둔다. 개인정보 처리방침은 애드센스 심사 때 어느 화면에서나 닿아야 해서 메뉴에 맡기지 않는다 -->
+      <div class="blog-rail-foot">
+        <a href="/guestbook">방명록</a>
+        <a href="/pages/privacy">개인정보 처리방침</a>
+        <a href="[##_taglog_link_##]">태그</a>
+        <a href="[##_rss_url_##]">RSS</a>
+      </div>
+    </div>
+  </aside>
+
+  <button type="button" class="blog-scrim" aria-label="메뉴 닫기" tabindex="-1" data-scrim></button>
+
+  <main id="main-content" class="blog-main">
+    <div class="blog-stickybar" data-stickybar>
+      <span class="sb-cat" data-sb-cat></span>
+      <b data-sb-title>[##_title_##]</b>
+      <button type="button" class="sb-top" data-top>↑ 위로</button>
+    </div>
+
+    <div class="blog-main-inner">
+      <!-- 홈/목록 위 광고. 티스토리 수익(애드센스) 설정이 채운다 -->
+      <div class="ad-slot ad-slot--list">[##_revenue_list_upper_##]</div>
+
+      <!-- 카테고리·태그·검색 목록 -->
+      <s_list>
+        <div class="blog-list-head">
+          <h1><span class="blog-search-query">[##_list_conform_##]</span></h1>
+          <span class="count">[##_list_count_##]편</span>
+        </div>
+        <div class="blog-posts">
+          <s_list_rep>
+            <a class="blog-post" href="[##_list_rep_link_##]">
+              <s_list_rep_thumbnail><span class="blog-post-thumb"><img data-thumb="[##_list_rep_thumbnail_##]" data-w="320" alt="" width="156" height="117" loading="lazy"><noscript><img src="[##_list_rep_thumbnail_##]" alt=""></noscript></span></s_list_rep_thumbnail>
+              <span class="blog-post-cat">[##_list_rep_category_##]</span>
+              <span class="blog-post-title">[##_list_rep_title_text_##]</span>
+              <span class="blog-post-date blog-dates"><span class="blog-date"><span class="lb">발행</span><time>[##_list_rep_regdate_##]</time></span></span>
+              <span class="blog-post-sum">[##_list_rep_summary_##]</span>
+            </a>
+          </s_list_rep>
+          <script>__thumbs()</script>
+        </div>
+        <s_list_empty><p class="blog-empty">아직 글이 없습니다.</p></s_list_empty>
+      </s_list>
+
+      <s_article_rep>
+        <!-- 목록 한 줄은 위 s_list 가 그린다. 티스토리는 홈·카테고리·태그·검색에서 s_list 와 이 블록을
+             둘 다 채우므로, 여기까지 그리면 같은 글이 두 번(날짜 형식도 둘) 나온다. 그래서 비워 둔다 -->
+        <s_index_article_rep></s_index_article_rep>
+
+        <!-- 글 화면 -->
+        <s_permalink_article_rep>
+          <article class="blog-art">
+            <header class="blog-art-head">
+              <div class="blog-art-meta">
+                <a class="blog-chip" href="[##_article_rep_category_link_##]" data-art-cat>[##_article_rep_category_##]</a>
+                <span class="blog-dates"><span class="blog-date"><span class="lb">발행</span><time>[##_article_rep_date_##]</time></span></span>
+              </div>
+              <h1 data-art-title>[##_article_rep_title_##]</h1>
+              <!-- 본문 첫 문단의 p.post-summary 를 script.js 가 여기로 옮긴다 -->
+              <s_ad_div>
+                <!-- 관리자로 로그인했을 때만 티스토리가 그린다. 방문자에게는 안 보인다 -->
+                <div class="blog-admin">
+                  <span class="lb">관리</span>
+                  <a href="[##_s_ad_m_link_##]">수정</a>
+                  <a href="#" onclick="[##_s_ad_s2_onclick_##]; return false;">[##_s_ad_s2_label_##]</a>
+                  <a href="#" onclick="[##_s_ad_d_onclick_##]; return false;">삭제</a>
+                </div>
+              </s_ad_div>
+            </header>
+
+            <!-- 본문 위 광고 자리. 애드센스 수동 광고를 쓸 때 여기에 넣는다. 비어 있으면 높이 0 -->
+            <div class="ad-slot ad-slot--top"></div>
+
+            <div class="prose blog-art-body" id="article-body">
+              [##_article_rep_desc_##]
+            </div>
+            <!-- 본문 첫 그림은 LCP 후보다. 에디터가 붙인 loading=lazy 를 풀고 먼저 받게 한다 -->
+            <script>(function(){var b=document.getElementById("article-body"),i=b&&b.querySelector("img");if(i){i.removeAttribute("loading");i.setAttribute("fetchpriority","high");}})()</script>
+
+            <!-- 본문 아래 광고 자리 -->
+            <div class="ad-slot ad-slot--bottom"></div>
+
+            <!-- 글 끝 표시: 가는 선 사이의 작은 구름 -->
+            <div class="blog-endmark" aria-hidden="true"><img src="./images/cloud.png" alt="" width="22" height="16"></div>
+
+            <s_tag_label>
+              <div class="blog-art-tags"><span aria-hidden="true">#</span>[##_tag_label_rep_##]</div>
+            </s_tag_label>
+
+            <div class="blog-share">
+              <button type="button" data-share>링크 복사</button>
+            </div>
+
+            <nav class="blog-art-nav" aria-label="이전 다음 글">
+              <s_article_prev>
+                <a href="[##_article_prev_link_##]"><span>← 이전 글</span><b>[##_article_prev_title_##]</b></a>
+              </s_article_prev>
+              <s_article_next>
+                <a class="next" href="[##_article_next_link_##]"><span>다음 글 →</span><b>[##_article_next_title_##]</b></a>
+              </s_article_next>
+            </nav>
+
+            <s_article_related>
+              <section class="blog-samecat">
+                <h2>'<em>[##_article_rep_category_##]</em>' 카테고리의 다른 글</h2>
+                <ul>
+                  <s_article_related_rep>
+                    <li><a href="[##_article_related_rep_link_##]"><span class="t">[##_article_related_rep_title_##]</span><span class="d">[##_article_related_rep_date_##]</span></a></li>
+                  </s_article_related_rep>
+                </ul>
+              </section>
+            </s_article_related>
+
+            <s_rp>
+              <section class="blog-cmt">
+                <h2>댓글</h2>
+                <s_rp_container>
+                  <ul class="blog-cmt-list">
+                    <s_rp_rep>
+                      <li id="[##_rp_rep_id_##]" class="[##_rp_rep_class_##]">
+                        <div class="blog-cmt-who">
+                          <b>[##_rp_rep_name_##]</b>
+                          <time>[##_rp_rep_date_##]</time>
+                          <a class="del" href="#" onclick="[##_rp_rep_onclick_reply_##]; return false;">답글</a>
+                          <a class="del" href="#" onclick="[##_rp_rep_onclick_delete_##]; return false;">삭제</a>
+                        </div>
+                        <div class="blog-cmt-body">[##_rp_rep_desc_##]</div>
+                        <s_rp2_container>
+                          <ul class="blog-cmt-list blog-cmt-replies">
+                            <s_rp2_rep>
+                              <li id="[##_rp_rep_id_##]" class="[##_rp_rep_class_##]">
+                                <div class="blog-cmt-who">
+                                  <b>[##_rp_rep_name_##]</b>
+                                  <time>[##_rp_rep_date_##]</time>
+                                  <a class="del" href="#" onclick="[##_rp_rep_onclick_delete_##]; return false;">삭제</a>
+                                </div>
+                                <div class="blog-cmt-body">[##_rp_rep_desc_##]</div>
+                              </li>
+                            </s_rp2_rep>
+                          </ul>
+                        </s_rp2_container>
+                      </li>
+                    </s_rp_rep>
+                  </ul>
+                </s_rp_container>
+                <s_rp_input_form>
+                  <div class="blog-cmt-form">
+                    <textarea name="[##_rp_input_comment_##]" placeholder="댓글을 남겨 주세요" aria-label="댓글"></textarea>
+                    <s_rp_member>
+                      <s_rp_guest>
+                        <input type="text" name="[##_rp_input_name_##]" value="[##_guest_name_##]" placeholder="이름" aria-label="이름">
+                        <input type="password" name="[##_rp_input_password_##]" placeholder="비밀번호" aria-label="비밀번호">
+                      </s_rp_guest>
+                      <label class="secret"><input type="checkbox" name="[##_rp_input_is_secret_##]"> 비밀 댓글</label>
+                    </s_rp_member>
+                    <button type="button" class="submit" onclick="[##_rp_onclick_submit_##]">등록</button>
+                  </div>
+                </s_rp_input_form>
+              </section>
+            </s_rp>
+          </article>
+        </s_permalink_article_rep>
+      </s_article_rep>
+
+      <!-- 공지(소개·개인정보처리방침을 공지로 올릴 때 이 모양으로 나온다) -->
+      <s_notice_rep>
+        <article class="blog-art">
+          <header class="blog-art-head"><h1>[##_notice_rep_title_##]</h1></header>
+          <div class="prose blog-art-body" id="article-body">[##_notice_rep_desc_##]</div>
+        </article>
+      </s_notice_rep>
+
+      <s_page_rep>
+        <article class="blog-art">
+          <header class="blog-art-head"><h1>[##_article_rep_title_##]</h1></header>
+          <div class="prose blog-art-body" id="article-body">[##_article_rep_desc_##]</div>
+        </article>
+      </s_page_rep>
+
+      <s_tag>
+        <div class="blog-list-head"><h1>태그</h1></div>
+        <ul class="blog-tagcloud">
+          <s_tag_rep><li><a href="[##_tag_link_##]" class="[##_tag_class_##]">[##_tag_name_##]</a></li></s_tag_rep>
+        </ul>
+      </s_tag>
+
+      <!-- 방명록(/guestbook). 개인정보 처리방침의 문의 창구다. 목록·작성폼은 티스토리 기본 방명록이 그린다 -->
+      <s_guest>
+        <div class="blog-list-head"><h1>방명록</h1></div>
+        <div class="blog-guest">[##_guestbook_group_##]</div>
+      </s_guest>
+
+      <s_paging>
+        <nav class="blog-pager" aria-label="페이지">
+          <a [##_prev_page_##] class="blog-pager-step [##_no_more_prev_##]">← 이전</a>
+          <span class="blog-pager-nums">
+            <s_paging_rep><a [##_paging_rep_link_##] class="blog-pager-num">[##_paging_rep_link_num_##]</a></s_paging_rep>
+          </span>
+          <a [##_next_page_##] class="blog-pager-step [##_no_more_next_##]">다음 →</a>
+        </nav>
+      </s_paging>
+
+      <!-- 홈/목록 아래 광고 -->
+      <div class="ad-slot ad-slot--list">[##_revenue_list_lower_##]</div>
+    </div>
+  </main>
+</div>
+<script src="./images/script.js"></script>
+</s_t3>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "title": "HoldImg: 스크린샷을 화면에 붙여두는 macOS 앱을 만들었다",
+  "category": "개인 프로젝트",
+  "tistory_category": "프로젝트",
+  "tags": [
+    "appkit",
+    "macos",
+    "personal-project",
+    "screencapturekit",
+    "screenshot",
+    "swift",
+    "utility"
+  ],
+  "summary": "스크린샷이 찍히는 순간 사라지는 게 아니라 모든 창 위에 떠 있어야 한다는 생각으로 만든 플로팅 캡처 유틸리티. SwiftPM으로 Xcode 없이 .app을 조립하고, ScreenCaptureKit과 NSPanel, 자체 서명 인증서까지 만난 함정을 정리한다.",
+  "old_id": 108,
+  "slug": "hold-img-floating-screenshot",
+  "old_url": "https://blog.leneu.cloud/108/hold-img-floating-screenshot",
+  "published_at": "2026-09-21T01:14:20+09:00",
+  "updated_at": "2026-09-23T09:26:11+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "web/public/assets/works/utilities/hold-img-icon.png",
+      "alt": "HoldImg 앱 아이콘"
+    },
+    {
+      "n": 2,
+      "file": "images/2.jpg",
+      "source": "posts/jay-blog/assets/hold-img-floating-screenshot/overlay.jpg",
+      "alt": "드래그로 영역을 고르는 캡처 오버레이. 상단에 키 힌트와 비율 칩, 커서 옆에 980×640 치수 배지가 보인다"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/hold-img-floating-screenshot/panel.png",
+      "alt": "플로팅 패널. 마우스를 올리면 우측 상단에 펜·복사·저장·OCR·비율 잠금·닫기 툴바가 나타난다"
+    },
+    {
+      "n": 4,
+      "file": "images/4.png",
+      "source": "posts/jay-blog/assets/hold-img-floating-screenshot/annotate.png",
+      "alt": "주석 모드. 펜·형광펜·화살표·사각형·모자이크·텍스트·이동 도구와 4색, 되돌리기가 들어간 도구 스트립이 패널 위에 뜬다"
+    }
+  ],
+  "cover": "web/public/assets/works/utilities/hold-img-icon.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/108"
+}

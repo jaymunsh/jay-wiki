@@ -1,0 +1,92 @@
+{
+  "title": "Ornith 1.5 35B 오목 개발 Day 5: 온라인 연결과 후속 검증에 13시간 58분이 들었다",
+  "category": "기술 실험",
+  "tistory_category": "개발 실험",
+  "tags": [
+    "agent",
+    "benchmark",
+    "evidence_catalog",
+    "gomoku",
+    "local-llm",
+    "multiplayer",
+    "omlx",
+    "ornith",
+    "ornith1-5",
+    "playwright",
+    "qwen-code",
+    "tech-lab",
+    "testing",
+    "websocket"
+  ],
+  "summary": "로컬 mock이던 오목 대기방을 실제 WebSocket 서버로 바꿨다. 본 구현 Goal 11시간 16분과 후속 LAN 검증 Goal 2시간 41분을 합쳐 측정 가능한 활성 시간은 13시간 58분이었다. 본 구현에서는 가중 생성 속도 33.9 tok/s와 90·17·1·25개 테스트 통과를 기록했다.",
+  "old_id": 77,
+  "slug": "ornith-gomoku-qwen-code-day5",
+  "old_url": "https://blog.leneu.cloud/77/ornith-gomoku-qwen-code-day5",
+  "published_at": "2026-09-11T03:04:46+09:00",
+  "updated_at": "2026-09-17T15:54:10+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day5/01-host-after-two-moves.png",
+      "alt": "호스트 브라우저에서 흑 H8과 백 H9가 동기화되고 불법 착수 오류가 표시된 화면"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day5/02-guest-after-two-moves.png",
+      "alt": "참가자 브라우저에서도 같은 두 수와 다음 턴이 표시된 화면"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day5/04-normal-request-result.png",
+      "alt": "일반 요청으로 서버 상태를 한 번 확인하고 접속 절차를 안내한 뒤 입력창으로 돌아온 Qwen 화면"
+    },
+    {
+      "n": 4,
+      "file": "images/4.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day5/05-lan-room-not-visible.png",
+      "alt": "방 생성과 준비 완료는 표시되지만 상대 슬롯이 비어 있고 로컬 mock 안내가 남아 있는 대기실"
+    },
+    {
+      "n": 5,
+      "file": "images/5.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day5/06-room-list-error.png",
+      "alt": "사용자 화면에 노출된 알 수 없는 메시지 타입 room:list 오류"
+    },
+    {
+      "n": 6,
+      "file": "images/6.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day5/07-room-list-duplicates.png",
+      "alt": "같은 게임 방 이름이 반복되고 대기 중과 진행 중 상태가 섞인 방 목록"
+    },
+    {
+      "n": 7,
+      "file": "images/7.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day5/08-online-game-labels.png",
+      "alt": "온라인 게임 화면. 두 참가자가 모두 Player로 표시되고 백에는 봇 라벨이 남아 있으며 대국 중 나가기 버튼은 보이지 않는다"
+    },
+    {
+      "n": 8,
+      "file": "images/8.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day5/09-day6-ui-lobby-draft.png",
+      "alt": "방 번호와 상태, 인원, 규칙을 구분하고 최대 세 방을 표시한 Day 6 대기방 시안"
+    },
+    {
+      "n": 9,
+      "file": "images/9.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day5/10-day6-ui-waiting-draft.png",
+      "alt": "방장과 나·상대, 준비와 연결 상태, 나가기 동작을 구분한 Day 6 대기실 시안"
+    },
+    {
+      "n": 10,
+      "file": "images/10.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day5/11-day6-ui-game-draft.png",
+      "alt": "기존 오목판을 유지하고 온라인 상태, 채팅, 무르기 요청과 기권을 배치한 Day 6 게임 시안"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day5/01-host-after-two-moves.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/77"
+}

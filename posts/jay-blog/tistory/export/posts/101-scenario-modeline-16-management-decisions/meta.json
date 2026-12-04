@@ -1,0 +1,25 @@
+{
+  "title": "시나리오: 이커머스 16 — 경영이 연간 전략·예산·조직과 실행을 연결한다",
+  "category": "시나리오",
+  "tistory_category": "시나리오",
+  "tags": [
+    "decision-making",
+    "engineering-leadership",
+    "harness-engineering",
+    "management",
+    "modeline"
+  ],
+  "summary": "경영·사업 3명이 고객·경쟁 가정에서 연간 목표·예산·조직을 정하고 분기·월간·주간 실행을 검토한다. 시즌 결정 기록, 위험 관리와 의사결정 KPI를 통해 부서 간 자원 조정을 설명한다.",
+  "old_id": 101,
+  "slug": "scenario-modeline-16-management-decisions",
+  "old_url": "https://blog.leneu.cloud/101/scenario-modeline-16-management-decisions",
+  "published_at": "2026-09-12T14:32:05+09:00",
+  "updated_at": "2026-09-15T19:05:50+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    102,
+    96
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/101"
+}

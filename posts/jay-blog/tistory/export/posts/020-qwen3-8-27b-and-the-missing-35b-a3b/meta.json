@@ -1,0 +1,46 @@
+{
+  "title": "Qwen3.8-27B, 어디까지 확인된 이야기인가",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "apple-silicon",
+    "local-llm",
+    "mlx",
+    "moe",
+    "ollama",
+    "quantization",
+    "qwen3.8",
+    "research"
+  ],
+  "summary": "Opus 4.6을 앞섰다는 주장, 4비트로 내렸을 때의 손실, 아직 나오지 않은 35B-A3B까지. 확인된 것과 소문을 갈라 정리하고, M1 Max에서 한 번 돌려 본 기록을 붙였다.",
+  "old_id": 20,
+  "slug": "qwen3-8-27b-and-the-missing-35b-a3b",
+  "old_url": "https://blog.leneu.cloud/20/qwen3-8-27b-and-the-missing-35b-a3b",
+  "published_at": "2026-08-17T00:59:13+09:00",
+  "updated_at": "2026-08-19T15:40:10+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "web/public/assets/projects/qwen3-8-27b-and-the-missing-35b-a3b/omlx-run-log.png",
+      "alt": "oMLX 실행 로그"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "web/public/assets/projects/qwen3-8-27b-and-the-missing-35b-a3b/tetris-result.png",
+      "alt": "생성된 테트리스 화면"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "web/public/assets/projects/qwen3-8-27b-and-the-missing-35b-a3b/tetris-luna-high.png",
+      "alt": "luna-high가 만든 테트리스"
+    }
+  ],
+  "cover": "web/public/assets/projects/qwen3-8-27b-and-the-missing-35b-a3b/omlx-run-log.png",
+  "old_links": [
+    7
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/20"
+}

@@ -1,0 +1,32 @@
+{
+  "title": "GitHub Actions 2,000분을 다 쓴 날: 열심히와 효율 사이에서",
+  "category": "개발 노트",
+  "tistory_category": "운영 기록",
+  "tags": [
+    "ci-cd",
+    "deploy",
+    "devlog",
+    "github",
+    "github-actions",
+    "k3s",
+    "optimization",
+    "self-hosted-runner"
+  ],
+  "summary": "GitHub Actions 사용량 100% 알림을 받고 최근 배포들을 돌아봤다. 블로그와 포트폴리오를 계속 다듬은 뿌듯함 뒤에서 어떤 작업이 시간을 썼는지, 무료 사용량과 과금은 어떻게 계산되는지, 그리고 성장 중인 개발자로서 무엇을 더 효율적으로 바꿔야 하는지를 정리한다.",
+  "old_id": 51,
+  "slug": "github-actions-2000-minutes-retrospective",
+  "old_url": "https://blog.leneu.cloud/51/github-actions-2000-minutes-retrospective",
+  "published_at": "2026-09-01T03:46:43+09:00",
+  "updated_at": "2026-09-02T13:30:17+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/github-actions-2000-minutes-retrospective/github-actions-usage-100-percent.png",
+      "alt": "GitHub Actions 포함량 2,000분을 모두 사용했다는 알림 화면"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/github-actions-2000-minutes-retrospective/github-actions-usage-100-percent.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/51"
+}

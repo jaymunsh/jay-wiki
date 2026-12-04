@@ -1,0 +1,57 @@
+{
+  "title": "SenseNova-U1.5-8B-MoT, 이름부터 다시 읽어보기",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "huggingface",
+    "image-editing",
+    "image-generation",
+    "mot",
+    "neo-unify",
+    "research",
+    "sensenova",
+    "sensenova-u1.5",
+    "unified-multimodal"
+  ],
+  "summary": "이해와 생성을 한 모델에 넣었다는 통합 멀티모달 모델. 이름의 8B와 18B가 왜 다른지, 컬렉션의 네 저장소가 무엇이 다른지, 벤치마크 표를 어디까지 믿을 수 있는지 공개 자료만으로 갈라 정리한다.",
+  "old_id": 27,
+  "slug": "sensenova-u15-8b-mot-research",
+  "old_url": "https://blog.leneu.cloud/27/sensenova-u15-8b-mot-research",
+  "published_at": "2026-08-24T11:32:30+09:00",
+  "updated_at": "2026-08-25T18:11:21+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "web/public/assets/projects/sensenova-u15-8b-mot-research/teaser.png",
+      "alt": "SenseNova-U 시리즈 아키텍처. 왼쪽이 이해, 오른쪽이 생성이고 중앙 모델이 픽셀과 텍스트를 함께 입력받는다"
+    },
+    {
+      "n": 2,
+      "file": "images/2.webp",
+      "source": "web/public/assets/projects/sensenova-u15-8b-mot-research/showcases-gen.webp",
+      "alt": "U1.5 생성 쇼케이스. 센스타임 포스터, 여행 인포그래픽, 텍스트 밀집 디자인과 사진 예시"
+    },
+    {
+      "n": 3,
+      "file": "images/3.webp",
+      "source": "web/public/assets/projects/sensenova-u15-8b-mot-research/showcases-edit.webp",
+      "alt": "U1.5 편집·다중 입력 쇼케이스. 인포그래픽 요소 교체, 포스터 부분 수정, 다중 참조 합성"
+    },
+    {
+      "n": 4,
+      "file": "images/4.webp",
+      "source": "web/public/assets/projects/sensenova-u15-8b-mot-research/benchmark-radial.webp",
+      "alt": "U1.5 벤치마크 레이더 차트. 좌부터 일반 생성·텍스트 렌더링·인포그래픽, 시각 추론·편집, 순수 텍스트·시각 이해"
+    },
+    {
+      "n": 5,
+      "file": "images/5.webp",
+      "source": "web/public/assets/projects/sensenova-u15-8b-mot-research/benchmark-combined.webp",
+      "alt": "항목별 상세 벤치마크 표"
+    }
+  ],
+  "cover": "web/public/assets/projects/sensenova-u15-8b-mot-research/teaser.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/27"
+}

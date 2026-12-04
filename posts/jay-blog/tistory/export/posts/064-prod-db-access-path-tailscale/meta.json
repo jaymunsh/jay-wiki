@@ -1,0 +1,26 @@
+{
+  "title": "누가 가입했지, 하고 열어 봤다가 운영 DB 보는 길을 새로 깔았다",
+  "category": "개발 노트",
+  "tistory_category": "운영 기록",
+  "tags": [
+    "alerting",
+    "beekeeper-studio",
+    "cloudflare-tunnel",
+    "k3s",
+    "kubernetes",
+    "postgresql",
+    "prometheus",
+    "tailscale",
+    "trouble-shooting"
+  ],
+  "summary": "우연히 본 텔레그램 알림에 회원가입 경로가 찍혀 있었다. 이 사이트에 가입할 사람이 없는데 누가 가입한 것이다. 궁금해서 열어 보려다가 정작 운영 DB를 들여다볼 도구가 이 맥에 하나도 없다는 걸 알았다. Beekeeper Studio를 알게 되고, ClusterIP에 붙는 길을 만들고, Cloudflare 터널을 못 타는 벽에 부딪혀 이미 쓰고 있던 Tailscale을 이 클러스터에 들이고, 실제로 넣어 예측과 대조하기까지의 기록이다.",
+  "old_id": 64,
+  "slug": "prod-db-access-path-tailscale",
+  "old_url": "https://blog.leneu.cloud/64/prod-db-access-path-tailscale",
+  "published_at": "2026-09-06T21:21:04+09:00",
+  "updated_at": "2026-09-07T04:27:06+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/64"
+}

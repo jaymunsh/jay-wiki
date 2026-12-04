@@ -1,0 +1,29 @@
+{
+  "title": "Google Research Harness² 정리: 모델은 그대로 두고 하네스 파일 8개만 고쳐 약한 모델이 강한 모델을 넘었다",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "agent-harness",
+    "codex",
+    "gemini",
+    "glm",
+    "google",
+    "harness2",
+    "opencode",
+    "research",
+    "self-improving-agent"
+  ],
+  "summary": "Google Cloud AI Research와 Northwestern 대학이 공개한 Harness²는 고정된 모델 주위의 프롬프트·스킬·메모리·도구 안내 파일만 고쳐 에이전트를 개선한다. Propose·Probe·Compose 구조와 하네스 라이브러리, 벤치마크별 향상 폭, 강한 편집 모델 의존과 보안 문제까지 정리한 리서치.",
+  "old_id": 127,
+  "slug": "google-harness2-recursive-agent-harness",
+  "old_url": "https://blog.leneu.cloud/127/google-harness2-recursive-agent-harness",
+  "published_at": "2026-10-20T15:00:00+09:00",
+  "updated_at": "2026-10-22T12:00:00+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    45,
+    18
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/127"
+}

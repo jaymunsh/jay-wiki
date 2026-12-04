@@ -1,0 +1,28 @@
+{
+  "title": "Tencent Hy Memory 2.0 정리: 기억을 쓰는 일만 맡긴 3B 활성 모델이 Opus 5와 같은 줄에 섰다",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "agent-memory",
+    "hunyuan",
+    "hy-memory",
+    "long-term-memory",
+    "mem0",
+    "memos",
+    "open-weights",
+    "research",
+    "tencent"
+  ],
+  "summary": "10월 16~17일 Tencent Hunyuan이 공개한 Hy Memory 2.0의 세 구성 요소(메모리 작성 모델, SDK, MemHub)를 정리하고, Claude Opus 5를 앞섰다는 평균 점수가 어떤 조건에서 나왔는지, 하네스별로 갈리는 결과와 로컬 배포 방법을 함께 읽은 리서치.",
+  "old_id": 124,
+  "slug": "tencent-hy-memory-2-0-guide",
+  "old_url": "https://blog.leneu.cloud/124/tencent-hy-memory-2-0-guide",
+  "published_at": "2026-10-20T12:00:00+09:00",
+  "updated_at": "2026-10-22T12:00:00+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    14
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/124"
+}

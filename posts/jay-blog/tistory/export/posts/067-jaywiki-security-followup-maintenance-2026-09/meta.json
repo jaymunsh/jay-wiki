@@ -1,0 +1,26 @@
+{
+  "title": "보안 점검 후속, 유지보수에서 운영 전환과 복구 검증까지",
+  "category": "개발 노트",
+  "tistory_category": "운영 기록",
+  "tags": [
+    "backup",
+    "csrf",
+    "jwt",
+    "maintenance",
+    "playwright",
+    "redis",
+    "security"
+  ],
+  "summary": "인증 기록과 편집 흐름을 보완한 뒤 Redis·검색 서버와 배포 권한을 실제 운영에서 전환했다. DB·이미지·암호화 키 복원, DB SSH 터널 보존, 외부 검사와 배포 실패 수정까지 근거와 한계를 함께 기록한다.",
+  "old_id": 67,
+  "slug": "jaywiki-security-followup-maintenance-2026-09",
+  "old_url": "https://blog.leneu.cloud/67/jaywiki-security-followup-maintenance-2026-09",
+  "published_at": "2026-09-09T23:25:04+09:00",
+  "updated_at": "2026-09-10T17:16:39+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    65
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/67"
+}

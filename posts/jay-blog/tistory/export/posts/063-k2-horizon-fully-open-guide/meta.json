@@ -1,0 +1,26 @@
+{
+  "title": "K2 Horizon 정리: 가중치를 넘어 학습 과정까지 공개한다는 것의 의미",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "benchmark",
+    "ifm",
+    "k2-horizon",
+    "mbzuai",
+    "moe",
+    "mova",
+    "open-source",
+    "qwen3.6",
+    "research"
+  ],
+  "summary": "2026년 9월 3일 공개된 MBZUAI IFM의 K2 Horizon 6종 플릿을 정리하고, 완전 공개가 기존 오픈 가중치와 무엇이 다른지, 36B-A4B MoVA 모델이 Qwen3.6-35B-A3B와 어떻게 다른지 비교한 리서치.",
+  "old_id": 63,
+  "slug": "k2-horizon-fully-open-guide",
+  "old_url": "https://blog.leneu.cloud/63/k2-horizon-fully-open-guide",
+  "published_at": "2026-09-05T01:50:26+09:00",
+  "updated_at": "2026-09-05T01:50:26+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/63"
+}

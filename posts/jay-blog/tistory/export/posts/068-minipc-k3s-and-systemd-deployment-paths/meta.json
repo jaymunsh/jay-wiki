@@ -1,0 +1,24 @@
+{
+  "title": "같은 미니PC인데 배포 경로를 두 개로 나눈 이유",
+  "category": "개인 프로젝트",
+  "tistory_category": "운영 기록",
+  "tags": [
+    "bun",
+    "cloudflare",
+    "deployment",
+    "github-actions",
+    "homelab",
+    "k3s",
+    "systemd"
+  ],
+  "summary": "jay-wiki의 GitHub Actions·k3s 자동 배포와 SPELLCROWN·사진 촬영 입문 가이드의 독립 systemd 배포를 비교했다. 같은 미니PC에서도 앱의 상태와 운영 규모에 따라 배포 경계를 다르게 잡은 기록이다.",
+  "old_id": 68,
+  "slug": "minipc-k3s-and-systemd-deployment-paths",
+  "old_url": "https://blog.leneu.cloud/68/minipc-k3s-and-systemd-deployment-paths",
+  "published_at": "2026-09-10T18:40:30+09:00",
+  "updated_at": "2026-09-10T19:07:47+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/68"
+}

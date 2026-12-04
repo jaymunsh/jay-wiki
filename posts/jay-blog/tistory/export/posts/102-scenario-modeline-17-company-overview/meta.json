@@ -1,0 +1,42 @@
+{
+  "title": "시나리오: 이커머스 종합편 — 회사 전체의 업무·데이터·의사결정을 연결하다",
+  "category": "시나리오",
+  "tistory_category": "시나리오",
+  "tags": [
+    "architecture",
+    "company-operations",
+    "ecommerce",
+    "harness-engineering",
+    "modeline"
+  ],
+  "summary": "온라인 의류몰 80명의 조직과 부서별 책임, 일간·주간·월간·연간 운영, 전사 KPI와 의사결정·인계를 연결한다. 상품·주문·고객·돈·사람의 실제 같은 업무 기록을 따라 읽고, 마지막에 이를 지원하는 개발·AI와 별도 기술편의 범위를 정리한다.",
+  "old_id": 102,
+  "slug": "scenario-modeline-17-company-overview",
+  "old_url": "https://blog.leneu.cloud/102/scenario-modeline-17-company-overview",
+  "published_at": "2026-09-12T14:32:06+09:00",
+  "updated_at": "2026-09-15T19:05:51+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    86,
+    85,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    86,
+    86
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/102"
+}

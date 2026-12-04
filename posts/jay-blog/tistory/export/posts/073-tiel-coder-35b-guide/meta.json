@@ -1,0 +1,27 @@
+{
+  "title": "Tiel Coder 35B-A3B 정리: Opus 4.6급이라는 말의 실체와 35B MoE 고르는 법",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "coding-agent",
+    "gguf",
+    "local-llm",
+    "mlx",
+    "moe",
+    "ornith",
+    "quantization",
+    "research",
+    "swe-bench",
+    "tiel-coder"
+  ],
+  "summary": "Ornith-1.5 기반 Tiel Coder 35B-A3B의 SWE-bench-Live 12/25와 Opus 4.6 동급 주장의 조건, 베이스 대비 개선폭, GGUF·MTP·MLX 선택 기준과 커뮤니티 실측 반응을 정리한 리서치.",
+  "old_id": 73,
+  "slug": "tiel-coder-35b-guide",
+  "old_url": "https://blog.leneu.cloud/73/tiel-coder-35b-guide",
+  "published_at": "2026-09-08T02:43:11+09:00",
+  "updated_at": "2026-09-10T23:11:41+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/73"
+}

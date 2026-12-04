@@ -1,0 +1,24 @@
+{
+  "title": "MSA: SAGA 패턴이란?",
+  "category": "개념 정리",
+  "tistory_category": "공부 기록",
+  "tags": [
+    "backend",
+    "distributed-system",
+    "kafka",
+    "msa",
+    "saga",
+    "spring",
+    "transaction"
+  ],
+  "summary": "서비스마다 DB를 가지는 MSA에서는 @Transactional 하나로 묶이지 않는다. SAGA가 로컬 트랜잭션의 사슬과 보상 트랜잭션으로 이를 푸는 방식을, 코레오그래피·오케스트레이션 두 구현과 Spring 코드 예시, 주문 실패 시나리오, 그리고 격리 문제 대책까지 정리한다.",
+  "old_id": 105,
+  "slug": "msa-saga-pattern-spring",
+  "old_url": "https://blog.leneu.cloud/105/msa-saga-pattern-spring",
+  "published_at": "2026-09-17T20:30:48+09:00",
+  "updated_at": "2026-09-17T23:53:53+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/105"
+}

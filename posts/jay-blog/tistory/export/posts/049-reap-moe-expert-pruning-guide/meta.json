@@ -1,0 +1,26 @@
+{
+  "title": "REAP 정리: MoE 전문가 가지치기로 로컬 모델을 줄이는 방법",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "apple-silicon",
+    "local-llm",
+    "mlx",
+    "model-compression",
+    "moe",
+    "pruning",
+    "qwen",
+    "reap",
+    "research"
+  ],
+  "summary": "REAP(Router-weighted Expert Activation Pruning)의 원리와 공식 실험, mlx-community 모델 카드, 로컬 배포 시 확인해야 할 조건을 정리한다.",
+  "old_id": 49,
+  "slug": "reap-moe-expert-pruning-guide",
+  "old_url": "https://blog.leneu.cloud/49/reap-moe-expert-pruning-guide",
+  "published_at": "2026-08-31T14:03:19+09:00",
+  "updated_at": "2026-08-31T14:13:32+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/49"
+}

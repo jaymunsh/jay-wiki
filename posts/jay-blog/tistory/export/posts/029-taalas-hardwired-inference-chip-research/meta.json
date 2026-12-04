@@ -1,0 +1,26 @@
+{
+  "title": "Taalas는 왜 AI 모델을 실리콘에 새기려 하는가",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "ai-inference",
+    "amd",
+    "asic",
+    "hardwired-model",
+    "llama",
+    "llm",
+    "research",
+    "semiconductor",
+    "taalas"
+  ],
+  "summary": "Llama 3.1 8B를 칩에 고정해 사용자당 17,000 tokens/sec를 주장한 Taalas HC1을 살펴봤다. 모델 특화 반도체가 메모리 벽을 어떻게 피하는지, 그 대신 어떤 유연성을 포기하는지, AMD 인수 계약이 왜 중요한지 정리한다.",
+  "old_id": 29,
+  "slug": "taalas-hardwired-inference-chip-research",
+  "old_url": "https://blog.leneu.cloud/29/taalas-hardwired-inference-chip-research",
+  "published_at": "2026-08-26T11:31:36+09:00",
+  "updated_at": "2026-08-26T11:37:17+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/29"
+}

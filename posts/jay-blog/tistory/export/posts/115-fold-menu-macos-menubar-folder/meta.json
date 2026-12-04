@@ -1,0 +1,43 @@
+{
+  "title": "Fold Menu: 노치에 가려진 메뉴바 아이콘을 폴더 하나로 접는 macOS 앱",
+  "category": "개인 프로젝트",
+  "tistory_category": "프로젝트",
+  "tags": [
+    "accessibility",
+    "appkit",
+    "macos",
+    "menubar",
+    "menubar-app",
+    "swift",
+    "windowserver"
+  ],
+  "summary": "노치에 가려지는 메뉴바 아이콘을 폴더 하나로 접는 macOS 앱의 설계와 시행착오를 기록했다. 사용자 직접 편집으로 전환한 과정, 2026-10-01 설정 간소화·검색 최적화·실패 진단과 macOS 26에서 확인한 결과 및 남은 한계를 정리한다.",
+  "old_id": 115,
+  "slug": "fold-menu-macos-menubar-folder",
+  "old_url": "https://blog.leneu.cloud/115/fold-menu-macos-menubar-folder",
+  "published_at": "2026-09-28T19:15:00+09:00",
+  "updated_at": "2026-10-06T20:25:13+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "web/public/assets/works/utilities/fold-menu.png",
+      "alt": "Fold Menu 앱 아이콘 — 폴더 윤곽 안에 점 세 개"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/fold-menu-macos-menubar-folder/menubar-indicator.png",
+      "alt": "메뉴바에 보이는 Fold Menu — 닫힌 폴더 그림에 접힌 항목 수를 그린다"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/fold-menu-macos-menubar-folder/folder-panel.png",
+      "alt": "Fold Menu 패널 — 접힌 앱의 아이콘 스냅샷 6개가 나열된다. Xcode, Docker, 카카오톡 등"
+    }
+  ],
+  "cover": "web/public/assets/works/utilities/fold-menu.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/115"
+}

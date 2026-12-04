@@ -1,0 +1,50 @@
+{
+  "title": "Quantinue: AI 판단과 규칙 기반 통제로 운영한 모의 자동매매 시스템",
+  "category": "팀 프로젝트",
+  "tistory_category": "프로젝트",
+  "tags": [
+    "automation",
+    "fastapi",
+    "fintech",
+    "llm",
+    "observability",
+    "postgresql",
+    "retrospective",
+    "team-project"
+  ],
+  "summary": "5인 팀에서 실물 시장 데이터, 두 LLM 전략가, 비평가와 규칙 기반 리스크를 PostgreSQL 원장과 14개 JOB으로 연결하고 6거래일 운영한 기록.",
+  "old_id": 2,
+  "slug": "quantinue-ai-mock-trading-team-project-retrospective",
+  "old_url": "https://blog.leneu.cloud/2/quantinue-ai-mock-trading-team-project-retrospective",
+  "published_at": "2026-08-03T09:47:21+09:00",
+  "updated_at": "2026-08-16T00:10:05+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/projects/quantinue/system-architecture.webp",
+      "alt": "실물 외부 데이터가 Quantinue와 PostgreSQL 원장을 거치는 시스템 아키텍처"
+    },
+    {
+      "n": 2,
+      "file": "images/2.webp",
+      "source": "web/public/assets/projects/quantinue/control-room.webp",
+      "alt": "14개 JOB과 판단·승인·비용·장중 감시 상태를 한 화면에서 읽는 Quantinue 관리자 관제실"
+    },
+    {
+      "n": 3,
+      "file": "images/3.webp",
+      "source": "web/public/assets/projects/quantinue/operation-funnel.webp",
+      "alt": "2,000개 universe가 후보·AI 판단·critic 검토를 거쳐 62건의 체결이 된 운영 퍼널"
+    },
+    {
+      "n": 4,
+      "file": "images/4.webp",
+      "source": "web/public/assets/projects/quantinue/account-performance.webp",
+      "alt": "관리자 페이지의 운용 계좌 합산 평가액과 SPY 참고선"
+    }
+  ],
+  "cover": "web/public/assets/projects/quantinue/system-architecture.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/2"
+}

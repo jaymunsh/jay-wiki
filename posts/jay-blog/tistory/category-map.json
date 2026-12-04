@@ -1,0 +1,6 @@
+{
+  "_doc": "티스토리 카테고리(2026-12-02 오너 확정, 하위 칸 없는 8칸). 글별 배정은 fable-category-assign.tsv 의 jayblog 행(source, id, 제목, 카테고리)이고, rename 으로 표의 옛 이름을 고친다. convert.mjs 가 읽어 meta.json·queue.json·posts.csv 의 tistory_category 를 채운다.",
+  "labels": ["리서치", "개발 실험", "프로젝트", "운영 기록", "시나리오", "도구·환경", "공부 기록", "일상·후기"],
+  "assign": "fable-category-assign.tsv",
+  "rename": { "로컬 LLM 실험": "개발 실험", "도메인 지식": "시나리오" }
+}

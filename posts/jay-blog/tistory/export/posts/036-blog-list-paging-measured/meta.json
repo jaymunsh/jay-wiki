@@ -1,0 +1,25 @@
+{
+  "title": "페이징으로 빨라지지 않는다는 걸 재고도, 지금 옮기기로 했다",
+  "category": "기술 실험",
+  "tistory_category": "운영 기록",
+  "tags": [
+    "api-design",
+    "jay-blog",
+    "jpa",
+    "measurement",
+    "nextjs",
+    "paging",
+    "performance",
+    "spring"
+  ],
+  "summary": "목록 응답 20KB에 왕복 950ms인데 전송 구간은 1ms 미만이었다. DB 페이징으로 빨라지는 것은 없다는 뜻이다. 그런데도 지금 옮긴 이유, 전체·카테고리·태그·검색이 함께 쓰는 목록 조회 API 설계, 그리고 옮긴 뒤 다시 잰 결과까지 적었다.",
+  "old_id": 36,
+  "slug": "blog-list-paging-measured",
+  "old_url": "https://blog.leneu.cloud/36/blog-list-paging-measured",
+  "published_at": "2026-08-29T15:14:16+09:00",
+  "updated_at": "2026-08-29T16:15:29+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/36"
+}

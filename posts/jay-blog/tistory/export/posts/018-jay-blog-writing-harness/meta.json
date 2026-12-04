@@ -1,0 +1,22 @@
+{
+  "title": "jay-blog: 글 한 편이 발행되기까지의 하네스",
+  "category": "도구·워크플로",
+  "tistory_category": "운영 기록",
+  "tags": [
+    "claude-code",
+    "jay-blog",
+    "발행",
+    "워크플로",
+    "자동화"
+  ],
+  "summary": "초안 파일에서 운영 DB 까지, 블로그 글 한 편이 지나는 단계와 각 단계에 걸어 둔 장치를 정리한다. 위키와 달리 마지막 한 걸음은 일부러 사람이 친다.",
+  "old_id": 18,
+  "slug": "jay-blog-writing-harness",
+  "old_url": "https://blog.leneu.cloud/18/jay-blog-writing-harness",
+  "published_at": "2026-08-16T00:09:10+09:00",
+  "updated_at": "2026-08-29T14:24:40+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/18"
+}

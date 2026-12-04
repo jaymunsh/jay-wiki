@@ -1,0 +1,23 @@
+{
+  "title": "YuE2 MLX 8bit은 Apple Silicon에서 쓸 만한가: Suno·ACE-Step과 비교",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "ace-step",
+    "apple-silicon",
+    "local-ai",
+    "mlx",
+    "music-generation",
+    "yue2"
+  ],
+  "summary": "YuE2 출시 일정, 8bit MLX 포트의 저장공간·속도, Suno·ACE-Step 대비 방식과 수치, 실제 커뮤니티 반응을 근거 수준별로 비교했다.",
+  "old_id": 110,
+  "slug": "yue2-mlx-8bit-apple-silicon-research",
+  "old_url": "https://blog.leneu.cloud/110/yue2-mlx-8bit-apple-silicon-research",
+  "published_at": "2026-09-21T02:58:03+09:00",
+  "updated_at": "2026-09-21T03:10:36+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/110"
+}

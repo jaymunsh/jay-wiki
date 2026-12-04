@@ -1,0 +1,37 @@
+{
+  "title": "멀티 에이전트 오케스트레이션으로 만든 Memonowz: 설계는 Claude, 구현은 Codex 워커 셋",
+  "category": "도구·워크플로",
+  "tistory_category": "도구·환경",
+  "tags": [
+    "ai-agent",
+    "claude-code",
+    "codex",
+    "git-worktree",
+    "multi-agent",
+    "orca",
+    "orchestration"
+  ],
+  "summary": "Claude를 코디네이터로, Codex 워커 셋을 구현자로 두고 멀티 에이전트 오케스트레이션으로 암기 앱을 만들었다. 테스트가 통과하고 빌드가 성공한 상태에서 게이트가 결함 네 건을 잡았고, 세 워커가 서로를 못 본 채 짰는데도 충돌이 없었던 이유를 기록했다.",
+  "old_id": 41,
+  "slug": "memonowz-multi-agent-orchestration",
+  "old_url": "https://blog.leneu.cloud/41/memonowz-multi-agent-orchestration",
+  "published_at": "2026-08-29T22:38:10+09:00",
+  "updated_at": "2026-08-30T01:41:47+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "web/public/assets/projects/memonowz-orchestration/04-three-workers-parallel.png",
+      "alt": "워크트리 셋이 동시에 도는 화면. 왼쪽에 memonowz-deck, memonowz-study, memonowz-import 워커가 각각 붙어 있다"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "web/public/assets/projects/memonowz-orchestration/01-before-orchestration.png",
+      "alt": "오케스트레이션 시작 직전. 워크트리 하나와 터미널 하나뿐이고 코드는 0줄이다"
+    }
+  ],
+  "cover": "web/public/assets/projects/memonowz-orchestration/04-three-workers-parallel.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/41"
+}
