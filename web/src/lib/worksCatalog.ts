@@ -328,12 +328,12 @@ export const WORKS: readonly WorkEntry[] = [
   {
     slug: 'jay-wiki',
     title: 'jay-wiki',
-    englishTitle: 'portfolio.leneu.cloud',
+    englishTitle: 'portfolio.leneu.store',
     description:
       '백엔드 설계와 운영 기록을 실행 가능한 시연으로 연결한 개인 포트폴리오 — 이 사이트의 본체입니다.',
     category: 'labs',
     kind: '운영 서비스',
-    href: 'https://portfolio.leneu.cloud',
+    href: 'https://portfolio.leneu.store',
     external: true,
     articleHref: '/11/jaywiki-runnable-portfolio',
     image: '/assets/works/services/jay-wiki.png',
@@ -341,7 +341,7 @@ export const WORKS: readonly WorkEntry[] = [
     imageFit: 'contain',
     imageSquare: true,
     mark: 'server',
-    source: 'portfolio.leneu.cloud',
+    source: 'portfolio.leneu.store',
   },
   {
     slug: 'jay-blog',

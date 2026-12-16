@@ -5,6 +5,7 @@ describe('game host boundary', () => {
   it('uses an exact game host allowlist', () => {
     expect(isGameHost('game.localhost:3000')).toBe(true);
     expect(isGameHost('game.leneu.cloud')).toBe(true);
+    expect(isGameHost('game.leneu.store')).toBe(true);
     for (const host of ['game.attacker.test', 'game.leneu.cloud.evil', 'blog.localhost:3000', null]) {
       expect(isGameHost(host)).toBe(false);
     }

@@ -5,6 +5,7 @@ describe('site host boundary', () => {
   it('uses an exact administrator host allowlist', () => {
     expect(isAdminHost('admin.localhost:3000')).toBe(true);
     expect(isAdminHost('admin.leneu.cloud')).toBe(true);
+    expect(isAdminHost('admin.leneu.store')).toBe(true);
     for (const host of ['admin.attacker.test', 'admin.leneu.cloud.evil', 'blog.localhost:3000', null]) {
       expect(isAdminHost(host)).toBe(false);
     }
@@ -13,6 +14,8 @@ describe('site host boundary', () => {
   it('shows the initial OTP field only on the production administrator host', () => {
     expect(isProductionAdminHost('admin.leneu.cloud')).toBe(true);
     expect(isProductionAdminHost('admin.leneu.cloud:443')).toBe(true);
+    expect(isProductionAdminHost('admin.leneu.store')).toBe(true);
+    expect(isProductionAdminHost('admin.leneu.store.evil')).toBe(false);
     expect(isProductionAdminHost('admin.localhost:3000')).toBe(false);
     expect(isProductionAdminHost('admin.leneu.cloud.evil')).toBe(false);
   });
@@ -33,6 +36,9 @@ describe('site host boundary', () => {
     expect(adminOriginFor('localhost:3000', 'http:')).toBe('http://admin.localhost:3000');
     expect(adminOriginFor('blog.localhost:3100', 'http:')).toBe('http://admin.localhost:3100');
     expect(adminOriginFor('portfolio.leneu.cloud')).toBe('https://admin.leneu.cloud');
+    expect(adminOriginFor('portfolio.leneu.store')).toBe('https://admin.leneu.store');
+    expect(adminOriginFor('admin.leneu.store')).toBe('https://admin.leneu.store');
+    expect(adminOriginFor('leneu.cloud.attacker.test')).toBe('https://admin.leneu.store');
   });
 
   it('classifies every management write while leaving public writes alone', () => {

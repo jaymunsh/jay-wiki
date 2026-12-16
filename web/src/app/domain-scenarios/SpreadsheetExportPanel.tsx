@@ -78,7 +78,7 @@ export function SpreadsheetExportPanel() {
           {running ? '10만 건 생성 중' : '10만 건 Excel 다운로드'}
         </button>
       </div>
-      {!auth.isAdmin && auth.loaded && <p className="spreadsheet-export-note">miniPC 자원 보호를 위해 실제 파일은 <a href="https://admin.leneu.cloud/tools/spreadsheet-export" onClick={openAdmin}>관리자 사이트</a>에서 생성합니다.</p>}
+      {!auth.isAdmin && auth.loaded && <p className="spreadsheet-export-note">miniPC 자원 보호를 위해 실제 파일은 <a href="https://admin.leneu.store/tools/spreadsheet-export" onClick={openAdmin}>관리자 사이트</a>에서 생성합니다.</p>}
       {error && <p className="domain-lab-error" role="alert">{error}</p>}
       {result && <dl className="spreadsheet-export-result"><Metric label="ROWS" value={`${result.rows.toLocaleString('ko-KR')}건`} /><Metric label="GENERATED" value={`${result.durationMs.toLocaleString('ko-KR')} ms`} /><Metric label="FILE SIZE" value={formatBytes(result.bytes)} /></dl>}
     </section>

@@ -85,7 +85,7 @@ export function BlogShell({
                   jay-blog
                 </b>
               </Link>
-              <span className="host">blog.leneu.cloud</span>
+              <span className="host">blog.leneu.store</span>
             </div>
             {/* 위키와 같은 토글이다. localStorage 의 theme 한 키를 공유하므로
                 한쪽에서 바꾸면 다른 쪽도 그 값으로 뜬다. */}
