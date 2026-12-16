@@ -13,6 +13,9 @@ leneu.cloud expires on 2027-01-02. Until then the site answers on both domains; 
 - Omok accepts sockets from `EXTRA_ORIGINS` besides `PUBLIC_ORIGIN`; production lists `https://game.leneu.cloud` there.
 - Visit stats count leneu.store referrers as internal.
 
+### Security
+- web: dompurify 3.4.17 → 3.5.1 (GHSA-qm7q-q8h9-jg8q, GHSA-hrxw-jjj6-2g2j), pulled in by mermaid.
+
 ### Changed
 - Canonical URLs, sitemaps, robots and og:url use leneu.store (`portfolio`, `blog`, `game`), and Grafana links point to grafana.leneu.store.
 - Visitors on a leneu.cloud host are sent to `admin.leneu.cloud`; everyone else goes to `admin.leneu.store`.
