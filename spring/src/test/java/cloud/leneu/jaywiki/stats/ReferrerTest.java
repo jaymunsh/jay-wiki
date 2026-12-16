@@ -44,6 +44,8 @@ class ReferrerTest {
                 .isEqualTo(new Referrer(Bucket.INTERNAL, "internal"));
         assertThat(Referrer.of("https://portfolio.leneu.cloud/wiki/redis").bucket())
                 .isEqualTo(Bucket.INTERNAL);
+        assertThat(Referrer.of("https://portfolio.leneu.store/wiki/redis").bucket())
+                .isEqualTo(Bucket.INTERNAL);
         assertThat(Referrer.of("http://blog.localhost:3000/6/x").bucket()).isEqualTo(Bucket.INTERNAL);
     }
 

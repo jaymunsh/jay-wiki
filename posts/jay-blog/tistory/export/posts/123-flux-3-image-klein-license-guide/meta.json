@@ -1,0 +1,25 @@
+{
+  "title": "FLUX 3 Image Klein 정리: 가중치는 열렸지만 Apache는 아니다, 라이선스 조항으로 읽는 상업적 사용 범위",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "black-forest-labs",
+    "flux",
+    "flux-3",
+    "image-generation",
+    "klein",
+    "license",
+    "open-weights",
+    "research"
+  ],
+  "summary": "10월 15일 공개된 Black Forest Labs의 5.6B 이미지 모델 FLUX 3 Image Klein의 스펙과 하드웨어 요구, API 가격을 정리하고, FLUX Kommunity License 1.0의 조항을 직접 읽어 연매출 500만 달러 기준, 출력물·파인튜닝·재배포·학습 금지 범위를 구분한 리서치.",
+  "old_id": 123,
+  "slug": "flux-3-image-klein-license-guide",
+  "old_url": "https://blog.leneu.cloud/123/flux-3-image-klein-license-guide",
+  "published_at": "2026-10-15T15:00:00+09:00",
+  "updated_at": "2026-10-22T12:00:00+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/123"
+}

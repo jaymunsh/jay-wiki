@@ -214,6 +214,16 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
+    - host: portfolio.leneu.store
+      http:
+        paths:
+          - path: /ws/chat
+            pathType: Prefix
+            backend:
+              service:
+                name: jaywiki
+                port:
+                  number: 8080
     - host: portfolio.leneu.cloud
       http:
         paths:

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skin>
+  <information>
+    <name>jay-blog</name>
+    <version>1.2.0</version>
+    <description>
+      <![CDATA[blog.leneu.cloud(jay-blog)의 화면을 옮긴 스킨. 좌측 레일 + 본문, 라이트/다크, 목차·mermaid 를 스크립트로 그린다.]]>
+    </description>
+    <license>
+      <![CDATA[개인 블로그 전용.]]>
+    </license>
+  </information>
+  <author>
+    <name>jaymunsh</name>
+    <homepage>https://blog.leneu.cloud</homepage>
+    <email></email>
+  </author>
+  <default>
+    <recentEntries>5</recentEntries>
+    <recentComments>5</recentComments>
+    <recentTrackbacks>5</recentTrackbacks>
+    <itemsOnGuestbook>10</itemsOnGuestbook>
+    <tagsInCloud>20</tagsInCloud>
+    <sortInCloud>1</sortInCloud>
+    <expandComment>1</expandComment>
+    <expandTrackback>0</expandTrackback>
+    <lengthOfRecentNotice>25</lengthOfRecentNotice>
+    <lengthOfRecentEntry>40</lengthOfRecentEntry>
+    <lengthOfRecentComment>30</lengthOfRecentComment>
+    <lengthOfRecentTrackback>30</lengthOfRecentTrackback>
+    <lengthOfLink>30</lengthOfLink>
+    <entriesOnPage>10</entriesOnPage>
+    <entriesOnList>10</entriesOnList>
+    <showListOnCategory>1</showListOnCategory>
+    <showListOnArchive>1</showListOnArchive>
+    <commentMessage>
+      <none>댓글이 없습니다.</none>
+      <single>댓글 &lt;span class="cnt"&gt;하나&lt;/span&gt;</single>
+    </commentMessage>
+    <trackbackMessage>
+      <none>받은 트랙백이 없고</none>
+      <single>트랙백이 &lt;span class="cnt"&gt;하나&lt;/span&gt;이고</single>
+    </trackbackMessage>
+    <tree>
+      <color>5a6072</color>
+      <bgColor>ffffff</bgColor>
+      <activeColor>5b3df5</activeColor>
+      <activeBgColor>eff1f6</activeBgColor>
+      <labelLength>27</labelLength>
+      <showValue>1</showValue>
+    </tree>
+    <contentWidth>736</contentWidth>
+  </default>
+  <variables>
+    <variablegroup name="사이드바">
+      <variable>
+        <name>tagline</name>
+        <label>제목 아래 한 줄 소개</label>
+        <description>사이드바 블로그 제목 아래에 작게 나오는 문구.</description>
+        <type>STRING</type>
+        <default>만들고 운영하며 배운 것들</default>
+      </variable>
+    </variablegroup>
+  </variables>
+</skin>

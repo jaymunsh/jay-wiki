@@ -1,0 +1,42 @@
+{
+  "title": "비전공자를 위한 AI 지식: 전자책을 한 권 내보려고 썼다",
+  "category": "개인 프로젝트",
+  "tistory_category": "프로젝트",
+  "tags": [
+    "agent",
+    "ai",
+    "book",
+    "llm",
+    "self-publishing",
+    "writing"
+  ],
+  "summary": "전자책을 내보자는 목표로 쓴 첫 책. 실습도 코드도 없이 비유와 사례로만 원리를 설명했고, 공짜로 내려다 플랫폼 최저가에 막혀 1,000원이 됐다.",
+  "old_id": 12,
+  "slug": "nondev-ai-book",
+  "old_url": "https://blog.leneu.cloud/12/nondev-ai-book",
+  "published_at": "2026-08-06T09:52:38+09:00",
+  "updated_at": "2026-08-30T12:43:55+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/projects/nondev-ai-book/cover.webp",
+      "alt": "비전공자를 위한 AI 지식 표지"
+    },
+    {
+      "n": 2,
+      "file": "images/2.webp",
+      "source": "web/public/assets/projects/nondev-ai-book/yes24-it-list.webp",
+      "alt": "예스24 eBook의 IT 전문서 분류 화면. 상품 6,008종의 기본순 정렬에서 두 번째 줄 세 번째, 전체 일곱 번째에 비전공자를 위한 AI 지식이 있다"
+    },
+    {
+      "n": 3,
+      "file": "images/3.webp",
+      "source": "web/public/assets/projects/nondev-ai-book/bookk-sales-first-month.webp",
+      "alt": "부크크 판매현황 화면. 2026년 월별 그래프에서 8월만 솟아 있고 판매량 35, 판매액 21,000원이 표시돼 있다"
+    }
+  ],
+  "cover": "web/public/assets/projects/nondev-ai-book/cover.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/12"
+}

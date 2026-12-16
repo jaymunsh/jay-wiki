@@ -1,0 +1,41 @@
+{
+  "title": "M1 Max 64GB에서 외장 SSD로 Qwen3.8 Flash-Next를 30 tok/s에 실행했다",
+  "category": "기술 실험",
+  "tistory_category": "개발 실험",
+  "tags": [
+    "external-ssd",
+    "local-llm",
+    "m1-max",
+    "mlx",
+    "moe",
+    "mtp",
+    "mtplx",
+    "omlx",
+    "qwen",
+    "qwen38-flash-next",
+    "usb4"
+  ],
+  "summary": "M1 Max 64GB와 USB4 외장 NVMe에서 Qwen3.8 Flash-Next를 MTPLX로 실행했다. APFS 포맷부터 모델 다운로드, SSD 스트리밍과 메모리 구조, MTP 설정, 33.3 tok/s 실측까지 기록한다.",
+  "old_id": 111,
+  "slug": "m1max-external-ssd-qwen38-flash-next",
+  "old_url": "https://blog.leneu.cloud/111/m1max-external-ssd-qwen38-flash-next",
+  "published_at": "2026-09-20T11:43:51+09:00",
+  "updated_at": "2026-09-30T15:39:17+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/m1max-external-ssd-qwen38-flash-next-setup/qwen-tetris-low-reasoning.png",
+      "alt": "Qwen3.8 Flash-Next가 low reasoning과 MTP로 생성한 Hold 테트리스 실행 화면"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/m1max-external-ssd-qwen38-flash-next-setup/qwen-tetris-medium-fixed.png",
+      "alt": "Qwen3.8 Flash-Next medium reasoning 결과를 네 줄 수정한 뒤 실행한 Hold 테트리스"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/m1max-external-ssd-qwen38-flash-next-setup/qwen-tetris-low-reasoning.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/111"
+}

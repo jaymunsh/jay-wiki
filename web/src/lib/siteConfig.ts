@@ -4,8 +4,8 @@
  * 빌드 인자로 넘겨야 한다.
  */
 export const PUBLIC_SITE_ORIGIN =
-  process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://portfolio.leneu.cloud';
+  process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://portfolio.leneu.store';
 
 /** Grafana 대시보드 공개 주소. 시나리오 화면의 관측 링크에 쓴다. */
 export const GRAFANA_ORIGIN =
-  process.env.NEXT_PUBLIC_GRAFANA_ORIGIN ?? 'https://grafana.leneu.cloud';
+  process.env.NEXT_PUBLIC_GRAFANA_ORIGIN ?? 'https://grafana.leneu.store';

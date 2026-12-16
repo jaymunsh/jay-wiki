@@ -1,0 +1,26 @@
+{
+  "title": "배포 한 번에 29분, 손이 여섯 번 갔다: 공개 저장소와 비공개 배포로 나눈 구조를 다시 본다",
+  "category": "개발 노트",
+  "tistory_category": "운영 기록",
+  "tags": [
+    "content-sync",
+    "deployment",
+    "devlog",
+    "ghcr",
+    "github-actions",
+    "gitops",
+    "k3s",
+    "operations",
+    "release"
+  ],
+  "summary": "9월에 공개 저장소는 이미지까지만 만들고 운영 배포는 비공개 저장소가 맡도록 나눴다. 10월 22일 배포를 시각대로 따라가며 어디서 멈췄는지 보고, 운영에 글을 쓰는 문이 아홉 개로 늘어난 구조를 어떻게 줄일지 정리한다.",
+  "old_id": 129,
+  "slug": "jaywiki-delivery-structure-review",
+  "old_url": "https://blog.leneu.cloud/129/jaywiki-delivery-structure-review",
+  "published_at": "2026-10-22T17:30:00+09:00",
+  "updated_at": "2026-10-22T22:40:00+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/129"
+}

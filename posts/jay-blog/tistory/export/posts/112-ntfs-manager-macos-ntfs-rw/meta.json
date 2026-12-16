@@ -1,0 +1,51 @@
+{
+  "title": "NTFS Manager: macOS에서 NTFS를 읽기/쓰기로 — kext 없이 만든 마운트 유틸리티",
+  "category": "개인 프로젝트",
+  "tistory_category": "프로젝트",
+  "tags": [
+    "diskarbitration",
+    "fuse-t",
+    "launchd",
+    "macos",
+    "ntfs",
+    "ntfs-3g",
+    "personal-project",
+    "swift",
+    "swiftui"
+  ],
+  "summary": "Windows 포맷 드라이브가 macOS에 꽂으면 읽기만 되는 문제를 FUSE-T + ntfs-3g 조합으로 푼 개인 유틸리티 개발기. FSKit이 entitlement 벽에 막힌 이유, root인데 EPERM이 뜨는 TCC 함정, launchd 권한 헬퍼 설계, 그리고 커뮤니티 이슈로 확인한 아직 검증하지 않은 영역까지.",
+  "old_id": 112,
+  "slug": "ntfs-manager-macos-ntfs-rw",
+  "old_url": "https://blog.leneu.cloud/112/ntfs-manager-macos-ntfs-rw",
+  "published_at": "2026-09-23T12:42:55+09:00",
+  "updated_at": "2026-09-30T15:42:05+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "web/public/assets/works/utilities/ntfs-manager.png",
+      "alt": "NTFS Manager 앱 아이콘"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/ntfs-manager-macos-ntfs-rw/01-connected.png",
+      "alt": "NTFS 드라이브를 처음 연결한 상태 — &quot;My Passport&quot;가 읽기 전용으로 인식되고 &quot;읽기/쓰기로 마운트&quot; 버튼이 보인다"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/ntfs-manager-macos-ntfs-rw/02-mounted-rw.png",
+      "alt": "읽기/쓰기로 마운트를 누른 뒤 — 볼륨이 &quot;읽기/쓰기&quot; 초록 상태로 바뀌고 Finder 버튼이 생겼다"
+    },
+    {
+      "n": 4,
+      "file": "images/4.png",
+      "source": "posts/jay-blog/assets/ntfs-manager-macos-ntfs-rw/03-ejected.png",
+      "alt": "제거 버튼을 누른 뒤 — 볼륨이 언마운트되고 안전하게 뽑을 수 있다는 메시지가 뜬다"
+    }
+  ],
+  "cover": "web/public/assets/works/utilities/ntfs-manager.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/112"
+}

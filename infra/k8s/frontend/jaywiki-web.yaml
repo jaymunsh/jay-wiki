@@ -40,7 +40,7 @@ spec:
             - name: NODE_ENV
               value: production
             - name: OMOK_PUBLIC_URL
-              value: https://game.leneu.cloud/omok/
+              value: https://game.leneu.store/omok/
             - name: API_INTERNAL_BASE
               value: http://jaywiki.backend.svc.cluster.local:8080
             - name: PROMETHEUS_INTERNAL_BASE
@@ -96,6 +96,16 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
+    - host: portfolio.leneu.store
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jaywiki-web
+                port:
+                  number: 3000
     - host: portfolio.leneu.cloud
       http:
         paths:
@@ -108,6 +118,16 @@ spec:
                   number: 3000
     # 블로그는 같은 Deployment 를 쓴다. middleware 가 Host 를 보고 /blog/* 로 rewrite 한다.
     # 이 규칙만으로는 공개되지 않는다 — cloudflared ingress 와 DNS 가 있어야 밖에서 닿는다.
+    - host: blog.leneu.store
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jaywiki-web
+                port:
+                  number: 3000
     - host: blog.leneu.cloud
       http:
         paths:
@@ -119,6 +139,16 @@ spec:
                 port:
                   number: 3000
     # Game pages share this Deployment; middleware maps game host paths to the catalog and games.
+    - host: game.leneu.store
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jaywiki-web
+                port:
+                  number: 3000
     - host: game.leneu.cloud
       http:
         paths:
@@ -131,6 +161,16 @@ spec:
                   number: 3000
     # 관리자도 같은 Deployment 를 쓰며 Host 기반 middleware 가 전용 셸과 API 경계를 적용한다.
     # Cloudflare Tunnel hostname과 Access 정책이 함께 준비된 뒤에만 외부에서 접근할 수 있다.
+    - host: admin.leneu.store
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jaywiki-web
+                port:
+                  number: 3000
     - host: admin.leneu.cloud
       http:
         paths:

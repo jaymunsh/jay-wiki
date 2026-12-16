@@ -1,0 +1,36 @@
+{
+  "title": "사진 촬영 입문 가이드: 읽고, 직접 찍으며 배우기",
+  "category": "개인 프로젝트",
+  "tistory_category": "프로젝트",
+  "tags": [
+    "indexeddb",
+    "threejs",
+    "typescript",
+    "개인프로젝트",
+    "사진",
+    "카메라"
+  ],
+  "summary": "사진 촬영의 기초를 읽고 바로 설정을 바꿔 촬영해 볼 수 있도록 종합 가이드와 3D 시뮬레이터를 연결했다. 장면과 도해를 다듬은 과정, 브라우저 촬영함을 선택한 이유, 교육용 근사의 한계를 정리한다.",
+  "old_id": 69,
+  "slug": "camera-simulator-guide",
+  "old_url": "https://blog.leneu.cloud/69/camera-simulator-guide",
+  "published_at": "2026-09-10T17:37:37+09:00",
+  "updated_at": "2026-09-10T22:48:11+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/camera-simulator-guide/simulator.png",
+      "alt": "사진 촬영 입문 가이드의 정원 시뮬레이터와 촬영 설정 화면"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/camera-simulator-guide/exposure-triptych.png",
+      "alt": "밝기가 다른 꽃 화분 세 장을 나란히 배치한 AI 생성 설명 이미지"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/camera-simulator-guide/simulator.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/69"
+}

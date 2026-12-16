@@ -1,0 +1,28 @@
+{
+  "title": "Gemini 4 Argon 정리: 공식 표 19개 중 13개 1위, 그러나 '1M 출력'은 공유 창이었다",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "api-pricing",
+    "benchmark",
+    "frontier-model",
+    "gemini",
+    "gemini-4-argon",
+    "google",
+    "llm",
+    "long-context",
+    "research"
+  ],
+  "summary": "9월 30일 사이버 방어 파트너에게 먼저 풀리고 10월 13일 일반 공개된 Gemini 4 Argon의 스펙과 한시 가격, Claude Opus 5.5·GPT-6 Astra와의 공식 벤치마크 비교, 출시 당일 실측에서 드러난 약점과 3.1 Pro에서 옮길 때 바뀌는 점을 정리한 리서치.",
+  "old_id": 120,
+  "slug": "gemini-4-argon-guide",
+  "old_url": "https://blog.leneu.cloud/120/gemini-4-argon-guide",
+  "published_at": "2026-10-13T12:00:00+09:00",
+  "updated_at": "2026-10-22T12:00:00+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    54
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/120"
+}

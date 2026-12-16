@@ -1,0 +1,28 @@
+{
+  "title": "4비트 모델이 원본보다 좋아질 수 있을까? Quantization-Aware Healing 해부",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "benchmark",
+    "distillation",
+    "gpt-oss",
+    "hypernova",
+    "local-llm",
+    "model-compression",
+    "mxfp4",
+    "qah",
+    "quantization",
+    "quantization-aware-healing",
+    "research"
+  ],
+  "summary": "구조 압축과 4비트 양자화 이후, 압축 전 원본 모델을 teacher로 삼아 회복 학습하는 Quantization-Aware Healing(QAH)을 살펴본다. GPT-OSS 120B를 60B MXFP4로 만든 사례의 벤치마크, QAT와의 차이, 로컬 LLM 사용자에게 주는 의미와 한계를 정리한다.",
+  "old_id": 35,
+  "slug": "quantization-aware-healing",
+  "old_url": "https://blog.leneu.cloud/35/quantization-aware-healing",
+  "published_at": "2026-08-26T22:20:13+09:00",
+  "updated_at": "2026-08-27T01:27:21+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/35"
+}

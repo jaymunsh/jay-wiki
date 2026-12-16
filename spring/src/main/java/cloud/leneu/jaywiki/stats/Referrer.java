@@ -35,8 +35,10 @@ public record Referrer(Bucket bucket, String source) {
     private static final Map<String, Referrer> SOURCES = new LinkedHashMap<>();
 
     static {
-        // 자기 호스트. leneu.cloud 는 blog/portfolio/grafana 등 서브도메인을 모두 덮는다.
+        // 자기 호스트. leneu.store 는 blog/portfolio/grafana 등 서브도메인을 모두 덮는다.
+        // leneu.cloud 는 2027-01-02 만료 전까지 함께 쓰는 옛 도메인이다.
         // localhost 는 로컬 개발용이며 blog.localhost 도 서브도메인 규칙으로 함께 걸린다.
+        internal("leneu.store");
         internal("leneu.cloud");
         internal("localhost");
 

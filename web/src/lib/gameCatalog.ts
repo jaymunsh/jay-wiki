@@ -1,5 +1,5 @@
 /** Add published browser games here to place them on the game index and sitemap. */
-export const GAME_ORIGIN = 'https://game.leneu.cloud';
+export const GAME_ORIGIN = 'https://game.leneu.store';
 
 export const GAME_INDEX_DESCRIPTION =
   '설치 없이 브라우저에서 바로 즐기는 게임 목록. 지금은 50층 점프 타임어택 게임 숲의 계단을 플레이할 수 있습니다.';

@@ -19,6 +19,8 @@ const rooms=new Map();
 const PUBLIC_PATH=(process.env.PUBLIC_PATH||'').replace(/\/$/,'');
 if(PUBLIC_PATH&&!/^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*$/.test(PUBLIC_PATH))throw Error('PUBLIC_PATH must be a safe absolute path');
 const seo=createSeo(process.env.PUBLIC_ORIGIN,process.env.NODE_ENV,PUBLIC_PATH);
+// PUBLIC_ORIGIN is the canonical origin; EXTRA_ORIGINS lists other hosts that may open a socket (comma separated).
+const ALLOWED_ORIGINS=new Set([process.env.PUBLIC_ORIGIN,...(process.env.EXTRA_ORIGINS||'').split(',')].map(v=>v?.trim()).filter(Boolean).map(v=>new URL(v).origin));
 let saving=Promise.resolve(),saveTimer,persistenceError=false,closing=false;
 const log=(event,extra={})=>console.log(JSON.stringify({time:new Date().toISOString(),event,...extra}));
 const hash=token=>createHash('sha256').update(token).digest('hex');
@@ -85,7 +87,7 @@ const ips=new Map();
 server.on('upgrade',(req,socket,head)=>{
  const reject=()=>{socket.write('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');socket.destroy();};
  if(closing||req.url!==PUBLIC_PATH+'/'||wss.clients.size>=1500)return reject();
- if(req.headers.origin){try{const origin=new URL(req.headers.origin);const expected=process.env.PUBLIC_ORIGIN?new URL(process.env.PUBLIC_ORIGIN).origin:null;if(expected?origin.origin!==expected:origin.host!==req.headers.host)return reject();}catch{return reject();}}
+ if(req.headers.origin){try{const origin=new URL(req.headers.origin);if(ALLOWED_ORIGINS.size?!ALLOWED_ORIGINS.has(origin.origin):origin.host!==req.headers.host)return reject();}catch{return reject();}}
  const ip=clientAddress(req);const entry=ips.get(ip)||{count:0,attempts:0,start:Date.now()};
  if(Date.now()-entry.start>60000){entry.attempts=0;entry.start=Date.now();}
  entry.attempts++;ips.set(ip,entry);if(entry.count>=20||entry.attempts>60)return reject();

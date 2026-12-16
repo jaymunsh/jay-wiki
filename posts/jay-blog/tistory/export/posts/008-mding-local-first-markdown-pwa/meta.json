@@ -1,0 +1,49 @@
+{
+  "title": "mding: 네이티브 앱 대신 PWA로 만든 로컬 우선 Markdown 작업공간",
+  "category": "개인 프로젝트",
+  "tistory_category": "프로젝트",
+  "tags": [
+    "indexeddb",
+    "local-first",
+    "markdown",
+    "pwa",
+    "react",
+    "service-worker",
+    "typescript"
+  ],
+  "summary": "IndexedDB, Service Worker와 명시적 백업으로 서버 없이 설치·오프라인 사용을 지원하는 Markdown PWA 개발기.",
+  "old_id": 8,
+  "slug": "mding-local-first-markdown-pwa",
+  "old_url": "https://blog.leneu.cloud/8/mding-local-first-markdown-pwa",
+  "published_at": "2026-07-20T00:00:00+09:00",
+  "updated_at": "2026-08-16T00:10:11+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/projects/mding/icon.webp",
+      "alt": "파란 문서 모양의 mding PWA 아이콘"
+    },
+    {
+      "n": 2,
+      "file": "images/2.webp",
+      "source": "web/public/assets/projects/mding/desktop-markdown.webp",
+      "alt": "mding 데스크톱 Markdown 미리보기"
+    },
+    {
+      "n": 3,
+      "file": "images/3.webp",
+      "source": "web/public/assets/projects/mding/mobile-workspace.webp",
+      "alt": "mding 모바일 파일 작업공간"
+    },
+    {
+      "n": 4,
+      "file": "images/4.webp",
+      "source": "web/public/assets/projects/mding/mobile-markdown.webp",
+      "alt": "mding 모바일 Markdown 미리보기"
+    }
+  ],
+  "cover": "web/public/assets/projects/mding/icon.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/8"
+}

@@ -1,0 +1,30 @@
+{
+  "title": "코드를 안 고친 PR이 보안 검사에 막혔다: 새 취약점과 만료된 예외가 같은 날 겹쳤다",
+  "category": "개발 노트",
+  "tistory_category": "운영 기록",
+  "tags": [
+    "ci",
+    "devlog",
+    "github-actions",
+    "maintenance",
+    "npm-audit",
+    "openvex",
+    "pip-audit",
+    "security",
+    "spring",
+    "trivy",
+    "vex"
+  ],
+  "summary": "배포 구조를 손보던 중에 올린 문서 PR이 보안 검사 8개에 막혔다. 원인은 두 가지가 겹친 것이었다. 하나는 새로 공개된 취약점이었고, 다른 하나는 10월 초에 2주 기한으로 걸어 둔 예외가 만료된 것이었다. 고칠 수 있는 것은 올리고, Spring 7에만 수정판이 있는 두 건은 이 앱에서 쓰지 않는 기능이라는 것을 테스트로 고정했다. 그리고 돌아보니 예외의 기한 설계는 손볼 곳이 있었다.",
+  "old_id": 125,
+  "slug": "jaywiki-security-exceptions-expired",
+  "old_url": "https://blog.leneu.cloud/125/jaywiki-security-exceptions-expired",
+  "published_at": "2026-10-22T05:24:42+09:00",
+  "updated_at": "2026-10-22T18:30:00+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [
+    118
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/125"
+}

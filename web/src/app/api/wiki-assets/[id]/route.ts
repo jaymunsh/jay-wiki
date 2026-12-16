@@ -2,7 +2,7 @@ import { BACKEND_BASE } from '@/lib/backend';
 import { readBoundedBody } from '@/lib/boundedBody';
 import { hostnameOf } from '@/lib/siteHost';
 
-const PUBLIC_FALLBACK = process.env.WIKI_ASSET_PUBLIC_FALLBACK ?? 'https://portfolio.leneu.cloud';
+const PUBLIC_FALLBACK = process.env.WIKI_ASSET_PUBLIC_FALLBACK ?? 'https://portfolio.leneu.store';
 
 type Context = { readonly params: Promise<{ readonly id: string }> };
 

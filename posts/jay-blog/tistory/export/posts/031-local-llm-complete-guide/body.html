@@ -1,0 +1,593 @@
+<p class="post-summary">로컬 LLM을 처음 시작할 때 필요한 토큰·Prefill·Decode·모델 크기·메모리·양자화·KV Cache 개념과 실행 도구 선택법을 한 편으로 정리한 입문 가이드.</p>
+<blockquote>
+<p><strong>이 글의 대상</strong>: 클라우드 API(ChatGPT, Claude 등) 대신 <strong>내 컴퓨터에서 LLM을 직접 돌려보고 싶은 사람</strong>. 전공 지식 없이도 읽을 수 있게 용어가 처음 나올 때마다 풀어 설명한다.</p>
+</blockquote>
+<blockquote>
+<p>이 글의 메모리·속도 수치는 특정 모델과 하드웨어를 기준으로 한 대략적인 감각이다. 실제 결과는 모델 구조, 양자화 방식, 문맥 길이, 런타임과 드라이버 설정에 따라 달라질 수 있다. 모델과 도구의 지원 범위도 업데이트에 따라 바뀔 수 있다.</p>
+</blockquote>
+<h2 id="1-로컬-llm이-뭐가-다른가">1. 로컬 LLM이 뭐가 다른가</h2>
+<p>ChatGPT 같은 서비스는 <strong>남의 데이터센터</strong>에 있는 초대형 컴퓨터에서 모델이 돌아가고, 우리는 네트워크로 질문을 보낼 뿐이다. 로컬 LLM은 그 모델 파일을 <strong>내 PC의 저장장치에 받아서, 내 GPU/CPU로 직접 실행</strong>하는 것이다.</p>
+<div class="table-scroll"><table>
+<tbody><tr data-head="1">
+<td>항목</td>
+<td>클라우드 API</td>
+<td>로컬 LLM</td>
+</tr>
+<tr>
+<td>비용</td>
+<td>토큰당 과금 (월 수만~수십만 원 가능)</td>
+<td>소프트웨어 비용 없음 (전기세·하드웨어 비용 제외)</td>
+</tr>
+<tr>
+<td>프라이버시</td>
+<td>데이터가 회사 서버로 감</td>
+<td><strong>추론 데이터가 기본적으로 내 머신에 머묾</strong> (도구 설정 확인 필요)</td>
+</tr>
+<tr>
+<td>인터넷</td>
+<td>필수</td>
+<td>모델 다운로드 이후에는 불필요</td>
+</tr>
+<tr>
+<td>성능</td>
+<td>최신 프론티어급</td>
+<td>내 하드웨어와 모델의 한계까지 (작거나 양자화된 모델)</td>
+</tr>
+<tr>
+<td>속도</td>
+<td>빠름 (전용 인프라)</td>
+<td>하드웨어·모델·설정에 따라 크게 달라짐</td>
+</tr>
+<tr>
+<td>설정 난이도</td>
+<td>0</td>
+<td>낮음~높음</td>
+</tr>
+</tbody></table></div>
+<p>로컬이 어울리는 사람: 코드·문서를 외부로 보내면 안 되는 경우, API비가 하드웨어값보다 커진 경우, 오프라인 환경, 실험/학습 목적.</p>
+<h3 id="로컬-실행은-학습과-다르다">로컬 실행은 학습과 다르다</h3>
+<p>로컬 LLM을 실행한다는 말은 이미 학습된 모델 파일을 내 컴퓨터에서 <strong>추론(inference)</strong> 하는 것이다. 모델의 파라미터를 새로 학습시키거나 지식을 영구적으로 추가하는 과정은 아니다.</p>
+<ul>
+<li><strong>추론</strong>: 질문을 입력하고 답변을 생성한다. 이 글의 주제다.</li>
+<li><strong>파인튜닝</strong>: 특정 데이터와 목적에 맞게 모델의 가중치를 추가로 학습한다. 별도의 데이터셋과 학습 자원이 필요하다.</li>
+<li><strong>RAG</strong>: 모델을 다시 학습하지 않고, 문서를 검색해 관련 내용을 프롬프트에 붙여 답변하게 한다.</li>
+</ul>
+<p>따라서 로컬에서 실행한다고 해서 모델이 자동으로 최신 정보를 알게 되거나, 대화 내용을 영구적으로 학습하는 것은 아니다.</p>
+<hr />
+<h2 id="2-llm은-어떻게-글을-써내려가나-토큰과-생성-원리">2. LLM은 어떻게 글을 써내려가나 — 토큰과 생성 원리</h2>
+<h3 id="2-1-토큰-llm의-글자-단위">2-1. 토큰 = LLM의 글자 단위</h3>
+<p>LLM은 글자가 아니라 <strong>토큰(token)</strong> 단위로 텍스트를 다룬다. 토큰은 단어 조각 정도로 생각하면 된다:</p>
+<pre data-lang="plaintext"><code>"안녕하세요, 로컬 LLM!" → ["안녕", "하세요", ",", "로컬", " L", "LM", "!"]  (예시)
+</code></pre><p>영어 기준 대략 <strong>1 토큰 ≈ 0.75 단어</strong>, 한국어는 글자당 토큰 소모가 더 많다(대략 영어의 1.5~2배). 이후 나올 속도(tok/s), 문맥 길이, 가격이 전부 이 토큰 단위다.</p>
+<h3 id="2-2-생성은-한-번에-하나씩">2-2. 생성은 한 번에 하나씩</h3>
+<p>LLM은 답변 전체를 한 번에 출력하지 않는다. <strong>다음 토큰 하나를 예측하고, 그걸 입력에 붙이고, 또 다음 토큰을 예측하는 과정의 반복</strong>이다. 흔히 보는 타이핑처럼 글자가 하나씩 나오는 건 이 때문이다.</p>
+<pre class="mermaid">flowchart LR
+    A["입력 프롬프트&lt;br/&gt;안녕, 오늘 날씨는?"] --&gt; B[Prefill&lt;br/&gt;프롬프트 전체를&lt;br/&gt;한 번에 처리]
+    B --&gt; C[첫 토큰 출력&lt;br/&gt;이때까지 걸린 시간 = TTFT]
+    C --&gt; D["Decode 1&lt;br/&gt;'서울' 예측"]
+    D --&gt; E["Decode 2&lt;br/&gt;'은' 예측"]
+    E --&gt; F["Decode 3&lt;br/&gt;'맑...' 예측"]
+    F --&gt; G["...종료 토큰까지 반복"]</pre><p>여기서 두 단계의 성격이 완전히 다르다는 점이 중요하다:</p>
+<ul>
+<li><strong>Prefill</strong>: 입력 전체를 병렬로 처리 → 연산량(GPU 계산 능력)이 병목</li>
+<li><strong>Decode</strong>: 토큰 하나 생성할 때마다 모델 가중치 전체를 메모리에서 읽음 → <strong>메모리 대역폭이 병목</strong></li>
+</ul>
+<h3 id="2-3-속도-단위-tok-s">2-3. 속도 단위: tok/s</h3>
+<ul>
+<li><strong>10 tok/s 이상</strong> — 대화형으로 충분히 쾌적</li>
+<li><strong>5~10 tok/s</strong> — 읽는 속도 수준, 사용 가능</li>
+<li><strong>3 tok/s 미만</strong> — 문서 요약 등 배치 작업용</li>
+</ul>
+<hr />
+<h2 id="3-모델-크기-읽는-법-7b-13b-70b의-의미">3. 모델 크기 읽는 법 — 7B, 13B, 70B의 의미</h2>
+<p><code>Qwen3-32B</code>, <code>Llama-3.1-8B</code> 같은 이름 뒤의 숫자는 <strong>파라미터(학습된 값) 개수</strong>다. B(Billion) = 10억.</p>
+<div class="table-scroll"><table>
+<tbody><tr data-head="1">
+<td>크기</td>
+<td>느낌</td>
+<td>대략 필요 메모리(Q4 양자화 기준)</td>
+<td>쓸 만한 용도</td>
+</tr>
+<tr>
+<td>1~4B</td>
+<td>스마트폰에서도 구동</td>
+<td>2~3GB</td>
+<td>간단한 요약, 분류, 번역</td>
+</tr>
+<tr>
+<td>7~9B</td>
+<td>저사양 PC 실속형</td>
+<td>5~6GB</td>
+<td>일상 대화, 코딩 보조</td>
+</tr>
+<tr>
+<td>12~14B</td>
+<td>중급</td>
+<td>9~10GB</td>
+<td>요약, RAG, 코딩</td>
+</tr>
+<tr>
+<td>27~35B</td>
+<td>고급 (24GB GPU의 sweet spot)</td>
+<td>17~22GB</td>
+<td>복잡한 추론, 에이전트</td>
+</tr>
+<tr>
+<td>70B</td>
+<td>로컬 플래그십급</td>
+<td>~42GB</td>
+<td>프론티어급에 근접한 품질</td>
+</tr>
+<tr>
+<td>MoE 대형 (100B+, 활성은 소수)</td>
+<td>전문가 네트워크가 여러 개</td>
+<td>전체 용량은 필요, 연산량은 작음</td>
+<td>프론티어급 오픈 모델</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>MoE(Mixture-of-Experts)</strong>: 거대한 "전문가" 네트워크를 수십~수백 개 넣어두고, 각 토큰마다 라우터가 몇 개만 골라 쓰는 구조. 예: DeepSeek-V4-Flash는 284B 전체 중 토큰당 13B만 활성화. <strong>저장 용량은 크지만 연산은 가볍다</strong> — 이 특성 덕분에 RAM 활용 추론 기술이 크게 발달했다.</p>
+</blockquote>
+<p>일반적인 경향: 같은 계열이라면 파라미터가 클수록 똑똑하다. 하지만 <strong>"작은 최신 모델"이 "큰 구형 모델"보다 나은 경우가 많으니</strong>, 크기보다 출시 시점과 벤치마크를 먼저 보자.</p>
+<h3 id="모델을-고를-때-확인할-네-가지">모델을 고를 때 확인할 네 가지</h3>
+<p>모델 이름의 숫자만 보고 고르기보다 다음 항목을 모델 카드에서 확인하는 편이 안전하다.</p>
+<div class="table-scroll"><table>
+<tbody><tr data-head="1">
+<td>확인 항목</td>
+<td>입문자가 볼 것</td>
+</tr>
+<tr>
+<td>모델 성격</td>
+<td>대화·지시용 <strong>Instruct/Chat 모델</strong>인지, 추가 학습용 Base 모델인지</td>
+</tr>
+<tr>
+<td>모델 크기</td>
+<td>파라미터 수와 내 GPU VRAM·통합메모리에 들어가는지</td>
+</tr>
+<tr>
+<td>양자화</td>
+<td>Q4_K_M, Q5, Q8 등 파일 크기와 품질의 균형</td>
+</tr>
+<tr>
+<td>문맥·라이선스</td>
+<td>지원 컨텍스트 길이, 상업적 사용 가능 여부와 배포 조건</td>
+</tr>
+</tbody></table></div>
+<p>처음이라면 일반적으로 <strong>Instruct 모델 + Q4_K_M급 양자화</strong>에서 시작하고, 답변 품질이나 문맥 길이가 부족할 때 상위 양자화·큰 모델로 올리는 순서가 시행착오가 적다. 단, 모델마다 권장 양자화와 라이선스가 다르므로 모델 카드의 안내를 우선해야 한다.</p>
+<hr />
+<h2 id="4-메모리-계산법-내-컴퓨터엔-뭐까지-돌아가나">4. 메모리 계산법 — 내 컴퓨터엔 뭐까지 돌아가나</h2>
+<h3 id="4-1-세-가지-메모리-소비처">4-1. 세 가지 메모리 소비처</h3>
+<p>모델을 띄우면 메모리는 세 군데서 소모된다:</p>
+<pre class="mermaid">flowchart TB
+    M["총 필요 메모리"] --&gt; W["① 모델 가중치&lt;br/&gt;파라미터 × 바이트 수"]
+    M --&gt; K["② KV Cache&lt;br/&gt;문맥 길이에 비례해서 증가"]
+    M --&gt; O["③ 오버헤드&lt;br/&gt;연산 버퍼, OS, 실행기 자체"]
+    W --&gt; W1["예: 8B × 0.5바이트(Q4) = ~4.5GB"]
+    K --&gt; K1["긴 대화일수록 커짐 — 6장 참조"]
+    O --&gt; O1["대략 1~3GB 여유 잡기"]</pre><h3 id="4-2-빠른-계산-공식">4-2. 빠른 계산 공식</h3>
+<pre data-lang="plaintext"><code>모델 가중치(GB) ≈ 파라미터(B) × 양자화당 바이트
+  - FP16 (16bit): B × 2      예) 8B → 16GB
+  - Q8    (8bit):  B × 1      예) 8B → 8GB
+  - Q4    (4bit):  B × 0.5    예) 8B → 4.5GB (실측 보정 포함)
+
+총 필요 ≈ 모델 가중치 + KV Cache + 1~3GB
+</code></pre><h3 id="4-3-치트시트-q4-기준">4-3. 치트시트 (Q4 기준)</h3>
+<div class="table-scroll"><table>
+<tbody><tr data-head="1">
+<td>내 GPU VRAM</td>
+<td>추천 모델 크기</td>
+</tr>
+<tr>
+<td>8GB</td>
+<td>7~9B</td>
+</tr>
+<tr>
+<td>12GB</td>
+<td>14B</td>
+</tr>
+<tr>
+<td>16GB</td>
+<td>14B (넉넉한 문맥) 또는 27~30B 타이트하게</td>
+</tr>
+<tr>
+<td>24GB</td>
+<td>32B, 또는 70B를 RAM과 나눠 쓰기</td>
+</tr>
+<tr>
+<td>48GB+</td>
+<td>70B 통째로</td>
+</tr>
+<tr>
+<td>Mac 64~128GB 통합메모리</td>
+<td>70B~120B급</td>
+</tr>
+</tbody></table></div>
+<p>모델이 VRAM에 안 들어가면? → <strong>CPU 오프로딩</strong>(레이어 일부를 RAM에)으로 돌릴 수는 있지만 느려진다.</p>
+<hr />
+<h2 id="5-양자화-quantization-모델을-압축하는-마법">5. 양자화(Quantization) — 모델을 압축하는 마법</h2>
+<h3 id="5-1-왜-필요한가">5-1. 왜 필요한가</h3>
+<p>원본 모델은 파라미터 하나당 16bit(FP16)로 저장돼 있다. 70B 모델이면 140GB — 아무도 집에 안 갖고 있다. <strong>양자화는 파라미터 하나를 담는 bit 수를 줄여서(16bit → 8bit → 4bit...) 파일 크기를 압축하는 기술</strong>이다.</p>
+<p>정밀도가 떨어지니 품질도 조금 떨어지지만, 4bit 수준의 잘 만든 양자화는 체감 품질 손실이 작을 수 있다. 품질 손실을 일정 부분 감수하고 모델 크기를 크게 줄이는 것이 로컬 LLM 생태계의 핵심이다.</p>
+<h3 id="5-2-gguf-양자화-등급-읽는-법">5-2. GGUF 양자화 등급 읽는 법</h3>
+<p>llama.cpp 생태계의 표준 포맷인 <strong>GGUF</strong> 파일 이름에는 양자화 등급이 붙는다:</p>
+<div class="table-scroll"><table>
+<tbody><tr data-head="1">
+<td>등급</td>
+<td>bit 수</td>
+<td>8B 모델 크기</td>
+<td>품질</td>
+<td>비고</td>
+</tr>
+<tr>
+<td>FP16</td>
+<td>16</td>
+<td>~16GB</td>
+<td>원본</td>
+<td>압축 안 함</td>
+</tr>
+<tr>
+<td>Q8_0</td>
+<td>8</td>
+<td>~8.5GB</td>
+<td>거의 원본</td>
+<td>검증용</td>
+</tr>
+<tr>
+<td><strong>Q6_K</strong></td>
+<td>6.6</td>
+<td>~6.6GB</td>
+<td>매우 우수</td>
+<td>크기 여유 있으면 최선</td>
+</tr>
+<tr>
+<td><strong>Q5_K_M</strong></td>
+<td>5.5</td>
+<td>~5.7GB</td>
+<td>우수</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Q4_K_M</strong></td>
+<td>4.8</td>
+<td>~4.9GB</td>
+<td>좋음 ⭐</td>
+<td><strong>가장 인기, 기본 선택지</strong></td>
+</tr>
+<tr>
+<td>Q4_K_S</td>
+<td>4.5</td>
+<td>~4.5GB</td>
+<td>약간 낮음</td>
+<td></td>
+</tr>
+<tr>
+<td>Q3_K_M</td>
+<td>3.9</td>
+<td>~3.8GB</td>
+<td>저하 시작</td>
+<td>7B 이상에서만</td>
+</tr>
+<tr>
+<td>Q2_K</td>
+<td>3.4</td>
+<td>~3.4GB</td>
+<td>명백한 저하</td>
+<td>최후의 수단</td>
+</tr>
+</tbody></table></div>
+<p>이름 해석: <code>Q{bit수}</code> + <code>_K</code>(개선된 k-quant 방식) + <code>_M/_S</code>(medium/small — 혼합 정밀도의 비율). <code>IQ</code> 접두사는 더 공격적인 importance-matrix 양자화다.</p>
+<p><strong>선택 경험칙</strong>: 가능하면 <strong>Q4_K_M 이상</strong>. 모델 크기가 작아질수록 양자화 손실이 커지므로, 7B 모델을 Q2로 눌러 쓰는 것보다 14B를 Q4로 쓰는 게 대부분 낫다.</p>
+<pre class="mermaid">flowchart LR
+    A["원본 FP16&lt;br/&gt;140GB (70B)"] -- "Q8: 품질 유지, 절반" --&gt; B["~70GB"]
+    B -- "Q4_K_M: 체감 손실 작음, 1/3" --&gt; C["~42GB"]
+    C -- "Q2: 눈에 보이는 열화" --&gt; D["~25GB"]
+    style C fill:#2d6a4f,color:#fff</pre><h3 id="5-3-다른-포맷들-짧게">5-3. 다른 포맷들 (짧게)</h3>
+<ul>
+<li><strong>GGUF</strong>: llama.cpp 계열 표준. CPU/GPU 하이브리드·mmap 강점. 개인 유저 기본값.</li>
+<li><strong>GPTQ/AWQ/EXL2</strong>: GPU 전용(vLLM, ExLlama 계열). 서빙 특화.</li>
+<li><strong>MLX</strong>: Apple Silicon 전용. 맥 유저라면 이것.</li>
+<li><strong>MXFP4/NVFP4</strong>: 최신 4bit 부동소수점 포맷. DeepSeek-V4-Flash 등 신형 모델이 네이티브로 채택.</li>
+</ul>
+<hr />
+<h2 id="6-kv-cache-문맥을-기억하는-숨겨진-메모리">6. KV Cache — 문맥을 기억하는 숨겨진 메모리</h2>
+<h3 id="6-1-원리-같은-계산을-두-번-하지-않는-법">6-1. 원리: 같은 계산을 두 번 하지 않는 법</h3>
+<p>Transformer가 새 토큰을 처리할 때는 앞의 모든 토큰과의 관계(attention)를 계산한다. 매번 이전 토큰들을 재계산하면 낭비가 심하니, <strong>각 토큰의 Key/Value 중간 결과를 저장해두고 재사용</strong>한다. 이 저장소가 <strong>KV Cache</strong>다.</p>
+<p>덕분에 생성 속도가 빨라지는 대신, <strong>문맥이 길어질수록 KV Cache가 계속 불어난다.</strong> 이것이 "긴 문맥 = 많은 메모리"의 정체다.</p>
+<pre class="mermaid">xychart-beta
+    title "문맥 길이에 따른 KV Cache 증가 (예시: 8B 모델)"
+    x-axis [ "2K", "8K", "32K", "128K" ]
+    y-axis "KV Cache (GB)" 0 --&gt; 16
+    bar [0.5, 2, 8, 16]</pre><p><em>(차트가 안 보이면: 2K 문맥 ≈ 0.5GB, 8K ≈ 2GB, 32K ≈ 8GB, 128K ≈ 16GB 수준으로 선형 증가)</em></p>
+<h3 id="6-2-크기-계산">6-2. 크기 계산</h3>
+<pre data-lang="plaintext"><code>KV Cache(바이트) ≈ 2(K,V) × 레이어 수 × 헤드 수 × 헤더 차원 × 정밀도 바이트 × 토큰 수
+</code></pre><p>외울 필요는 없다. 감각만 잡자:</p>
+<ul>
+<li>8B 모델 + 8K 문맥 → KV Cache 약 1~2GB</li>
+<li>같은 모델 + 128K 문맥 → 수십 GB. <strong>모델 가중치만큼 커질 수 있다</strong></li>
+</ul>
+<h3 id="6-3-실무-함의">6-3. 실무 함의</h3>
+<ol>
+<li><strong>문맥 길이는 공짜가 아니다</strong> — 모델 카드의 "128K 지원"과 "내 GPU에서 128K가 돈다"는 다른 이야기.</li>
+<li>문맥이 VRAM을 밀어내면 모델 일부가 RAM으로 밀려나 <strong>갑자기 느려진다</strong> ("OOM 직전 현상").</li>
+<li>긴 문맥이 필요 없는 작업(짧은 요약 등)이라면 문맥을 줄여서 여유를 확보하는 게 성능에 유리.</li>
+<li>서버 운영 관점에서는 KV Cache를 CPU RAM·SSD로 밀어내는 <strong>KV 오프로딩</strong>(vLLM LMCache 등)이 핫한 주제다.</li>
+</ol>
+<hr />
+<h2 id="7-하드웨어-기초-vram-ram-그리고-대역폭">7. 하드웨어 기초 — VRAM, RAM, 그리고 대역폭</h2>
+<h3 id="7-1-세-가지-메모리의-역할">7-1. 세 가지 메모리의 역할</h3>
+<pre class="mermaid">flowchart TB
+    subgraph GPU["GPU"]
+        VRAM["VRAM (HBM/GDDR)&lt;br/&gt;초고속 · 소용량 · 비쌈&lt;br/&gt;RTX 4090: 24GB, ~1000GB/s"]
+    end
+    subgraph PC["PC 본체"]
+        RAM["시스템 RAM (DDR5)&lt;br/&gt;중속 · 대용량 · 저렴&lt;br/&gt;듀얼채널: 64~192GB, ~90GB/s"]
+        SSD["NVMe SSD&lt;br/&gt;저속 · 초대용량&lt;br/&gt;모델 파일 보관소"]
+    end
+    SSD -- "모델 로딩 (1회)" --&gt; RAM
+    RAM -- "오프로딩된 레이어/KV" --&gt; VRAM
+    VRAM -- "실제 연산의 주 무대" --&gt; OUT["생성되는 토큰"]</pre><h3 id="7-2-기억할-것은-딱-두-가지">7-2. 기억할 것은 딱 두 가지</h3>
+<ol>
+<li><strong>용량(VRAM 크기)</strong> = 어떤 모델이 "들어가나"를 결정</li>
+<li><strong>대역폭(VRAM 속도)</strong> = 얼마나 "빠르게 나오나"를 결정</li>
+</ol>
+<p>Decode는 메모리 대역폭 바운드이므로(2장), 같은 24GB라도 대역폭 1000GB/s짜리 RTX 4090과 256GB/s짜리 APU의 tok/s는 크게 다르다.</p>
+<h3 id="7-3-플랫폼별-특성-요약">7-3. 플랫폼별 특성 요약</h3>
+<div class="table-scroll"><table>
+<tbody><tr data-head="1">
+<td>플랫폼</td>
+<td>강점</td>
+<td>약점</td>
+</tr>
+<tr>
+<td>NVIDIA GeForce</td>
+<td>CUDA 생태계, 호환성 최고, VRAM 옵션 다양</td>
+<td>24GB 이상은 가격 급등</td>
+</tr>
+<tr>
+<td>Apple Silicon (M 시리즈)</td>
+<td>통합메모리로 64~128GB를 GPU가 직접 사용, MLX 성숙</td>
+<td>macOS 종속, 업그레이드 불가</td>
+</tr>
+<tr>
+<td>AMD Strix Halo 등 APU</td>
+<td>128GB 통합메모리를 $2천대에</td>
+<td>대역폭 낮음(256GB/s), ROCm 미숙</td>
+</tr>
+<tr>
+<td>CPU만 (RAM)</td>
+<td>진입장벽 0</td>
+<td>1~10 t/s, 대형 모델은 사실상 불가</td>
+</tr>
+<tr>
+<td>서버 GPU (A100/H100 등)</td>
+<td>80GB+, 대역폭 폭발</td>
+<td>가격이 감당 불가</td>
+</tr>
+</tbody></table></div>
+<p>심화 주제: VRAM이 부족할 때 RAM을 활용하는 오프로딩·MoE 하이브리드·CXL 같은 기법들은 별도의 심화 학습 주제다.</p>
+<hr />
+<h2 id="8-실행-도구-생태계-무엇으로-돌릴까">8. 실행 도구 생태계 — 무엇으로 돌릴까</h2>
+<h3 id="8-1-도구-지도">8-1. 도구 지도</h3>
+<pre class="mermaid">flowchart TB
+    subgraph LLAMA["llama.cpp 계열"]
+        CORE["llama.cpp&lt;br/&gt;C++ 추론 엔진"] --&gt; OLLAMA["Ollama&lt;br/&gt;가장 쉬운 래퍼&lt;br/&gt;'ollama run 모델명' 한 줄"]
+        CORE --&gt; LMSTUDIO["LM Studio&lt;br/&gt;GUI 중심, 비개발자용"]
+        CORE --&gt; LMCUSTOM["직접 CLI 사용&lt;br/&gt;최대 제어권"]
+    end
+    subgraph SERVING["서버·다중 사용자 계열"]
+        VLLM["vLLM / SGLang&lt;br/&gt;서버·동시사용자·throughput 특화&lt;br/&gt;주로 HF 포맷"]
+    end
+    subgraph APPLE["Apple Silicon 계열"]
+        MLX["MLX&lt;br/&gt;Apple Silicon 전용"]
+    end
+    subgraph MOE["대형 MoE 심화 계열"]
+        KT["KTransformers / FreeToken&lt;br/&gt;MoE 하이브리드 특화"]
+    end</pre><h3 id="8-2-한-줄-요약">8-2. 한 줄 요약</h3>
+<div class="table-scroll"><table>
+<tbody><tr data-head="1">
+<td>도구</td>
+<td>이럴 때</td>
+</tr>
+<tr>
+<td><strong>Ollama</strong></td>
+<td>5분 안에 첫 모델. 개인용 기본값</td>
+</tr>
+<tr>
+<td><strong>LM Studio</strong></td>
+<td>GUI/챗창이 필요할 때. 모델 검색·다운로드 내장</td>
+</tr>
+<tr>
+<td><strong>llama.cpp 직접</strong></td>
+<td>세밀한 튜닝(<code>-ngl</code>, 컨텍스트, 스레드)을 할 줄 알 때</td>
+</tr>
+<tr>
+<td><strong>vLLM</strong></td>
+<td>여러 사람이 쓰는 API 서버. 배칭 처리량 압도적</td>
+</tr>
+<tr>
+<td><strong>MLX/LM Studio(MLX)</strong></td>
+<td>Mac 유저</td>
+</tr>
+<tr>
+<td><strong>KTransformers, FreeToken</strong></td>
+<td>200B+ MoE 모델을 개인 하드웨어로</td>
+</tr>
+</tbody></table></div>
+<h3 id="8-3-첫-실행-예시-ollama">8-3. 첫 실행 예시 (Ollama)</h3>
+<pre data-lang="bash"><code>ollama run qwen3:8b     <span class="hljs-comment"># 다운로드 + 대화 시작, 끝</span>
+<span class="hljs-comment"># OpenAI 호환 API도 자동으로 localhost:11434에 뜬다</span>
+</code></pre><h3 id="8-4-첫-실행-10분-코스">8-4. 첫 실행 10분 코스</h3>
+<p>처음에는 모델을 여러 개 비교하기보다 하나를 끝까지 실행해 보는 것이 좋다. Ollama를 기준으로 하면 순서는 다음과 같다.</p>
+<pre data-lang="bash"><code><span class="hljs-comment"># 1) 모델 다운로드와 대화 시작</span>
+ollama run qwen3:8b
+
+<span class="hljs-comment"># 2) 설치된 모델과 현재 메모리에 올라간 모델 확인</span>
+ollama list
+ollama ps
+
+<span class="hljs-comment"># 3) 로컬 API가 응답하는지 확인</span>
+curl http://localhost:11434/api/generate \
+  -H <span class="hljs-string">'Content-Type: application/json'</span> \
+  -d <span class="hljs-string">'{"model":"qwen3:8b","prompt":"로컬 LLM을 한 문장으로 설명해줘","stream":false}'</span>
+</code></pre><p><code>ollama run</code>은 모델이 없으면 먼저 다운로드하고, 이후 대화형 실행을 시작한다. GUI가 편하다면 LM Studio에서 같은 방식으로 모델을 내려받은 뒤 로컬 서버를 시작하면 된다. 첫 테스트에서는 답변 품질, 첫 토큰까지 걸린 시간, 생성 속도, 메모리 사용량을 함께 기록하면 다음 모델을 고르기 쉬워진다.</p>
+<blockquote>
+<p><strong>보안 주의</strong>: 로컬 API는 보통 기본 인증 없이 동작한다. <code>localhost</code>에서만 사용할 때는 괜찮지만, 공유기·인터넷에 포트를 공개하면 누구나 모델을 호출하거나 데이터를 보낼 수 있다. 외부 공개가 필요하다면 인증·방화벽·리버스 프록시를 별도로 구성하자.</p>
+</blockquote>
+<hr />
+<h2 id="9-실전-선택-가이드-상황별-조합표">9. 실전 선택 가이드 — 상황별 조합표</h2>
+<div class="table-scroll"><table>
+<tbody><tr data-head="1">
+<td>나의 상황</td>
+<td>추천 조합</td>
+</tr>
+<tr>
+<td>"그냥 첨 써보고 싶다" (GPU 있음)</td>
+<td>Ollama + 8B Q4</td>
+</tr>
+<tr>
+<td>맥북 유저</td>
+<td>LM Studio 또는 Ollama + MLX, 통합메모리 크기에 맞는 모델</td>
+</tr>
+<tr>
+<td>코딩 에이전트(Claude Code류)를 로컬로</td>
+<td>llama.cpp/Ollama + 코딩특화 모델, VRAM 넉넉하면 30B급</td>
+</tr>
+<tr>
+<td>문서 100개 야간 배치 요약</td>
+<td>vLLM + 중형 모델 (처리량 우선)</td>
+</tr>
+<tr>
+<td>70B 이상을 돌리고 싶다</td>
+<td>24GB GPU + 64GB RAM + llama.cpp <code>-ngl</code>, 또는 통합메모리 Mac</td>
+</tr>
+<tr>
+<td>프론티어급 오픈 MoE</td>
+<td>RAM 대박(382GB+) + KTransformers/FreeToken</td>
+</tr>
+<tr>
+<td>프라이버시가 생명</td>
+<td>전부 로컬. 에어갭 환경 + 소형 모델이라도</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="10-자주-겪는-문제와-해결">10. 자주 겪는 문제와 해결</h2>
+<div class="table-scroll"><table>
+<tbody><tr data-head="1">
+<td>증상</td>
+<td>원인</td>
+<td>해결</td>
+</tr>
+<tr>
+<td>응답이 너무 느리다</td>
+<td>모델이 VRAM 초과로 RAM에 걸침</td>
+<td>더 작은 양자화(Q4→Q3 아닌 더 작은 모델), 문맥 길이 축소</td>
+</tr>
+<tr>
+<td><code>out of memory</code> 에러</td>
+<td>VRAM/RAM 부족</td>
+<td>Q4_K_M 이하로, 문맥 <code>-c</code> 값 줄이기</td>
+</tr>
+<tr>
+<td>답변이 이상하게 깨진다</td>
+<td>양자화 과다(Q2/Q3), 템플릿 불일치</td>
+<td>Q4_K_M 이상 사용, 모델 전용 프롬프트 템플릿 확인</td>
+</tr>
+<tr>
+<td>문맥을 금방 잊는다</td>
+<td>컨텍스트 길이 설정이 작음</td>
+<td>실행기 설정에서 컨텍스트 확대 (메모리 희생)</td>
+</tr>
+<tr>
+<td>GPU를 안 쓰는 것 같다</td>
+<td>드라이버/백엔드 미설정</td>
+<td><code>nvidia-smi</code>로 점유율 확인, 백엔드(CUDA/Metal/Vulkan) 지정</td>
+</tr>
+<tr>
+<td>첫 응답만 몹시 느리다</td>
+<td>모델 로딩 중 (정상)</td>
+<td>로딩은 1회. 상주 설정(keep_alive) 활용</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="11-용어-사전-치트시트">11. 용어 사전 (치트시트)</h2>
+<div class="table-scroll"><table>
+<tbody><tr data-head="1">
+<td>용어</td>
+<td>한 줄 정의</td>
+</tr>
+<tr>
+<td><strong>토큰</strong></td>
+<td>LLM의 글자 단위. 대략 단어 조각 하나</td>
+</tr>
+<tr>
+<td><strong>tok/s</strong></td>
+<td>초당 생성 토큰 수. 10 이상이면 쾌적</td>
+</tr>
+<tr>
+<td><strong>파라미터 (7B 등)</strong></td>
+<td>모델이 학습한 값의 개수 = 모델의 '뇌 용량'</td>
+</tr>
+<tr>
+<td><strong>FP16</strong></td>
+<td>파라미터당 16bit 원본 정밀도</td>
+</tr>
+<tr>
+<td><strong>양자화</strong></td>
+<td>파라미터 bit 수를 줄여 압축 (품질 약간↓, 크기 大幅↓)</td>
+</tr>
+<tr>
+<td><strong>GGUF</strong></td>
+<td>llama.cpp 계열 표준 모델 파일 포맷</td>
+</tr>
+<tr>
+<td><strong>Q4_K_M</strong></td>
+<td>가장 인기 있는 4bit급 양자화 등급</td>
+</tr>
+<tr>
+<td><strong>KV Cache</strong></td>
+<td>처리한 문맥의 중간 결과 저장소. 문맥이 길어지면 메모리를 잡아먹음</td>
+</tr>
+<tr>
+<td><strong>컨텍스트 길이</strong></td>
+<td>모델이 한 번에 기억할 수 있는 토큰 수</td>
+</tr>
+<tr>
+<td><strong>TTFT</strong></td>
+<td>첫 토큰까지의 대기 시간</td>
+</tr>
+<tr>
+<td><strong>Prefill / Decode</strong></td>
+<td>입력 일괄처리 단계 / 한 토큰씩 생성 단계</td>
+</tr>
+<tr>
+<td><strong>VRAM</strong></td>
+<td>GPU 전용 초고속 메모리. 용량=무엇이 들어가나, 대역폭=얼마나 빠르나</td>
+</tr>
+<tr>
+<td><strong>오프로딩</strong></td>
+<td>VRAM에 안 들어가는 부분을 RAM(SSD)으로 밀어내는 것</td>
+</tr>
+<tr>
+<td><strong>MoE</strong></td>
+<td>전문가 네트워크 여러 개 중 일부만 활성화하는 구조. 용량↑ 연산↓</td>
+</tr>
+<tr>
+<td><strong>mmap</strong></td>
+<td>모델 파일을 복사 없이 메모리에 직접 매핑하는 로딩 방식</td>
+</tr>
+<tr>
+<td><strong>Ollama / llama.cpp</strong></td>
+<td>가장 대중적인 실행기 / 그 밑의 엔진</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="마치며-다음-단계">마치며 — 다음 단계</h2>
+<p>이 글의 핵심 세 줄 요약:</p>
+<ol>
+<li><strong>로컬 LLM = 모델 파일 + 메모리 + 대역폭의 게임이다.</strong> 크기 계산법(4장)만 익혀도 하드웨어에 맞는 모델을 바로 고를 수 있다.</li>
+<li><strong>양자화는 일정한 품질 손실을 감수해 크기를 1/3~1/4 수준으로 줄이는 필수 기술.</strong> 기본값은 Q4_K_M.</li>
+<li><strong>문맥은 공짜가 아니다.</strong> KV Cache가 불어나는 속도를 이해하면 "왜 긴 대화에서 갑자기 느려지는지"가 설명된다.</li>
+</ol>
+<p>더 깊게 파고 싶다면 키워드로 검색해볼 만한 주제들: <strong>CPU/GPU 오프로딩</strong>, <strong>KV 캐시 오프로딩(LMCache)</strong>, <strong>KTransformers</strong>, <strong>FreeToken</strong>, <strong>유니파이드 메모리(Apple MLX, AMD Strix Halo)</strong>, <strong>CXL 메모리 티어링</strong>.</p>
+
+<p data-ke-size="size14" class="post-origin">최초 작성: 2026-08-26 · 최종 수정: 2026-08-31 · blog.leneu.cloud에서 옮김</p>

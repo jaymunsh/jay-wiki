@@ -26,11 +26,11 @@ describe('blogPostHref', () => {
 
 describe('blogAbsoluteUrl', () => {
   it('블로그 오리진을 앞에 붙인다', () => {
-    expect(blogAbsoluteUrl('/6/slug')).toBe('https://blog.leneu.cloud/6/slug');
+    expect(blogAbsoluteUrl('/6/slug')).toBe('https://blog.leneu.store/6/slug');
   });
 
   it('오리진 끝의 슬래시가 겹치지 않는다', () => {
-    expect(blogAbsoluteUrl('/')).toBe('https://blog.leneu.cloud/');
+    expect(blogAbsoluteUrl('/')).toBe('https://blog.leneu.store/');
   });
 });
 

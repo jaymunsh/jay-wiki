@@ -1,0 +1,54 @@
+{
+  "title": "Quantinue-Wiki: 형식도 내용도 제각각인 팀 문서를 AI 하네스로 자동 정리했다",
+  "category": "팀 프로젝트",
+  "tistory_category": "프로젝트",
+  "tags": [
+    "ai-workflow",
+    "claude-code",
+    "documentation",
+    "github-actions",
+    "llm",
+    "mkdocs",
+    "python",
+    "ssot",
+    "team-project"
+  ],
+  "summary": "팀원 다섯이 각자 다른 AI로 만든 설계 문서가 형식도 내용도 어긋나기 시작했다. 작성 습관을 바꾸는 대신 원본을 그대로 두고, AI 하네스가 주장 단위로 대조하고 정적 점검기가 산출물을 검사하는 파이프라인을 만들었다. 결정 16건과 회의록 8편이 그렇게 쌓였다.",
+  "old_id": 34,
+  "slug": "quantinue-wiki-ai-doc-distillation",
+  "old_url": "https://blog.leneu.cloud/34/quantinue-wiki-ai-doc-distillation",
+  "published_at": "2026-08-26T22:20:13+09:00",
+  "updated_at": "2026-08-29T12:37:34+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/projects/quantinue-wiki-ai-doc-distillation/wiki-home.webp",
+      "alt": "DocStill로 관리한 Quantinue 팀 위키의 첫 화면"
+    },
+    {
+      "n": 2,
+      "file": "images/2.webp",
+      "source": "web/public/assets/projects/quantinue-wiki-ai-doc-distillation/design-principles.webp",
+      "alt": "DocStill 설계 원칙 여섯 가지와 각각이 코드에서 어떻게 보장되는지"
+    },
+    {
+      "n": 3,
+      "file": "images/3.webp",
+      "source": "web/public/assets/projects/quantinue-wiki-ai-doc-distillation/ai-recommendation.webp",
+      "alt": "AI가 뽑은 제안 하나. 문서가 난잡해지는 원인을 세 단계로 접는 안"
+    },
+    {
+      "n": 4,
+      "file": "images/4.webp",
+      "source": "web/public/assets/projects/quantinue-wiki-ai-doc-distillation/job-pipeline-page.webp",
+      "alt": "AI가 코드를 참조해 정리한 JOB 14종 문서"
+    }
+  ],
+  "cover": "web/public/assets/projects/quantinue-wiki-ai-doc-distillation/wiki-home.webp",
+  "old_links": [
+    2,
+    2
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/34"
+}
