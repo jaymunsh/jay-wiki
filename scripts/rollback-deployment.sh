@@ -48,7 +48,7 @@ for entry in "${targets[@]}"; do
 done
 
 echo "=== rollback: public smoke ==="
-SITE_ORIGIN="${SITE_ORIGIN:-https://portfolio.leneu.cloud}"
+SITE_ORIGIN="${SITE_ORIGIN:-https://portfolio.leneu.store}"
 curl -fsS "${SITE_ORIGIN}" >/dev/null
 curl -fsS "${SITE_ORIGIN}/api/bff/board/posts?page=0&size=1" >/dev/null
 echo "rollback verified: ${SITE_ORIGIN} responds"

@@ -20,10 +20,10 @@ def main():
     opener = urllib.request.build_opener(NoRedirect)
     failed = False
     checks = [(f"https://{host}{path}", method, "closed-route")
-              for host in ("portfolio.leneu.cloud", "blog.leneu.cloud")
+              for host in ("portfolio.leneu.store", "blog.leneu.store")
               for path, method in (("/sync", "GET"), ("/api/sync", "POST"),
                                    ("/actuator/env", "GET"), ("/internal/content-sync/blog-posts", "GET"))]
-    checks.append(("https://ssh.leneu.cloud", "GET", "access-gateway"))
+    checks.append(("https://ssh.leneu.store", "GET", "access-gateway"))
     for url, method, kind in checks:
         request = urllib.request.Request(url, data=b"{}" if method == "POST" else None,
                                          method=method, headers={"Content-Type": "application/json"})
