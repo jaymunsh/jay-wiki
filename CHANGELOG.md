@@ -2,6 +2,14 @@
 
 Korean: [CHANGELOG.ko.md](CHANGELOG.ko.md)
 
+## Operations — 2026-12-17
+
+No app image changes, so web and omok versions stay at 0.2.0 and 1.1.0.
+
+### Changed
+- Rollback smoke (`rollback-deployment.sh`) and the public security boundary check now hit leneu.store, including `ssh.leneu.store` for the Access gateway.
+- Alertmanager Telegram links open grafana.leneu.store.
+
 ## web 0.2.0 · omok 1.1.0 — 2026-12-17
 
 leneu.cloud expires on 2027-01-02. Until then the site answers on both domains; leneu.store is canonical.

@@ -2,6 +2,14 @@
 
 English: [CHANGELOG.md](CHANGELOG.md)
 
+## 운영 — 2026-12-17
+
+앱 이미지는 바뀌지 않아서 web 0.2.0, omok 1.1.0을 그대로 둡니다.
+
+### 변경
+- 롤백 smoke(`rollback-deployment.sh`)와 공개 보안 경계 점검이 leneu.store를 확인합니다. Access 게이트웨이 점검도 `ssh.leneu.store`로 옮겼습니다.
+- Alertmanager 텔레그램 알림의 링크가 grafana.leneu.store를 엽니다.
+
 ## web 0.2.0 · omok 1.1.0 — 2026-12-17
 
 leneu.cloud는 2027-01-02에 만료됩니다. 그때까지는 두 도메인으로 모두 열고, 정본 주소는 leneu.store입니다.
