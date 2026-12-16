@@ -6,6 +6,9 @@ English: [CHANGELOG.md](CHANGELOG.md)
 
 앱 이미지는 바뀌지 않아서 web 0.2.0, omok 1.1.0을 그대로 둡니다.
 
+### 보안
+- web(개발 전용): vitest가 쓰는 vite를 8.3.5에서 8.4.4로 올렸습니다(GHSA-p4f5-76q4-ffq7, critical). 운영 이미지에는 영향이 없습니다.
+
 ### 변경
 - 롤백 smoke(`rollback-deployment.sh`)와 공개 보안 경계 점검이 leneu.store를 확인합니다. Access 게이트웨이 점검도 `ssh.leneu.store`로 옮겼습니다.
 - Alertmanager 텔레그램 알림의 링크가 grafana.leneu.store를 엽니다.

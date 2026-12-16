@@ -6,6 +6,9 @@ Korean: [CHANGELOG.ko.md](CHANGELOG.ko.md)
 
 No app image changes, so web and omok versions stay at 0.2.0 and 1.1.0.
 
+### Security
+- web (dev only): vite 8.3.5 → 8.4.4 for GHSA-p4f5-76q4-ffq7 (critical), pulled in by vitest. Runtime images are unaffected.
+
 ### Changed
 - Rollback smoke (`rollback-deployment.sh`) and the public security boundary check now hit leneu.store, including `ssh.leneu.store` for the Access gateway.
 - Alertmanager Telegram links open grafana.leneu.store.
