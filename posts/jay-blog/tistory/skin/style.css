@@ -220,6 +220,13 @@ code, pre { font-family: var(--mono); font-size: var(--fs-sm); }
   border: 1px solid var(--border); overflow: hidden; background: var(--bg-0);
 }
 .blog-pop .th img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* 최근 댓글: 인기 글과 같은 결, 썸네일 없이 댓글 한 줄 + 쓴 사람 · 날짜. 댓글이 없으면 칸째 숨긴다 */
+.blog-rcmt .t > span { display: block; -webkit-line-clamp: unset; white-space: nowrap; text-overflow: ellipsis; }
+.blog-rcmt:not(:has(li)) { display: none; }
+/* 탈퇴한 사람은 이름이 비어 온다. 점은 이름이 있을 때만 붙인다 */
+.blog-rcmt .n:not(:empty)::after { content: ' · '; }
+/* 개수는 블로그 설정(꾸미기 → 사이드바 / 기본 설정)을 따른다. 설정이 3보다 커도 3개만 보인다 */
+.blog-rcmt li:nth-child(n+4) { display: none; }
 
 .blog-taglist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .blog-taglist a {
@@ -729,6 +736,8 @@ a.blog-pager-num:hover, a.blog-pager-step:hover { background: var(--bg-2); color
   padding-bottom: 8px; border-bottom: 1px solid var(--border);
 }
 .blog-art-body.prose h3 { font-size: var(--fs-lg); font-weight: 700; color: var(--text); }
+/* 티스토리 본문 CSS의 #tt-body-page h2[data-ke-size]{font-weight:normal} 이 ID 선택자로 위 굵기를 이긴다 */
+#tt-body-page .blog-art-body.prose h2, #tt-body-page .blog-art-body.prose h3, #tt-body-page .blog-art-body.prose h4 { font-weight: 700; }
 .blog-art-body.prose p, .blog-art-body.prose ul, .blog-art-body.prose ol { color: var(--text-dim); word-break: keep-all; }
 .blog-art-body.prose a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .blog-art-body.prose strong { color: var(--text); font-weight: 700; }
@@ -1261,3 +1270,12 @@ body:not(#_) :is(.container_postbtn, .container_postbtn *, [class^="layer_"], [c
   button, input, textarea, select) {
   font-family: var(--font) !important;
 }
+
+
+/* 2026-12-16 작업물·소개 링크: 카드 대신 카테고리 목록처럼(오너 선택 A안, 구름 아이콘 뺌) */
+.blog-works-card { background: none; border: 0; border-radius: 0; padding: 5px 4px; margin-top: 0; color: var(--text-mute); }
+.blog-works-card:first-of-type { margin-top: 10px; padding-top: 11px; border-top: 1px solid var(--border); }
+.blog-works-card b { font-size: 13px; font-weight: 400; }
+.blog-works-card .wc-arrow { color: var(--text-mute); opacity: .7; font-size: 12px; }
+.blog-works-card:hover, .blog-works-card:hover .wc-arrow { border-color: transparent; color: var(--accent); }
+.blog-works-card:first-of-type:hover { border-top-color: var(--border); }

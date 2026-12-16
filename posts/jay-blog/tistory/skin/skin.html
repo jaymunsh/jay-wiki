@@ -86,7 +86,8 @@
       <section class="blog-rail-sec blog-cattree">
         [##_category_list_##]
         <!-- 작업물 페이지는 카테고리가 아니다. 목록 끝에 작은 카드로 두어 「작업물 모음」으로 구분한다 -->
-        <a class="blog-works-card" href="/pages/works"><b><img class="wc-cloud" src="./images/cloud.png" alt="" width="16" height="12">작업물</b><span class="wc-arrow" aria-hidden="true">→</span></a>
+        <a class="blog-works-card" href="/pages/works"><b>작업물</b><span class="wc-arrow" aria-hidden="true">→</span></a>
+        <a class="blog-works-card" href="/pages/about"><b>소개</b><span class="wc-arrow" aria-hidden="true">→</span></a>
       </section>
 
       <s_sidebar>
@@ -104,6 +105,21 @@
                 </li>
               </s_rctps_popular_rep>
               <script>__thumbs()</script>
+            </ul>
+          </section>
+        </s_sidebar_element>
+        <s_sidebar_element>
+          <!-- 최근 댓글 -->
+          <section class="blog-rail-sec blog-rcmt">
+            <h4>최근 댓글</h4>
+            <ul class="blog-pop">
+              <s_rctrp_rep>
+                <li>
+                  <a href="[##_rctrp_rep_link_##]">
+                    <span class="t"><span>[##_rctrp_rep_desc_##]</span><time><span class="n">[##_rctrp_rep_name_##]</span>[##_rctrp_rep_time_##]</time></span>
+                  </a>
+                </li>
+              </s_rctrp_rep>
             </ul>
           </section>
         </s_sidebar_element>
