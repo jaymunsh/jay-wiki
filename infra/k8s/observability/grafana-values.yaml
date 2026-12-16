@@ -25,6 +25,7 @@ ingress:
   enabled: true
   ingressClassName: traefik
   hosts:
+    - grafana.leneu.store
     - grafana.leneu.cloud
   path: /
   pathType: Prefix
@@ -648,7 +649,7 @@ dashboards:
               "targetBlank": true,
               "title": "Kafka order demo",
               "type": "link",
-              "url": "https://portfolio.leneu.cloud/kafka/order"
+              "url": "https://portfolio.leneu.store/kafka/order"
             }
           ],
           "liveNow": false,

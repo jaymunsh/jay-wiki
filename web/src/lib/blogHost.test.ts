@@ -5,6 +5,7 @@ import { blogRewritePath, isBlogHost } from './blogHost';
 describe('isBlogHost', () => {
   it('blog. 로 시작하면 블로그다', () => {
     expect(isBlogHost('blog.leneu.cloud')).toBe(true);
+    expect(isBlogHost('blog.leneu.store')).toBe(true);
     expect(isBlogHost('blog.localhost:3000')).toBe(true);
   });
 

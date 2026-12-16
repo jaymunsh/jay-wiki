@@ -27,7 +27,7 @@ public record ChatProperties(
             messageRateWindow = Duration.ofMinutes(1);
         }
         if (allowedOriginPatterns == null || allowedOriginPatterns.isEmpty()) {
-            allowedOriginPatterns = List.of("https://portfolio.leneu.cloud", "http://localhost:*");
+            allowedOriginPatterns = List.of("https://portfolio.leneu.store", "https://portfolio.leneu.cloud", "http://localhost:*");
         }
     }
 }

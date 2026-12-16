@@ -52,8 +52,8 @@ export function AdminShell({ children, session, local }: {
   const currentItem = groups.map((group) => group.items.find((item) => selected(visiblePathname, item.href))).find(Boolean);
   const pageLabel = visiblePathname.endsWith('/revisions') ? '편집 이력'
     : visiblePathname.endsWith('/new') ? '글 편집' : currentItem?.label ?? '작업 공간';
-  const publicWiki = local ? 'http://localhost:3000' : 'https://portfolio.leneu.cloud';
-  const publicBlog = local ? 'http://blog.localhost:3000' : 'https://blog.leneu.cloud';
+  const publicWiki = local ? 'http://localhost:3000' : 'https://portfolio.leneu.store';
+  const publicBlog = local ? 'http://blog.localhost:3000' : 'https://blog.leneu.store';
 
   async function logout() {
     await fetch('/api/bff/auth/logout', { method: 'POST' });

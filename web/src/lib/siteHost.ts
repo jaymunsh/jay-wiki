@@ -1,7 +1,9 @@
-const ADMIN_HOSTS = new Set(['admin.localhost', 'admin.leneu.cloud']);
-const BLOG_HOSTS = new Set(['blog.localhost', 'blog.leneu.cloud']);
-const GAME_HOSTS = new Set(['game.localhost', 'game.leneu.cloud']);
-const WIKI_HOSTS = new Set(['localhost', '127.0.0.1', '::1', 'portfolio.leneu.cloud']);
+// leneu.store 가 정본이다. leneu.cloud 는 2027-01-02 만료까지 함께 받는다.
+const PRODUCTION_ADMIN_HOSTS = new Set(['admin.leneu.store', 'admin.leneu.cloud']);
+const ADMIN_HOSTS = new Set(['admin.localhost', ...PRODUCTION_ADMIN_HOSTS]);
+const BLOG_HOSTS = new Set(['blog.localhost', 'blog.leneu.store', 'blog.leneu.cloud']);
+const GAME_HOSTS = new Set(['game.localhost', 'game.leneu.store', 'game.leneu.cloud']);
+const WIKI_HOSTS = new Set(['localhost', '127.0.0.1', '::1', 'portfolio.leneu.store', 'portfolio.leneu.cloud']);
 
 export function hostnameOf(host: string | null | undefined): string {
   if (!host) return '';
@@ -11,7 +13,7 @@ export function hostnameOf(host: string | null | undefined): string {
 }
 
 export const isAdminHost = (host: string | null | undefined) => ADMIN_HOSTS.has(hostnameOf(host));
-export const isProductionAdminHost = (host: string | null | undefined) => hostnameOf(host) === 'admin.leneu.cloud';
+export const isProductionAdminHost = (host: string | null | undefined) => PRODUCTION_ADMIN_HOSTS.has(hostnameOf(host));
 export const isBlogHost = (host: string | null | undefined) => BLOG_HOSTS.has(hostnameOf(host));
 export const isGameHost = (host: string | null | undefined) => GAME_HOSTS.has(hostnameOf(host));
 export const isWikiHost = (host: string | null | undefined) => WIKI_HOSTS.has(hostnameOf(host));
@@ -70,7 +72,9 @@ export function adminOriginFor(host: string | null | undefined, protocol = 'http
   if (['localhost', 'blog.localhost', 'admin.localhost', '127.0.0.1', '::1'].includes(hostname)) {
     return `${protocol}//admin.localhost${port ? `:${port}` : ''}`;
   }
-  return 'https://admin.leneu.cloud';
+  // 옛 도메인으로 들어온 사람은 같은 도메인의 관리자로 보낸다. 쿠키가 host 전용이라
+  // 도메인을 건너뛰면 로그인이 한 번 더 필요하다.
+  return hostname.endsWith('.leneu.cloud') ? 'https://admin.leneu.cloud' : 'https://admin.leneu.store';
 }
 
 export function safeAdminNext(value: string | null | undefined): string {

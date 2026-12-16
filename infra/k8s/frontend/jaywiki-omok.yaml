@@ -57,6 +57,9 @@ spec:
             - name: DATA_DIR
               value: /app/data
             - name: PUBLIC_ORIGIN
+              value: https://game.leneu.store
+            # leneu.cloud expires 2027-01-02; keep accepting its sockets until then.
+            - name: EXTRA_ORIGINS
               value: https://game.leneu.cloud
             - name: PUBLIC_PATH
               value: /omok
@@ -115,6 +118,16 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
+    - host: game.leneu.store
+      http:
+        paths:
+          - path: /omok
+            pathType: Prefix
+            backend:
+              service:
+                name: jaywiki-omok
+                port:
+                  number: 3000
     - host: game.leneu.cloud
       http:
         paths:

@@ -88,7 +88,7 @@ app:
     heartbeat-ttl: ${APP_CHAT_HEARTBEAT_TTL:30s}
     message-rate-limit: ${APP_CHAT_MESSAGE_RATE_LIMIT:30}
     message-rate-window: ${APP_CHAT_MESSAGE_RATE_WINDOW:1m}
-    allowed-origin-patterns: ${APP_CHAT_ALLOWED_ORIGINS:https://portfolio.leneu.cloud,http://localhost:*}
+    allowed-origin-patterns: ${APP_CHAT_ALLOWED_ORIGINS:https://portfolio.leneu.store,https://portfolio.leneu.cloud,http://localhost:*}
   # 결제 이벤트. kafka-demo 와 브로커·컨테이너 팩토리를 공유하지만 토픽은 다르다.
   payment-events:
     topic: ${APP_PAYMENT_EVENTS_TOPIC:jaywiki.payment-events}

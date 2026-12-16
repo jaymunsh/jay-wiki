@@ -5,7 +5,7 @@
 
 /** 블로그 공개 오리진. 빌드 시점에 번들로 인라인된다(NEXT_PUBLIC_). */
 export const BLOG_ORIGIN = (
-  process.env.NEXT_PUBLIC_BLOG_ORIGIN ?? 'https://blog.leneu.cloud'
+  process.env.NEXT_PUBLIC_BLOG_ORIGIN ?? 'https://blog.leneu.store'
 ).replace(/\/+$/, '');
 
 /** 글 주소. 숫자 id 가 정본이고 slug 는 읽기용이다. */

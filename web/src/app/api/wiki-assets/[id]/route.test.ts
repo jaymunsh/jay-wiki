@@ -20,7 +20,7 @@ it('borrows a public production asset for a production-built local preview', asy
   expect(response.status).toBe(200);
   expect(response.headers.get('content-type')).toBe('image/png');
   expect(fetch).toHaveBeenCalledTimes(2);
-  expect(fetch.mock.calls[1][0]).toBe(`https://portfolio.leneu.cloud/api/wiki-assets/${id}`);
+  expect(fetch.mock.calls[1][0]).toBe(`https://portfolio.leneu.store/api/wiki-assets/${id}`);
 });
 
 it('does not borrow assets for an operating public host', async () => {
