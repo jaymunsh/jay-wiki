@@ -1,0 +1,68 @@
+{
+  "title": "Ornith 1.5 35B 오목 개발 Day 2: 계획을 구현으로 옮긴 2시간 27분",
+  "category": "기술 실험",
+  "tistory_category": "개발 실험",
+  "tags": [
+    "agent",
+    "benchmark",
+    "debugging",
+    "gomoku",
+    "local-llm",
+    "omlx",
+    "ornith",
+    "qwen-code",
+    "renju",
+    "tech-lab",
+    "testing",
+    "vanilla-js"
+  ],
+  "summary": "지난 오목 웹앱에 이어 Ornith 1.5 35B와 Qwen Code로 싱글플레이 UI·상태 안정화를 진행한 기록이다. IMPLEMENTATION_PLAN_DAY2.md의 요구사항, 85개 테스트, 브라우저 검증, 잠재적 루프와 Unicode 편집 오류까지 실제 작업 흐름으로 정리했다.",
+  "old_id": 60,
+  "slug": "ornith-gomoku-qwen-code-day2",
+  "old_url": "https://blog.leneu.cloud/60/ornith-gomoku-qwen-code-day2",
+  "published_at": "2026-09-04T15:36:42+09:00",
+  "updated_at": "2026-09-11T08:48:54+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day2/12-board-day1.png",
+      "alt": "Day 1 오목판 비교 컷"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day2/13-board-day2.png",
+      "alt": "Day 2 오목판 비교 컷"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day2/07-potential-loop.png",
+      "alt": "Day 2 세션 마무리에서 Qwen Code가 잠재적 반복을 감지하고 요청을 중단한 화면"
+    },
+    {
+      "n": 4,
+      "file": "images/4.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-experiment/05-root-cause-fixed.png",
+      "alt": "깨진 한글 테스트 이름을 정확한 Unicode 문자열로 교체하고 파일 전체를 다시 검사하는 과정"
+    },
+    {
+      "n": 5,
+      "file": "images/5.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day2/09-day2-qa-complete.png",
+      "alt": "Day 2 수정 후 서버 응답, 85개 테스트 통과, 구문 검사와 Unicode 스캔 결과를 확인한 화면"
+    },
+    {
+      "n": 6,
+      "file": "images/6.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day2/10-day2-final-play.png",
+      "alt": "Day 2 최종 오목 UI에서 수순이 쌓이고 마지막 승리 라인이 표시된 화면"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/ornith-gomoku-qwen-code-day2/12-board-day1.png",
+  "old_links": [
+    59
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/60"
+}

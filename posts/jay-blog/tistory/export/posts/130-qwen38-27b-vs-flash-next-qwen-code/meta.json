@@ -1,0 +1,194 @@
+{
+  "title": "Qwen3.8 27B와 Flash-Next 2.6bpw를 같은 Qwen Code로 5가지 과제에 붙여 봤다",
+  "category": "기술 실험",
+  "tistory_category": "개발 실험",
+  "tags": [
+    "aider-polyglot",
+    "benchmark",
+    "local-llm",
+    "m1-max",
+    "quantization",
+    "qwen",
+    "qwen-code",
+    "qwen3.8",
+    "qwen38-flash-next",
+    "splash",
+    "sushi"
+  ],
+  "summary": "M1 Max 64GB 한 대에서 Qwen3.8-27B(Splash 4비트)와 Qwen3.8 Flash-Next(Sushi 2.6bpw)를 같은 Qwen Code 0.26.1 설정으로 여행 서비스·디자인·게임·Aider Polyglot 과제에 붙였다. 결과물, 시간, 점수, 메모리, 양자화 자료와 하네스에서 걸린 함정까지 전부 기록한다.",
+  "old_id": 130,
+  "slug": "qwen38-27b-vs-flash-next-qwen-code",
+  "old_url": "https://blog.leneu.cloud/130/qwen38-27b-vs-flash-next-qwen-code",
+  "published_at": "2026-10-26T05:42:23+09:00",
+  "updated_at": "2026-10-26T11:44:14+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/cover-b-guide.jpg",
+      "alt": "같은 요청에 같은 디자인 지침서를 줬을 때 두 모델이 만든 랜딩 페이지 첫 화면. 왼쪽이 Splash, 오른쪽이 Sushi"
+    },
+    {
+      "n": 2,
+      "file": "images/2.gif",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/a-splash-realtime.gif",
+      "alt": "Splash가 만든 서비스. 방장(왼쪽)이 붙여 넣은 일정과 게스트(오른쪽)가 남긴 요청·채팅이 몇 초 안에 서로의 화면에 반영된다"
+    },
+    {
+      "n": 3,
+      "file": "images/3.gif",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/a-sushi-realtime.gif",
+      "alt": "Sushi가 만든 서비스. 같은 순서로 조작한 장면"
+    },
+    {
+      "n": 4,
+      "file": "images/4.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/a-splash-desktop.png",
+      "alt": "Splash가 만든 여행 서비스, 1280px 게스트 화면"
+    },
+    {
+      "n": 5,
+      "file": "images/5.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/a-sushi-desktop.png",
+      "alt": "Sushi가 만든 여행 서비스, 1280px 게스트 화면. 왼쪽 여행 문서, 오른쪽 위 요청 목록과 아래 채팅"
+    },
+    {
+      "n": 6,
+      "file": "images/6.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/a-splash-mobile.png",
+      "alt": "Splash 모바일 화면"
+    },
+    {
+      "n": 7,
+      "file": "images/7.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/a-sushi-mobile.png",
+      "alt": "Sushi 모바일 화면"
+    },
+    {
+      "n": 8,
+      "file": "images/8.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/b-splash-desktop-fold.jpg",
+      "alt": "Splash가 만든 랜딩 페이지 첫 화면, 1280px"
+    },
+    {
+      "n": 9,
+      "file": "images/9.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/b-sushi-desktop-fold.jpg",
+      "alt": "Sushi가 만든 랜딩 페이지 첫 화면, 1280px"
+    },
+    {
+      "n": 10,
+      "file": "images/10.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/b-splash-mobile-fold.jpg",
+      "alt": "Splash 모바일 첫 화면"
+    },
+    {
+      "n": 11,
+      "file": "images/11.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/b-sushi-mobile-fold.jpg",
+      "alt": "Sushi 모바일 첫 화면"
+    },
+    {
+      "n": 12,
+      "file": "images/12.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/b-splash-desktop-full.jpg",
+      "alt": "Splash 랜딩 페이지 전체"
+    },
+    {
+      "n": 13,
+      "file": "images/13.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/b-sushi-desktop-full.jpg",
+      "alt": "Sushi 랜딩 페이지 전체"
+    },
+    {
+      "n": 14,
+      "file": "images/14.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/bg-splash-desktop-fold.jpg",
+      "alt": "Splash B′ 첫 화면. 메뉴 없이 사진과 큰 제목 하나로 단순화"
+    },
+    {
+      "n": 15,
+      "file": "images/15.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/bg-sushi-desktop-fold.jpg",
+      "alt": "Sushi B′ 첫 화면. 오른쪽에 세로쓰기 제목"
+    },
+    {
+      "n": 16,
+      "file": "images/16.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/bg-splash-mobile-fold.jpg",
+      "alt": "Splash B′ 모바일"
+    },
+    {
+      "n": 17,
+      "file": "images/17.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/bg-sushi-mobile-fold.jpg",
+      "alt": "Sushi B′ 모바일. 세로 제목이 사진 위에서 갈라짐"
+    },
+    {
+      "n": 18,
+      "file": "images/18.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/bg-splash-desktop-full.jpg",
+      "alt": "Splash B′ 전체"
+    },
+    {
+      "n": 19,
+      "file": "images/19.jpg",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/bg-sushi-desktop-full.jpg",
+      "alt": "Sushi B′ 전체"
+    },
+    {
+      "n": 20,
+      "file": "images/20.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/c-splash-00-title.png",
+      "alt": "Splash BLOOD MOON 타이틀 화면"
+    },
+    {
+      "n": 21,
+      "file": "images/21.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/c-sushi-00-title.png",
+      "alt": "Sushi 5분의 심연 타이틀 화면"
+    },
+    {
+      "n": 22,
+      "file": "images/22.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/c-splash-30s.png",
+      "alt": "Splash 플레이 30초"
+    },
+    {
+      "n": 23,
+      "file": "images/23.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/c-sushi-45s.png",
+      "alt": "Sushi 레벨업 3지선다"
+    },
+    {
+      "n": 24,
+      "file": "images/24.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/c-splash-45s.png",
+      "alt": "Splash 45초"
+    },
+    {
+      "n": 25,
+      "file": "images/25.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/c-splash-60s.png",
+      "alt": "Splash 60초"
+    },
+    {
+      "n": 26,
+      "file": "images/26.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/c-sushi-30s.png",
+      "alt": "Sushi 30초"
+    },
+    {
+      "n": 27,
+      "file": "images/27.png",
+      "source": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/c-sushi-60s.png",
+      "alt": "Sushi 60초"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/qwen38-27b-vs-flash-next-qwen-code/cover-b-guide.jpg",
+  "old_links": [
+    114,
+    111
+  ],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/130"
+}

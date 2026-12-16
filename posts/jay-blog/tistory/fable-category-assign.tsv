@@ -1,0 +1,171 @@
+tistory	55	『Do it! 스프링 AI를 활용한 AI 에이전트 개발 입문』 서평	일상·후기
+tistory	54	[Spring] 라이브러리를 추가했는데, 인식이 안되는 경우?	공부 기록
+tistory	53	[IntellJ] Rebase가 되지 않는 경우 (+ Drop, Edit	도구·환경
+tistory	52	[NAS] 시놀로지 초기화 (feat. DS220+)	도구·환경
+tistory	51	[스프링부트] 환경설정부터 로그인과 CRUD 기능 구현 (2/2)	공부 기록
+tistory	50	[스프링부트] 환경설정부터 로그인과 CRUD 기능 구현 (2/2)	공부 기록
+tistory	49	[스프링부트] 환경설정부터 로그인과 CRUD 기능 구현 (1/2)	공부 기록
+tistory	48	[MacOS] Apple Silicon에 brew로 openjdk 설치하	도구·환경
+tistory	47	[Spring] Could not resolve all files for	공부 기록
+tistory	46	[Windows] WSL2에서 jdk 설치하기 (ubuntu, jdk, 	도구·환경
+tistory	45	[Windows] WSL2 설치 (BIOS, Linux, Ubuntu 2	도구·환경
+tistory	44	OSI 7계층 정리표 ( + TCP/IP, 역할, 대표장비, 프로토콜, 	공부 기록
+tistory	43	[Mac] macOS에서 Windows ALT + TAB 활용하기 (무료	도구·환경
+tistory	42	[Mac] 애플 실리콘 zsh 설치 및 iTerm 설정 ( + d2cod	도구·환경
+tistory	41	[Mac] 애플 실리콘 iTerm2 설치	도구·환경
+tistory	40	[Mac] 애플 실리콘 Homebrew 설치	도구·환경
+tistory	39	네트워크 관리사 2급 필기/실기 시험 정보 및 공부법 정리	공부 기록
+tistory	38	CocoaPods could not find compatible vers	공부 기록
+tistory	37	[NAS] Synology DS220+ 구입기 및 스펙	도구·환경
+tistory	36	[MySQL Workbench] - Error Code: 1175, sa	공부 기록
+tistory	35	[Javascript] 간단한 확인메시지 alert	공부 기록
+tistory	34	Flutter란?	공부 기록
+tistory	32	취업성공패키지_그 후 이야기	일상·후기
+tistory	30	[Eclipse] 이클립스 더 스마트하게 활용하기	도구·환경
+tistory	29	[AWS]란 무엇인가? (클라우드 컴퓨팅, EC2)	공부 기록
+tistory	28	[Mac] Homebrew란? (+ 설치방법)	도구·환경
+tistory	27	[Git] 깃 코드 정리 (Windows 기준)	도구·환경
+tistory	25	[Java] for문을 이용한 * 별 계단식 출력하기	공부 기록
+tistory	24	[백준] Q.2439: 별찍기 (오른쪽 정렬, JAVA 별찍기, 공백넣기	공부 기록
+tistory	23	직업훈련생계비 대부신청(연 1%이자, 취성패)	일상·후기
+tistory	22	[백준] Q.2739: 구구단	공부 기록
+tistory	21	[Java] 자바에서 "(큰따옴표), '(작은따옴표), /(역슬래쉬) 가	공부 기록
+tistory	20	[백준] Q.10171: 고양이	공부 기록
+tistory	19	[백준] Q.10998: A * B, Q.1008 A / B	공부 기록
+tistory	17	[백준] Q.1000: A + B, Q.1001:  A - B (clas	공부 기록
+tistory	16	[Java] 문장 출력하기 (System.out.println("");)	공부 기록
+tistory	15	[Java] Eclipse 설치하기 (jdk-13.0.1, 환경변수 설정	도구·환경
+tistory	13	[jQuery] jQuery란 무엇인가?	공부 기록
+tistory	12	[Javascript] onchange, onclick 함수로 저장된 다	공부 기록
+tistory	10	고시원생활을 시작하며... (feat. 가산디지털단지, 팁?)	일상·후기
+tistory	6	익스플로러 검색 공급자(검색창) 바꾸는 방법 (Internet Explo	도구·환경
+tistory	5	취업성공패키지 2유형, <1단계>에선 무엇을 하는가?	일상·후기
+tistory	1	취업성공패키지를 시작하다 (feat. 몇가지 팁, 3줄요약)	일상·후기
+jayblog	1	Jaycron: 일정·칸반·메모를 한 화면에 모은 로컬 우선 PWA	프로젝트
+jayblog	2	Quantinue: AI 판단과 규칙 기반 통제로 운영한 모의 자동매매 	프로젝트
+jayblog	3	공시톡톡: 4인 팀 RAG 챗봇 MVP에서 통합과 검증을 배운 과정	프로젝트
+jayblog	4	donts3p: 화면은 쉬게 하고 작업은 계속 돌리는 macOS 앱	프로젝트
+jayblog	5	cmux: 터미널 15개를 정리해 준 워크스페이스, 그리고 Ghostty	도구·환경
+jayblog	6	Orca ADE로 밖에서도 코딩 에이전트를 이어간 방법	도구·환경
+jayblog	7	M1 Max Qwen3.6: Ollama와 oMLX 속도 비교	로컬 LLM 실험
+jayblog	8	mding: 네이티브 앱 대신 PWA로 만든 로컬 우선 Markdown 	프로젝트
+jayblog	9	ai-trend-bot: 흩어진 AI 소식을 골라 하루 세 번 보내는 개	프로젝트
+jayblog	10	jay-blog: 위키에서 이 사이트 밖의 이야기를 떼어내 만든 블로그	프로젝트
+jayblog	11	jay-wiki: 배운 것을 눌러서 돌려 볼 수 있게 모은 기술 위키	프로젝트
+jayblog	12	비전공자를 위한 AI 지식: 전자책을 한 권 내보려고 썼다	프로젝트
+jayblog	13	ai-trend-bot: 브리핑이 점심에 오길래 실행을 GitHub에서 	운영 기록
+jayblog	14	jay-session: 세션이 끊겨도 작업 맥락이 이어지게 만든 Clau	프로젝트
+jayblog	15	SPELLCROWN: 옆에 앉지 않고도 같이 두는 보드게임을 만들었다	프로젝트
+jayblog	16	사진을 갈았는데 안 바뀐다 — Cloudflare 캐시 퍼지를 뒤져 봤다	리서치
+jayblog	17	와이파이를 옮길 때마다 맥북 인터넷이 작동 안하던 이유	운영 기록
+jayblog	18	jay-blog: 글 한 편이 발행되기까지의 하네스	운영 기록
+jayblog	19	Mac 로컬 LLM 도구, 무엇을 고를 것인가	리서치
+jayblog	20	Qwen3.8-27B, 어디까지 확인된 이야기인가	리서치
+jayblog	21	공개 벤치마크만으로 고르기 어려워 만든 나만의 로컬 LLM 실험실	로컬 LLM 실험
+jayblog	22	Ox Alpha 성능은 어느 정도인가? 공개 벤치마크와 한계 정리	리서치
+jayblog	23	PR은 왜 항상 쌓여 있을까 - 작성자와 리뷰어 양쪽에서 보는 실무 Pu	리서치
+jayblog	24	Git Worktree는 왜 에이전트 개발 도구의 기본값이 되었나	리서치
+jayblog	25	Lost in the Neon Wave: 로컬 AI로 시티팝 한 곡을 만	프로젝트
+jayblog	26	M1 Max에서 Qwen3.8-27B를 빠르게 만드는 DFlash2의 조	로컬 LLM 실험
+jayblog	27	SenseNova-U1.5-8B-MoT, 이름부터 다시 읽어보기	리서치
+jayblog	28	에이전트에게 코드를 맡긴다면 테스트는 선택이 아니다	리서치
+jayblog	29	Taalas는 왜 AI 모델을 실리콘에 새기려 하는가	리서치
+jayblog	30	VRAM이 부족해도 RAM으로 초대형 MoE를 돌린다: FreeToken	리서치
+jayblog	31	로컬 LLM 완전 정복 가이드: 모델 크기부터 양자화·KV Cache까지	리서치
+jayblog	32	내 M1 Max에서 비교해 본 로컬 LLM: LocalLLM 리포트 읽기	로컬 LLM 실험
+jayblog	33	로컬 LLM의 숨은 병목, 프리필 — 맥에서 첫 토큰이 늦는 이유	리서치
+jayblog	34	Quantinue-Wiki: 형식도 내용도 제각각인 팀 문서를 AI 하네	프로젝트
+jayblog	35	4비트 모델이 원본보다 좋아질 수 있을까? Quantization-Awa	리서치
+jayblog	36	페이징으로 빨라지지 않는다는 걸 재고도, 지금 옮기기로 했다	운영 기록
+jayblog	37	Ox Alpha에서 GLM-5.3-Flash까지: 정체 공개와 무료 프리	리서치
+jayblog	38	M1 Max에서 Qwen3.8-27B + DFlash2, 가장 빠를까?	로컬 LLM 실험
+jayblog	39	Qwen3.8-Flash-Next, 125B를 6B처럼 돌린다는 구조 읽	리서치
+jayblog	40	Memonowz: 내가 외울 것만 넣는 로컬 암기 PWA	프로젝트
+jayblog	41	멀티 에이전트 오케스트레이션으로 만든 Memonowz: 설계는 Claud	도구·환경
+jayblog	42	35B MoE 모델 비교: Qwen3.5부터 Ornith-1.5까지	리서치
+jayblog	43	DeepSeek Harness 완벽 입문: CLI와 데스크톱 앱의 차이부	리서치
+jayblog	44	DeepSeek-V4-Flash-Vision-Exp 해부: 프론티어 모델	리서치
+jayblog	45	로컬 LLM 에이전트 하네스 비교: 모델보다 작업 루프가 먼저다	리서치
+jayblog	46	로컬 LLM 양자화 심화: Q6·FP16·GS128은 실제로 무엇을 바꾸	리서치
+jayblog	47	oMLX 0.6.4 업데이트 정리: Apple Silicon 로컬 LLM	리서치
+jayblog	48	M1 Max 64GB에서 Ornith oQ6 MTP를 검증한 기록	로컬 LLM 실험
+jayblog	49	REAP 정리: MoE 전문가 가지치기로 로컬 모델을 줄이는 방법	리서치
+jayblog	50	k8s에서 ConfigMap 1MB 한도에 걸려 배포가 멈춘 이유	운영 기록
+jayblog	51	GitHub Actions 2,000분을 다 쓴 날: 열심히와 효율 사이	운영 기록
+jayblog	52	로컬에서 쓴 글이 운영에 닿기까지: 경로 세 개와 그 경계를 다시 그었다	운영 기록
+jayblog	53	Claude Fable 5.1 출시: Terminal-Bench-Scie	리서치
+jayblog	54	Gemini 3.8 Flash 전격 공개: $0.75 가성비 워크호스의 	리서치
+jayblog	55	Gemini Agentic Video Understanding: 1fps	리서치
+jayblog	56	M1 Max에서 Qwen3.8-27B가 27 tok/s에 닿지 못하는 이	로컬 LLM 실험
+jayblog	57	fixnet으로 여섯 번 복구한 인터넷, Tailscale을 의심하다 유	운영 기록
+jayblog	58	OpenAI GPT-6 Astra 공개: 코드·브라우저·문서를 이어서 다	리서치
+jayblog	59	Ornith 1.5 35B 오목 개발 Day 1: 72개 테스트를 통과하	로컬 LLM 실험
+jayblog	60	Ornith 1.5 35B 오목 개발 Day 2: 계획을 구현으로 옮긴 	로컬 LLM 실험
+jayblog	61	발행일 하나 때문에 사고가 네 번 났다: 정본이 어디인지 모를 때 생기는	운영 기록
+jayblog	62	Muse Spark 1.3 정리: Free·Contributor 구분부터	리서치
+jayblog	63	K2 Horizon 정리: 가중치를 넘어 학습 과정까지 공개한다는 것의 	리서치
+jayblog	64	누가 가입했지, 하고 열어 봤다가 운영 DB 보는 길을 새로 깔았다	운영 기록
+jayblog	65	터널 뒤에 뒀으니 안전하다고 생각했는데, 점검해 보니 열려 있는 것이 있	운영 기록
+jayblog	66	Ornith 1.5 35B 오목 개발 Day 3: 테스트 16개 통과 뒤	로컬 LLM 실험
+jayblog	67	보안 점검 후속, 유지보수에서 운영 전환과 복구 검증까지	운영 기록
+jayblog	68	같은 미니PC인데 배포 경로를 두 개로 나눈 이유	운영 기록
+jayblog	69	사진 촬영 입문 가이드: 읽고, 직접 찍으며 배우기	프로젝트
+jayblog	70	기업용 RAG 도입 가이드: 업무 활용부터 PostgreSQL 구성·비용	리서치
+jayblog	71	기업용 로컬 LLM 도입 검토 실무: 요구사항부터 PoC·견적·발주까지	리서치
+jayblog	72	천만원부터 10억원까지, 기업용 로컬 LLM 예산별 구매·활용 가이드	리서치
+jayblog	73	Tiel Coder 35B-A3B 정리: Opus 4.6급이라는 말의 실	리서치
+jayblog	74	Ornith 1.5 35B 오목 개발 Day 4: 4시간 26분 동안 2	로컬 LLM 실험
+jayblog	75	블로그 통계를 다시 만들었다: 수집 기준부터 유입 분석까지	운영 기록
+jayblog	76	DeepSeek V4.1 Flash 정리: Pro급을 Flash 가격에 	리서치
+jayblog	77	Ornith 1.5 35B 오목 개발 Day 5: 온라인 연결과 후속 검	로컬 LLM 실험
+jayblog	78	Cognition SWE-2는 어떤 모델인가: 비용을 낮춘 Devin용 	리서치
+jayblog	79	잘 쓰던 fixnet이 갑자기 사라졌다: Git stash와 로컬 LLM	운영 기록
+jayblog	81	공개 위키 안에 있던 관리자 화면을 별도 도메인으로 옮겼다	운영 기록
+jayblog	82	내 작업에 맞는 AI를 고르기 위해 벤치마크를 만들었다	프로젝트
+jayblog	83	Ornith 1.5 35B 오목 개발 Day 6: 같은 생각을 반복하다 	로컬 LLM 실험
+jayblog	84	GitHub Actions 사용량을 줄이면서 운영 배포 권한을 분리한 방	운영 기록
+jayblog	85	시나리오: 이커머스 01 — 회사의 업무와 시스템을 한눈에 읽는다	도메인 지식
+jayblog	86	시나리오: 이커머스 기술 01 — 업무를 연결하는 아키텍처와 AI 실행 	도메인 지식
+jayblog	87	시나리오: 이커머스 02 — 제품·디자인팀의 조사, 로드맵과 출시 운영	도메인 지식
+jayblog	88	시나리오: 이커머스 03 — 개발·QA팀의 계획, 검증과 릴리스 운영	도메인 지식
+jayblog	89	시나리오: 이커머스 04 — 데이터팀의 분석, 검색·추천과 실험 운영	도메인 지식
+jayblog	90	시나리오: 이커머스 05 — 커머스팀의 주문·결제·취소·환불 운영	도메인 지식
+jayblog	91	시나리오: 이커머스 06 — 플랫폼팀의 신뢰성, 보안과 복구 운영	도메인 지식
+jayblog	92	시나리오: 이커머스 07 — MD의 시즌 계획이 발주와 재고가 된다	도메인 지식
+jayblog	93	시나리오: 이커머스 08 — 스튜디오와 운영팀이 판매할 상품을 완성한다	도메인 지식
+jayblog	94	시나리오: 이커머스 09 — 마케팅팀의 시장 조사·캠페인·성과 분석	도메인 지식
+jayblog	95	시나리오: 이커머스 10 — CRM이 회원·구매·재구매 여정을 관리한다	도메인 지식
+jayblog	96	시나리오: 이커머스 11 — 물류팀이 주문을 실물 배송으로 바꾼다	도메인 지식
+jayblog	97	시나리오: 이커머스 12 — CX·CS가 구매 전 문의부터 교환·환불·반	도메인 지식
+jayblog	98	시나리오: 이커머스 13 — 재무·회계가 거래와 비용을 기록하고 결산한다	도메인 지식
+jayblog	99	시나리오: 이커머스 14 — 재무가 예산·현금·구매·계약을 함께 운영한다	도메인 지식
+jayblog	100	시나리오: 이커머스 15 — 피플·총무가 채용부터 급여 자료·퇴사·시설까	도메인 지식
+jayblog	101	시나리오: 이커머스 16 — 경영이 연간 전략·예산·조직과 실행을 연결한	도메인 지식
+jayblog	102	시나리오: 이커머스 종합편 — 회사 전체의 업무·데이터·의사결정을 연결하	도메인 지식
+jayblog	104	TypeSafe Jev 리포트, 문자열을 버리고 결정을 반환하는 Syst	리서치
+jayblog	105	MSA: SAGA 패턴이란?	공부 기록
+jayblog	106	Spring: @Transactional이란?	공부 기록
+jayblog	107	요청하지 않은 Security 실패 메일: 정기 검사에서 취약점을 발견하	운영 기록
+jayblog	108	HoldImg: 스크린샷을 화면에 붙여두는 macOS 앱을 만들었다	프로젝트
+jayblog	109	WinCal: 바탕화면에 달력을 박아넣는 Windows 위젯을 만들었다	프로젝트
+jayblog	110	YuE2 MLX 8bit은 Apple Silicon에서 쓸 만한가: Su	리서치
+jayblog	111	M1 Max 64GB에서 외장 SSD로 Qwen3.8 Flash-Next	로컬 LLM 실험
+jayblog	112	NTFS Manager: macOS에서 NTFS를 읽기/쓰기로 — kex	프로젝트
+jayblog	113	Open Camera: 유료 필터 앱에 지쳐서 직접 만든 iOS 카메라 	프로젝트
+jayblog	114	우연히 발견한 Qwen 3.8 27B의 Splash 엔진 — M1 Max	로컬 LLM 실험
+jayblog	115	Fold Menu: 노치에 가려진 메뉴바 아이콘을 폴더 하나로 접는 ma	프로젝트
+jayblog	116	ai-trend-bot: 갑자기 알림이 오지 않았다	운영 기록
+jayblog	117	PortManager: 개발 서버 포트와 외장 SSD를 한곳에서 관리하기	프로젝트
+jayblog	118	Next.js 보안 공지를 우리 서비스에 대입해 봤다 — 15.5.25에	리서치
+jayblog	119	Claude Haiku 5.5 정리: 입력 $0.10, 1M 컨텍스트, 	리서치
+jayblog	120	Gemini 4 Argon 정리: 공식 표 19개 중 13개 1위, 그러	리서치
+jayblog	121	Meta Muse Wonder 정리: 첫 프런티어급 모델, 그러나 표의 	리서치
+jayblog	122	Anthropic이 Git을 Scion으로 바꾼 이유: 에이전트 규모에서	리서치
+jayblog	123	FLUX 3 Image Klein 정리: 가중치는 열렸지만 Apache는	리서치
+jayblog	124	Tencent Hy Memory 2.0 정리: 기억을 쓰는 일만 맡긴 3	리서치
+jayblog	125	코드를 안 고친 PR이 보안 검사에 막혔다: 새 취약점과 만료된 예외가 	운영 기록
+jayblog	126	DeepSeek V4.1 Flash-1017 정리: 구조는 그대로, 11	리서치
+jayblog	127	Google Research Harness² 정리: 모델은 그대로 두고 	리서치
+jayblog	128	매일 돈다고 믿은 백업이 41일 동안 한 번도 돌지 않았다	운영 기록
+jayblog	129	배포 한 번에 29분, 손이 여섯 번 갔다: 공개 저장소와 비공개 배포로	운영 기록
+jayblog	130	Qwen3.8 27B와 Flash-Next 2.6bpw를 같은 Qwen 	로컬 LLM 실험

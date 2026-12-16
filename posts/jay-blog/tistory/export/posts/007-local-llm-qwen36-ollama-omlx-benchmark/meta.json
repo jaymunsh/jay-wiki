@@ -1,0 +1,26 @@
+{
+  "title": "M1 Max Qwen3.6: Ollama와 oMLX 속도 비교",
+  "category": "기술 실험",
+  "tistory_category": "개발 실험",
+  "tags": [
+    "apple-silicon",
+    "benchmark",
+    "local-llm",
+    "mlx",
+    "ollama",
+    "omlx",
+    "prefix-cache",
+    "qwen3.6",
+    "thinking"
+  ],
+  "summary": "NVFP4와 OptiQ 조합을 cache·thinking 조건별로 측정해 oMLX가 빠르게 느껴진 이유와 반대 조건을 확인한 실험.",
+  "old_id": 7,
+  "slug": "local-llm-qwen36-ollama-omlx-benchmark",
+  "old_url": "https://blog.leneu.cloud/7/local-llm-qwen36-ollama-omlx-benchmark",
+  "published_at": "2026-07-21T00:00:00+09:00",
+  "updated_at": "2026-08-16T00:10:08+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/7"
+}

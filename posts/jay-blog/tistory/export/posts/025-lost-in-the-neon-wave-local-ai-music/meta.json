@@ -1,0 +1,31 @@
+{
+  "title": "Lost in the Neon Wave: 로컬 AI로 시티팝 한 곡을 만들며 배운 것들",
+  "category": "개인 프로젝트",
+  "tistory_category": "프로젝트",
+  "tags": [
+    "ace-step",
+    "ai-music",
+    "apple-silicon",
+    "lyric-video",
+    "minimax-music-3",
+    "mlx",
+    "youtube"
+  ],
+  "summary": "MiniMax Music 3로 짧은 훅을 찾고 ACE-Step 1.5로 2분 곡을 완성한 과정을 M1 Max 로컬 환경과 리릭 비디오 제작 기록으로 정리했다.",
+  "old_id": 25,
+  "slug": "lost-in-the-neon-wave-local-ai-music",
+  "old_url": "https://blog.leneu.cloud/25/lost-in-the-neon-wave-local-ai-music",
+  "published_at": "2026-08-25T11:26:30+09:00",
+  "updated_at": "2026-08-29T14:32:33+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "web/public/assets/projects/lost-in-the-neon-wave-local-ai-music/thumbnail-neonwave.png",
+      "alt": "Lost in the Neon Wave 최종 썸네일"
+    }
+  ],
+  "cover": "web/public/assets/projects/lost-in-the-neon-wave-local-ai-music/thumbnail-neonwave.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/25"
+}

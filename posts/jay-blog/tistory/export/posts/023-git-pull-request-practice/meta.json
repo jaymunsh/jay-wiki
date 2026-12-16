@@ -1,0 +1,25 @@
+{
+  "title": "PR은 왜 항상 쌓여 있을까 - 작성자와 리뷰어 양쪽에서 보는 실무 Pull Request",
+  "category": "리서치",
+  "tistory_category": "리서치",
+  "tags": [
+    "ci",
+    "code-review",
+    "collaboration",
+    "git",
+    "github",
+    "practice",
+    "pull-request",
+    "workflow"
+  ],
+  "summary": "일주일째 리뷰 대기 중인 800줄짜리 PR과 \"LGTM\"로 끝나는 리뷰 문화에서 출발해, PR이 무엇인지 간단히 짚고 작성자·리뷰어·저장소 설정 세 관점의 실무 원칙과 에이전트 시대에 달라지는 점까지 정리한다.",
+  "old_id": 23,
+  "slug": "git-pull-request-practice",
+  "old_url": "https://blog.leneu.cloud/23/git-pull-request-practice",
+  "published_at": "2026-08-24T03:56:44+09:00",
+  "updated_at": "2026-08-24T03:56:44+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/23"
+}

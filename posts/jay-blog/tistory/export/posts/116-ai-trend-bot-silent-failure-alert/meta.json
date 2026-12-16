@@ -1,0 +1,24 @@
+{
+  "title": "ai-trend-bot: 갑자기 알림이 오지 않았다",
+  "category": "개발 노트",
+  "tistory_category": "운영 기록",
+  "tags": [
+    "cron",
+    "monitoring",
+    "ops",
+    "personal-project",
+    "self-hosting",
+    "telegram-bot",
+    "trouble-shooting"
+  ],
+  "summary": "하루 세 번 오던 AI 브리핑이 어느 날 아침 안 왔다. 원인은 외부 API의 503이었지만 진짜 문제는 실패가 다섯 시간 동안 아무 신호도 내지 않았다는 것이다. 백업 cron으로 자동 복구를, ERR trap으로 즉시 알림을 달았고, 실패한 API가 자기 이름을 말하게 고쳤다.",
+  "old_id": 116,
+  "slug": "ai-trend-bot-silent-failure-alert",
+  "old_url": "https://blog.leneu.cloud/116/ai-trend-bot-silent-failure-alert",
+  "published_at": "2026-09-24T13:55:13+09:00",
+  "updated_at": "2026-09-24T15:11:12+09:00",
+  "images": [],
+  "cover": null,
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/116"
+}

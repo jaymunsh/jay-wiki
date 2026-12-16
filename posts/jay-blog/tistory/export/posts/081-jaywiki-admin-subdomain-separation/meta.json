@@ -1,0 +1,32 @@
+{
+  "title": "공개 위키 안에 있던 관리자 화면을 별도 도메인으로 옮겼다",
+  "category": "개발 노트",
+  "tistory_category": "운영 기록",
+  "tags": [
+    "admin",
+    "cloudflare",
+    "homelab",
+    "jwt",
+    "k3s",
+    "nextjs",
+    "security",
+    "spring-boot"
+  ],
+  "summary": "공개 위키의 /admin에 얹혀 있던 관리 기능을 admin.leneu.cloud로 분리했다. 화면 주소뿐 아니라 JWT 용도, BFF와 API 권한, Cloudflare Access, 내부 발행 도구까지 함께 옮긴 과정을 기록한다.",
+  "old_id": 81,
+  "slug": "jaywiki-admin-subdomain-separation",
+  "old_url": "https://blog.leneu.cloud/81/jaywiki-admin-subdomain-separation",
+  "published_at": "2026-09-12T13:33:29+09:00",
+  "updated_at": "2026-09-17T15:54:10+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/jaywiki-admin-subdomain-separation/01-admin-console.png",
+      "alt": "admin.leneu.cloud의 위키 문서 관리 화면. 위키·블로그·운영 메뉴를 나눈 사이드바와 문서 상태별 목록이 보인다."
+    }
+  ],
+  "cover": "posts/jay-blog/assets/jaywiki-admin-subdomain-separation/01-admin-console.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/81"
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Ornith 1.5 35B 오목 개발 Day 1: 72개 테스트를 통과하고도 화면은 비어 있었다",
+  "category": "기술 실험",
+  "tistory_category": "개발 실험",
+  "tags": [
+    "agent",
+    "benchmark",
+    "gomoku",
+    "local-llm",
+    "omlx",
+    "ornith",
+    "qwen-code",
+    "renju",
+    "tech-lab",
+    "vanilla-js"
+  ],
+  "summary": "오목 웹앱 개발 Day 1 기록이다. M1 Max 64GB에서 oMLX의 Ornith-1.5-35B-A3B-oQ6-gs128-mtp-vision과 Qwen Code를 연결해 표준 렌주룰 오목 웹앱을 만들었다. 실행 계획, 72개 테스트, 브라우저 오류와 디버깅, 실제 사용량까지 시간순으로 정리했다.",
+  "old_id": 59,
+  "slug": "ornith-gomoku-qwen-code-experiment",
+  "old_url": "https://blog.leneu.cloud/59/ornith-gomoku-qwen-code-experiment",
+  "published_at": "2026-09-03T16:25:27+09:00",
+  "updated_at": "2026-09-11T08:48:54+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-experiment/06-final-gomoku.png",
+      "alt": "최종적으로 동작한 오목 웹앱. 15×15 보드와 Ornith Bot, 수순·채팅·난이도·제한 시간 패널이 보인다"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-experiment/02-goal-complete.png",
+      "alt": "Qwen Code가 완료 조건을 확인하고 72/72 테스트 통과, node --check 통과를 보고한 화면. 하단에는 Goal 사용 시간 2시간 58분과 62.9%가 표시된다"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-experiment/03-render-failure.png",
+      "alt": "첫 브라우저 실행에서 오목 화면의 외곽만 보이고 보드와 패널이 렌더링되지 않은 오류 상태"
+    },
+    {
+      "n": 4,
+      "file": "images/4.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-experiment/04-debug-port.png",
+      "alt": "실행되지 않는다는 피드백 뒤 Qwen Code가 localhost:4173 응답과 프로세스, 포트 상태를 확인하는 장면"
+    },
+    {
+      "n": 5,
+      "file": "images/5.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-experiment/05-root-cause-fixed.png",
+      "alt": "DOM과 JavaScript 콘솔을 다시 확인한 뒤 RULE_SETS named export 오류가 사라졌고 패널이 채워졌다고 보고하는 장면"
+    },
+    {
+      "n": 6,
+      "file": "images/6.png",
+      "source": "posts/jay-blog/assets/ornith-gomoku-qwen-code-experiment/06-final-gomoku.png",
+      "alt": "오류 수정 후 실제로 렌더링된 최종 오목 앱 화면"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/ornith-gomoku-qwen-code-experiment/06-final-gomoku.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/59"
+}

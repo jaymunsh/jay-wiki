@@ -1,0 +1,43 @@
+{
+  "title": "jay-wiki: 배운 것을 눌러서 돌려 볼 수 있게 모은 기술 위키",
+  "category": "개인 프로젝트",
+  "tistory_category": "프로젝트",
+  "tags": [
+    "homelab",
+    "k3s",
+    "kubernetes",
+    "nextjs",
+    "observability",
+    "portfolio",
+    "spring-boot"
+  ],
+  "summary": "배운 것을 복습하려고 만든 실행형 기술 위키. 책상 위 미니PC k3s에서 돌리고, 화면이 실제 실행인지 정의된 흐름인지를 배지로 구분한다.",
+  "old_id": 11,
+  "slug": "jaywiki-runnable-portfolio",
+  "old_url": "https://blog.leneu.cloud/11/jaywiki-runnable-portfolio",
+  "published_at": "2026-08-04T17:10:07+09:00",
+  "updated_at": "2026-08-16T00:10:02+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/projects/jaywiki/jaywiki-home.webp",
+      "alt": "jay-wiki 홈 화면. 히어로 문구와 BUILD·OPERATE·IMPROVE·LAB 네 축 탭"
+    },
+    {
+      "n": 2,
+      "file": "images/2.webp",
+      "source": "web/public/assets/projects/jaywiki/jaywiki-orchestration-map.webp",
+      "alt": "miniPC 위 k3s 오케스트레이션 맵. 왼쪽 PUBLIC EDGE에서 HTTPS로 들어와 워크로드와 관측을 지나 가운데 k3s reconcile loop로 이어지고, 오른쪽으로 데이터·이벤트와 배포·복구가 연결된다"
+    },
+    {
+      "n": 3,
+      "file": "images/3.webp",
+      "source": "web/public/assets/projects/jaywiki/jaywiki-scenario-badges.webp",
+      "alt": "시나리오 허브의 배지 범례와 카드 목록. 카드마다 왼쪽에 출처 배지, 오른쪽에 LIVE 또는 MOCK 실행 배지가 붙어 있다"
+    }
+  ],
+  "cover": "web/public/assets/projects/jaywiki/jaywiki-home.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/11"
+}

@@ -1,0 +1,32 @@
+{
+  "title": "공시톡톡: 4인 팀 RAG 챗봇 MVP에서 통합과 검증을 배운 과정",
+  "category": "팀 프로젝트",
+  "tistory_category": "프로젝트",
+  "tags": [
+    "dart",
+    "fastapi",
+    "pydanticai",
+    "rag",
+    "react",
+    "retrospective",
+    "spring",
+    "team-project"
+  ],
+  "summary": "React·Spring·FastAPI를 연결하고 CrewAI 기반 AI를 PydanticAI로 재구성하며, 빠른 구현 뒤에 남은 품질과 협업 과제를 돌아본 팀 프로젝트.",
+  "old_id": 3,
+  "slug": "gongsitoktok-team-rag-mvp-retrospective",
+  "old_url": "https://blog.leneu.cloud/3/gongsitoktok-team-rag-mvp-retrospective",
+  "published_at": "2026-07-20T00:00:00+09:00",
+  "updated_at": "2026-08-16T00:10:10+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.webp",
+      "source": "web/public/assets/projects/gongsitoktok/chat-multiturn.webp",
+      "alt": "삼성전자 영업이익을 묻고 이어서 매출을 질문하는 공시톡톡 멀티턴 화면"
+    }
+  ],
+  "cover": "web/public/assets/projects/gongsitoktok/chat-multiturn.webp",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/3"
+}

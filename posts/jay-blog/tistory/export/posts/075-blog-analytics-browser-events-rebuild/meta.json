@@ -1,0 +1,54 @@
+{
+  "title": "블로그 통계를 다시 만들었다: 수집 기준부터 유입 분석까지",
+  "category": "개발 노트",
+  "tistory_category": "운영 기록",
+  "tags": [
+    "analytics",
+    "nextjs",
+    "postgresql",
+    "redis",
+    "spring-boot",
+    "개인프로젝트"
+  ],
+  "summary": "글 동기화 요청도 조회수로 올라가던 블로그 통계를 브라우저 이벤트 중심으로 바꿨다. 방문과 조회의 정의, 유입 추적, 중복 방지와 함께 기존 누적값을 새 집계에 안전하게 이월한 기준을 정리한다.",
+  "old_id": 75,
+  "slug": "blog-analytics-browser-events-rebuild",
+  "old_url": "https://blog.leneu.cloud/75/blog-analytics-browser-events-rebuild",
+  "published_at": "2026-09-11T00:01:40+09:00",
+  "updated_at": "2026-09-11T16:02:12+09:00",
+  "images": [
+    {
+      "n": 1,
+      "file": "images/1.png",
+      "source": "posts/jay-blog/assets/blog-analytics-browser-events-rebuild/before-blog.png",
+      "alt": "개편 전 블로그 통계: 조회와 방문 카드, 막대그래프, 직접 유입 중심의 출처 분류"
+    },
+    {
+      "n": 2,
+      "file": "images/2.png",
+      "source": "posts/jay-blog/assets/blog-analytics-browser-events-rebuild/before-wiki.png",
+      "alt": "개편 전 위키 통계: 조회와 방문의 차이가 크고 외부 유입의 맥락을 읽기 어려운 화면"
+    },
+    {
+      "n": 3,
+      "file": "images/3.png",
+      "source": "posts/jay-blog/assets/blog-analytics-browser-events-rebuild/after-trend.png",
+      "alt": "개선한 조회와 방문 추이: 90일 전체를 표시하는 꺾은선그래프와 날짜 선택"
+    },
+    {
+      "n": 4,
+      "file": "images/4.png",
+      "source": "posts/jay-blog/assets/blog-analytics-browser-events-rebuild/after-dashboard.png",
+      "alt": "개선한 통계 대시보드: 기간 선택, 지표별 정의, 유입과 캠페인, 첫 페이지와 읽기 참여"
+    },
+    {
+      "n": 5,
+      "file": "images/5.png",
+      "source": "posts/jay-blog/assets/blog-analytics-browser-events-rebuild/after-wiki-sample.png",
+      "alt": "개선한 위키 통계에 설명용 가상 데이터를 표시한 화면. 실제 수집 결과가 아님"
+    }
+  ],
+  "cover": "posts/jay-blog/assets/blog-analytics-browser-events-rebuild/before-blog.png",
+  "old_links": [],
+  "source": "https://portfolio.leneu.cloud/api/bff/blog/posts/75"
+}
